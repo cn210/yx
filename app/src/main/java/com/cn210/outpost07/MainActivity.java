@@ -413,6 +413,14 @@ public class MainActivity extends Activity {
                         // canvas 的实际像素尺寸与 CSS 尺寸：布局坏没坏一看就知道
                         + ",cvW:" + new String("(function(){var c=document.querySelector('canvas');return c?c.width:-1;}())").toString()
                         + ",cvH:" + new String("(function(){var c=document.querySelector('canvas');return c?c.height:-1;}())").toString()
+                        // 逐层量一遍祖先链：谁先变成 0，问题就在谁身上
+                        + ",chain:" + new String("(function(){"
+                        + "var out=[],c=document.querySelector('canvas');"
+                        + "while(c){var r=c.getBoundingClientRect();"
+                        + "out.push((c.id||c.tagName)+':'+Math.round(r.width)+'x'+Math.round(r.height));"
+                        + "c=c.parentElement;}"
+                        + "return out.join(' < ');}())").toString()
+                        + ",bodyClass:" + new String("document.body.className||'-'").toString()
                         + ",cvCssW:" + new String("(function(){var c=document.querySelector('canvas');return c?c.clientWidth:-1;}())").toString()
                         + ",cvCssH:" + new String("(function(){var c=document.querySelector('canvas');return c?c.clientHeight:-1;}())").toString()
                         + ",menuW:" + new String("(function(){var m=document.getElementById('menu');return m?Math.round(m.getBoundingClientRect().width):-1;}())").toString()
