@@ -541,6 +541,12 @@ public class MainActivity extends Activity {
         if (path == null) path = "/";
         if (path.endsWith("/")) path = path + "index.html";
         String assetPath = path.startsWith("/") ? path.substring(1) : path;
+        // ⚠️ AssetManager.open() 的路径是相对 "assets/" 的，
+        // 而 URL 是 /assets/www/index.html —— 必须去掉这个前缀，
+        // 否则实际去读 assets/assets/www/index.html，永远 404（真机上表现为永久黑屏）。
+        if (assetPath.startsWith("assets/")) {
+            assetPath = assetPath.substring("assets/".length());
+        }
 
         Map<String, String> headers = new HashMap<>();
         headers.put("Cache-Control", "no-cache");
