@@ -18,9 +18,8 @@ Daemon will be stopped at the end of the build
 > Task :app:parseReleaseLocalResources
 > Task :app:mergeReleaseResources
 > Task :app:createReleaseCompatibleScreenManifests
-> Task :app:extractDeepLinksRelease
 > Task :app:generateReleaseRFile
-> Task :app:processReleaseMainManifest
+> Task :app:extractDeepLinksRelease
 
 > Task :app:compileReleaseJavaWithJavac
 /home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:570: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
@@ -46,6 +45,7 @@ Daemon will be stopped at the end of the build
                                       ^
 7 warnings
 
+> Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
@@ -61,11 +61,11 @@ Daemon will be stopped at the end of the build
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:mergeDexRelease
-> Task :app:compileReleaseArtProfile
-> Task :app:optimizeReleaseResources
 > Task :app:mergeReleaseJavaResource
+> Task :app:compileReleaseArtProfile
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
+> Task :app:optimizeReleaseResources
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
@@ -75,6 +75,6 @@ Daemon will be stopped at the end of the build
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 18s
+BUILD SUCCESSFUL in 20s
 39 actionable tasks: 39 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
