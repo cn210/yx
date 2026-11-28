@@ -1,11 +1,17 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-  <!-- 全屏沉浸式主题（WebView 铺满整个屏幕） -->
-  <style name="Base.AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+<resources>
+  <!--
+    全屏沉浸式主题（WebView 铺满整个屏幕）。
+
+    父主题必须是 **framework 自带的** 主题，不能用 Theme.Material3.* / Theme.AppCompat.*：
+    那两者来自 com.google.android.material / androidx.appcompat，而本工程刻意零依赖
+    （见 docs/ANDROID.md「为什么不用 AppCompat」）。
+    @android:style/Theme.Material.NoActionBar 从 API 21 起就有，minSdk 26 完全覆盖。
+  -->
+  <style name="Base.AppTheme" parent="@android:style/Theme.Material.NoActionBar">
     <item name="android:windowBackground">@color/game_background</item>
     <item name="android:windowFullscreen">true</item>
     <item name="android:statusBarColor">@android:color/transparent</item>
     <item name="android:navigationBarColor">@android:color/transparent</item>
-    <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
   </style>
 
   <style name="AppTheme" parent="Base.AppTheme" />

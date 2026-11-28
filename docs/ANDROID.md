@@ -16,11 +16,11 @@
 ├── release.keystore       ← 你上传的签名文件（已就位）
 ├── release.properties     ← 签名口令（已就位）
 ├── app/
-│   ├── build.gradle.kts   ← 已改：WebView 宿主依赖、minSdk 26、关闭 R8
+│   ├── build.gradle.kts   ← WebView 宿主，**零第三方依赖**、minSdk 26、关闭 R8
 │   └── src/main/
 │       ├── AndroidManifest.xml         ← 全屏 Activity + GLES3 要求
 │       ├── java/com/example/myapplication/MainActivity.java
-│       ├── res/values/{themes,colors,strings}.xml
+│       ├── res/values/{themes,colors,strings}.xml   ← 主题父级用 framework 的 Theme.Material
 │       └── assets/www/                 ← 网页游戏产物（已生成，13 MB）
 │           ├── index.html
 │           └── assets/{hdri,models,textures,audio,index-*.js,index-*.css}
@@ -47,7 +47,8 @@
 1. **克隆仓库**：Clone → 填 `https://github.com/cn210/yx`，分支选 `arena/ee845e7d-yx`
    （或先合并到 main 再克隆 main）。
 2. 打开后确认是 **Gradle 项目**（能看到 `settings.gradle.kts`、`app/`）。
-3. 首次同步会下载 Gradle 9.6.1 + AGP 9.3.1 + appcompat/core，**需要联网**，耐心等。
+3. 首次同步会下载 Gradle 9.6.1 + AGP 9.3.1，**需要联网**，耐心等。
+   （本工程零第三方依赖，不再拉取 appcompat / core / Kotlin 等 AAR，同步很快）
 4. 构建：
    - Debug（可直接装）：`assembleDebug`
      → 产物 `app/build/outputs/apk/debug/app-debug.apk`
@@ -96,7 +97,14 @@ APK 里固定使用默认值（如需我加一个画质设置按钮，告诉我�
 **Q: 打开后黑屏？**
 先在手机上确认系统 WebView 已更新（设置 → 应用 → Android System WebView）。
 游戏需要 WebGL2 + ES Module，Android 8 (API 26) 以上的系统 WebView 都支持。
+如果黑屏且有声，先确认 APK 里的 `assets/www/index.html` 存在（`npm run android:web` 是否跑过）。
 Logcat 里用 tag `OUTPOST07` 可以看到网页的控制台输出（加载进度、报错都在里面）。
+
+**Q: 编译报 `Could not resolve all files for configuration ':app:debugCompileClasspath'` / `Failed to transform drawerlayout-1.0.0.aar`？**
+这是旧版本依赖配置留下的问题（appcompat 会同接拉 `androidx.drawerlayout` / `androidx.customview`
+等老 AAR，而 Code on the Go 的本地 maven 仓库里没有这几个 AAR，网络又不可用）。
+**已在本次修复中彻底移除**：本工程现在零第三方依赖，不再需要这个仓库里的任何 androidx 文件。
+如果你手上是旧 clone，`git pull` 到最新分支后 **Build → Clean Project** 再 `assembleDebug`。
 
 **Q: 编译报内存不足？**
 `gradle.properties` 里 `org.gradle.jvmargs=-Xmx2048m`；低配手机可改成 `-Xmx1536m`。
@@ -109,3 +117,56 @@ Logcat 里用 tag `OUTPOST07` 可以看到网页的控制台输出（加载进�
 - 图标：替换 `app/src/main/res/mipmap-*/ic_launcher.webp`
 - 包名：`app/build.gradle.kts` 的两处 `applicationId` / `namespace`
   （包名同时要改 `MainActivity.java` 的 `package` 与 Manifest 里的 `.MainActivity`）
+
+---
+
+## 7. 为什么不用 AppCompat / 零 androidx 依赖
+
+这个 App 只是一个 **WebView 外壳**：一个 `Activity`、一个 `WebView`、全部 UI 在网页里。
+也就是说 AppCompat / Material Components / core-ktx 一个类都用不上，它们唯一的"贡献"是：
+
+1. 让首次同步多下 20+ 个 AAR（体积 a few MB，时间几分钟起步）；
+2. 让 AGP 注册 `dataBindingMergeDependencyArtifacts*` 任务 —— 只要 `viewBinding = true`，
+   这个任务就会去解析 android 库的 `android-databinding` 变体；
+3. 在 **Code on the Go / AndroidIDE** 里，maven 缓存是本机离线的 partial 镜像，
+   `androidx.drawerlayout:1.0.0`、`androidx.customview:1.0.0` 这类老 AAR 常常不存在，
+   于是构建直接死在：
+
+```
+> Failed to transform drawerlayout-1.0.0.aar
+> Could not resolve all files for configuration ':app:debugCompileClasspath'
+```
+
+### 现在的做法
+
+| 项目 | 旧 | 新 |
+| --- | --- | --- |
+| 依赖 | `appcompat:1.6.1` + `core-ktx:1.12.0` | **无**（`dependencies {}` 空块） |
+| Activity 基类 | `AppCompatActivity` | `android.app.Activity` |
+| 沉浸式全屏 | `WindowCompat` / `WindowInsetsControllerCompat` | framework `WindowInsetsController`（API 30+）+ `setSystemUiVisibility`（API 26–29） |
+| 主题父级 | `Theme.Material3.DayNight.NoActionBar` | `@android:style/Theme.Material.NoActionBar` |
+| `buildFeatures` | `viewBinding = true` | `viewBinding = false` |
+| `configurations.all { force(...) }` | 强制 Kotlin/androidx 版本 | 整块删除（没有依赖可锁） |
+
+> ⚠️ **主题父级是一个容易踩的坑**：`Theme.Material3.*` / `Theme.AppCompat.*` 来自
+> com.google.android.material / appcompat，**不是** framework 资源。移除依赖后如果不改父级，
+> 资源链接阶段会报 `resource style/Theme.Material3.DayNight.NoActionBar not found`。
+> 现在用的是 `@android:style/Theme.Material.NoActionBar`（API 21 起就有，minSdk 26 完全覆盖）。
+
+### 换来什么
+
+* 首次同步只拉 Gradle + AGP，手机上好等；
+* 构建链上再没有任何"离线仓库缺文件"的可能；
+* APK 变薄（少一层 support 库 dex）。
+
+代价：失去 AppCompat 的 `AppCompatActivity` 兼容行为，但本工程没有任何 View 需要它
+（唯一的 View 是代码里 `new` 出来的 `WebView`）。
+
+### 什么情况下会重新引入依赖
+
+* 要做**原生游戏内 UI**（设置页、排行榜）→ 那时建议直接上 Compose，而不是往回退到 AppCompat；
+* 要在网页里做原生 Toast / 分享 / 振动桥接 → 只用 `WebView.addJavascriptInterface`，
+  仍然不需要任何库。
+
+引入前请确认 Code on the Go 的 maven 仓库里确实存在对应 AAR，否则会回到本文档开头那个报错。
+

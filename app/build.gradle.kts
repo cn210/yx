@@ -22,13 +22,12 @@ val hasValidSigningProps: Boolean = keystorePropsFile.exists().also { exists ->
 
 android {
     namespace = "com.example.myapplication"
-    compileSdk = 36 
-    
-    // disable linter
+    compileSdk = 36
+
     lint {
         checkReleaseBuilds = false
     }
-        
+
     signingConfigs {
         if (hasValidSigningProps) {
             create("release") {
@@ -43,19 +42,18 @@ android {
     defaultConfig {
         applicationId = "com.example.myapplication"
         // WebGL2 需要较新的 WebView 内核；Android 8.0 (API 26) 起系统 WebView 稳定支持 WebGL2
-        minSdk = 26 
-        targetSdk = 36  
+        minSdk = 26
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-        
-        vectorDrawables { 
-            useSupportLibrary = true
-        }
+
+        // 不写 vectorDrawables { useSupportLibrary = ... }：minSdk 26 已原生支持
+        // VectorDrawable，默认就走 framework 实现，不需要 support 兼容层
     }
-    
+
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17 
-        targetCompatibility = JavaVersion.VERSION_17 
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     buildTypes {
@@ -68,55 +66,22 @@ android {
         }
     }
 
+    // -----------------------------------------------------------------------
+    // 注意：这里**刻意不开启** viewBinding / dataBinding，也**不使用 AppCompat**。
+    // 本工程只有一个 Activity + 一个在代码里 new 出来的 WebView，用不到这些特性；
+    // 开启 viewBinding 会让 AGP 注册 dataBindingMergeDependencyArtifacts* 任务，
+    // 而该任务要解析 android 库的 artifactType=android-databinding 变体 ——
+    // 在 Code on the Go 的离线 maven 缓存里，appcompat 拉来的
+    // drawerlayout / customview 等老 AAR 经常缺失，构建会直接失败。
+    // 详见 docs/ANDROID.md「为什么不用 AppCompat / viewBinding」。
+    // -----------------------------------------------------------------------
     buildFeatures {
-        viewBinding = true
+        viewBinding = false
     }
+
     packaging {
         resources {
             resources.excludes.add("/META-INF/{AL2.0,LGPL2.1}")
-            resources.excludes.add("META-INF/kotlinx_coroutines_core.version")
-
-            // The part below is only needed for compose builds.
-            // This packaging block is required to solve interdependency conflicts.
-            // They arise only when using local maven repo, so I suppose online repos have some way of solving such issues.
-
-            // Caused by: com.android.builder.merge.DuplicateRelativeFileException: 4 files found with path 'commonMain/default/linkdata/module' from inputs:
-            // - AndroidIDE\libs_source\gradle\localMvnRepository\androidx\collection\collection\1.4.2\collection-1.4.2.jar
-            // - AndroidIDE\libs_source\gradle\localMvnRepository\androidx\lifecycle\lifecycle-common\2.8.7\lifecycle-common-2.8.7.jar
-            // - AndroidIDE\libs_source\gradle\localMvnRepository\androidx\annotation\annotation\1.8.1\annotation-1.8.1.jar
-            // - AndroidIDE\libs_source\gradle\localMvnRepository\org\jetbrains\kotlinx\kotlinx-coroutines-core\1.7.3\kotlinx-coroutines-core-1.7.3.jar
-            // And some others.
-            resources.pickFirsts.add("nonJvmMain/default/linkdata/package_androidx/0_androidx.knm")
-            resources.pickFirsts.add("nonJvmMain/default/linkdata/root_package/0_.knm")
-            resources.pickFirsts.add("nonJvmMain/default/linkdata/module")
-
-            resources.pickFirsts.add("nativeMain/default/linkdata/root_package/0_.knm")
-            resources.pickFirsts.add("nativeMain/default/linkdata/module")
-
-            resources.pickFirsts.add("commonMain/default/linkdata/root_package/0_.knm")
-            resources.pickFirsts.add("commonMain/default/linkdata/module")
-            resources.pickFirsts.add("commonMain/default/linkdata/package_androidx/0_androidx.knm")
-
-            resources.pickFirsts.add("META-INF/kotlin-project-structure-metadata.json")
-
-            resources.merges.add("commonMain/default/manifest")
-            resources.merges.add("nonJvmMain/default/manifest")
-            resources.merges.add("nativeMain/default/manifest")
-        }
-    }
-    
-    configurations.all {
-        resolutionStrategy {
-            // Force the use of Kotlin stdlib 1.9.22 for all modules
-            force("org.jetbrains.kotlin:kotlin-stdlib:1.9.22")
-            force("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22")
-            force("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.22")
-    
-            // Force specific AndroidX versions to avoid conflicts
-            force("androidx.collection:collection:1.4.2")
-            force("androidx.annotation:annotation:1.8.1")
-            // 注意：不要再把 lifecycle / core 强制降级（appcompat 1.6 需要较新版本）
-            force("androidx.collection:collection-ktx:1.4.2")
         }
     }
 }
@@ -125,11 +90,11 @@ tasks.withType<JavaCompile> {
     options.compilerArgs.add("-Xlint:deprecation")
 }
 
-
- 
-
+// ---------------------------------------------------------------------------
+// 零第三方依赖（纯 Android framework API）。
+// 好处：Code on the Go 首次同步不需要下载任何 androidx AAR，构建不会因为
+//       "Could not find drawerlayout-1.0.0.jar" 之类的问题中断；
+//       APK 体积也更小。宿主界面完全由 MainActivity 代码构建。
+// ---------------------------------------------------------------------------
 dependencies {
-    // --- WebView 宿主：加载打包进 assets 的 Three.js 游戏 ---
-    implementation("androidx.appcompat:appcompat:1.6.1")
-    implementation("androidx.core:core-ktx:1.12.0")
 }

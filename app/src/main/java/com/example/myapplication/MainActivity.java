@@ -1,26 +1,25 @@
 package com.example.myapplication;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.res.AssetManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
-
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -43,9 +42,15 @@ import java.util.Map;
  *   <li>资源和 index.html 同源，Vite 产物的相对路径 {@code ./assets/...} 直接可用</li>
  * </ul>
  *
+ * <p><b>零 androidx 依赖</b>：本类只继承 {@link Activity}，全屏由 framework 的
+ * {@link WindowInsetsController}（API 30+）或 {@code setSystemUiVisibility}（API 26–29）完成。
+ * 原因见 docs/ANDROID.md「为什么不用 AppCompat」：Code on the Go 的本地 maven 仓库里
+ * androidx 传递依赖（drawerlayout / customview 等）经常缺 AAR，会让
+ * {@code :app:dataBindingMergeDependencyArtifactsDebug} 直接失败。
+ *
  * <p>手机没有键盘，所以：沉浸式全屏、屏幕常亮、横竖屏自由旋转、禁用手势缩放。
  */
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
 
     private static final String TAG = "OUTPOST07";
     private static final String HOST = "appassets.androidplatform.net";
@@ -60,38 +65,45 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         assets = getAssets();
 
-        // --- 沉浸式全屏（隐藏状态栏 / 导航栏，向上滑动可临时唤出）---
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        WindowInsetsControllerCompat controller =
-                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        controller.hide(WindowInsetsCompat.Type.systemBars());
-        controller.setSystemBarsBehavior(
-                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        // --- 沉浸式全屏：在 setContentView 之前设置更稳（避免首帧闪状态栏）---
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // 刘海屏机型：允许画面延伸到挖孔区域（API 28+）。放在代码里而不是 themes.xml，
+        // 这样 minSdk 26 的资源文件不需要额外建 values-v28 目录
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
+        enterImmersiveMode();
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(5, 7, 10));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setVerticalScrollBarEnabled(false);
         webView.setHorizontalScrollBarEnabled(false);
-        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        // 不要给 WebView 强制 LAYER_TYPE_HARDWARE：WebGL 画布本来就由 GPU 合成，
+        // 再套一层硬件层反而会多一次离屏合成，并在部分机型上导致 canvas 尺寸错乱。
 
-        webView.getSettings().setJavaScriptEnabled(true);
-        webView.getSettings().setDomStorageEnabled(true);
-        webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        webView.getSettings().setLoadWithOverviewMode(true);
-        webView.getSettings().setUseWideViewPort(true);
-        webView.getSettings().setSupportZoom(false);
-        webView.getSettings().setBuiltInZoomControls(false);
-        webView.getSettings().setDisplayZoomControls(false);
+        WebSettings s = webView.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        // 触屏：禁用手势缩放 / 双击缩放 / 文本自动缩放（会影响指针坐标）
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setTextZoom(100);
         // 安全：所有资源走拦截器，关闭本地文件与内容提供器访问
-        webView.getSettings().setAllowFileAccess(false);
-        webView.getSettings().setAllowContentAccess(false);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(
-                    @NonNull WebView view, @NonNull WebResourceRequest request) {
+                    WebView view, WebResourceRequest request) {
                 WebResourceResponse res = serveFromAssets(request.getUrl());
                 return res != null ? res : super.shouldInterceptRequest(view, request);
             }
@@ -99,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
-            public boolean onConsoleMessage(@NonNull ConsoleMessage msg) {
+            public boolean onConsoleMessage(ConsoleMessage msg) {
                 Log.d(TAG, msg.message() + " @" + msg.sourceId() + ":" + msg.lineNumber());
                 return true;
             }
@@ -112,6 +124,29 @@ public class MainActivity extends AppCompatActivity {
         setContentView(container);
 
         webView.loadUrl(INDEX_URL);
+    }
+
+    /**
+     * 隐藏状态栏与导航栏。API 30+ 用 WindowInsetsController（可配置"上滑临时唤出"），
+     * API 26–29 退回老的 setSystemUiVisibility（同样的效果，只是不可配置手势）。
+     */
+    private void enterImmersiveMode() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                c.hide(WindowInsets.Type.systemBars());
+                c.setSystemBarsBehavior(
+                        WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                            | View.SYSTEM_UI_FLAG_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        }
     }
 
     /**
@@ -128,7 +163,6 @@ public class MainActivity extends AppCompatActivity {
 
         Map<String, String> headers = new HashMap<>();
         headers.put("Cache-Control", "no-cache");
-        // WASM / SharedArrayBuffer 之类的优化在 WebView 中可能用到，这里保持最小头
         String mime = mimeTypeOf(assetPath);
         String charset = isText(mime) ? "utf-8" : null;
 
@@ -171,21 +205,29 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        // 用户从通知栏/多任务切回来时，系统会把状态栏放回来，这里重新收起
+        if (hasFocus) enterImmersiveMode();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         if (webView != null) {
             webView.onResume();
             webView.resumeTimers();
         }
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .hide(WindowInsetsCompat.Type.systemBars());
+        enterImmersiveMode();
     }
 
     @Override
     protected void onPause() {
+        // 两个 onPause/onResume 是 WebView 自己的生命周期回调（不是 Activity 的），
+        // 用来让网页在切后台时停下来，省电也避免后台继续跑 rAF
         if (webView != null) {
             webView.onPause();
-            webView.pauseTimers();
+            webView.pauseTimers();   // 静态方法的实例调用写法，等价于 WebView.pauseTimers()
         }
         super.onPause();
     }
