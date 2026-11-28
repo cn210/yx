@@ -98,7 +98,27 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        assets = getAssets();
+
+        // 先把上次崩溃的记录读出来：如果这个 App 之前闪退过，这次开机第一眼就把原因写出来。
+        // （写在最前面：万一这次也在初始化里崩，至少这段已经显示过了）
+        final String lastCrash = readLastCrash();
+        try {
+            assets = getAssets();
+            initUi();
+        } catch (Throwable t) {
+            // 原生层初始化失败：不走 Activity 崩溃，直接把堆栈显示出来（用户能截图/复制）
+            Log.e(TAG, "初始化失败", t);
+            showFatalFallback(t);
+            return;
+        }
+
+        if (lastCrash != null) {
+            showError("上次运行时崩溃了", lastCrash);
+        }
+    }
+
+    /** 原生初始化主体（原 onCreate 内容）。 */
+    private void initUi() {
 
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         // 刘海屏机型：允许画面延伸到挖孔区域（API 28+）。放在代码里而不是 themes.xml，
@@ -118,6 +138,11 @@ public class MainActivity extends Activity {
 
         createWebView();
         buildErrorPanel();
+        if (webView == null) {
+            // createWebView() 已经用 showError 说明了原因（WebView 缺失/被停用），
+            // 这里不要再往下走，否则 loadUrl 会 NPE 把那条说明盖掉
+            return;
+        }
         webView.loadUrl(INDEX_URL);
 
         addLog("app", "启动 · Android " + Build.VERSION.RELEASE
@@ -126,6 +151,63 @@ public class MainActivity extends Activity {
 
         // 网页没起来就别让用户对着黑屏，20 秒后自动把原因摊开
         ui.postDelayed(this::checkAlive, BOOT_TIMEOUT_MS + 6_000L);
+    }
+
+    /** 读上次崩溃记录（有就返回，没有返回 null），读完立刻删除避免反复提示。 */
+    private String readLastCrash() {
+        try {
+            java.io.File f = new java.io.File(getFilesDir(), OutpostApp.CRASH_FILE);
+            if (!f.exists()) return null;
+            byte[] buf = new byte[(int) f.length()];
+            try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
+                int off = 0;
+                while (off < buf.length) {
+                    int n = in.read(buf, off, buf.length - off);
+                    if (n < 0) break;
+                    off += n;
+                }
+            }
+            f.delete();
+            return new String(buf, "UTF-8");
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
+     * 原生初始化就失败时的最后兜底：此时 root/errorPanel 可能都没建好，
+     * 所以用一个全新的 View 直接 setContentView。
+     */
+    private void showFatalFallback(Throwable t) {
+        try {
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setBackgroundColor(Color.rgb(8, 10, 14));
+            box.setPadding(dp(16), dp(40), dp(16), dp(16));
+
+            TextView title = new TextView(this);
+            title.setText("OUTPOST 07 — 无法启动");
+            title.setTextColor(Color.rgb(255, 138, 43));
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            box.addView(title);
+
+            TextView body = new TextView(this);
+            body.setText("设备：" + Build.MANUFACTURER + " " + Build.MODEL
+                    + "\nAndroid " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\n\n"
+                    + stackOf(t));
+            body.setTextColor(Color.rgb(212, 222, 235));
+            body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            body.setTypeface(android.graphics.Typeface.MONOSPACE);
+            body.setTextIsSelectable(true);
+            ScrollView scroll = new ScrollView(this);
+            scroll.addView(body);
+            box.addView(scroll, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+            setContentView(box);
+        } catch (Throwable ignored) {
+            // 连兜底界面都建不出来，只能交给系统 CRASH 对话框
+        }
     }
 
     /** 创建 WebView。系统 WebView 缺失/被停用时这里会抛异常，必须兜住。 */

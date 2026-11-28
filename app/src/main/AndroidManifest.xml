@@ -13,6 +13,7 @@
         android:required="true" />
 
     <application
+        android:name=".OutpostApp"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
