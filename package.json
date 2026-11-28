@@ -1,7 +1,7 @@
 {
   "name": "outpost-07-fps",
   "version": "1.0.0",
-  "description": "OUTPOST 07 \u2014 a modern-looking 3D FPS web demo (Three.js + cannon-es)",
+  "description": "OUTPOST 07 — a modern-looking 3D FPS web demo (Three.js + cannon-es)",
   "main": "index.js",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "serve": "node tools/static-server.mjs",
     "shots": "node tools/shoot.mjs",
-    "android:web": "vite build && node tools/sync-web-to-android.mjs"
+    "android:web": "vite build && node tools/sync-web-to-android.mjs && node tools/check-web-bundle.mjs app/src/main/assets/www",
+    "check:web": "node tools/check-web-bundle.mjs app/src/main/assets/www"
   },
   "repository": {
     "type": "git",

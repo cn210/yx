@@ -12,6 +12,41 @@
     <meta name="theme-color" content="#05070a" />
     <title>OUTPOST 07 — 3D FPS Demo</title>
     <link rel="stylesheet" href="./src/styles/main.css" />
+    <!--
+      内联启动兜底脚本（非 module，老内核也一定执行）。
+      作用：module 脚本如果连解析都失败（打包语法过新）、或子资源 404，
+      下面的 module 就永远不会执行，页面会定格在黑屏。
+      这里在 8 秒后检查 window.__hb：没心跳就把原因直接写到屏幕上。
+    -->
+    <script>
+      (function () {
+        var el = document.getElementById.bind(document);
+        function paint(title, detail) {
+          var s = el('load-status');
+          if (s) { s.textContent = 'ERROR: ' + title; s.style.color = '#ff6b5a'; }
+          var box = el('load-log');
+          if (box) {
+            var d = document.createElement('div');
+            d.style.cssText = 'color:#ff6b5a;white-space:pre-wrap;word-break:break-all;font-size:11px';
+            d.textContent = '[BOOT] ' + title + ' | ' + detail;
+            box.appendChild(d);
+          }
+          try { if (window.AndroidHost) window.AndroidHost.fatal(String(title), String(detail)); } catch (e) {}
+        }
+        window.__bootPaint = paint;
+        window.addEventListener('error', function (e) {
+          if (e && e.target && e.target.tagName && /SCRIPT|LINK/.test(e.target.tagName)) {
+            paint('资源加载失败', (e.target.src || e.target.href || '') + ' 无法加载');
+          }
+        }, true);
+        setTimeout(function () {
+          if (!window.__hb) {
+            paint('模块脚本没有执行',
+              '常见原因：SyntaxError（打包语法过新）/ 子资源 404 / WebView 太旧。 UA=' + navigator.userAgent);
+          }
+        }, 8000);
+      })();
+    </script>
     <script type="importmap">
       {
         "imports": {

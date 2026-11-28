@@ -46,7 +46,13 @@ log "总条目数：$(unzip -l "$DBG" | tail -1 | awk '{print $2}')"
 log "大小：$(du -h "$DBG" | cut -f1)"
 
 log ""
+log "== web 产物语法检查 =="
+node tools/check-web-bundle.mjs app/src/main/assets/www 2>&1 | tee -a "$LOG"
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then fail "web 产物检查失败（见上文）"; fi
+
+log ""
 log "== aapt2 badging =="
+
 if [ -x "$AAPT2" ]; then
   "$AAPT2" dump badging "$DBG" 2>&1 | tee -a "$LOG" | grep -E "^(package|sdkVersion|targetSdkVersion|application-label|launchable-activity|uses-feature)" || true
   BADGING=$("$AAPT2" dump badging "$DBG" 2>&1)

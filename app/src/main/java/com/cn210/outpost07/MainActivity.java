@@ -2,53 +2,71 @@ package com.cn210.outpost07;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.res.AssetManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
+import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
 /**
- * OUTPOST 07 — 全屏 WebView 宿主。
+ * OUTPOST 07 — 全屏 WebView 宿主 + 自诊断。
  *
  * <p>网页游戏（Three.js + cannon-es）打包在 {@code app/src/main/assets/www/} 内，
  * 通过 {@link WebViewClient#shouldInterceptRequest} 把
  * {@code https://appassets.androidplatform.net/assets/www/...} 映射到 AssetManager。
  *
- * <p>为什么用 https + 拦截，而不是 file://：
- * <ul>
- *   <li>https 是安全上下文，ES Module / fetch / WebGL 扩展都能正常工作</li>
- *   <li>不需要开启 {@code allowFileAccess}（更安全）</li>
- *   <li>资源和 index.html 同源，Vite 产物的相对路径 {@code ./assets/...} 直接可用</li>
- * </ul>
+ * <p><b>为什么必须有自诊断</b>：真机黑屏时用户手上没有任何信息，而 {@code adb logcat}
+ * 不是人人都有。这里做了四层兜底，任何一层出问题都会在屏幕上直接把原因打出来：
+ * <ol>
+ *   <li>WebView 创建失败（系统 WebView 缺失/被禁用）→ 直接显示原因；</li>
+ *   <li>网页 JS 抛错 / Promise 拒绝 / WebGL2 不可用 → 由 {@code main.js} 调
+ *       {@link JsBridge#fatal} 报上来；</li>
+ *   <li>网页 20 秒内没有心跳（解析失败、分包加载失败、卡死）→ 原生侧探测并报错；</li>
+ *   <li>WebView 渲染进程被系统回收（显存不足）→ {@link #onRenderProcessGone} 报错。</li>
+ * </ol>
+ * 屏幕上会显示 UA、WebGL2 是否可用、最后几十行 console 输出，可以直接截图发出来。
  *
- * <p><b>零 androidx 依赖</b>：本类只继承 {@link Activity}，全屏由 framework 的
+ * <p>零 androidx 依赖：只继承 {@link Activity}，全屏由 framework 的
  * {@link WindowInsetsController}（API 30+）或 {@code setSystemUiVisibility}（API 26–29）完成。
- * 原因见 docs/ANDROID.md「为什么不用 AppCompat」：Code on the Go 的本地 maven 仓库里
- * androidx 传递依赖（drawerlayout / customview 等）经常缺 AAR，会让
- * {@code :app:dataBindingMergeDependencyArtifactsDebug} 直接失败。
- *
- * <p>手机没有键盘，所以：沉浸式全屏、屏幕常亮、横竖屏自由旋转、禁用手势缩放。
+ * 原因见 docs/ANDROID.md §7。
  */
 public class MainActivity extends Activity {
 
@@ -56,8 +74,25 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String INDEX_URL = "https://" + HOST + "/assets/www/index.html";
 
-    private WebView webView;
+    /** 网页在这一时间内没有报心跳，就认定启动失败（毫秒）。 */
+    private static final long BOOT_TIMEOUT_MS = 20_000L;
+
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private final ArrayDeque<String> logLines = new ArrayDeque<>();
+    private static final int LOG_CAPACITY = 240;
+
     private AssetManager assets;
+    private FrameLayout root;
+    private WebView webView;
+
+    private LinearLayout errorPanel;
+    private TextView errorText;
+
+    private boolean pageLoaded = false;
+    private boolean jsAlive = false;
+    private String lastFatalTitle = null;
+
+    // ------------------------------------------------------------------ 生命周期
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -65,7 +100,6 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         assets = getAssets();
 
-        // --- 沉浸式全屏：在 setContentView 之前设置更稳（避免首帧闪状态栏）---
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         // 刘海屏机型：允许画面延伸到挖孔区域（API 28+）。放在代码里而不是 themes.xml，
         // 这样 minSdk 26 的资源文件不需要额外建 values-v28 目录
@@ -77,7 +111,36 @@ public class MainActivity extends Activity {
         }
         enterImmersiveMode();
 
-        webView = new WebView(this);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(Color.rgb(5, 7, 10));
+        root.setOnClickListener(v -> onCheatTap());
+        setContentView(root);
+
+        createWebView();
+        buildErrorPanel();
+        webView.loadUrl(INDEX_URL);
+
+        addLog("app", "启动 · Android " + Build.VERSION.RELEASE
+                + " (API " + Build.VERSION.SDK_INT + ") · " + Build.MANUFACTURER + " " + Build.MODEL);
+        addLog("app", "WebView 内核： " + webViewPackageInfo());
+
+        // 网页没起来就别让用户对着黑屏，20 秒后自动把原因摊开
+        ui.postDelayed(this::checkAlive, BOOT_TIMEOUT_MS + 6_000L);
+    }
+
+    /** 创建 WebView。系统 WebView 缺失/被停用时这里会抛异常，必须兜住。 */
+    @SuppressLint("SetJavaScriptEnabled")
+    private void createWebView() {
+        try {
+            webView = new WebView(this);
+        } catch (Throwable t) {
+            showError("无法创建 WebView", "这台设备的 System WebView 缺失、被停用或版本过旧。\n"
+                    + "设置 → 应用 → Android System WebView → 启用/更新后重开 App。\n\n"
+                    + "Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\n\n"
+                    + stackOf(t));
+            return;
+        }
+
         webView.setBackgroundColor(Color.rgb(5, 7, 10));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setVerticalScrollBarEnabled(false);
@@ -88,7 +151,6 @@ public class MainActivity extends Activity {
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
-        // 触屏：禁用手势缩放 / 双击缩放 / 文本自动缩放（会影响指针坐标）
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
@@ -96,9 +158,12 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
         s.setTextZoom(100);
-        // 安全：所有资源走拦截器，关闭本地文件与内容提供器访问
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        // 允许通过 chrome://inspect 远程调试（adb 转发），出问题时能直接看 console
+        WebView.setWebContentsDebuggingEnabled(true);
+
+        webView.addJavascriptInterface(new JsBridge(), "AndroidHost");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -107,29 +172,252 @@ public class MainActivity extends Activity {
                 WebResourceResponse res = serveFromAssets(request.getUrl());
                 return res != null ? res : super.shouldInterceptRequest(view, request);
             }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                pageLoaded = true;
+                addLog("nav", "页面加载完成：" + url);
+                // 页面刚加载完时立刻探测一次，把 UA / WebGL2 结果记下来
+                ui.postDelayed(MainActivity.this::probe, 2_500L);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request,
+                                        WebResourceError error) {
+                if (!request.isForMainFrame()) return; // 子资源 404 不算致命
+                showError("页面加载失败",
+                        "GET " + request.getUrl() + "\n"
+                                + error.getErrorCode() + " " + error.getDescription() + "\n\n"
+                                + "通常意味着 assets/www/ 里的产物缺失（需要在电脑上跑 npm run android:web）。");
+            }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                // 渲染进程被系统杀掉（最常见的是显存不足 / 驱动崩溃）
+                showError("WebView 渲染进程崩溃",
+                        "detail.crashed=" + detail.didCrash()
+                                + "\n系统回收了 WebView 的渲染进程，通常是显存不足或显卡驱动崩溃。\n"
+                                + "可以点「重新加载」再试；如果反复出现，请把这段信息发出来。");
+                destroyWebView();
+                return true;
+            }
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onConsoleMessage(ConsoleMessage msg) {
-                Log.d(TAG, msg.message() + " @" + msg.sourceId() + ":" + msg.lineNumber());
+                String line = "[" + msg.messageLevel() + "] " + msg.message()
+                        + "  @" + shortSource(msg.sourceId()) + ":" + msg.lineNumber();
+                Log.d(TAG, line);
+                addLog("js", line);
                 return true;
             }
         });
 
-        FrameLayout container = new FrameLayout(this);
-        container.addView(webView, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT));
-        setContentView(container);
+        root.addView(webView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
 
+    private void destroyWebView() {
+        if (webView == null) return;
+        root.removeView(webView);
+        webView.destroy();
+        webView = null;
+    }
+
+    private void reload() {
+        hideError();
+        jsAlive = false;
+        pageLoaded = false;
+        if (webView == null) {
+            createWebView();
+        } else {
+            webView.reload();
+        }
         webView.loadUrl(INDEX_URL);
     }
 
-    /**
-     * 隐藏状态栏与导航栏。API 30+ 用 WindowInsetsController（可配置"上滑临时唤出"），
-     * API 26–29 退回老的 setSystemUiVisibility（同样的效果，只是不可配置手势）。
-     */
+    // ------------------------------------------------------------------ 自诊断
+
+    /** JS 侧通过 window.AndroidHost 调进来的接口。 */
+    private class JsBridge {
+        @JavascriptInterface
+        public void heartbeat(String stage) {
+            jsAlive = true;
+            Log.d(TAG, "heartbeat: " + stage);
+        }
+
+        @JavascriptInterface
+        public void log(String level, String message) {
+            Log.d(TAG, "[" + level + "] " + message);
+            ui.post(() -> addLog(level, message));
+        }
+
+        @JavascriptInterface
+        public void fatal(String title, String detail) {
+            ui.post(() -> showError(title, detail));
+        }
+    }
+
+    /** 在页面里跑一段 JS，问它「你活着吗、WebGL2 能用吗」。 */
+    private void probe() {
+        if (webView == null) return;
+        final String script =
+                "(function(){try{"
+                        + "var c=document.createElement('canvas');"
+                        + "var g2=c.getContext('webgl2');"
+                        + "var g1=g2?null:c.getContext('webgl');"
+                        + "return JSON.stringify({hb:!!window.__hb,stage:window.__stage||null,"
+                        + "webgl2:!!g2,webgl1:!!g1,ua:navigator.userAgent});"
+                        + "}catch(e){return JSON.stringify({probeError:String(e&&e.message||e)});}})()";
+        webView.evaluateJavascript(script, value -> {
+            addLog("probe", value == null ? "null" : value);
+            if (value != null && value.contains("\"webgl2\":false") && value.contains("\"webgl1\":false")) {
+                showError("设备不支持 WebGL",
+                        "WebView 里既拿不到 WebGL2 也拿不到 WebGL。\n"
+                                + "多半是 System WebView 版本太旧或被系统限制。\n\n探测结果：\n" + value);
+            }
+        });
+    }
+
+    /** 启动超时检查：页面加载完了但 JS 从没报过心跳 → 把 console 日志摊开。 */
+    private void checkAlive() {
+        if (jsAlive || lastFatalTitle != null) return;
+        probe();
+        ui.postDelayed(() -> {
+            if (jsAlive || lastFatalTitle != null) return;
+            showError("网页没有启动起来",
+                    "页面" + (pageLoaded ? "加载完成" : "始终没加载完成")
+                            + "，但 JS 一直没有上报心跳。\n\n"
+                            + "常见原因：\n"
+                            + "· System WebView 版本过旧，解析不了打包后的 JS 语法\n"
+                            + "· WebGL2 上下文创建失败（显存不足 / 被系统限制）\n"
+                            + "· 资源读取失败（assets/www 不完整）\n\n"
+                            + "下面的日志里通常能直接看到 SyntaxError 或 WebGL 相关的报错。");
+        }, 4_000L);
+    }
+
+    private void addLog(String tag, String message) {
+        String line = "[" + tag + "] " + message;
+        synchronized (logLines) {
+            logLines.addLast(line);
+            while (logLines.size() > LOG_CAPACITY) logLines.removeFirst();
+        }
+        if (errorPanel != null && errorPanel.getVisibility() == View.VISIBLE) {
+            errorText.setText(renderLog());
+        }
+    }
+
+    private String renderLog() {
+        StringBuilder sb = new StringBuilder();
+        synchronized (logLines) {
+            for (String l : logLines) sb.append(l).append('\n');
+        }
+        return sb.toString();
+    }
+
+    // ------------------------------------------------------------------ 错误面板
+
+    private void buildErrorPanel() {
+        errorPanel = new LinearLayout(this);
+        errorPanel.setOrientation(LinearLayout.VERTICAL);
+        errorPanel.setBackgroundColor(Color.rgb(8, 10, 14));
+        errorPanel.setPadding(dp(16), dp(40), dp(16), dp(16));
+        errorPanel.setVisibility(View.GONE);
+        errorPanel.setClickable(true);
+
+        TextView title = new TextView(this);
+        title.setText("OUTPOST 07 — 启动诊断");
+        title.setTextColor(Color.rgb(255, 138, 43));
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        errorPanel.addView(title);
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        scrollLp.topMargin = dp(12);
+        scroll.setLayoutParams(scrollLp);
+
+        errorText = new TextView(this);
+        errorText.setTextColor(Color.rgb(212, 222, 235));
+        errorText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        errorText.setTypeface(android.graphics.Typeface.MONOSPACE);
+        errorText.setTextIsSelectable(true);
+        scroll.addView(errorText, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        errorPanel.addView(scroll);
+
+        LinearLayout buttons = new LinearLayout(this);
+        buttons.setOrientation(LinearLayout.HORIZONTAL);
+        buttons.setPadding(0, dp(12), 0, 0);
+
+        buttons.addView(makeButton("重新加载", this::reload));
+        buttons.addView(makeButton("复制日志", this::copyLog));
+        buttons.addView(makeButton("关闭", this::hideError));
+        errorPanel.addView(buttons);
+
+        root.addView(errorPanel, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    private Button makeButton(String label, Runnable action) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setAllCaps(false);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        b.setOnClickListener(v -> action.run());
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        lp.setMarginEnd(dp(8));
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    private void showError(String title, String detail) {
+        lastFatalTitle = title;
+        Log.e(TAG, title + "\n" + detail);
+        addLog("fatal", title);
+        if (errorPanel == null) return; // WebView 创建前就失败，交给 createWebView 里的日志
+        errorText.setText(title + "\n" + repeat('=', title.length()) + "\n\n"
+                + detail + "\n\n---- 运行日志 ----\n" + renderLog());
+        errorPanel.setVisibility(View.VISIBLE);
+    }
+
+    private void hideError() {
+        lastFatalTitle = null;
+        if (errorPanel != null) errorPanel.setVisibility(View.GONE);
+    }
+
+    private void copyLog() {
+        ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm == null) return;
+        cm.setPrimaryClip(ClipData.newPlainText("OUTPOST07 log", renderLog()));
+        addLog("ui", "日志已复制到剪贴板");
+    }
+
+    /** 左上角连点三次可以随时打开诊断面板（不依赖 adb）。 */
+    private void onCheatTap() {
+        long now = System.currentTimeMillis();
+        if (now - lastTapAt > 900) tapsCount = 0;
+        lastTapAt = now;
+        if (++tapsCount >= 3) {
+            tapsCount = 0;
+            if (errorPanel != null) {
+                String log = renderLog();
+                errorText.setText("手动打开的诊断面板\n\n"
+                        + "Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\n"
+                        + Build.MANUFACTURER + " " + Build.MODEL + "\n\n"
+                        + "---- 运行日志 ----\n" + log);
+                errorPanel.setVisibility(View.VISIBLE);
+            }
+        }
+    }
+
+    private int tapsCount = 0;
+    private long lastTapAt = 0;
+
+    // ------------------------------------------------------------------ 沉浸式全屏
+
     private void enterImmersiveMode() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             WindowInsetsController c = getWindow().getInsetsController();
@@ -149,10 +437,8 @@ public class MainActivity extends Activity {
         }
     }
 
-    /**
-     * 把 https://appassets.androidplatform.net/&lt;path&gt; 映射到 assets/&lt;path&gt;。
-     * 返回 null 表示不是本应用要处理的请求。
-     */
+    // ------------------------------------------------------------------ 资源拦截
+
     private WebResourceResponse serveFromAssets(Uri url) {
         if (url == null || !HOST.equals(url.getHost())) return null;
 
@@ -171,6 +457,7 @@ public class MainActivity extends Activity {
             return new WebResourceResponse(mime, charset, 200, "OK", headers, stream);
         } catch (IOException e) {
             Log.w(TAG, "asset not found: " + assetPath);
+            addLog("404", assetPath);
             byte[] body = ("Not found: " + assetPath).getBytes();
             return new WebResourceResponse(
                     "text/plain", "utf-8", 404, "Not Found", headers,
@@ -204,6 +491,49 @@ public class MainActivity extends Activity {
                 || mime.equals("model/gltf+json");
     }
 
+    // ------------------------------------------------------------------ 工具
+
+    private int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    /** System WebView 的包名+版本，黑屏排查第一现场（老内核不认新语法会整包不执行）。 */
+    private String webViewPackageInfo() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                android.content.pm.PackageInfo pi = WebView.getCurrentWebViewPackage();
+                if (pi != null) {
+                    return pi.packageName + " " + pi.versionName
+                            + " (Chromium " + WebView.getCurrentWebViewPackage().versionName + ")";
+                }
+                return "无法获取（System WebView 可能缺失/被停用）";
+            } catch (Throwable t) {
+                return "读取失败：" + t;
+            }
+        }
+        return "API " + Build.VERSION.SDK_INT + "（无法查询版本）";
+    }
+
+    private static String shortSource(String src) {
+        if (src == null) return "?";
+        int i = src.lastIndexOf('/');
+        return i >= 0 ? src.substring(i + 1) : src;
+    }
+
+    private static String stackOf(Throwable t) {
+        StringWriter sw = new StringWriter();
+        t.printStackTrace(new PrintWriter(sw));
+        return sw.toString();
+    }
+
+    private static String repeat(char c, int n) {
+        StringBuilder sb = new StringBuilder(n);
+        for (int i = 0; i < n; i++) sb.append(c);
+        return sb.toString();
+    }
+
+    // ------------------------------------------------------------------ 生命周期
+
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
@@ -234,10 +564,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (webView != null) {
-            webView.destroy();
-            webView = null;
-        }
+        destroyWebView();
         super.onDestroy();
     }
 }
