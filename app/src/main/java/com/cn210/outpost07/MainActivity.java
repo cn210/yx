@@ -390,7 +390,22 @@ public class MainActivity extends Activity {
                         + "var g2=c.getContext('webgl2');"
                         + "var g1=g2?null:c.getContext('webgl');"
                         + "return JSON.stringify({hb:!!window.__hb,stage:window.__stage||null,"
-                        + "webgl2:!!g2,webgl1:!!g1,ua:navigator.userAgent});"
+                        + "webgl2:!!g2,webgl1:!!g1,ua:navigator.userAgent,"
+                        // 【布局诊断】真机/模拟器上出现过"锁了横屏但网页按竖屏宽度排版"，
+                        // 这几个值能一次性分清是 Activity 方向、WebView 尺寸、
+                        // 还是 CSS 视口（visualViewport）三者中的哪一个没更新。
+                        + "innerW:window.innerWidth,innerH:window.innerHeight,"
+                        + "outerW:window.outerWidth,outerH:window.outerHeight,"
+                        + "dpr:window.devicePixelRatio,"
+                        + "visW:window.visualViewport?window.visualViewport.width:null,"
+                        + "visH:window.visualViewport?window.visualViewport.height:null,"
+                        + "docW:document.documentElement.clientWidth,"
+                        + "docH:document.documentElement.clientHeight,"
+                        + "screenW:screen.width,screenH:screen.height,"
+                        + "orient:screen.orientation?screen.orientation.type:null,"
+                        + "wvW:" + (webView == null ? -1 : webView.getWidth())
+                        + ",wvH:" + (webView == null ? -1 : webView.getHeight())
+                        + "});"
                         + "}catch(e){return JSON.stringify({probeError:String(e&&e.message||e)});}})()";
         webView.evaluateJavascript(script, value -> {
             addLog("probe", value == null ? "null" : value);
