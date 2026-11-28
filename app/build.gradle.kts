@@ -2,7 +2,8 @@ import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
-    id("com.android.application") version "9.3.1"
+    // 版本在根 build.gradle.kts 的 plugins 块里统一声明（apply false），这里不再重复写
+    id("com.android.application")
 }
 
 // ---------------------------------------------------------------------------
