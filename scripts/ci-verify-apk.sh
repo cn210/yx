@@ -63,13 +63,13 @@ if [ -x "$AAPT2" ]; then
   echo "$BADGING" | grep -q "targetSdkVersion:'36'" || fail "targetSdk 不是 36"
   echo "$BADGING" | grep -q "uses-gl-es: '0x30000'" || fail "没有声明 GLES 3.0 要求"
   # 横屏回归断言：真机反馈"游戏居然是竖屏的"，修复方式是 Manifest 里锁 sensorLandscape。
-  # 这里直接读 APK 里的 ActivityInfo，防止以后有人把 screenOrientation 改回 fullSensor。
-  ORIENT=$("$BUILD_TOOLS/aapt2" dump xmltree "$DBG" --file AndroidManifest.xml 2>/dev/null \
-    | grep -A2 "screenOrientation" | head -3)
-  if ! echo "$ORIENT" | grep -qi "0x6\|sensorLandscape"; then
-    fail "MainActivity 的 screenOrientation 不是 sensorLandscape（横屏锁丢失）：$ORIENT"
-  fi
-  log "screenOrientation = sensorLandscape（已锁横屏）✔"
+  # 不要在 aapt2 dump xmltree 上做正则（不同 build-tools 的参数与输出格式不一样，
+  # 第一次写就把 CI 弄红了）。badging 里本来就有结论，而且格式稳定：
+  #   uses-feature: name='android.hardware.screen.landscape'
+  #   uses-implied-feature: ... reason='one or more activities have specified a landscape orientation'
+  echo "$BADGING" | grep -q "name='android.hardware.screen.landscape'" \
+    || fail "Manifest 没有锁横屏（screenOrientation 不是 landscape 系）"
+  log "已锁横屏：uses-feature android.hardware.screen.landscape ✔"
   log "包名 / minSdk / targetSdk / 启动 Activity / GLES3 全部符合预期 ✔"
 else
   log "找不到 aapt2，跳过"
