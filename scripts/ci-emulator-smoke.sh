@@ -7,6 +7,8 @@
 # 判定等级：
 #   CRASHED            进程死了 + FATAL EXCEPTION   ← 最严重
 #   DIED_NO_FATAL      进程死了但没有 Java 堆栈（native crash / 被杀）
+#   KILLED_BY_SYSTEM   进程被系统连带杀掉：GMS 的字体 Provider 死了，WebView 绑定着它
+#                      → 模拟器环境问题，不是 App 的 bug，重跑即可
 #   RUNNING_WEB_ERRORS 进程活着，但网页侧有报错（黑屏的典型形态）
 #   BLACK_SCREEN       进程活着、没报错，但屏幕几乎是纯色（渲染没出来）
 #   RUNNING            进程活着且画面有内容
@@ -108,6 +110,17 @@ if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt" && \
   log "== 崩溃堆栈（本 App） =="
   grep -A 60 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -A 40 "$PKG" | head -60 | tee -a "$OUT/run.log"
   echo "CRASHED" > "$OUT/result.txt"
+elif grep -qE "Killing [0-9]+:${PKG}/.*depends on provider.*(gms|google)" "$OUT/logcat.txt" 2>/dev/null; then
+  # 【环境问题，不是 App 的 bug】模拟器里的 GMS 自己 ANR 被杀，而 WebView 绑定了
+  # com.google.android.gms/.fonts.provider.FontsProvider，于是我们的进程被"连坐"。
+  # 日志原文示例：
+  #   Killing 3235:com.cn210.outpost07/u0a192 (adj 0): depends on provider
+  #   com.google.android.gms/.fonts.provider.FontsProvider in dying proc
+  #   com.google.android.gms.persistent (adj -10000)
+  # 这不代表我们的代码有错，重跑一次通常就过。单独分类，避免污染"App 有 bug"的判断。
+  log "!! 进程被系统连带杀掉（GMS FontsProvider 所在的进程死亡），属于模拟器环境问题"
+  grep -E "Killing [0-9]+:${PKG}|ANR in com.google" "$OUT/logcat.txt" | tail -5 | tee -a "$OUT/run.log"
+  echo "KILLED_BY_SYSTEM" > "$OUT/result.txt"
 elif [ "$ALIVE" -lt 10 ]; then
   log "!! 进程提前退出但没有 FATAL"
   grep -E "DEBUG|Fatal signal|lowmemorykiller|ANR" "$OUT/logcat.txt" | tail -30 | tee -a "$OUT/run.log"
