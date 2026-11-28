@@ -22,7 +22,11 @@ val hasValidSigningProps: Boolean = keystorePropsFile.exists().also { exists ->
 }
 
 android {
-    namespace = "com.example.myapplication"
+    // 注意：包名不能沿用 AndroidIDE 模板的 com.example.myapplication ——
+    // 那是所有从模板新建的工程的默认值，手机上只要装过一个同包名、不同签名的
+    // App，安装就会在最后一刻失败（INSTALL_FAILED_UPDATE_INCOMPATIBLE /
+    // INSTALL_FAILED_ALREADY_EXISTS）。这里用本工程独占的包名。
+    namespace = "com.cn210.outpost07"
     compileSdk = 36
 
     lint {
@@ -41,7 +45,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.myapplication"
+        applicationId = "com.cn210.outpost07"
         // WebGL2 需要较新的 WebView 内核；Android 8.0 (API 26) 起系统 WebView 稳定支持 WebGL2
         minSdk = 26
         targetSdk = 36

@@ -19,7 +19,7 @@
 │   ├── build.gradle.kts   ← WebView 宿主，**零第三方依赖**、minSdk 26、关闭 R8
 │   └── src/main/
 │       ├── AndroidManifest.xml         ← 全屏 Activity + GLES3 要求
-│       ├── java/com/example/myapplication/MainActivity.java
+│       ├── java/com/cn210/outpost07/MainActivity.java
 │       ├── res/values/{themes,colors,strings}.xml   ← 主题父级用 framework 的 Theme.Material
 │       └── assets/www/                 ← 网页游戏产物（已生成，13 MB）
 │           ├── index.html
@@ -115,8 +115,9 @@ Logcat 里用 tag `OUTPOST07` 可以看到网页的控制台输出（加载进�
 **Q: 想改应用名 / 图标？**
 - 名字：`app/src/main/res/values/strings.xml` → `app_name`
 - 图标：替换 `app/src/main/res/mipmap-*/ic_launcher.webp`
-- 包名：`app/build.gradle.kts` 的两处 `applicationId` / `namespace`
-  （包名同时要改 `MainActivity.java` 的 `package` 与 Manifest 里的 `.MainActivity`）
+- 包名：`com.cn210.outpost07`（`app/build.gradle.kts` 的 `namespace` + `applicationId`）。
+  改包名时必须同时改 `MainActivity.java` 的 `package` 语句、以及它所在的目录名
+  （Android Gradle 要求 Java 源码目录与 package 一致）。
 
 ---
 
@@ -224,4 +225,39 @@ Actions 的运行日志存在 `*.blob.core.windows.net`，部分受限网络环�
 > 每个模块塞 `kotlin-stdlib:2.2.10` + `org.jetbrains:annotations:13.0`，
 > 这两个包会让 APK 多出 2.4 MB 的 dex，并且是手机上离线 maven 仓库的不确定项。
 > 本工程一行 Kotlin 都没有，关掉后 classpath 真正归零。
+
+---
+
+## 9. 包名与"装不上"的排查
+
+本 App 的包名是 **`com.cn210.outpost07`**。
+
+### 为什么不用 `com.example.myapplication`
+
+那是 AndroidIDE / Android Studio「新建工程」的**默认包名**。你手机上只要装过任何一个
+同样从模板新建的 App，包名就撞了。而两个包名相同、**签名不同**的 App 不能互相覆盖，
+系统会在安装的最后一刻（走完所有校验之后）才报错，所以看起来像"安装程序跑完了但失败了"：
+
+| 报错 | 含义 | 处理 |
+| --- | --- | --- |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | 同包名已有 App，签名不同 | 卸载旧的那个，或者换包名（本工程已换） |
+| `INSTALL_FAILED_ALREADY_EXISTS` | 同包名已存在，且没加 `-r` | 同上 |
+| `INSTALL_PARSE_FAILED_NO_CERTIFICATES` | APK 没签名 | 用 CI 产物，别用 `app/build/intermediates` 里的中间文件 |
+
+改成独占包名后，本 App 可以和你之前装的模板 App **并存**。
+
+### 用 adb 确认到底是哪种
+
+```bash
+adb install -r app-release.apk          # -r 允许覆盖安装
+adb shell pm list packages | grep outpost
+adb uninstall com.example.myapplication # 如果确实想删掉旧模板
+```
+
+### 包名换了以后要注意
+
+- 首次安装是一个**新 App**，不会继承旧包名的数据（本工程本来也不存数据）；
+- 桌面图标可能出现两个（旧的模板 App + 新的 OUTPOST 07），确认后可以删掉旧的；
+- CI 的 `ci-verify-apk.sh` 现在会断言包名必须是 `com.cn210.outpost07`，
+  以后谁再改回去会直接红。
 

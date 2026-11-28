@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.cn210.outpost07;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
