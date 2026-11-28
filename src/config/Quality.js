@@ -15,6 +15,7 @@ export const QUALITY_PRESETS = {
     anisotropy: 2,
     fogFar: 96,
     effectScale: 0.6,
+    viewmodelFovScale: 1,
   },
   medium: {
     label: 'MEDIUM',
@@ -25,6 +26,7 @@ export const QUALITY_PRESETS = {
     anisotropy: 4,
     fogFar: 118,
     effectScale: 0.5,
+    viewmodelFovScale: 1,
   },
   high: {
     label: 'HIGH',
@@ -35,6 +37,7 @@ export const QUALITY_PRESETS = {
     anisotropy: 8,
     fogFar: CONFIG.scene.fogFar,
     effectScale: 1,
+    viewmodelFovScale: 1,
   },
 };
 

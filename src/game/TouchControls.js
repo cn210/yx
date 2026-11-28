@@ -22,6 +22,8 @@ export class TouchControls {
     this.knob = this.root.querySelector('#joy-knob');
     this.stick = this.root.querySelector('#joy-base');
     this.btnSprint = this.root.querySelector('[data-btn="sprint"]');
+    /** 由 Game 注入：开火按钮按下的回调（阶段 3 换成自动武器持续开火） */
+    this.onFire = null;
 
     this.root.classList.toggle('hidden', !this.enabled);
     if (!this.enabled) return;
@@ -97,6 +99,7 @@ export class TouchControls {
           this.btnSprint?.classList.toggle('active', this.sprintToggled);
         } else {
           this.input.setVirtualButton(name, true);
+          if (name === 'fire') this.onFire?.();
         }
       };
       const release = (e) => {

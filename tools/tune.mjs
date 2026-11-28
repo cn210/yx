@@ -12,6 +12,7 @@ const browser = await puppeteer.launch({
   defaultViewport: { width: w, height: h, deviceScaleFactor: 1 },
   executablePath: await chromium.executablePath(),
   headless: 'shell',
+  protocolTimeout: 240000,
 });
 const page = await browser.newPage();
 const logs = [];
@@ -24,7 +25,11 @@ for (const s of shots) {
   if (s.js) await page.evaluate(s.js);
   if (s.cam) await page.evaluate((p, l) => window.__game.debugSetCamera(p, l), s.cam.slice(0, 3), s.cam.slice(3, 6));
   await new Promise((r) => setTimeout(r, s.wait ?? 1800));
-  await page.screenshot({ path: s.out });
+  try {
+    await page.screenshot({ path: s.out, captureBeyondViewport: false });
+  } catch (e) {
+    console.error(`[shot failed] ${s.out}: ${e.message}`);
+  }
 }
 const diag = await page.evaluate(() => window.__diag());
 console.log(JSON.stringify(diag));

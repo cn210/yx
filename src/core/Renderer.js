@@ -48,6 +48,20 @@ export class Renderer {
     );
     this.camera.position.set(0, CONFIG.camera.eyeHeight, 16);
 
+    /**
+     * 武器视图模型专用相机 + 场景（阶段 2）
+     * - 独立 weaponScene：里面的东西不参与主场景的阴影/AO/物理，永远不会穿墙
+     * - FOV 比主相机小（长焦压缩感），近裁剪面 0.01 让枪身贴脸也不裁
+     * - 每帧同步主相机姿态；因为武器只依赖相机姿态，不依赖世界坐标
+     */
+    this.weaponCamera = new THREE.PerspectiveCamera(
+      CONFIG.viewmodel.fov,
+      window.innerWidth / window.innerHeight,
+      CONFIG.viewmodel.near,
+      5.0,
+    );
+    this.weaponScene = new THREE.Scene();
+
     this.scale = 1; // 由性能监视器动态调整（阶段 6）
   }
 
@@ -62,6 +76,8 @@ export class Renderer {
   resize(width, height) {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
+    this.weaponCamera.aspect = width / height;
+    this.weaponCamera.updateProjectionMatrix();
     this.renderer.setSize(width, height, false);
   }
 

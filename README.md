@@ -2,10 +2,11 @@
 
 一个真正意义上的 3D 第一人称射击网页 demo，视觉目标对齐现代独立游戏：真实 GLTF 模型、HDRI 环境光照、PBR 材质（法线 / 粗糙度贴图）、阴影、Bloom + AO 后期管线、ACES 色调映射。
 
-> **当前进度：阶段 1 已完成**（空场景 + HDRI 环境光 + PBR 地面/墙体 + 相机漫游 + 后期管线）。
-> 阶段 2-6 见 [docs/ROADMAP.md](docs/ROADMAP.md)。
+> **当前进度：阶段 2 已完成** — 真实 GLTF 第一人称武器（双相机视图模型）+ 敌人角色（骨骼 idle）。
+> 阶段 1：HDRI 环境光 + PBR 地面/墙体 + 相机漫游 + 后期管线。
+> 阶段 3-6 见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
-![stage 1](shots/s1_final_a.jpg)
+![stage 2 — 第一人称武器](shots/s2-01-weapon-hip.jpg)
 
 ---
 
@@ -82,6 +83,10 @@ npm run android:web   # vite build + 同步到 app/src/main/assets/www/
    这是一个刻意的艺术化选择；把工具输出的角度填进 `src/config/Config.js` 即可严格对齐。
 4. **阴影跟随玩家**
    太阳的阴影相机每帧平移到玩家周围（±26 m 正交范围），2048² 贴图在有限范围内保持锐利。
+5. **第一人称武器用「双相机 + 独立场景」渲染**
+   武器只存在于 `weaponScene`，由独立 `weaponCamera`（FOV 62°，主相机 74°）绘制；
+   渲染时先 `clearDepth()` 再叠加（`needsSwap = false`），所以武器永远压在最上层、不会穿墙，
+   同时保留枪身零件之间的正确深度。详见 [docs/STAGE-02.md](docs/STAGE-02.md)。
 
 ---
 
@@ -101,8 +106,8 @@ public/
       ground/  asphalt/  concrete/  brick/  metal/   # albedo + normal + roughness
     models/
       modular/              # Quaternius Modular Sci-Fi（墙/地砖/立柱/箱/梯/门…）
-      weapons/              # Quaternius Modular Sci-Fi Guns（阶段 2 使用）
-      enemies/              # Quaternius Cyberpunk 敌人（阶段 4 使用）
+      weapons/              # Quaternius 武器（阶段 2：视图模型）
+      enemies/              # Quaternius Cyberpunk 敌人（阶段 2 模型 / 阶段 4 AI）
     audio/                  # Kenney 音效（阶段 5 使用）
 src/
   main.js                   # 入口：读取 URL 参数 → 启动 Game
@@ -123,6 +128,9 @@ src/
     LoadingScreen.js        # 加载进度与终端风格日志
     DebugPanel.js           # F1 渲染诊断面板（自检用）
   styles/main.css           # HUD / 菜单 / 加载界面样式
+  game/WeaponViewmodel.js   # 武器视图模型（摆正/缩放/枪口挂点/bobbing/sway/ADS/kick）
+  game/EnemySystem.js       # 敌人（骨骼 clone + 蒙皮测高 + idle 动画）
+  rendering/ViewmodelPass.js# 武器专用后期 Pass（clearDepth + 不 swap）
   util/
     Assets.js               # GLTF / 纹理加载与缓存
     PBRMaterials.js         # 三平面 PBR 注入、地面材质、自发光材质
@@ -141,6 +149,7 @@ docs/
   ASSETS.md                 # 资源清单 + 来源 + 许可证
   ROADMAP.md                # 阶段 2-6 计划
   STAGE-01.md               # 阶段 1 验收说明 + 自检清单
+  STAGE-02.md               # 阶段 2：武器视图模型 / 敌人 / 比例校准
 ```
 
 **禁止事项自检**：没有任何 Canvas2D 绘制游戏画面（唯一的 canvas 用途是场景内标牌的纹理贴图）；

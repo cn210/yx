@@ -31,7 +31,8 @@ export class DebugPanel {
   }
 
   update(defs) {
-    if (this.rows.size === 0) {
+    // 行的集合会随阶段变化（阶段 2 新增武器/敌人行），行数不一致就重建
+    if (this.rows.size !== defs.length || !defs.every(([label]) => this.rows.has(label))) {
       this.setRows(defs);
       return;
     }

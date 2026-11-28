@@ -1,16 +1,19 @@
-# 开发路线图（阶段 2-6）
+# 开发路线图（阶段 3-6）
 
-阶段 1 已完成并通过自检（见 `STAGE-01.md`）。下面每一阶段完成后都会：截图 + 说明 + 等待确认。
+阶段 1 已完成（见 `STAGE-01.md`），阶段 2 已完成（见 `STAGE-02.md`）。下面每一阶段完成后都会：截图 + 说明 + 等待确认。
 
 ---
 
-## 阶段 2：武器与第一人称手持
+## 阶段 2：武器与第一人称手持 ✅ 已完成
 
-- [ ] `WeaponSystem`：GLTF 加载 `AR_4.glb`，挂到相机下的武器层
-      （独立 `Scene` + 独立透视相机渲染，避免穿墙；或 `layers` + 深度清理）
-- [ ] 武器姿态系统：idle 呼吸浮动、行走摆动（bob 反向阻尼）、奔跑倾斜、开镜位移
-- [ ] 手部/手臂模型（Quaternius `modular_men` 局部）与武器握持对齐
-- [ ] 武器材质：金属 PBR + 磨损法线；枪身自发光装饰条接入 Bloom
+详见 [STAGE-02.md](STAGE-02.md)。
+
+- [x] `WeaponViewmodel`：GLTF 加载 `AR_4.glb`，独立 `weaponScene` + 独立 `weaponCamera`，
+      `ViewmodelPass` 里 `clearDepth()` 后叠加（不 swap），永不穿墙
+- [x] 武器姿态系统：行走 bobbing、视角 sway、开镜位移、后坐力 kick
+- [ ] 手臂模型与武器握持对齐（Quaternius 武器包不含手部，留到阶段 5 打磨）
+- [ ] 武器材质：金属 PBR + 磨损法线（现行资产无位图贴图）
+- [x] 敌人角色：GLTF + 骨骼 idle（AI 在阶段 4）
 - [ ] 弹药/换弹的动画骨架（阶段 3 填充时间轴）
 
 ## 阶段 3：射击
@@ -23,7 +26,7 @@
 
 ## 阶段 4：敌人 AI
 
-- [ ] `Enemy` 类：GLTF 克隆（`SkeletonUtils.clone`）+ AnimationMixer
+- [x] `Enemy` 类：GLTF 克隆（`SkeletonUtils.clone`）+ AnimationMixer（阶段 2 已完成）
 - [ ] 状态机：Idle → Patrol → Chase → Attack → Hit → Death
 - [ ] 寻路：竞技场内 A*（网格 1m）+ 障碍物避让 + 群体分离
 - [ ] 命中判定：分部位（头/躯干，倍率 2.0 / 1.0）

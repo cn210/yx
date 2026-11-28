@@ -63,7 +63,7 @@
           <ul class="controls-hint touch-only">
             <li>左侧摇杆 — 移动</li>
             <li>右侧拖拽 — 视角</li>
-            <li>右下按钮 — 跳 / 冲刺</li>
+            <li>右下按钮 — 跳 / 冲刺 / 开火</li>
           </ul>
 
           <div class="credits">
@@ -82,6 +82,10 @@
           </button>
           <button class="tbtn big" data-btn="jump" aria-label="jump">
             <svg viewBox="0 0 24 24"><path d="M12 4l6 7h-4v9h-4v-9H6l6-7z" /></svg>
+          </button>
+          <!-- 开火（阶段 3 接入射击逻辑，阶段 2 仅占位并驱动武器后坐力） -->
+          <button class="tbtn fire" data-btn="fire" aria-label="fire">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6zm0 3.1a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4z" /></svg>
           </button>
         </div>
         <button id="btn-pause" aria-label="pause">

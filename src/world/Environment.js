@@ -33,6 +33,7 @@ export class Environment {
     this.hdriTexture = tex;
 
     const envRT = this.pmrem.fromEquirectangular(tex);
+    this.envMap = envRT.texture; // 武器视图模型场景也要用同一张 PMREM
     this.scene.environment = envRT.texture;
     this.scene.environmentIntensity = CONFIG.lighting.environmentIntensity;
     // 背景直接使用 HDRI（避免纯色天空，并让画面与反射一致）

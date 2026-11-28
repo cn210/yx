@@ -19,6 +19,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ViewmodelPass } from './ViewmodelPass.js';
 import { CONFIG } from '../config/Config.js';
 
 /** 自定义调色 Pass：暗角 + 颗粒 + 色差 */
@@ -98,6 +99,7 @@ export class PostFX {
     this.gradePass = null;
     this.outputPass = null;
     this.enabled = CONFIG.postfx.enabled;
+    this.viewmodelPass = null;
     // 手机上把 Bloom/AO 的渲染目标降分辨率（视觉差异很小，但省一大截带宽）
     this.effectScale = quality.effectScale ?? 1;
 
@@ -119,6 +121,7 @@ export class PostFX {
 
     // 1) 主渲染
     this.composer.addPass(new RenderPass(scene, camera));
+
 
     // 2) 环境光遮蔽
     const aoCfg = this.quality.ao ?? CONFIG.postfx.ao;
@@ -144,6 +147,12 @@ export class PostFX {
       }
       this.composer.addPass(this.aoPass);
     }
+
+    // 2.5) 武器视图模型（阶段 2）
+    // 放在 AO 之后：武器的像素不参与场景 AO，不会被环境光遮蔽糊出脏边。
+    // 放在 Bloom 之前：枪口火光（阶段 3）是 HDR 高亮，能吃到真实的辉光。
+    this.viewmodelPass = new ViewmodelPass(this.quality);
+    this.composer.addPass(this.viewmodelPass);
 
     // 3) Bloom
     const bloomCfg = this.quality.bloom ?? CONFIG.postfx.bloom;
@@ -175,6 +184,19 @@ export class PostFX {
     if (this.bloomPass?.setSize) {
       this.bloomPass.setSize(width * this.effectScale, height * this.effectScale);
     }
+    this.viewmodelPass?.setSize(width, height);
+  }
+
+  /** 由 Game 注入武器视图模型（在 PostFX 构建完成之后） */
+  setViewmodel(model) {
+    if (!this.viewmodelPass) return;
+    this.viewmodelPass.model = model;
+    // 相机在 Renderer 里创建，这里补一次投影（FOV / aspect 由质量档 + 窗口决定）
+    if (model?.camera) {
+      const size = this.renderer.getSize(new THREE.Vector2());
+      model.camera.aspect = size.x / size.y;
+      model.camera.updateProjectionMatrix();
+    }
   }
 
   setExposure(v) {
@@ -195,6 +217,7 @@ export class PostFX {
   render(elapsed) {
     if (!this.enabled) {
       this.renderer.render(this.scene, this.camera);
+      this.viewmodelPass?.renderStandalone(this.renderer);
       return;
     }
     this.gradePass.uniforms.time.value = elapsed;

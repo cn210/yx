@@ -14,16 +14,28 @@ import { PhysicsWorld } from '../physics/PhysicsWorld.js';
 import { Player } from './Player.js';
 import { Input } from './Input.js';
 import { TouchControls, isTouchDevice } from './TouchControls.js';
+import { WeaponViewmodel } from './WeaponViewmodel.js';
+import { EnemySystem } from './EnemySystem.js';
 import { LoadingScreen } from '../ui/LoadingScreen.js';
 import { DebugPanel } from '../ui/DebugPanel.js';
 import { CONFIG } from '../config/Config.js';
 import { resolveQuality } from '../config/Quality.js';
+
+const _eulerA = new THREE.Euler(0, 0, 0, 'YXZ');
+const _eulerB = new THREE.Euler(0, 0, 0, 'YXZ');
 
 export class Game {
   constructor(canvas, qualityName = 'high', options = {}) {
     this.canvas = canvas;
     this.qualityName = qualityName;
     this.quality = resolveQuality(qualityName);
+    // 阶段 2 调试参数：?vm=1 只显示武器 / ?skeletons=1 显示骨骼 / ?enemies=0 不加载敌人
+    const q = new URLSearchParams(location.search);
+    this.flags = {
+      viewmodelOnly: q.get('vm') === '1',
+      skeletons: q.get('skeletons') === '1',
+      noEnemies: q.get('enemies') === '0',
+    };
     this.elapsed = 0;
     this._lastTime = 0;
     this.frameTimes = [];
@@ -86,10 +98,45 @@ export class Game {
       enabled: this.touchMode,
       lookSensitivity: 2.4,
     });
+    this.touch.onFire = () => {
+      this.touchFirePressed = true;
+    };
+
+    // ---------- 第一人称武器（阶段 2）----------
+    this.loading.setProgress(80, '加载第一人称武器 (GLTF 视图模型)…');
+    this.weapon = new WeaponViewmodel({
+      assets: this.assets,
+      scene: this.rendererOwner.weaponScene,
+      camera: this.rendererOwner.weaponCamera,
+      quality: this.quality,
+    });
+    const weaponMeta = await this.weapon.load('assets/models/weapons/AR_4.glb', {
+      targetLength: 0.66,
+    });
+    this.weapon.attachEnvironment(this.environment.envMap ?? null);
+    this.weaponMetaLength = weaponMeta.final.z;
+    // 先把当前相机姿态同步一次（初始化阶段 loop 还没跑）
+    this.weapon.update(0, { speed: 0, lookDelta: { x: 0, y: 0 }, grounded: true });
+    log(`武器 ${weaponMeta.path.split('/').pop()} — 长 ${weaponMeta.final.z.toFixed(2)} m，枪口挂点就绪`);
+
+    // ---------- 敌人角色（阶段 2：静态 + idle）----------
+    if (!this.flags.noEnemies) {
+      this.loading.setProgress(84, '加载敌人角色 (GLTF + 骨骼动画)…');
+      this.enemies = new EnemySystem(this.scene, this.assets, this.physics);
+      await this.enemies.load((pct, label) => {
+        this.loading.setProgress(84 + pct * 3, label);
+      });
+      if (this.flags.skeletons) {
+        const n = this.enemies.showSkeletonHelpers();
+        console.info(`[Enemy] SkeletonHelper ×${n} 已显示（?skeletons=1）`);
+      }
+      log(`敌人 ${this.enemies.count} 个 — idle 动画循环中（AI 留阶段 4）`);
+    }
 
     // ---------- 后期 ----------
     this.loading.setProgress(88, '构建后期处理管线 (AO + Bloom + 调色)…');
     this.postfx = new PostFX(this.renderer, this.scene, this.camera, this.quality);
+    this.postfx.setViewmodel(this.weapon);
     log(`后期：Render → ${CONFIG.postfx.ao.type} → Bloom → Vignette → ACES`);
     log(`Pass 数量 ${this.postfx.composer.passes.length}`);
 
@@ -195,6 +242,24 @@ export class Game {
     this.physics.step(dt);
     this.player.updateCamera(dt);
 
+    // 开火按钮（阶段 2：仅驱动后坐力；命中判定阶段 3 接入）
+    if (this.input.consumePressed('Mouse0') || this.touchFirePressed) {
+      this.touchFirePressed = false;
+      this.weapon.kick();
+      this.player.addRecoil(-0.012, (Math.random() - 0.5) * 0.006);
+    }
+
+    // 武器视图模型：输入只有相机姿态 + 玩家速度
+    const body = this.player.body;
+    this.weapon.update(dt, {
+      speed: Math.hypot(body.velocity.x, body.velocity.z),
+      lookDelta: this._consumeLookDelta(),
+      grounded: this.player.grounded,
+      cameraQuaternion: this.camera.quaternion,
+    });
+
+    if (this.enemies) this.enemies.update(dt);
+
     this.environment.update(this.elapsed);
     this.environment.updateShadowFocus(
       new THREE.Vector3(this.camera.position.x, 0, this.camera.position.z),
@@ -218,6 +283,24 @@ export class Game {
   };
 
   /** 手机端自动降级：连续 2.5s 低于 34fps 就降一档（最多一次），提升到 55fps 以上不回升 */
+  /** 用相机四元数的一帧差分得到"视角位移"，武器 sway 用（桌面/触屏通用） */
+  _consumeLookDelta() {
+    const q = this.camera.quaternion;
+    if (!this._prevQuat) {
+      this._prevQuat = q.clone();
+      return { x: 0, y: 0 };
+    }
+    _eulerA.setFromQuaternion(this._prevQuat);
+    _eulerB.setFromQuaternion(q);
+    let dy = _eulerB.y - _eulerA.y;
+    // 处理 ±π 环绕
+    if (dy > Math.PI) dy -= Math.PI * 2;
+    if (dy < -Math.PI) dy += Math.PI * 2;
+    const delta = { x: dy, y: _eulerB.x - _eulerA.x };
+    this._prevQuat.copy(q);
+    return delta;
+  }
+
   _maybeAdaptQuality() {
     if (!this._adaptive.enabled || this._adaptive.applied >= 1) return;
     if (this.elapsed < 4) return;
@@ -252,6 +335,9 @@ export class Game {
       ['AO', this.postfx.aoPass?.enabled ? CONFIG.postfx.ao.type : 'OFF', this.postfx.aoPass?.enabled ? 'ok' : 'warn'],
       ['色调映射', 'ACESFilmic', 'ok'],
       ['动态光源', String(this.environment.practicalLights.length + 1), 'ok'],
+      ['武器', this.weapon?.ready ? `GLTF ${(this.weaponMetaLength ?? 0).toFixed(2)}m` : 'NO', this.weapon?.ready ? 'ok' : 'warn'],
+      ['武器相机', `FOV ${Math.round(this.rendererOwner.weaponCamera.fov)} · clearDepth`, 'ok'],
+      ['敌人', this.enemies ? `${this.enemies.count} (idle)` : 'OFF', this.enemies ? 'ok' : 'warn'],
       ['输入', this.touchMode ? 'TOUCH' : 'MOUSE+KB'],
       ['位置', `${pos.x.toFixed(1)}, ${pos.y.toFixed(1)}, ${pos.z.toFixed(1)}`],
     ]);
@@ -275,6 +361,43 @@ export class Game {
     this.player.body.velocity.setZero();
   }
 }
+
+/** 阶段 2 自检：一次性回答验收清单里的每个问题（数据来自运行时真实对象） */
+window.__stage2 = () => {
+  const g = window.__game;
+  if (!g?.ready) return { ready: false };
+  const w = g.weapon;
+  const e = g.enemies;
+  const vp = g.postfx.viewmodelPass;
+  const enemyMeshShadow = e
+    ? e.units.every((u) => {
+        let ok = true;
+        u.root.traverse((o) => {
+          if (o.isMesh && !o.castShadow) ok = false;
+        });
+        return ok;
+      })
+    : false;
+  return {
+    ready: true,
+    weaponIsGLTF: w.meta?.path?.endsWith('.glb') ?? false,
+    weaponPath: w.meta?.path ?? null,
+    weaponLength: +(w.meta?.final?.z ?? 0).toFixed(3),
+    weaponTextured: w.meta?.textured ?? false,
+    weaponAnimations: w.meta?.animations ?? 0,
+    separateWeaponCamera: !!w.camera && vp?.needsSwap === false,
+    weaponCameraFov: w.camera?.fov ?? null,
+    mainCameraFov: g.camera?.fov ?? null,
+    clearDepthOnRender: vp?.constructor?.name === 'ViewmodelPass',
+    muzzleAttached: !!w.muzzle?.parent,
+    enemyIsGLTF: e?.meta?.path?.endsWith('.glb') ?? false,
+    enemyHeight: +((e?.meta?.raw?.y ?? 0) * (e?.meta?.scale ?? 1)).toFixed(2),
+    enemyClips: e?.meta?.clips ?? [],
+    enemiesIdlePlaying: e ? e.units.every((u) => u.action?.isRunning?.() ?? false) : false,
+    enemyCastShadow: enemyMeshShadow,
+    passes: g.postfx.composer.passes.map((p) => p.constructor.name),
+  };
+};
 
 window.__diag = () => {
   const g = window.__game;

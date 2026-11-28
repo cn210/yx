@@ -60,6 +60,42 @@ export const CONFIG = {
     bob: { amplitude: 0.035, frequency: 9.4 },
   },
 
+  /**
+   * 第一人称武器视图模型（阶段 2）
+   * hip    = 腰射时的静止位姿（相机空间：x 右 / y 上 / z 后）
+   * 位置单位：米。数值来自 AR_4.glb 的 boundingBox 实测（0.65 m 长）。
+   */
+  viewmodel: {
+    fov: 62,
+    near: 0.01,
+    // 位姿来自 tools/vm-probe.mjs 的 NDC 投影搜索（枪身上沿 -0.18、右沿 0.87、
+    // 左沿 0.31、枪托出画面下缘——标准 FPS 腰射构图）
+    hip: { pos: [0.40, -0.22, -0.46], rot: [0.02, 0.0, 0.02] },
+    // 机瞄：让枪的顶导轨（准星）正好压在画面中心 —— 枪身顶面上沿 = 0 高度
+    ads: { pos: [0.045, -0.075, -0.46], rot: [-0.01, -0.02, 0.0] },
+    sway: 0.055, // 视角拖动时武器的滞后位移（米/弧度）
+    bob: { x: 0.014, y: 0.011, roll: 0.012 },
+    kick: { z: 0.045, rot: 0.075, recover: 12 }, // 后坐力（阶段 3 接入开火）
+    // 武器在 weaponScene 里的观感补光（weaponScene 无环境光/HDRI）
+    lights: [
+      { type: 'hemi', sky: 0x9ec7ff, ground: 0x2a1c12, intensity: 1.15 },
+      { type: 'dir', color: 0xffd6a8, intensity: 2.4, pos: [-1.2, 1.6, 0.9] },
+      { type: 'dir', color: 0x7fb2ff, intensity: 0.85, pos: [1.4, -0.5, -0.8] },
+    ],
+  },
+
+  /** 敌人（阶段 2 仅静态摆放 + idle 动画，AI 留阶段 4） */
+  enemies: {
+    model: 'assets/models/enemies/Enemy_2Legs_Gun.glb',
+    targetHeight: 1.78, // 目标身高（米）：略低于玩家眼高 1.72，读作矮壮机械步兵
+    spots: [
+      { pos: [3.4, 0, -9.2], rotY: -2.55, anim: 'Idle' },
+      { pos: [-4.6, 0, -13.6], rotY: 0.55, anim: 'Idle' },
+      { pos: [9.2, 0, 3.2], rotY: 2.2, anim: 'Idle' },
+    ],
+    castShadow: true,
+  },
+
   player: {
     radius: 0.36,
     walkSpeed: 4.6,
