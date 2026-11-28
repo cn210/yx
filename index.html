@@ -244,14 +244,14 @@
         <div id="touch-zones"></div>
         <div id="joy-base"><div id="joy-knob"></div></div>
         <div id="touch-buttons">
-          <button class="tbtn" data-btn="sprint" aria-label="sprint">
+          <button class="tbtn" data-btn="sprint" aria-label="sprint"><span class="tbtn-label">冲刺</span>
             <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
           </button>
-          <button class="tbtn big" data-btn="jump" aria-label="jump">
+          <button class="tbtn big" data-btn="jump" aria-label="jump"><span class="tbtn-label">跳跃</span>
             <svg viewBox="0 0 24 24"><path d="M12 4l6 7h-4v9h-4v-9H6l6-7z" /></svg>
           </button>
           <!-- 开火（阶段 3 接入射击逻辑，阶段 2 仅占位并驱动武器后坐力） -->
-          <button class="tbtn fire" data-btn="fire" aria-label="fire">
+          <button class="tbtn fire" data-btn="fire" aria-label="fire"><span class="tbtn-label">开火</span>
             <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6zm0 3.1a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4z" /></svg>
           </button>
         </div>
@@ -264,14 +264,7 @@
       <div id="hud" class="hidden">
         <div class="hud-top">
           <span class="hud-tag">OUTPOST 07</span>
-        </div>
-        <div id="damage-layer"></div>
-        <div id="kill-banner"></div>
-        <div class="hud-bottom">
-          <div class="meter health">
-            <span class="label">HP</span>
-            <div class="bar"><i style="width: 100%"></i></div>
-          </div>
+          <span id="hud-objective">HOSTILES 00 · KILLS 00</span>
           <div class="ammo-block">
             <div id="reload-wrap"><div id="reload-bar"></div></div>
             <div class="ammo-count">
@@ -279,6 +272,14 @@
               <span id="ammo-reserve">/ 120</span>
             </div>
             <div class="ammo-label">AR-07 · AUTO</div>
+          </div>
+        </div>
+        <div id="damage-layer"></div>
+        <div id="kill-banner"></div>
+        <div class="hud-bottom">
+          <div class="meter health">
+            <span class="label">HP</span>
+            <div class="bar"><i style="width: 100%"></i></div>
           </div>
         </div>
       </div>
@@ -293,6 +294,10 @@
           <h2>MISSION FAILED</h2>
           <p>重新部署中… <span class="en">REDEPLOYING</span></p>
         </div>
+      </div>
+
+      <div id="recover-overlay" class="hidden">
+        <div class="recover-inner">画面恢复中…<span>RECOVERING</span></div>
       </div>
 
       <!-- ========== 准星 ========== -->

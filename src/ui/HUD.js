@@ -54,6 +54,14 @@ export class HUD {
   }
 
   /** 每帧同步弹药与换弹进度（只在变化时触碰 DOM） */
+  /** 顶部任务面板：剩余敌人 / 击杀数 */
+  syncObjective(alive, kills) {
+    const el = document.getElementById('hud-objective');
+    if (!el) return;
+    const txt = `HOSTILES ${String(alive).padStart(2, '0')} · KILLS ${String(kills).padStart(2, '0')}`;
+    if (txt !== this._lastObj) { this._lastObj = txt; el.textContent = txt; }
+  }
+
   syncWeapon(weapon) {
     if (!this.ammoEl) return;
     if (weapon.ammo !== this._lastAmmo) {

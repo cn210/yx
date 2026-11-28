@@ -83,7 +83,11 @@ export class ShotSystem {
     // ---------- 2. 起点：命中判定从【相机】出发（准星对齐）----------
     // 视觉曳光从【枪口】出发（枪口在视野右下方，直接从枪口判定会和准星错位）
     this.camera.getWorldPosition(_origin);
-    this.viewmodel.getMuzzleWorld(_muzzle);
+    // 【子弹起点修复】枪口在 weaponScene 里，getWorldPosition 拿到的是"武器相机空间"坐标
+    // （武器相机在自己场景的原点），直接拿去主场景画曳光，起点会落在世界原点附近——
+    // 视觉上就是"子弹从旁边/地下冒出来"。两个相机姿态相同、武器相机位于自身原点，
+    // 所以主世界枪口 = 主相机位置 + 武器相机空间枪口坐标。
+    this.viewmodel.getMuzzleWorld(_muzzle).add(_origin);
 
     // ---------- 3. 求交 ----------
     const maxDist = cfg.range;
@@ -155,6 +159,8 @@ export class ShotSystem {
         color: this._tmpColor.setHex(cfgE.color).clone(),
       });
       this.hud?.hitMarker(result.part === 'head', dmg?.damage ?? 0);
+      // 打击感回调（顿帧/震动/击杀爆点在 Game 里统一处理）
+      this.onHitConfirm?.(result.part === 'head', !!dmg?.killed, result.point);
       return true;
     }
 

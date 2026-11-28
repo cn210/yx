@@ -405,8 +405,9 @@ export class EnemySystem {
     unit.mixer.timeScale = 0.25;
     unit.staggerTimer = 0.12;
     if (unit.body && fromDir) {
-      unit.body.velocity.x += fromDir.x * 1.6;
-      unit.body.velocity.z += fromDir.z * 1.6;
+      const kb = part === 'head' ? 3.2 : 2.3;
+      unit.body.velocity.x += fromDir.x * kb;
+      unit.body.velocity.z += fromDir.z * kb;
     }
 
     const did = this._playOnce(unit, 'Hit') || this._playOnce(unit, 'Idle');

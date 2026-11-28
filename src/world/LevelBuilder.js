@@ -458,27 +458,40 @@ export class LevelBuilder {
         this.stats.meshes += 1;
       });
       this.group.add(obj);
-      // 【墙体厚度】Wall_* 是薄壳低模（几何本身近乎一张面），双面渲染只能保证"看得见背面"，
-      // 近看仍是一张纸。这里按包围盒塞一个实体芯：最小水平厚度 0.26m，
-      // 从侧面/破口看过去是实墙而不是贴图。芯比外壳略小一圈避免共面闪烁。
+      // 【墙体厚度 v2】上一版塞了整块混凝土芯，结果把科技感外壳盖成了土墙（用户实测反馈）。
+      // 改法：不填充整面，只沿四边加金属边框梁（顶/底/两侧）+ 顶部青色发光条。
+      // 从侧面看有 0.28m 厚度的金属骨架，正面的科技面板一丝不遮——厚度靠"骨架"读出来，
+      // 不是靠一堵实心墙。边框用金属三平面材质，和套件本身同一套细节，不会跳戏。
       if (key.startsWith('Wall_')) {
         const bb = new THREE.Box3().setFromObject(obj);
         const sz = bb.getSize(new THREE.Vector3());
         const ct = bb.getCenter(new THREE.Vector3());
-        if (!this._wallCoreMat) {
-          this._wallCoreMat = makePBRMaterial(this.texSets.concrete, {
-            repeat: [2, 1], roughness: 0.95, metalness: 0.02, normalScale: 1.1, color: 0x8f9599,
-          });
-          this.pbrMaterials.push(this._wallCoreMat);
+        if (!this._wallFrameMat) {
+          this._wallFrameMat = new THREE.MeshStandardMaterial({ color: 0x39424a, metalness: 0.78, roughness: 0.38, envMapIntensity: 0.9 });
+          applyTriplanar(this._wallFrameMat, kitTextures, { scale: 1.2, normalScale: 0.7, detailStrength: 0.35, detailTint: new THREE.Color(0.5, 0.55, 0.6) });
+          this._wallGlowMat = makeEmissiveMaterial(PALETTE.cyan, 1.8, 0x0a1214);
+          this.pbrMaterials.push(this._wallFrameMat);
         }
-        const core = new THREE.Mesh(
-          new THREE.BoxGeometry(Math.max(sz.x * 0.96, 0.26), sz.y * 0.98, Math.max(sz.z * 0.96, 0.26)),
-          this._wallCoreMat,
-        );
-        core.position.copy(ct);
-        core.castShadow = true; core.receiveShadow = true;
-        core.name = 'WallCore';
-        this.group.add(core);
+        const alongX = sz.x >= sz.z;
+        const thick = Math.max(Math.min(sz.x, sz.z), 0.28);
+        const len = alongX ? sz.x : sz.z;
+        const frame = new THREE.Group(); frame.name = 'WallFrame';
+        const beamH = new THREE.BoxGeometry(alongX ? len : thick, 0.16, alongX ? thick : len);
+        const beamV = new THREE.BoxGeometry(alongX ? 0.16 : thick, sz.y, alongX ? thick : 0.16);
+        for (const sy of [-1, 1]) {
+          const b = new THREE.Mesh(beamH, this._wallFrameMat);
+          b.position.set(ct.x, ct.y + sy * (sz.y / 2 - 0.08), ct.z);
+          b.castShadow = true; b.receiveShadow = true; frame.add(b);
+        }
+        for (const sx of [-1, 1]) {
+          const b = new THREE.Mesh(beamV, this._wallFrameMat);
+          b.position.set(ct.x + (alongX ? sx * (len / 2 - 0.08) : 0), ct.y, ct.z + (alongX ? 0 : sx * (len / 2 - 0.08)));
+          b.castShadow = true; b.receiveShadow = true; frame.add(b);
+        }
+        const glow = new THREE.Mesh(new THREE.BoxGeometry(alongX ? len * 0.92 : 0.05, 0.045, alongX ? 0.05 : len * 0.92), this._wallGlowMat);
+        glow.position.set(ct.x, ct.y + sz.y / 2 + 0.02, ct.z);
+        frame.add(glow);
+        this.group.add(frame);
       }
       if (collide) {
         const box = new THREE.Box3().setFromObject(obj);

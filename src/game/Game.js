@@ -71,6 +71,9 @@ export class Game {
       e.preventDefault();
       console.error('[Game] WebGL context lost — 等待恢复后重载');
       this._contextLost = true;
+      document.getElementById('recover-overlay')?.classList.remove('hidden');
+      // 先尝试主动恢复（部分机型能原地救回），500ms 没恢复就等 restored 事件/回前台重载
+      setTimeout(() => { try { this.renderer?.forceContextRestore?.(); } catch { /* ignore */ } }, 500);
     });
     this.canvas.addEventListener('webglcontextrestored', () => location.reload());
     document.addEventListener('visibilitychange', () => {
@@ -252,6 +255,7 @@ export class Game {
     // --- 武器状态机 ---
     this.weaponState = new Weapon(CONFIG.weapons.rifle);
     this.weaponState.onReloadStart = () => {
+      this.weapon.reload?.(this.weaponState.cfg.reloadTime);
       this.audio.play('reload', { volume: 0.55 });
       this.hud.setReloading(true);
     };
@@ -269,6 +273,13 @@ export class Game {
       hud: this.hud,
       quality: this.quality,
     });
+    // 打击感：命中顿帧（普通 45ms / 爆头 60ms / 击杀 110ms，时间近乎凝固）
+    // + 触屏震动 + 击杀时准星冲击。顿帧只压缩游戏 dt，不动真实时钟。
+    this.shots.onHitConfirm = (headshot, killed) => {
+      this._hitStop = killed ? 0.11 : headshot ? 0.06 : 0.045;
+      this._camShake = Math.max(this._camShake ?? 0, killed ? 0.004 : 0.0025);
+      try { navigator.vibrate?.(killed ? [18, 30, 24] : headshot ? 16 : 9); } catch { /* 非触屏忽略 */ }
+    };
     this.shots.onRecoil = (pitch, yaw) => {
       this.player.addRecoil(pitch, yaw);
       // 【阶段 5】打击感：开火时相机做一次极短的纵向抖动（0.35 cm），
@@ -432,8 +443,10 @@ export class Game {
   _loop = () => {
     requestAnimationFrame(this._loop);
     const now = performance.now();
-    const dt = Math.min((now - this._lastTime) / 1000, 0.05);
+    let dt = Math.min((now - this._lastTime) / 1000, 0.05);
     this._lastTime = now;
+    // 命中顿帧：用真实时间递减计时，游戏内 dt 压到 8%（子弹时间一瞬）
+    if (this._hitStop > 0) { this._hitStop -= dt; dt *= 0.08; }
     if (this.paused) {
       this.input.endFrame();
       return;
@@ -457,6 +470,7 @@ export class Game {
     this.touchFirePressed = false;
     this.shots.update(dt);
     this.hud.syncWeapon(this.weaponState);
+    this.hud.syncObjective?.(this.enemies?.alive ?? 0, this.shots.stats.kills);
     this.hud.update(dt);
 
     // 武器视图模型：输入只有相机姿态 + 玩家速度
@@ -503,7 +517,21 @@ export class Game {
     // 空间音频：把相机位姿写给 AudioContext.listener（阶段 5）
     this.audio?.setListener?.(this.camera.position, this.camera.quaternion);
 
-    this.postfx.render(this.elapsed);
+    // 渲染崩溃自愈：正常游玩中突然白/黑屏多半是 GPU 驱动把上下文打丢了。
+    // render 抛错时整页重载一次（10 秒内已重载过则停在恢复提示，避免死循环）。
+    try {
+      this.postfx.render(this.elapsed);
+    } catch (err) {
+      console.error('[Game] render failed, recovering', err);
+      const last = Number(sessionStorage.getItem('outpost-recover-at') || 0);
+      if (Date.now() - last > 10000) {
+        sessionStorage.setItem('outpost-recover-at', String(Date.now()));
+        location.reload();
+      } else {
+        document.getElementById('recover-overlay')?.classList.remove('hidden');
+      }
+      return;
+    }
 
     this._frameStats = {
       calls: this.renderer.info.render.calls,

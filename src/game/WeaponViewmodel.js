@@ -53,6 +53,8 @@ export class WeaponViewmodel {
     this.kickZ = 0;
     this.kickRot = 0;
     this.adsAmount = 0;
+    this.reloadT = -1; // 换弹动画进度（-1 = 未在换弹），0..1
+    this.reloadDur = 1.65;
     this._targetAds = 0;
 
     this._setupLights();
@@ -195,6 +197,9 @@ export class WeaponViewmodel {
     return this.meta;
   }
 
+  /** 换弹动作：枪身下沉+侧倾+回正（程序化，模型无骨骼换弹 clip） */
+  reload(duration = 1.65) { this.reloadDur = duration; this.reloadT = 0; }
+
   /** 腰射 ↔ 开镜（阶段 3 用右键/开火按钮驱动，现在留接口） */
   setAiming(on) {
     this._targetAds = on ? 1 : 0;
@@ -235,6 +240,21 @@ export class WeaponViewmodel {
     // --- 开镜插值 ---
     this.adsAmount = damp(this.adsAmount, this._targetAds, 10, dt);
 
+    // --- 换弹动作曲线：0~0.3 下沉侧倾（抽弹匣）→ 0.45~0.6 短促上顶（拍入）→ 回正 ---
+    let reloadDip = 0, reloadRoll = 0, reloadPitch = 0;
+    if (this.reloadT >= 0) {
+      this.reloadT += dt / this.reloadDur;
+      if (this.reloadT >= 1) this.reloadT = -1;
+      else {
+        const t = this.reloadT;
+        const dip = Math.sin(Math.min(t / 0.85, 1) * Math.PI); // 主下沉包络
+        const tap = Math.exp(-Math.pow((t - 0.58) / 0.07, 2)); // 拍弹匣的一下
+        reloadDip = dip * 0.15 + tap * 0.03;
+        reloadRoll = dip * 0.5;
+        reloadPitch = dip * 0.38 - tap * 0.12;
+      }
+    }
+
     // --- 合成位姿（腰射位姿 ↔ 开镜位姿）---
     // hipOverride 仅用于调参截图（window.__game.weapon.hipOverride = {...}）
     const hip = this.hipOverride?.pos ? this.hipOverride : VM.hip;
@@ -248,13 +268,13 @@ export class WeaponViewmodel {
 
     this.rig.position.set(
       px + bobX + this.sway.x,
-      py + bobY + this.sway.y,
+      py + bobY + this.sway.y - reloadDip,
       pz + this.kickZ,
     );
     this.rig.rotation.set(
-      rx - this.kickRot + bobY * 1.6,
+      rx - this.kickRot + bobY * 1.6 + reloadPitch,
       ry + this.sway.x * 1.5,
-      rz + bobRoll + this.sway.y * 1.2,
+      rz + bobRoll + this.sway.y * 1.2 + reloadRoll,
     );
     // 开镜时武器轻微放大 + 更快收拢
     this.rig.scale.setScalar(1 + this.adsAmount * 0.06);

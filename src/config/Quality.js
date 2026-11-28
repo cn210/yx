@@ -26,6 +26,7 @@ export const QUALITY_PRESETS = {
     anisotropy: 2,
     fogFar: 96,
     effectScale: 0.6,
+    composerSamples: 0,
     viewmodelFovScale: 1,
   },
   medium: {
@@ -37,6 +38,7 @@ export const QUALITY_PRESETS = {
     anisotropy: 4,
     fogFar: 118,
     effectScale: 0.5,
+    composerSamples: 2,
     viewmodelFovScale: 1,
   },
   high: {
@@ -48,6 +50,7 @@ export const QUALITY_PRESETS = {
     anisotropy: 8,
     fogFar: CONFIG.scene.fogFar,
     effectScale: 1,
+    composerSamples: 4,
     viewmodelFovScale: 1,
   },
   // 超清：原生像素比（封顶 2.0，再往上纯烧电）、各向异性 16、关闭一切特效降采样。
@@ -61,6 +64,7 @@ export const QUALITY_PRESETS = {
     anisotropy: 16,
     fogFar: CONFIG.scene.fogFar,
     effectScale: 1,
+    composerSamples: 4,
     viewmodelFovScale: 1,
   },
 };

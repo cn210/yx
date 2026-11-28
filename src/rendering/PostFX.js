@@ -113,7 +113,7 @@ export class PostFX {
 
     const target = new THREE.WebGLRenderTarget(size.x * pr, size.y * pr, {
       type: THREE.HalfFloatType,
-      samples: 4, // WebGL2 MSAA：消除边缘锯齿/闪烁（原先 samples:0 是"马赛克在跳舞"的主因之一）
+      samples: this.quality.composerSamples ?? 4, // WebGL2 MSAA（档位决定：超清/高清 4，均衡 2，流畅 0）——消除锯齿闪烁
     });
     this.composer = new EffectComposer(renderer, target);
     this.composer.setPixelRatio(pr);

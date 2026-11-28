@@ -362,7 +362,8 @@ body:not(.touch-ui) .touch-only {
 .tbtn {
   width: 62px;
   height: 62px;
-  border-radius: 50%;
+  border-radius: 14px;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
   border: 1.5px solid rgba(150, 200, 220, 0.35);
   background: rgba(10, 16, 20, 0.55);
   backdrop-filter: blur(3px);
@@ -444,7 +445,25 @@ body:not(.touch-ui) .touch-only {
 }
 .hud-top {
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+#hud-objective {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(160, 220, 240, 0.9);
+  background: rgba(8, 14, 18, 0.55);
+  border: 1px solid rgba(93, 227, 255, 0.28);
+  padding: 6px 12px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.ammo-block {
+  background: rgba(8, 14, 18, 0.55);
+  border: 1px solid rgba(255, 138, 43, 0.35);
+  padding: 6px 12px 8px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 .hud-tag {
   font-family: var(--font-mono);
@@ -917,3 +936,11 @@ body.player-dead #crosshair {
 .quality-row button { background:rgba(20,28,34,.75); color:#cfd8dc; border:1px solid rgba(120,180,200,.35); padding:7px 13px; border-radius:6px; font-size:13px; }
 .quality-row button.active { background:#ff8a2b; border-color:#ff8a2b; color:#14100a; font-weight:700; }
 .quality-note { text-align:center; opacity:.55; font-size:11px; margin-top:6px; }
+
+.tbtn { flex-direction: column; gap: 1px; }
+.tbtn-label { font-size: 10px; letter-spacing: .2em; line-height: 1; opacity: .85; }
+.tbtn svg { width: 44%; height: 44%; }
+#recover-overlay { position: fixed; top:0; left:0; right:0; bottom:0; z-index: 60; background: #05080b; color:#9fd8e8; display:flex; align-items:center; justify-content:center; font-family: var(--font-mono); letter-spacing:.3em; }
+#recover-overlay.hidden { display:none; }
+.recover-inner span { display:block; text-align:center; font-size:10px; opacity:.6; margin-top:8px; }
+#kill-banner { text-shadow: 0 0 18px rgba(255,90,40,.8); }
