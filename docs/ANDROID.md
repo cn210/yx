@@ -261,3 +261,58 @@ adb uninstall com.example.myapplication # 如果确实想删掉旧模板
 - CI 的 `ci-verify-apk.sh` 现在会断言包名必须是 `com.cn210.outpost07`，
   以后谁再改回去会直接红。
 
+---
+
+## 11. 模拟器真机验证（CI）
+
+`.github/workflows/android-build.yml` 里的 `emulator` job 会**在真正的 Android 模拟器里
+把 APK 装起来跑**（runner 有 KVM 硬件加速），跑两个 API：`26`（minSdk）和 `34`（主流）。
+结果（`run.log` / `logcat.txt` / `screen.png`）推到 `ci-logs` 分支：
+
+```
+ci-logs/
+├── build/                    ← assembleDebug 等构建日志
+├── emulator-api26/emulator-26/
+│   ├── run.log               ← 安装/启动/存活采样/判定
+│   ├── logcat.txt            ← 完整 logcat
+│   ├── host.txt              ← 只挑 OUTPOST07 的行（最关键）
+│   ├── screen.png            ← 截图
+│   └── result.txt            ← RUNNING / CRASHED / BLACK_SCREEN / ...
+└── emulator-api34/emulator-34/…
+```
+
+判定等级：`RUNNING` < `BLACK_SCREEN` < `RUNNING_WEB_ERRORS` < `DIED_NO_FATAL` < `CRASHED`。
+（`FATAL EXCEPTION` 只有在堆栈里出现 `com.cn210.outpost07` 时才算我们的 ——
+模拟器镜像里的 Gmail / GMS 自己会崩，不能误判。）
+
+### 这套东西查出来的 4 个真实致命 bug
+
+这 4 个都是**只在真机上才暴露**的，全部会导致"打开就闪退"或"永久黑屏"：
+
+| # | 现象 | 根因 | 修法 |
+| --- | --- | --- | --- |
+| 1 | 一打开就闪退 | `getWindow().getInsetsController()` 在 `setContentView` **之前**调用 → `DecorView` 为 null → `onCreate` NPE | 移到 `setContentView` 之后，并且自身 try/catch |
+| 2 | 启动正常但永久黑屏 | `AssetManager.open("assets/www/index.html")` —— AssetManager 的路径**相对 `assets/`**，实际去找 `assets/assets/www/...`，永远 404 | 剥掉 `assets/` 前缀 |
+| 3 | 黑屏（Android 8） | `SyntaxError`：打包目标 `es2022`，产物里留着 `??` / `?.`，Chromium 69 不认识 | `vite target` 降到 `es2018`，CI 断言产物零残留 |
+| 4 | 黑屏（Android 8） | `ReferenceError: globalThis is not defined` 然后是 `FinalizationRegistry` —— esbuild 只降**语法**，不补**运行时 API** | `index.html` 在 module 之前 polyfill `globalThis / Object.fromEntries / Promise.allSettled / matchAll / FinalizationRegistry / WeakRef / requestIdleCallback / ResizeObserver` 等 |
+
+第 3、4 条解释了为什么"装得上但一开就黑"：bundle 第一行就抛异常，整个模块不执行，
+页面永远停在初始状态 —— 看起来和"闪退"几乎一样，但进程其实活着。
+
+### 宿主的看门狗（不再是固定超时）
+
+网页每 2 秒上报一次「阶段 + 进度」（`init 30.76%` …），宿主只在
+**连续 90 秒没有新进展**时才判定"卡住"。原因：模拟器软件渲染下
+`init 87% → 100%` 实测要 95 秒（着色器编译），低端真机也不快，固定超时必然误报。
+一旦收到 `heartbeat: ready`，之前弹出的告警面板会自动收起。
+
+### 本轮实测结果
+
+| API | WebView | 结果 | 说明 |
+| --- | --- | --- | --- |
+| 26 | Chrome 69（Android 8.0 出厂版） | `RUNNING` | 加载完成，`heartbeat: ready` |
+| 34 | Chrome 113 | `RUNNING` | 截图见 `ci-logs` 分支，主菜单正常渲染 |
+
+> 注意：模拟器用 SwiftShader 软件渲染，**首帧要 1–2 分钟**，这不是性能问题；
+> 真机有 GPU 会快一个数量级。
+

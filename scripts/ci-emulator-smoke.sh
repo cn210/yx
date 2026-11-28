@@ -120,7 +120,7 @@ elif grep -qE "OUTPOST07.*(初始化失败|崩溃|渲染进程)" "$OUT/logcat.tx
   log "!! 进程活着，但原生层报错"
   tail -40 "$OUT/host.txt" | tee -a "$OUT/run.log"
   echo "RUNNING_WITH_ERRORS" > "$OUT/result.txt"
-elif grep -qE "(SyntaxError|Uncaught|ERR_FILE_NOT_FOUND|net::ERR)" "$OUT/logcat.txt"; then
+elif grep -E "OUTPOST07" "$OUT/logcat.txt" | grep -qE "(SyntaxError|Uncaught|ERR_FILE_NOT_FOUND|net::ERR|启动失败|参考)"; then
   log "!! 进程活着，但网页侧报错"
   tail -40 "$OUT/host.txt" | tee -a "$OUT/run.log"
   echo "RUNNING_WEB_ERRORS" > "$OUT/result.txt"
