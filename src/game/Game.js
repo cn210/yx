@@ -24,6 +24,7 @@ import { TracerPool } from '../fx/TracerPool.js';
 import { MuzzleFlash } from '../fx/MuzzleFlash.js';
 import { AudioBus } from '../audio/AudioBus.js';
 import { HUD } from '../ui/HUD.js';
+import { PlayerHealth } from './PlayerHealth.js';
 import { LoadingScreen } from '../ui/LoadingScreen.js';
 import { DebugPanel } from '../ui/DebugPanel.js';
 import { CONFIG } from '../config/Config.js';
@@ -193,6 +194,7 @@ export class Game {
       reload: 'assets/audio/weapon_change.ogg',
       enemy_hurt: 'assets/audio/enemy_hurt.ogg',
       enemy_destroy: 'assets/audio/enemy_destroy.ogg',
+      enemy_attack: 'assets/audio/enemy_attack.ogg',
     };
     this.audioAssetMap = AUDIO;
     for (const [name, url] of Object.entries(AUDIO)) this.audio.load(name, url);
@@ -243,10 +245,43 @@ export class Game {
       quality: this.quality,
     });
     this.shots.onRecoil = (pitch, yaw) => this.player.addRecoil(pitch, yaw);
+    // 枪声传播：附近敌人听到后进入 Alert（阶段 4 听觉）
+    this.shots.onNoise = (pos, loudness) => {
+      for (const u of this.enemies?.units ?? []) u.ai?.hear(pos, loudness);
+    };
     this.shots.isMoving = () =>
       Math.hypot(this.player.body.velocity.x, this.player.body.velocity.z) > 1.4;
 
+    // --- 玩家生命（阶段 4）---
+    this.health = new PlayerHealth({ hud: this.hud });
+
+    // --- 敌人 AI：注入玩家 / 特效挂点 / 受伤回调 ---
+    this.enemies?.attach({
+      player: this.player,
+      audio: this.audio,
+      // 复用阶段 3 的特效对象：敌人枪口火光 + 曳光 + 命中火花
+      aiFx: {
+        enemyMuzzle: (pos, dir) => this._enemyMuzzleFlash(pos, dir),
+        tracer: (from, to, hostile) =>
+          this.fx.tracers.spawn(from, to, {
+            width: hostile ? 0.02 : CONFIG.weapons.rifle.tracer.width,
+            life: 0.07,
+            color: hostile ? new THREE.Color(1, 0.42, 0.25) : undefined,
+          }),
+        impact: (point, normal, color) =>
+          this.fx.sparks.burst(point, normal, {
+            count: 7,
+            speed: 2.4,
+            size: 0.05,
+            life: 0.3,
+            color,
+          }),
+      },
+      onPlayerHit: (dmg, from) => this.health.damage(dmg, from, this.camera),
+    });
+
     log('命中判定：碰撞代理胶囊 + cannon-es 静态体（不 raycast 蒙皮网格）');
+    log(`敌人 AI：${this.enemies?.units.length ?? 0} 个体 · 状态机 Idle/Alert/Chase/Attack/Search/Dead · 感知分帧 1/${CONFIG.ai.senseStride}`);
     log(`对象池：弹孔 ${CONFIG.fx.decals.max} / 火花 320 / 曳光 16（运行时零分配）`);
     log('音效挂点：fire / impact / reload / enemy_hurt / enemy_destroy');
   }
@@ -311,6 +346,37 @@ export class Game {
     // 手机端：横竖屏都保证画面比例正确（CSS 用 100dvh 已处理）
   }
 
+  /** 敌人枪口火光（复用 MuzzleFlash 的 sprite 数据，但独立实例 + 世界坐标） */
+  _enemyMuzzleFlash(pos, dir) {
+    if (!this._enemyFlash) {
+      const tex = this.fx.muzzleFlash._map;
+      const mat = new THREE.SpriteMaterial({
+        map: tex ? tex.clone() : null,
+        color: 0xffb27a,
+        blending: THREE.AdditiveBlending,
+        transparent: true,
+        depthWrite: false,
+        opacity: 0,
+      });
+      if (mat.map) {
+        mat.map.repeat.set(0.5, 1);
+        mat.map.needsUpdate = true;
+      }
+      this._enemyFlash = new THREE.Sprite(mat);
+      this._enemyFlash.scale.setScalar(0.34);
+      this._enemyFlash.visible = false;
+      this.scene.add(this._enemyFlash);
+      this._enemyFlashTimer = 0;
+    }
+    this._enemyFlash.position.copy(pos).addScaledVector(dir, 0.12);
+    if (this._enemyFlash.material.map) {
+      this._enemyFlash.material.map.offset.x = Math.random() < 0.5 ? 0 : 0.5;
+    }
+    this._enemyFlash.material.opacity = 1;
+    this._enemyFlash.visible = true;
+    this._enemyFlashTimer = 0.06;
+  }
+
   _loop = () => {
     requestAnimationFrame(this._loop);
     const now = performance.now();
@@ -351,6 +417,14 @@ export class Game {
     });
 
     if (this.enemies) this.enemies.update(dt);
+    this.health.update(dt, this.camera);
+
+    if (this._enemyFlashTimer > 0) {
+      this._enemyFlashTimer -= dt;
+      const t = Math.max(0, this._enemyFlashTimer / 0.06);
+      this._enemyFlash.material.opacity = t;
+      if (this._enemyFlashTimer <= 0) this._enemyFlash.visible = false;
+    }
 
     this.environment.update(this.elapsed);
     this.environment.updateShadowFocus(

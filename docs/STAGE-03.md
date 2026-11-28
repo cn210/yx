@@ -195,3 +195,21 @@ tools/stage3-check.mjs       本阶段验收脚本
 
 调试入口：`window.__game.shots.diagnosis`、`window.__game.weaponState`、
 `window.__game.fx.decals.stats`、`window.__game.audio.loaded`
+
+
+---
+
+## 附：阶段 4 期间修掉的两个本阶段遗留 bug
+
+阶段 4 的敌人需要**真正的遮挡射线**，一上就发现物理射线根本打不到墙，于是挖出两个阶段 3 的坑。
+阶段 3 的数字本身没有造假（当时的测试恰好都朝南墙、且朝墙上打），但判定链路是不完整的：
+
+1. **静态刚体 AABB 不更新** —— `CANNON.Body` 在 `addShape()` 时算了一次 AABB（那时 `position` 还是原点），
+   之后 `position.set()` 不会把 `aabbNeedsUpdate` 置回 true，SAP 宽相位里墙的 AABB 一直停在原点附近。
+   → 射线只有穿过世界原点的方向才会命中。修法：`addStaticBox()` 里 `body.updateAABB()`。
+2. **射线会打中角色刚体** —— 阶段 4 加了敌人/玩家刚体后，`world.raycastClosest` 默认和所有刚体求交，
+   玩家自己的刚体钉在相机脚下 → 每一枪都“打中自己”。修法：`PhysicsWorld.raycast()` 默认
+   `collisionFilterGroup/mask = 1`（只测静态场景）。
+
+修完后阶段 3 的全部验收数字原样复现（6 发 4 命中 1 杀、accuracy 0.667、爆头 100→43、1000 发 Δheap 0），
+`tools/stage3-check.mjs` 里额外加了一行「冻结敌人系统」，让固定靶断言在阶段 4 的会动的敌人下依旧可复现。

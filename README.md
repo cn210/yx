@@ -2,12 +2,14 @@
 
 一个真正意义上的 3D 第一人称射击网页 demo，视觉目标对齐现代独立游戏：真实 GLTF 模型、HDRI 环境光照、PBR 材质（法线 / 粗糙度贴图）、阴影、Bloom + AO 后期管线、ACES 色调映射。
 
-> **当前进度：阶段 3 已完成** — 射击 / 命中判定 / 三层视觉反馈 / 弹药换弹 / 敌人受击死亡。
+> **当前进度：阶段 4 已完成** — 敌人 AI 状态机 / 感知（距离+视野+遮挡+听觉）/ 分帧轮询 /
+> 玩家受伤与死亡重生 / 60 秒 8 敌人压测零泄漏。
 > 阶段 1：HDRI 环境光 + PBR 地面/墙体 + 相机漫游 + 后期管线。
 > 阶段 2：真实 GLTF 第一人称武器（双相机视图模型）+ 敌人骨骼角色。
-> 阶段 4-6 见 [docs/ROADMAP.md](docs/ROADMAP.md)。
+> 阶段 3：射击 / 命中判定 / 三层视觉反馈 / 弹药换弹 / 敌人受击死亡。
+> 阶段 5-6 见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
-![stage 3 — 射击与命中反馈](shots/s3-04-decal-wall.jpg)
+![stage 4 — 敌人在开阔场地交战](shots/s4-02-attack.jpg)
 
 ---
 
@@ -92,6 +94,15 @@ npm run android:web   # vite build + 同步到 app/src/main/assets/www/
    武器只存在于 `weaponScene`，由独立 `weaponCamera`（FOV 62°，主相机 74°）绘制；
    渲染时先 `clearDepth()` 再叠加（`needsSwap = false`），所以武器永远压在最上层、不会穿墙，
    同时保留枪身零件之间的正确深度。详见 [docs/STAGE-02.md](docs/STAGE-02.md)。
+7. **敌人 AI：状态机 + 三条件感知 + 分帧轮询**
+   `EnemyAI` 是独立类（`STATE` 枚举，每个状态一个 `case`），移动只写 cannon-es 刚体的
+   `velocity`（不直接改 position，撞墙交给物理）。感知必须「距离 + 视野点积 + 射线遮挡」
+   三条同时成立，另加听觉（玩家开枪 42 m 内转 Alert）。视觉感知按 `i % 3` 分帧，一帧最多
+   3 个敌人算视线。死亡走 6 步彻底清理（刚体 / mixer / AI / 代理几何 / 场景节点 / units 数组）。
+   详见 [docs/STAGE-04.md](docs/STAGE-04.md)。
+8. **物理射线的两个坑（阶段 4 修复）**
+   ① 静态刚体的 AABB 在构造时算过一次就不再更新 → 必须 `updateAABB()`，否则射线只在原点附近命中；
+   ② 射线默认会打到玩家/敌人自己的角色刚体 → `raycast()` 加了碰撞组过滤（只测组 1 静态场景）。
 
 ---
 
@@ -152,10 +163,11 @@ tools/
 docs/
   ANDROID.md                # 手机端（Code on the Go）编译与操作说明
   ASSETS.md                 # 资源清单 + 来源 + 许可证
-  ROADMAP.md                # 阶段 2-6 计划
+  ROADMAP.md                # 阶段 5-6 计划
   STAGE-01.md               # 阶段 1 验收说明 + 自检清单
   STAGE-02.md               # 阶段 2：武器视图模型 / 敌人 / 比例校准
   STAGE-03.md               # 阶段 3：射击判定 / 特效对象池 / 弹药
+  STAGE-04.md               # 阶段 4：敌人 AI / 感知 / 玩家生存 / 压测
 ```
 
 **禁止事项自检**：没有任何 Canvas2D 绘制游戏画面（唯一的 canvas 用途是场景内标牌的纹理贴图）；

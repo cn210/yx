@@ -16,6 +16,17 @@ await page.waitForFunction('window.__diag && window.__diag().ready === true', { 
 await page.evaluate(() => document.getElementById('btn-play').click());
 await new Promise((r) => setTimeout(r, 1200));
 
+// 【阶段 4 兼容】敌人现在会追击玩家。阶段 3 的验收是"固定靶"测试，
+// 这里把敌人系统冻结，让每个断言依旧可复现（阶段 4 的移动/感知在 stage4-check 里测）。
+await page.evaluate(() => {
+  const g = window.__game;
+  g.enemies.update = () => {};
+  g.enemies.units.forEach((u) => {
+    u.ai.state = 'Idle';
+    u.body.velocity.set(0, 0, 0);
+  });
+});
+
 // ---------- 1. 基础命中 ----------
 const aim = await page.evaluate(() => {
   const g = window.__game;

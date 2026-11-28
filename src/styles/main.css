@@ -714,3 +714,78 @@ body:not(.touch-ui) .touch-only {
     margin-top: 12px;
   }
 }
+
+
+/* ---------------- 受击反馈 ---------------- */
+#damage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 42%, rgba(190, 20, 12, 0.55) 78%, rgba(120, 6, 4, 0.85) 100%);
+}
+#damage-direction {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(62vmin, 480px);
+  height: min(62vmin, 480px);
+  margin: calc(min(62vmin, 480px) / -2) 0 0 calc(min(62vmin, 480px) / -2);
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  /* 一个向上的弧形缺口，用 rotate 指到受击方向 */
+  background: conic-gradient(
+    from -28deg,
+    transparent 0deg,
+    rgba(255, 70, 40, 0.85) 20deg,
+    transparent 56deg,
+    transparent 360deg
+  );
+  mask-image: radial-gradient(circle, transparent 58%, #000 72%, #000 88%, transparent 96%);
+  -webkit-mask-image: radial-gradient(circle, transparent 58%, #000 72%, #000 88%, transparent 96%);
+}
+
+/* ---------------- 死亡遮罩 ---------------- */
+#death-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(40, 4, 2, 0.35), rgba(10, 2, 1, 0.85));
+  transition: opacity 0.35s; /* 死亡遮罩是状态式显隐，这里保留过渡 */
+}
+#death-screen.show {
+  opacity: 1;
+}
+.death-inner {
+  text-align: center;
+}
+.death-inner h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(20px, 5vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: #ff5a3c;
+  text-shadow: 0 0 26px rgba(255, 60, 30, 0.8);
+}
+.death-inner p {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(230, 200, 190, 0.7);
+}
+.death-inner .en {
+  color: rgba(230, 200, 190, 0.42);
+}
+body.player-dead #crosshair {
+  opacity: 0.15;
+}

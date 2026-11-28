@@ -104,6 +104,8 @@ export class ShotSystem {
     this.audio?.play('fire', { rate: 0.94 + Math.random() * 0.12, volume: 0.8 });
     // 弹壳/机械声细节：极轻的重复音
     this.viewmodel.kickPitch = cfg.recoil.kick;
+    // 枪声传播（阶段 4 听觉）：附近敌人即使看不见也会进入警戒
+    this.onNoise?.(_origin, 1);
 
     // 相机后坐力（阶段 2 已有接口）
     const rec = cfg.recoil;

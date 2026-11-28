@@ -20,6 +20,10 @@ page.on('console', (m) => { if (m.type() !== 'warning') logs.push(`[${m.type()}]
 page.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
 await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForFunction('window.__diag && window.__diag().ready === true', { timeout: 180000 });
+if (process.env.SKIP_START !== '1') {
+  await page.evaluate(() => document.getElementById('btn-play')?.click());
+  await new Promise((r) => setTimeout(r, 1500));
+}
 if (process.env.HIDE_UI !== '0') await page.evaluate(() => window.__game.setUIHidden(true));
 for (const s of shots) {
   if (s.js) await page.evaluate(s.js);

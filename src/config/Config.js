@@ -112,14 +112,60 @@ export const CONFIG = {
     hitMarker: { duration: 0.16 },
   },
 
+  /** 敌人 AI（阶段 4） */
+  ai: {
+    // --- 感知 ---
+    sightRange: 34,          // 视觉距离上限（米）
+    fovDeg: 118,             // 视野夹角（度，总角）
+    hearRange: 42,           // 听到枪声的半径（米）
+    eyeHeight: 1.45,         // 敌人眼睛高度（射线遮挡起点）
+    senseInterval: 0.18,     // 单个敌人两次感知之间的间隔（秒）
+    senseStride: 3,          // 分帧轮询：每帧只处理 1/3 的敌人
+    // --- 移动 ---
+    chaseSpeed: 3.9,
+    searchSpeed: 2.2,
+    turnSpeed: 4.2,          // 弧度/秒
+    avoidProbe: 2.4,         // 前方避障探测距离（米）
+    separationRadius: 2.1,   // 同伴分离半径（米）
+    // --- 战斗 ---
+    attackRange: 22,         // 进入 Attack 的距离
+    attackInterval: 1.9,     // 两次点射之间的间隔（秒）
+    burstCount: 3,           // 每轮点射几发
+    burstInterval: 0.12,
+    spread: 0.052,       // 弹道最大偏转角（弧度）≈ 3.0°
+    hitRadius: 0.6,      // 玩家受弹胶囊半径（m）
+    hitCenterY: 1.0,     // 玩家受弹判定中心高度（m）
+    damage: 5,               // 每发伤害
+    muzzleHeight: 1.15,
+    // --- 状态计时 ---
+    alertDuration: 1.1,
+    chaseMemory: 2.2,        // 丢失视线后仍追击多久
+    searchDuration: 6.0,
+  },
+
+  /** 玩家生存（阶段 4） */
+  survival: {
+    maxHealth: 100,
+    regenDelay: 6.0,         // 脱战多少秒后开始回血
+    regenRate: 9,            // HP/秒
+    respawnDelay: 2.6,
+    hitFlashDuration: 0.55,
+  },
+
   /** 敌人（阶段 2 仅静态摆放 + idle 动画，AI 留阶段 4） */
   enemies: {
     model: 'assets/models/enemies/Enemy_2Legs_Gun.glb',
     targetHeight: 1.78, // 目标身高（米）：略低于玩家眼高 1.72，读作矮壮机械步兵
+    // 阶段 4：8 个敌人撒在场地各处，开局就能形成多方向压力
     spots: [
       { pos: [3.4, 0, -9.2], rotY: -2.55, anim: 'Idle' },
       { pos: [-4.6, 0, -13.6], rotY: 0.55, anim: 'Idle' },
       { pos: [9.2, 0, 3.2], rotY: 2.2, anim: 'Idle' },
+      { pos: [-11.5, 0, -4.0], rotY: 1.2, anim: 'Idle' },
+      { pos: [13.0, 0, -15.5], rotY: -1.1, anim: 'Idle' },
+      { pos: [-14.0, 0, 8.5], rotY: 0.35, anim: 'Idle' },
+      { pos: [6.0, 0, 12.5], rotY: -0.6, anim: 'Idle' },
+      { pos: [-2.0, 0, -20.0], rotY: 0.1, anim: 'Idle' },
     ],
     castShadow: true,
     // --- 阶段 3：战斗 ---

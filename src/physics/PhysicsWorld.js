@@ -55,6 +55,11 @@ export class PhysicsWorld {
       collisionFilterMask: 1 | 2,
     });
     body.position.set(center.x, center.y, center.z);
+    // 【阶段 4 修复】静态体的 AABB 在构造函数里（位置还在原点时）就被缓存过一次，
+    // 不重新计算的话 SAP 宽相位永远查不到这堵墙 —— 表现是“射线只在穿过世界原点附近
+    // 时才命中”。阶段 3 的射击测试恰好都朝南墙（经过原点）所以没暴露。
+    body.updateAABB();
+    body.aabbNeedsUpdate = true;
     body.userData = { name };
     this.world.addBody(body);
     this.staticBodies.push(body);
@@ -84,8 +89,15 @@ export class PhysicsWorld {
     return ray.hasHit;
   }
 
-  /** 通用射线（阶段 3 射击命中）：返回 { hit, point, normal, body, distance } */
-  raycast(origin, direction, maxDistance = 200) {
+  /**
+   * 通用射线（阶段 3 射击命中 / 阶段 4 视线遮挡）：返回 { hit, point, normal, body, distance }
+   *
+   * 默认只和**静态场景**求交（碰撞组 1）。阶段 4 的敌人/玩家是组 2 的角色胶囊，
+   * 它们不能出现在这条射线里，原因有两个：
+   *   ① 敌人命中判定走 EnemySystem.raycast()（胶囊 + 头部球代理），不走刚体；
+   *   ② 玩家自己的刚体就钉在相机脚下，不过滤的话每一枪都会“打中自己”。
+   */
+  raycast(origin, direction, maxDistance = 200, { mask = 1 } = {}) {
     const ray = new CANNON.RaycastResult();
     const start = new CANNON.Vec3(origin.x, origin.y, origin.z);
     const end = new CANNON.Vec3(
@@ -93,7 +105,12 @@ export class PhysicsWorld {
       origin.y + direction.y * maxDistance,
       origin.z + direction.z * maxDistance,
     );
-    this.world.raycastClosest(start, end, { skipBackfaces: true }, ray);
+    this.world.raycastClosest(
+      start,
+      end,
+      { skipBackfaces: true, collisionFilterGroup: 1, collisionFilterMask: mask },
+      ray,
+    );
     if (!ray.hasHit) return { hit: false };
     return {
       hit: true,
@@ -103,6 +120,44 @@ export class PhysicsWorld {
       body: ray.body,
       name: ray.body?.userData?.name ?? 'unknown',
     };
+  }
+
+  /**
+   * 动态刚体（阶段 4：敌人）。
+   * 用固定旋转的胶囊刚体 + 我们手动写 velocity，让 cannon-es 处理
+   * 「撞墙会被挡住」这件事 —— 而不是每帧直接改 position（那样会穿墙）。
+   */
+  addCharacterBody({ radius = 0.42, height = 1.2, mass = 72, position = [0, 1, 0] } = {}) {
+    const shape = new CANNON.Cylinder(radius, radius, height, 10);
+    const body = new CANNON.Body({
+      mass,
+      shape,
+      material: this.playerMaterial,
+      fixedRotation: true,
+      linearDamping: 0.28,
+      allowSleep: false,
+      collisionFilterGroup: 2,
+      collisionFilterMask: 1, // 只和静态场景碰撞，敌人之间用分离力处理
+    });
+    body.position.set(...position);
+    body.updateAABB();
+    body.aabbNeedsUpdate = true;
+    body.userData = { name: 'enemy' };
+    this.world.addBody(body);
+    return body;
+  }
+
+  /** 移除刚体（敌人死亡时彻底清理，避免僵尸碰撞体残留） */
+  removeBody(body) {
+    if (!body) return;
+    this.world.removeBody(body);
+    const i = this.staticBodies.indexOf(body);
+    if (i >= 0) this.staticBodies.splice(i, 1);
+  }
+
+  /** 射线检测指定刚体是否会挡住（用于敌人视线遮挡判断） */
+  raycastAny(origin, direction, maxDistance = 200, options) {
+    return this.raycast(origin, direction, maxDistance, options);
   }
 
   step(dt) {

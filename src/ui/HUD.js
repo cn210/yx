@@ -29,6 +29,26 @@ export class HUD {
     this._hitTimer = 0;
     this._killTimer = 0;
     this._crossTimer = 0;
+    this._lastHealthPct = -1;
+    this.healthBar = document.querySelector('#hud .meter.health .bar > i');
+    this.healthLabel = document.querySelector('#hud .meter.health .label');
+  }
+
+  /** 玩家血条（阶段 4） */
+  syncHealth(pct, hp) {
+    if (this.healthBar && pct !== this._lastHealthPct) {
+      this._lastHealthPct = pct;
+      this.healthBar.style.width = `${Math.max(0, pct) * 100}%`;
+      this.healthBar.style.background =
+        pct > 0.55
+          ? 'linear-gradient(90deg, #7be0a5, #c8f06a)'
+          : pct > 0.28
+            ? 'linear-gradient(90deg, #ffc46b, #ff9a3c)'
+            : 'linear-gradient(90deg, #ff6b52, #ff3b25)';
+      this.healthBar.style.boxShadow =
+        pct > 0.28 ? '0 0 10px rgba(140, 230, 160, 0.6)' : '0 0 12px rgba(255, 70, 40, 0.8)';
+      if (this.healthLabel) this.healthLabel.textContent = `HP ${Math.round(hp)}`;
+    }
   }
 
   /** 每帧同步弹药与换弹进度（只在变化时触碰 DOM） */
