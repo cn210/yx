@@ -93,15 +93,25 @@
         </button>
       </div>
 
-      <!-- ========== HUD（阶段 5 会补充弹药/血条） ========== -->
+      <!-- ========== HUD ========== -->
       <div id="hud" class="hidden">
         <div class="hud-top">
           <span class="hud-tag">OUTPOST 07</span>
         </div>
+        <div id="damage-layer"></div>
+        <div id="kill-banner"></div>
         <div class="hud-bottom">
           <div class="meter health">
             <span class="label">HP</span>
             <div class="bar"><i style="width: 100%"></i></div>
+          </div>
+          <div class="ammo-block">
+            <div id="reload-wrap"><div id="reload-bar"></div></div>
+            <div class="ammo-count">
+              <span id="ammo-current">30</span>
+              <span id="ammo-reserve">/ 120</span>
+            </div>
+            <div class="ammo-label">AR-07 · AUTO</div>
           </div>
         </div>
       </div>
@@ -109,6 +119,10 @@
       <!-- ========== 准星 ========== -->
       <div id="crosshair" class="hidden">
         <span class="dot"></span>
+        <span class="ring"></span>
+        <svg id="hitmarker" viewBox="0 0 24 24">
+          <path d="M4 4l4.5 4.5M20 4l-4.5 4.5M4 20l4.5-4.5M20 20l-4.5-4.5" />
+        </svg>
       </div>
 
       <!-- ========== F1 诊断面板 ========== -->

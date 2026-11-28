@@ -99,6 +99,8 @@ export class TouchControls {
           this.btnSprint?.classList.toggle('active', this.sprintToggled);
         } else {
           this.input.setVirtualButton(name, true);
+          // fire 走「按住连发」：setVirtualButton('fire', true) 会让 Input.firing 为真，
+          // 这里只补一次首帧触发（自动武器），不必等下一帧
           if (name === 'fire') this.onFire?.();
         }
       };

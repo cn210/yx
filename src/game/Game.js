@@ -16,6 +16,14 @@ import { Input } from './Input.js';
 import { TouchControls, isTouchDevice } from './TouchControls.js';
 import { WeaponViewmodel } from './WeaponViewmodel.js';
 import { EnemySystem } from './EnemySystem.js';
+import { Weapon } from './Weapon.js';
+import { ShotSystem } from './ShotSystem.js';
+import { DecalPool } from '../fx/DecalPool.js';
+import { ParticlePool } from '../fx/ParticlePool.js';
+import { TracerPool } from '../fx/TracerPool.js';
+import { MuzzleFlash } from '../fx/MuzzleFlash.js';
+import { AudioBus } from '../audio/AudioBus.js';
+import { HUD } from '../ui/HUD.js';
 import { LoadingScreen } from '../ui/LoadingScreen.js';
 import { DebugPanel } from '../ui/DebugPanel.js';
 import { CONFIG } from '../config/Config.js';
@@ -133,8 +141,12 @@ export class Game {
       log(`敌人 ${this.enemies.count} 个 — idle 动画循环中（AI 留阶段 4）`);
     }
 
+    // ---------- 战斗系统（阶段 3）----------
+    this.loading.setProgress(87, '构建射击与命中反馈系统…');
+    await this._initCombat();
+
     // ---------- 后期 ----------
-    this.loading.setProgress(88, '构建后期处理管线 (AO + Bloom + 调色)…');
+    this.loading.setProgress(90, '构建后期处理管线 (AO + Bloom + 调色)…');
     this.postfx = new PostFX(this.renderer, this.scene, this.camera, this.quality);
     this.postfx.setViewmodel(this.weapon);
     log(`后期：Render → ${CONFIG.postfx.ao.type} → Bloom → Vignette → ACES`);
@@ -165,9 +177,84 @@ export class Game {
     return { initSeconds, stats, hdriInfo };
   }
 
+  /**
+   * 阶段 3：武器状态机 / 特效对象池 / 音频总线 / HUD / ShotSystem
+   */
+  async _initCombat() {
+    const log = (m) => this.loading.line(m);
+
+    this.hud = new HUD();
+    this.audio = new AudioBus();
+    // 音效挂点：fire / impact / enemy_hurt / enemy_destroy / reload
+    // 注意 impact 目前没有独立素材，用 weapon_change 的低速播放做占位（不影响手感）
+    const AUDIO = {
+      fire: 'assets/audio/blaster_repeater.ogg',
+      impact: 'assets/audio/weapon_change.ogg',
+      reload: 'assets/audio/weapon_change.ogg',
+      enemy_hurt: 'assets/audio/enemy_hurt.ogg',
+      enemy_destroy: 'assets/audio/enemy_destroy.ogg',
+    };
+    this.audioAssetMap = AUDIO;
+    for (const [name, url] of Object.entries(AUDIO)) this.audio.load(name, url);
+
+    // --- 特效对象池（全部预分配，运行时零 new）---
+    const fxTex = await Promise.all([
+      this.assets.texture('assets/textures/fx/bullet_hole.png', { srgb: true }),
+      this.assets.texture('assets/textures/fx/spark.png', { srgb: false }),
+      this.assets.texture('assets/textures/fx/muzzle_flash.png', { srgb: true }),
+    ]);
+    const [holeTex, sparkTex, flashTex] = fxTex;
+    // 弹孔贴花：只在命中的表面上贴，需要各向异性过滤避免斜视糊成一片
+    holeTex.anisotropy = this.assets.maxAnisotropy;
+
+    this.fx = {
+      decals: new DecalPool(this.scene, { size: CONFIG.fx.decals.max, map: holeTex }),
+      sparks: new ParticlePool(this.scene, {
+        capacity: 320,
+        map: sparkTex,
+        additive: true,
+      }),
+      tracers: new TracerPool(this.scene, { size: 16 }),
+      muzzleFlash: new MuzzleFlash(this.rendererOwner.weaponScene, this.weapon.muzzle, {
+        map: flashTex,
+        scale: CONFIG.weapons.rifle.muzzle.scale,
+      }),
+      audio: this.audio,
+    };
+
+    // --- 武器状态机 ---
+    this.weaponState = new Weapon(CONFIG.weapons.rifle);
+    this.weaponState.onReloadStart = () => {
+      this.audio.play('reload', { volume: 0.55 });
+      this.hud.setReloading(true);
+    };
+    this.weaponState.onReloadEnd = () => this.hud.setReloading(false);
+
+    // --- 射击系统 ---
+    this.shots = new ShotSystem({
+      scene: this.scene,
+      camera: this.camera,
+      physics: this.physics,
+      enemies: this.enemies,
+      weapon: this.weaponState,
+      viewmodel: this.weapon,
+      fx: this.fx,
+      hud: this.hud,
+      quality: this.quality,
+    });
+    this.shots.onRecoil = (pitch, yaw) => this.player.addRecoil(pitch, yaw);
+    this.shots.isMoving = () =>
+      Math.hypot(this.player.body.velocity.x, this.player.body.velocity.z) > 1.4;
+
+    log('命中判定：碰撞代理胶囊 + cannon-es 静态体（不 raycast 蒙皮网格）');
+    log(`对象池：弹孔 ${CONFIG.fx.decals.max} / 火花 320 / 曳光 16（运行时零分配）`);
+    log('音效挂点：fire / impact / reload / enemy_hurt / enemy_destroy');
+  }
+
   _bindUI() {
     document.getElementById('btn-play')?.addEventListener('click', () => {
       this.player.requestLock();
+      this.audio?.unlock();
       this._setPaused(false);
     });
 
@@ -242,12 +329,17 @@ export class Game {
     this.physics.step(dt);
     this.player.updateCamera(dt);
 
-    // 开火按钮（阶段 2：仅驱动后坐力；命中判定阶段 3 接入）
-    if (this.input.consumePressed('Mouse0') || this.touchFirePressed) {
-      this.touchFirePressed = false;
-      this.weapon.kick();
-      this.player.addRecoil(-0.012, (Math.random() - 0.5) * 0.006);
+    // ---------- 射击（阶段 3）----------
+    this.weaponState.update(dt);
+    const trigger = this.input.firing || this.touchFirePressed;
+    if (trigger && (this.weaponState.auto || this.input.consumePressed('Mouse0'))) {
+      this.shots.fire();
     }
+    if (this.input.consumePressed('KeyR')) this.weaponState.startReload();
+    this.touchFirePressed = false;
+    this.shots.update(dt);
+    this.hud.syncWeapon(this.weaponState);
+    this.hud.update(dt);
 
     // 武器视图模型：输入只有相机姿态 + 玩家速度
     const body = this.player.body;
@@ -321,6 +413,7 @@ export class Game {
   }
 
   _updateDebug() {
+    const st = this.shots?.diagnosis;
     const env = this.environment.flags;
     const pos = this.camera.position;
     this.debugPanel.update([
@@ -338,6 +431,10 @@ export class Game {
       ['武器', this.weapon?.ready ? `GLTF ${(this.weaponMetaLength ?? 0).toFixed(2)}m` : 'NO', this.weapon?.ready ? 'ok' : 'warn'],
       ['武器相机', `FOV ${Math.round(this.rendererOwner.weaponCamera.fov)} · clearDepth`, 'ok'],
       ['敌人', this.enemies ? `${this.enemies.count} (idle)` : 'OFF', this.enemies ? 'ok' : 'warn'],
+      ['弹药', this.weaponState ? `${this.weaponState.ammo}/${this.weaponState.reserve}${this.weaponState.reloading ? ' 换弹中' : ''}` : '—', this.weaponState?.ammo > 0 ? 'ok' : 'warn'],
+      ['命中', st ? `${st.hits}/${st.shots} 发 (爆头 ${st.headshots})` : '—', st?.hits > 0 ? 'ok' : ''],
+      ['击杀', st ? `${st.kills} · 存活敌人 ${this.enemies?.alive ?? 0}` : '—'],
+      ['对象池', st ? `弹孔 ${st.decalsActive}/${st.decalsInPool} · 火花 ${st.sparksAlive}` : '—'],
       ['输入', this.touchMode ? 'TOUCH' : 'MOUSE+KB'],
       ['位置', `${pos.x.toFixed(1)}, ${pos.y.toFixed(1)}, ${pos.z.toFixed(1)}`],
     ]);

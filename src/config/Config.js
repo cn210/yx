@@ -84,6 +84,34 @@ export const CONFIG = {
     ],
   },
 
+  /** 武器与射击（阶段 3） */
+  weapons: {
+    rifle: {
+      name: 'AR-07',
+      magSize: 30,
+      reserve: 120,
+      fireInterval: 0.098, // ≈ 612 RPM
+      reloadTime: 1.65,
+      damage: 26,
+      spread: { hip: 0.016, ads: 0.004, moving: 0.02 }, // 弧度
+      range: 120,
+      auto: true,
+      // 后坐力（每发）：相机上抬 + 武器位移
+      recoil: { pitch: 0.011, yaw: 0.004, kick: 0.55 },
+      tracer: { width: 0.016, life: 0.055 },
+      muzzle: { scale: 0.13, lightIntensity: 7 },
+    },
+  },
+
+  /** 命中特效（阶段 3） */
+  fx: {
+    decals: { max: 32, size: 0.16 },
+    sparks: { count: 12, speed: 3.4, size: 0.075, life: 0.4 },
+    // 敌人被击中的"命中点"效果：偏红的血雾/装甲碎屑（机械敌人用火花+红闪）
+    enemySparks: { count: 8, speed: 2.4, size: 0.055, life: 0.3, color: 0xff8a5a },
+    hitMarker: { duration: 0.16 },
+  },
+
   /** 敌人（阶段 2 仅静态摆放 + idle 动画，AI 留阶段 4） */
   enemies: {
     model: 'assets/models/enemies/Enemy_2Legs_Gun.glb',
@@ -94,6 +122,10 @@ export const CONFIG = {
       { pos: [9.2, 0, 3.2], rotY: 2.2, anim: 'Idle' },
     ],
     castShadow: true,
+    // --- 阶段 3：战斗 ---
+    health: 100,
+    headshotMultiplier: 2.2,
+    deathDuration: 2.6, // 死亡动作播完 + 停留后隐藏
   },
 
   player: {

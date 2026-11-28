@@ -2,8 +2,9 @@
  * EnemySystem.js — 敌人角色（阶段 2：静态摆放 + idle 循环）
  *
  * 职责边界（严格遵守阶段划分）：
- *   阶段 2：加载真实 GLTF、骨骼动画跑起来、比例/阴影校准 —— 不做 AI、不做受伤
- *   阶段 4：追击/寻路/受击反馈
+ *   阶段 2：加载真实 GLTF、骨骼动画跑起来、比例/阴影校准
+ *   阶段 3：受击判定（碰撞代理胶囊 + 头/身分区）、受击反馈、死亡流程、血条数据
+ *   阶段 4：追击/寻路/开火 AI
  *
  * 关键实现：
  *   - 每个敌人 clone 一份 GLTF scene（SkeletonUtils.clone 才能正确复制骨骼）
@@ -14,6 +15,11 @@
 import * as THREE from 'three';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { CONFIG } from '../config/Config.js';
+
+const _ray = new THREE.Raycaster();
+
+/** 受击闪白用的临时色（避免每帧 new Color） */
+const _hitColor = new THREE.Color(1.0, 0.28, 0.12);
 
 export class EnemySystem {
   constructor(scene, assets, physics = null) {
@@ -50,6 +56,7 @@ export class EnemySystem {
     const rawSize = this._measureSkinned(gltf.scene).getSize(new THREE.Vector3());
     const scale = targetHeight / Math.max(rawSize.y, 0.001);
 
+    this._clips = gltf.animations;
     this.meta = {
       path: cfg.model,
       raw: { x: rawSize.x, y: rawSize.y, z: rawSize.z },
@@ -114,18 +121,209 @@ export class EnemySystem {
       }
 
       this.group.add(root);
-      this.units.push({
+
+      // ---- 碰撞代理（阶段 3 命中判定只用它，绝不 raycast 蒙皮网格）----
+      // 身体胶囊：半径按模型肩宽，高度按实测身高；头部单独一个小胶囊，命中倍率 2.2×
+      const mbox2 = this._measureSkinned(root);
+      const proxy = this._buildProxy(root, mbox2, scale);
+      root.updateMatrixWorld(true);
+      proxy.group.position.copy(root.position);
+      proxy.group.updateMatrixWorld(true);
+
+      const cfgE = CONFIG.enemies;
+      const unit = {
         root,
         mixer,
         action,
         clipName: clip?.name ?? null,
         home: root.position.clone(),
         rotY: spot.rotY,
-      });
+        // --- 阶段 3：战斗状态 ---
+        health: cfgE.health,
+        maxHealth: cfgE.health,
+        alive: true,
+        hitFlash: 0,
+        deathTimer: 0,
+        proxy,
+        // 受击材质：缓存基础 emissive，方便闪白后还原
+        flashMats: this._collectFlashMats(root),
+      };
+      this.units.push(unit);
     }
 
     onProgress(1, '敌人就位');
     return this.meta;
+  }
+
+  // ============================================================ 阶段 3：战斗
+  /**
+   * 构建碰撞代理：一个身体胶囊 + 一个头部胶囊（都挂世界空间，不随骨骼动画抖动）
+   * 只用于射线检测，不进物理世界、不参与碰撞解算。
+   */
+  _buildProxy(root, mbox, modelScale) {
+    const height = mbox.max.y - mbox.min.y;
+    const width = Math.max(mbox.max.x - mbox.min.x, mbox.max.z - mbox.min.z);
+    const radius = Math.max(0.22, Math.min(width * 0.34, height * 0.19));
+    const headR = radius * 0.62;
+
+    const bodyH = Math.max(height - headR * 2.2, 0.4);
+    // 材质必须「可见但全透明」：不可见材质会被 Raycaster 直接跳过
+    const bodyMat = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      colorWrite: false,
+      side: THREE.DoubleSide,
+    });
+
+    const bodyMesh = new THREE.Mesh(new THREE.CapsuleGeometry(radius, bodyH, 4, 8), bodyMat);
+    const headMesh = new THREE.Mesh(new THREE.SphereGeometry(headR, 10, 8), bodyMat);
+
+    const proxyGroup = new THREE.Group();
+    proxyGroup.name = `Proxy_${root.name}`;
+    // 代理放在敌人脚下（世界坐标），不跟随骨骼
+    proxyGroup.position.copy(root.position);
+    proxyGroup.add(bodyMesh, headMesh);
+
+    bodyMesh.position.y = bodyH * 0.5;
+    headMesh.position.y = height - headR;
+
+    bodyMesh.userData = { enemyPart: 'body' };
+    headMesh.userData = { enemyPart: 'head' };
+    // 关键：visible 必须为 true（Raycaster 会跳过不可见物体），
+    // 但用 colorWrite=false 保证它一个像素都不画。
+    bodyMesh.visible = true;
+    headMesh.visible = true;
+
+    this.group.add(proxyGroup);
+    proxyGroup.updateMatrixWorld(true);
+    return {
+      group: proxyGroup,
+      body: bodyMesh,
+      head: headMesh,
+      radius,
+      height,
+      bodyH,
+      headR,
+    };
+  }
+
+  /** 收集敌人的 PBR 材质（受击闪白用） */
+  _collectFlashMats(root) {
+    const mats = [];
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const list = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of list) {
+        if (!m || m.name === 'Eye') continue;
+        if (m.userData._baseEmissive === undefined) {
+          m.userData._baseEmissive = m.emissive ? m.emissive.clone() : new THREE.Color(0, 0, 0);
+          m.userData._baseEmissiveIntensity = m.emissiveIntensity ?? 1;
+        }
+        mats.push(m);
+      }
+    });
+    return mats;
+  }
+
+  /** 射线与所有存活敌人的碰撞代理求交（stage 3 核心 API） */
+  raycast(origin, direction, maxDistance = 200) {
+    let best = null;
+    for (const u of this.units) {
+      if (!u.alive) continue;
+      for (const mesh of [u.proxy.body, u.proxy.head]) {
+        const hit = this._rayMesh(origin, direction, maxDistance, mesh);
+        if (hit && (!best || hit.distance < best.distance)) {
+          best = {
+            ...hit,
+            unit: u,
+            part: mesh.userData.enemyPart,
+          };
+        }
+      }
+    }
+    return best;
+  }
+
+  /**
+   * 射线-碰撞代理求交（世界空间）。
+   *
+   * ⚠️ 两个坑（都踩过）：
+   *   1. 不能把射线先变换到局部空间再调 intersectObject —— 它内部还会用
+   *      matrixWorld 的逆再变换一次，双重变换直接全部脱靶。
+   *      直接把世界空间射线交给它，它会自己算局部射线，返回的 point 也是世界空间。
+   *   2. 代理网格的 material 不能用 `visible: false`（Raycaster 会跳过），
+   *      必须 visible=true + colorWrite=false。
+   */
+  _rayMesh(origin, direction, maxDistance, mesh) {
+    _ray.set(origin, direction);
+    _ray.near = 0;
+    _ray.far = maxDistance;
+    const isect = _ray.intersectObject(mesh, false)[0];
+    if (!isect) return null;
+    return {
+      point: isect.point.clone(), // 世界空间
+      normal: isect.face
+        ? isect.face.normal.clone().transformDirection(mesh.matrixWorld)
+        : new THREE.Vector3(0, 1, 0),
+      distance: isect.distance,
+    };
+  }
+
+  /**
+   * 对敌人造成伤害。
+   * @returns {{dead:boolean, killed:boolean, damage:number, part:string}|null}
+   */
+  damage(unit, amount, part = 'body') {
+    if (!unit.alive) return null;
+    const cfg = CONFIG.enemies;
+    const multiplier = part === 'head' ? cfg.headshotMultiplier : 1;
+    const dmg = Math.round(amount * multiplier);
+    unit.health -= dmg;
+    unit.hitFlash = 1;
+    // 受击位移（程序化，模型没有 flinch 动作；有的话优先播动作）
+    unit.hitKick = 1;
+
+    const did = this._playOnce(unit, 'Hit') || this._playOnce(unit, 'Idle');
+    void did;
+
+    const killed = unit.health <= 0;
+    if (killed) this.kill(unit);
+    return { dead: unit.health <= 0, killed, damage: dmg, part };
+  }
+
+  /** 死亡：播死亡动作（有则播），关闭碰撞代理，从职责链里摘除 */
+  kill(unit) {
+    if (!unit.alive) return;
+    unit.alive = false;
+    unit.health = 0;
+    unit.deathTimer = CONFIG.enemies.deathDuration;
+
+    // 关闭碰撞代理（死后不能再被打）
+    unit.proxy.group.visible = false;
+    unit.proxy.body.userData.enemyPart = null;
+    this.group.remove(unit.proxy.group);
+
+    // 有 Death 动作就播（一次性，播完停在最后一帧）
+    const played = this._playOnce(unit, 'Death');
+    if (!played) {
+      // 没有 Death 动作：程序化倒地（绕 X 轴前倾 + 下沉，在 update 里插值）
+      unit.proceduralFall = true;
+    }
+  }
+
+  /** 播一次性动作（不循环，冻结在最后一帧） */
+  _playOnce(unit, suffix) {
+    const clip = this._clips?.find((a) => a.name.endsWith(suffix));
+    if (!clip) return false;
+    const act = unit.mixer.clipAction(clip);
+    act.setLoop(THREE.LoopOnce, 1);
+    act.clampWhenFinished = true;
+    act.reset();
+    act.fadeIn(0.08).play();
+    if (unit.action) unit.action.fadeOut(0.12);
+    unit.currentAction = act;
+    return true;
   }
 
   /** 用物理向下射线找脚下地面高度（平台 / 地面都能贴住） */
@@ -159,9 +357,44 @@ export class EnemySystem {
     return box;
   }
 
-  /** 每帧推进动画（AI 留阶段 4） */
+  /** 每帧推进动画 + 受击/死亡表现（AI 移动留阶段 4） */
   update(dt) {
-    for (const u of this.units) u.mixer.update(dt);
+    for (const u of this.units) {
+      u.mixer.update(dt);
+
+      // --- 受击闪白 ---
+      if (u.hitFlash > 0) {
+        u.hitFlash = Math.max(0, u.hitFlash - dt * 4.2);
+        const t = u.hitFlash;
+        for (const m of u.flashMats) {
+          if (!m.emissive) continue;
+          m.emissive.copy(m.userData._baseEmissive).lerp(_hitColor, t);
+          m.emissiveIntensity = m.userData._baseEmissiveIntensity + t * 1.6;
+        }
+      }
+
+      // --- 受击后仰（程序化；若有 Hit 骨骼动作则此值很小）---
+      if (u.hitKick > 0) {
+        u.hitKick = Math.max(0, u.hitKick - dt * 5.5);
+        u.root.position.x = u.home.x + Math.sin(u.hitKick * Math.PI) * 0.06 * Math.sin(u.rotY);
+        u.root.position.z = u.home.z + Math.sin(u.hitKick * Math.PI) * 0.06 * Math.cos(u.rotY);
+      }
+
+      // --- 死亡：程序化倒地 + 到时淡出 ---
+      if (!u.alive) {
+        u.deathTimer -= dt;
+        if (u.proceduralFall) {
+          u.root.rotation.x = Math.min(u.root.rotation.x + dt * 2.4, Math.PI * 0.42);
+          u.root.position.y = Math.max(u.root.position.y - dt * 0.42, -0.15);
+        }
+        if (u.deathTimer <= 0 && u.root.visible) u.root.visible = false;
+      }
+    }
+  }
+
+  /** 存活数量（HUD / 验收用） */
+  get alive() {
+    return this.units.filter((u) => u.alive).length;
   }
 
   /** 调试用：显示骨骼线框（验证骨骼动画是否真的在动），之后调用 hideSkeletonHelpers() */

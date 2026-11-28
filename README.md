@@ -2,11 +2,12 @@
 
 一个真正意义上的 3D 第一人称射击网页 demo，视觉目标对齐现代独立游戏：真实 GLTF 模型、HDRI 环境光照、PBR 材质（法线 / 粗糙度贴图）、阴影、Bloom + AO 后期管线、ACES 色调映射。
 
-> **当前进度：阶段 2 已完成** — 真实 GLTF 第一人称武器（双相机视图模型）+ 敌人角色（骨骼 idle）。
+> **当前进度：阶段 3 已完成** — 射击 / 命中判定 / 三层视觉反馈 / 弹药换弹 / 敌人受击死亡。
 > 阶段 1：HDRI 环境光 + PBR 地面/墙体 + 相机漫游 + 后期管线。
-> 阶段 3-6 见 [docs/ROADMAP.md](docs/ROADMAP.md)。
+> 阶段 2：真实 GLTF 第一人称武器（双相机视图模型）+ 敌人骨骼角色。
+> 阶段 4-6 见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
-![stage 2 — 第一人称武器](shots/s2-01-weapon-hip.jpg)
+![stage 3 — 射击与命中反馈](shots/s3-04-decal-wall.jpg)
 
 ---
 
@@ -83,7 +84,11 @@ npm run android:web   # vite build + 同步到 app/src/main/assets/www/
    这是一个刻意的艺术化选择；把工具输出的角度填进 `src/config/Config.js` 即可严格对齐。
 4. **阴影跟随玩家**
    太阳的阴影相机每帧平移到玩家周围（±26 m 正交范围），2048² 贴图在有限范围内保持锐利。
-5. **第一人称武器用「双相机 + 独立场景」渲染**
+5. **命中判定用碰撞代理，不 raycast 蒙皮网格**
+   每个敌人挂一个 `CapsuleGeometry`（身体）+ `SphereGeometry`（头部，×2.2 伤害）的不可见代理，
+   材质疑似 `visible:true` 但 `colorWrite:false`（Raycaster 会跳过不可见材质）。
+   场景命中走 cannon-es 静态盒体。详见 [docs/STAGE-03.md](docs/STAGE-03.md)。
+6. **第一人称武器用「双相机 + 独立场景」渲染**
    武器只存在于 `weaponScene`，由独立 `weaponCamera`（FOV 62°，主相机 74°）绘制；
    渲染时先 `clearDepth()` 再叠加（`needsSwap = false`），所以武器永远压在最上层、不会穿墙，
    同时保留枪身零件之间的正确深度。详见 [docs/STAGE-02.md](docs/STAGE-02.md)。
@@ -150,6 +155,7 @@ docs/
   ROADMAP.md                # 阶段 2-6 计划
   STAGE-01.md               # 阶段 1 验收说明 + 自检清单
   STAGE-02.md               # 阶段 2：武器视图模型 / 敌人 / 比例校准
+  STAGE-03.md               # 阶段 3：射击判定 / 特效对象池 / 弹药
 ```
 
 **禁止事项自检**：没有任何 Canvas2D 绘制游戏画面（唯一的 canvas 用途是场景内标牌的纹理贴图）；
