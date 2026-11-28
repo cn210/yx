@@ -1,0 +1,181 @@
+# ---------------------------------------------------------------------------
+# Android 构建校验 —— 真实的 Gradle 编译，放在 GitHub Actions 的 runner 上跑
+#
+# 为什么需要它：开发沙盒里没有 Android SDK，也没法连 dl.google.com 拉 AGP/SDK，
+# 所以「这个 APK 到底能不能编出来」只能由 runner 回答。runner 跑的是
+# 仓库里同一份 Gradle 脚本（settings/build.gradle.kts、gradle-wrapper.properties），
+# 因此能直接暴露 Code on the Go 上会遇到的同类编译错误。
+#
+# 触发：push（任意分支）/ PR / 手动 Run workflow
+# 产物：app-debug.apk、app-release.apk（Actions 运行页 → Artifacts）
+# ---------------------------------------------------------------------------
+name: Android CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # 与手机端一致：Gradle 9.6.1 wrapper + AGP 9.3.1 + JDK 17 + compileSdk 36
+  ANDROID_COMPILE_SDK: "36"
+  ANDROID_BUILD_TOOLS: "36.0.0"
+
+jobs:
+  # -------------------------------------------------------------------------
+  # 1) 编译本体
+  # -------------------------------------------------------------------------
+  build:
+    name: Build APK (debug + release)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-${ANDROID_COMPILE_SDK}" \
+                                 "build-tools;${ANDROID_BUILD_TOOLS}"
+
+      - name: Gradle caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Toolchain info
+        run: |
+          java -version
+          chmod +x gradlew
+          ./gradlew --version
+
+      # 把「能不能编」和「lint 有没有错」拆开，失败时一眼看出是哪一步
+      - name: assembleDebug
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: assembleRelease
+        run: ./gradlew --no-daemon --stacktrace assembleRelease
+
+      - name: lintDebug
+        run: ./gradlew --no-daemon --stacktrace lintDebug
+
+      - name: Unit tests
+        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest
+
+      - name: Verify APK contents
+        run: |
+          set -euo pipefail
+          ls -l app/build/outputs/apk/debug/ app/build/outputs/apk/release/
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$APK"
+          # 装上去不能是黑屏：网页产物必须在包里
+          unzip -l "$APK" | grep -q "assets/www/index.html"
+          unzip -l "$APK" | grep -q "assets/www/assets/index-.*\.js"
+          # 零依赖自检：不该再出现 androidx 代码
+          if unzip -l "$APK" | grep -q "androidx/"; then
+            echo "::error::APK 里出现了 androidx，依赖被重新引入了（见 docs/ANDROID.md §7）"
+            exit 1
+          fi
+          echo "包内条目数：$(unzip -l "$APK" | tail -1)"
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: outpost07-apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: outpost07-reports
+          path: |
+            app/build/reports/**
+            app/build/outputs/logs/**
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # -------------------------------------------------------------------------
+  # 2) NDK 工具链自检（本项目没有 native 代码，这一步只验证交叉编译链可用）
+  #
+  #    流程就是「按固定版本下载 → 校验版本号 → 用 aarch64 clang++ 编一个
+  #    API 26 的 arm64-v8a 产物 → 用 file 确认是 AArch64 ELF」。
+  #    版本用 sdkmanager 装（它自己会校验 zip 的 checksum），不手工贴 SHA-1，
+  #    避免写错一个哈希值把整条流水线变成假绿。
+  # -------------------------------------------------------------------------
+  ndk-toolchain:
+    name: NDK cross-compile smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+
+    env:
+      NDK_VERSION: "27.2.12479018"   # NDK r27c（2024-10），稳定、与 AGP 9.x 兼容
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Cache NDK
+        id: ndk-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.ANDROID_SDK_ROOT }}/ndk/${{ env.NDK_VERSION }}
+          key: ndk-${{ runner.os }}-${{ env.NDK_VERSION }}
+
+      - name: Install NDK ${{ env.NDK_VERSION }}
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "ndk;${NDK_VERSION}"
+          echo "ANDROID_NDK_HOME=${ANDROID_SDK_ROOT}/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Verify NDK install
+        run: |
+          set -euo pipefail
+          test -x "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang++"
+          grep -q "Pkg.Revision = ${NDK_VERSION}" "$ANDROID_NDK_HOME/source.properties"
+          "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" --version
+
+      - name: Cross-compile arm64 smoke test
+        run: |
+          set -euo pipefail
+          CC="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang++"
+          mkdir -p /tmp/ndk-smoke
+          printf '%s\n' \
+            '#include <cstdio>' \
+            'extern "C" int outpost_probe(int n) { return n * 2; }' \
+            'int main() { std::printf("%d\\n", outpost_probe(21)); return 0; }' \
+            > /tmp/ndk-smoke/probe.cpp
+          "$CC" -O2 -fPIC -shared -o /tmp/ndk-smoke/liboutpost_probe.so /tmp/ndk-smoke/probe.cpp
+          "$CC" -O2 -static-libstdc++ -o /tmp/ndk-smoke/probe /tmp/ndk-smoke/probe.cpp
+          file /tmp/ndk-smoke/liboutpost_probe.so /tmp/ndk-smoke/probe
+          file /tmp/ndk-smoke/liboutpost_probe.so | grep -q "ARM aarch64"
+          echo "AArch64 交叉编译链可用。"
