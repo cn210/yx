@@ -119,6 +119,8 @@ jobs:
       # 所以失败时把日志推进 ci-logs 分支，代理人可以 git fetch 下来看。
       - name: Publish CI logs to branch
         if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./scripts/ci-publish-logs.sh
 
   # -------------------------------------------------------------------------
@@ -158,17 +160,31 @@ jobs:
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           mkdir -p .ci-logs
           LOG=.ci-logs/ndk-install.log
+          SDKMGR=$(command -v sdkmanager || true)
+          if [ -z "$SDKMGR" ]; then
+            for c in "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+                     "$SDK/cmdline-tools/bin/sdkmanager" \
+                     "$SDK/tools/bin/sdkmanager"; do
+              [ -x "$c" ] && SDKMGR="$c" && break
+            done
+          fi
+          echo "SDKMGR=${SDKMGR:-NOT_FOUND}" | tee "$LOG"
+          echo "PATH=$PATH" >> "$LOG"
+          if [ -z "$SDKMGR" ]; then
+            echo "::error::找不到 sdkmanager"
+            exit 1
+          fi
           {
             echo "SDK=$SDK"
             echo "ANDROID_HOME=${ANDROID_HOME:-} ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-}"
             ls -1 "$SDK" 2>&1 | head -30
             ls -1 "$SDK/ndk" 2>&1 | head -30
           } | tee "$LOG"
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
           if [ -d "$SDK/ndk/${NDK_VERSION}" ]; then
             echo "NDK 已在镜像里，跳过下载" | tee -a "$LOG"
           else
-            sdkmanager --install "ndk;${NDK_VERSION}" 2>&1 | tee -a "$LOG"
+            "$SDKMGR" --install "ndk;${NDK_VERSION}" 2>&1 | tee -a "$LOG"
             test "${PIPESTATUS[0]}" -eq 0 || exit 1
           fi
           if [ ! -d "$SDK/ndk/${NDK_VERSION}" ]; then
@@ -213,4 +229,6 @@ jobs:
 
       - name: Publish CI logs to branch
         if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./scripts/ci-publish-logs.sh
