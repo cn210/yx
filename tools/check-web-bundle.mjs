@@ -60,6 +60,17 @@ if (!bundleName) {
     } else {
       ok.push(`bundle 无 ?? / ?. 残留（${(code.length / 1024).toFixed(0)} KB）`);
     }
+    // 老 WebView（Android 8 出厂那版 = Chromium 69）缺这些运行时 API，
+    // esbuild 不会补，只能在 index.html 里 polyfill。这里断言二者至少有一个。
+    const runtimeApis = ['globalThis', 'Object.fromEntries', 'Promise.allSettled', 'matchAll', 'queueMicrotask'];
+    const inlineCode = scripts.map(([, body]) => body).join('\n');
+    const missing = runtimeApis.filter((api) => code.includes(api) && !inlineCode.includes(api));
+    if (missing.length) {
+      fail(`bundle 用到了 ${missing.join(', ')}，但 index.html 没有对应 polyfill（Chromium 69 会 ReferenceError）`);
+    } else {
+      ok.push('运行时 API 在 index.html 都有 polyfill 兜底');
+    }
+
     // 心跳必须存在，否则宿主会误判"没启动"
     if (/__hb/.test(code)) ok.push('bundle 中有启动心跳 window.__hb');
     else fail('bundle 里找不到 window.__hb 心跳（宿主的启动超时自检会误报）');

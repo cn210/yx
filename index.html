@@ -19,6 +19,82 @@
       这里在 8 秒后检查 window.__hb：没心跳就把原因直接写到屏幕上。
     -->
     <script>
+      /*
+        老 WebView 的运行时补丁。
+        esbuild 只降「语法」，不会给缺失的「运行时 API」补实现：
+        globalThis / Object.fromEntries / Promise.allSettled / String.matchAll
+        都是 2019–2020 才进入 Chromium 的，Android 8 出厂那版 WebView（Chromium 69）
+        里全都没有 —— 打包产物一碰到就整个 bundle 抛 ReferenceError，表现是黑屏。
+        这里只补这几个几乎零成本的，且必须在 module 之前执行。
+      */
+      (function () {
+        if (typeof globalThis === 'undefined') {
+          // 浏览器环境里 window 就是全局对象
+          window.globalThis = window;
+        }
+        if (!Object.fromEntries) {
+          Object.fromEntries = function (entries) {
+            var o = {};
+            var it = entries[Symbol.iterator]();
+            for (var step = it.next(); !step.done; step = it.next()) {
+              o[step.value[0]] = step.value[1];
+            }
+            return o;
+          };
+        }
+        if (!Promise.allSettled) {
+          Promise.allSettled = function (list) {
+            return Promise.all(
+              Array.prototype.map.call(list, function (p) {
+                return Promise.resolve(p).then(
+                  function (value) { return { status: 'fulfilled', value: value }; },
+                  function (reason) { return { status: 'rejected', reason: reason }; }
+                );
+              })
+            );
+          };
+        }
+        if (!String.prototype.matchAll) {
+          var reExec = RegExp.prototype.exec;
+          String.prototype.matchAll = function (re) {
+            var s = String(this);
+            var flags = re.flags != null ? re.flags : re.toString().slice(re.toString().lastIndexOf('/') + 1);
+            if (flags.indexOf('g') === -1) {
+              throw new TypeError('matchAll must be called with a global RegExp');
+            }
+            var clone = new RegExp(re.source, flags);
+            var out = [];
+            var m;
+            while ((m = reExec.call(clone, s)) !== null) {
+              out.push(m);
+              if (m[0] === '') clone.lastIndex += 1;
+            }
+            return out[Symbol.iterator]();
+          };
+        }
+        if (!Array.prototype.flat) {
+          Array.prototype.flat = function (depth) {
+            var d = depth === undefined ? 1 : Number(depth);
+            var out = [];
+            (function walk(arr, lvl) {
+              for (var i = 0; i < arr.length; i++) {
+                if (Array.isArray(arr[i]) && lvl > 0) walk(arr[i], lvl - 1);
+                else out.push(arr[i]);
+              }
+            })(this, d);
+            return out;
+          };
+        }
+        if (!Array.prototype.flatMap) {
+          Array.prototype.flatMap = function (fn, thisArg) {
+            return Array.prototype.flat.call(Array.prototype.map.call(this, fn, thisArg), 1);
+          };
+        }
+        if (!window.queueMicrotask) {
+          window.queueMicrotask = function (cb) { Promise.resolve().then(cb); };
+        }
+      })();
+
       (function () {
         var el = document.getElementById.bind(document);
         function paint(title, detail) {
