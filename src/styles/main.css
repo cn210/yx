@@ -51,7 +51,16 @@ body {
 #app {
   position: fixed;
   inset: 0;
-  height: 100dvh;
+  /* 不要写 height: 100dvh —— dvh 是 Chrome 108+ 才有的单位，
+     API 26 出厂那版 WebView（Chromium 69）直接把它当非法声明丢弃。
+     这里用 100%，只在支持时用 dvh 覆盖（地址栏收缩的场景才用得上，
+     APK 里是全屏 WebView，其实用不到）。 */
+  height: 100%;
+}
+@supports (height: 100dvh) {
+  #app {
+    height: 100dvh;
+  }
 }
 
 #viewport {
@@ -180,7 +189,9 @@ body.playing #viewport {
 }
 .menu-inner {
   text-align: center;
-  width: min(620px, 92vw);
+  /* 同理：vw 在"Activity 自行处理旋转"的老 WebView 上会保留旋转前的值，
+     这里用百分比（相对 #menu 的宽度），旋转后不需要重新解析 vw。 */
+  width: min(620px, 92%);
   max-height: 100%;
   overflow-y: auto;
 }

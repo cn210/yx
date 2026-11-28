@@ -154,8 +154,21 @@ export class Game {
     log(`Pass 数量 ${this.postfx.composer.passes.length}`);
 
     this._bindUI();
-    window.addEventListener('resize', () => this._onResize());
-    window.addEventListener('orientationchange', () => setTimeout(() => this._onResize(), 260));
+    // 尺寸监听只挂一份（原来这里有两份 resize 监听，会各跑一次重排）。
+    // 老 WebView（API 26 的 Chromium 69）在"Activity 自行处理旋转"时
+    // 不保证触发 orientationchange，但一定会 resize 视口，两种事件都接。
+    this._lastResizeW = window.innerWidth;
+    this._lastResizeH = window.innerHeight;
+    const onViewportChange = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (w === this._lastResizeW && h === this._lastResizeH) return;
+      this._lastResizeW = w;
+      this._lastResizeH = h;
+      setTimeout(() => this._onResize(), 120);
+    };
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('orientationchange', () => setTimeout(onViewportChange, 260));
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) this._setPaused(true);
     });
@@ -350,7 +363,27 @@ export class Game {
     const h = window.innerHeight;
     this.rendererOwner.resize(w, h);
     this.postfx.setSize(w, h);
+    this._forceReflow();
     // 手机端：横竖屏都保证画面比例正确（CSS 用 100dvh 已处理）
+  }
+
+  /**
+   * 强制一次布局重排。
+   *
+   * 【为什么需要】AndroidManifest 里声明了 configChanges=orientation|screenSize，
+   * Activity 会自己处理旋转、**不重建** WebView。而在 API 26 出厂那版 WebView
+   * （Chromium 69）上实测：WebView 被 resize 之后，`position: fixed` 的元素尺寸、
+   * `vw` 单位不会重新计算 —— 于是出现"innerWidth 已经是 851×393（横屏），
+   * 但主菜单还按竖屏排版、canvas.clientWidth 仍然是 0、背景纯黑"。
+   * display:none → 读 offsetHeight → 恢复，是唯一能让老内核把布局脏标记清干净的
+   * 硬重排手法；只在 resize 时执行一次，代价可以忽略。
+   */
+  _forceReflow() {
+    const app = document.getElementById('app');
+    if (!app) return;
+    app.style.display = 'none';
+    void app.offsetHeight;
+    app.style.display = '';
   }
 
   /** 敌人枪口火光（复用 MuzzleFlash 的 sprite 数据，但独立实例 + 世界坐标） */
