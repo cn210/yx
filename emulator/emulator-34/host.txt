@@ -1,0 +1,37 @@
+11-28 15:32:51.008  3030  3167 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+11-28 15:32:51.124   529   566 I ActivityManager: Start proc 3184:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
+11-28 15:32:52.129  3184  3184 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-28 15:32:52.893   529   566 I ActivityManager: Start proc 3377:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-28 15:32:55.639  3030  3509 D OUTPOST07: heartbeat: script-start
+11-28 15:32:55.884  3030  3509 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
+11-28 15:32:55.885  3030  3509 D OUTPOST07: heartbeat: creating-game
+11-28 15:32:55.886  3030  3509 D OUTPOST07: heartbeat: init
+11-28 15:32:57.525  3030  3030 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-DkaSjURL.js:5085
+11-28 15:32:57.666  3030  3168 W OUTPOST07: asset not found: favicon.ico
+11-28 15:32:58.294  3377  3606 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+11-28 15:33:09.396  3030  3166 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
+11-28 15:33:09.405  3030  3166 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
+11-28 15:33:09.445  3030  3166 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
+11-28 15:33:10.740  3030  3030 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-DkaSjURL.js:5081
+11-28 15:33:10.740  3030  3030 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-DkaSjURL.js:5081
+11-28 15:33:10.761  3030  3030 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-DkaSjURL.js:5081
+11-28 15:33:10.776  3030  3030 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-DkaSjURL.js:1
+11-28 15:33:10.781  3030  3030 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-DkaSjURL.js:1
+11-28 15:33:10.783  3030  3030 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-DkaSjURL.js:1
+11-28 15:33:10.789  3030  3030 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-DkaSjURL.js:1
+11-28 15:33:16.178  3590  4152 W .gms.persistent: Verification of void org.chromium.base.ApplicationStatus.<clinit>() took 403.741ms (29.72 bytecodes/s) (1584B approximate peak alloc)
+11-28 15:33:17.280  3030  3030 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0 color:#ff8a2b  @index-DkaSjURL.js:5149
+11-28 15:33:17.281  3030  3030 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-DkaSjURL.js:5149
+11-28 15:33:17.768  3030  3030 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk color:#ff8a2b  @index-DkaSjURL.js:5149
+11-28 15:33:17.772  3030  3030 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-DkaSjURL.js:5149
+11-28 15:33:23.746  3030  3030 E OUTPOST07: 网页没有启动起来
+11-28 15:33:23.746  3030  3030 E OUTPOST07: 页面始终没加载完成，但 JS 一直没有上报心跳。
+11-28 15:33:23.746  3030  3030 E OUTPOST07: 
+11-28 15:33:23.746  3030  3030 E OUTPOST07: 常见原因：
+11-28 15:33:23.746  3030  3030 E OUTPOST07: · System WebView 版本过旧，解析不了打包后的 JS 语法
+11-28 15:33:23.746  3030  3030 E OUTPOST07: · WebGL2 上下文创建失败（显存不足 / 被系统限制）
+11-28 15:33:23.746  3030  3030 E OUTPOST07: · 资源读取失败（assets/www 不完整）
+11-28 15:33:23.746  3030  3030 E OUTPOST07: 
+11-28 15:33:23.746  3030  3030 E OUTPOST07: 下面的日志里通常能直接看到 SyntaxError 或 WebGL 相关的报错。
+11-28 15:33:28.540   529  4433 E ActivityManager:   3.9% 3184/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 2.8% user + 1.1% kernel / faults: 42270 minor 695 major
+11-28 15:33:29.221  3468  3584 W id.gms.unstable: Verification of org.chromium.net.ExperimentalBidirectionalStream hn.a(java.lang.String, org.chromium.net.BidirectionalStream$Callback, java.util.concurrent.Executor, java.lang.String, java.util.List, int, boolean, java.util.Collection, boolean, int, boolean, int, long) took 303.192ms (0.00 bytecodes/s) (920B approximate peak alloc)
