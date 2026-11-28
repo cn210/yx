@@ -1,0 +1,56 @@
+== 模拟器信息 ==
+sdk=34
+release=14
+abi=x86_64
+webview=    versionName=113.0.5672.136
+
+== 安装 APK ==
+Performing Streamed Install
+Success
+
+== 启动 ==
+Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.cn210.outpost07/.MainActivity
+TotalTime: 9284
+WaitTime: 9311
+Complete
+!! 第 12 秒时进程消失（闪退）
+存活采样：11/150 秒 · ready=0
+      Window{611820f u0 com.cn210.outpost07/com.cn210.outpost07.MainActivity}:
+        mControlTarget=Window{611820f u0 com.cn210.outpost07/com.cn210.outpost07.MainActivity}
+        mControlTarget=Window{611820f u0 com.cn210.outpost07/com.cn210.outpost07.MainActivity}
+截图判定：unknown
+App 正常运行 ✔
+11-28 15:43:52.707   530   563 I ActivityManager: Start proc 2977:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+11-28 15:43:56.925   530   563 I ActivityManager: Start proc 3294:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
+11-28 15:43:57.651  3000  3277 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+11-28 15:43:58.149  3294  3294 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-28 15:44:00.641   530   563 I ActivityManager: Start proc 3499:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-28 15:44:03.782  3000  3633 D OUTPOST07: heartbeat: script-start
+11-28 15:44:04.870  3499  3662 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+11-28 15:44:07.981  3000  3633 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
+11-28 15:44:07.996  3000  3633 D OUTPOST07: heartbeat: creating-game
+11-28 15:44:07.997  3000  3633 D OUTPOST07: heartbeat: init
+11-28 15:44:08.676  3000  3000 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-CvRCggX9.js:5085
+11-28 15:44:08.964  3000  3633 D OUTPOST07: heartbeat: init 12%
+11-28 15:44:08.983  3000  3277 W OUTPOST07: asset not found: favicon.ico
+11-28 15:44:10.014  3295  3807 W id.gms.unstable: Verification of void org.chromium.base.ApplicationStatus.<clinit>() took 160.792ms (74.63 bytecodes/s) (1584B approximate peak alloc)
+11-28 15:44:17.512   530  3811 E ActivityManager:   2.8% 3294/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 1.8% user + 0.9% kernel / faults: 14575 minor 5 major
+11-28 15:44:17.535  3000  3277 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
+11-28 15:44:17.559  3000  3556 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
+11-28 15:44:17.566  3000  3576 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
+11-28 15:44:18.273  3000  3633 D OUTPOST07: heartbeat: init 30.76%
+11-28 15:44:18.702  3000  3000 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-CvRCggX9.js:5081
+11-28 15:44:18.702  3000  3000 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-CvRCggX9.js:5081
+11-28 15:44:18.703  3000  3000 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-CvRCggX9.js:5081
+11-28 15:44:18.706  3000  3000 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 15:44:18.707  3000  3000 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 15:44:18.707  3000  3000 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 15:44:18.707  3000  3000 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 15:44:19.937  3000  3633 D OUTPOST07: heartbeat: init 51%
+11-28 15:44:20.697   530  2279 W ActivityManager: Exception when unbinding service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0
+11-28 15:44:20.698   530  2279 I ActivityManager: Killing 3294:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 900): isolated not needed
+
+== 结果 ==
