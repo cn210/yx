@@ -9,6 +9,7 @@
 #   DIED_NO_FATAL      进程死了但没有 Java 堆栈（native crash / 被杀）
 #   KILLED_BY_SYSTEM   进程被系统连带杀掉：GMS 的字体 Provider 死了，WebView 绑定着它
 #                      → 模拟器环境问题，不是 App 的 bug，重跑即可
+#   READY_THEN_DIED    网页 ready 了但窗口随后消失（宿主层/系统回收，不是 JS 问题）
 #   RUNNING_WEB_ERRORS 进程活着，但网页侧有报错（黑屏的典型形态）
 #   BLACK_SCREEN       进程活着、没报错，但屏幕几乎是纯色（渲染没出来）
 #   RUNNING            进程活着且画面有内容
@@ -19,7 +20,7 @@ OUT=".ci-logs/emulator-${API}"
 mkdir -p "$OUT"
 APK=app/build/outputs/apk/debug/app-debug.apk
 PKG=com.cn210.outpost07
-WAIT_SECONDS="${WAIT_SECONDS:-150}"
+WAIT_SECONDS="${WAIT_SECONDS:-300}"
 
 log() { echo "$@" | tee -a "$OUT/run.log"; }
 
@@ -62,6 +63,21 @@ for i in $(seq 1 "$WAIT_SECONDS"); do
   fi
 done
 log "存活采样：${ALIVE}/${WAIT_SECONDS} 秒 · ready=${READY}"
+
+# 看到 ready 之后再观察 3 秒：模拟器里出现过"ready 之后窗口被系统回收/进程被杀"，
+# 只凭一次心跳就下结论会漏掉这类问题。
+if [ "$READY" = "1" ]; then
+  sleep 3
+  if adb shell pidof "$PKG" > /dev/null 2>&1; then
+    STABLE=1
+    log "ready 后 3 秒进程仍存活 ✔"
+  else
+    STABLE=0
+    log "!! ready 之后进程消失（窗口被回收/被杀）"
+  fi
+else
+  STABLE=0
+fi
 
 # 关掉系统的"全屏提示"浮层，否则截图永远是那句 "Viewing full screen"
 # 关掉系统的"全屏提示"浮层（它会盖住游戏画面）
@@ -121,6 +137,10 @@ elif grep -qE "Killing [0-9]+:${PKG}/.*depends on provider.*(gms|google)" "$OUT/
   log "!! 进程被系统连带杀掉（GMS FontsProvider 所在的进程死亡），属于模拟器环境问题"
   grep -E "Killing [0-9]+:${PKG}|ANR in com.google" "$OUT/logcat.txt" | tail -5 | tee -a "$OUT/run.log"
   echo "KILLED_BY_SYSTEM" > "$OUT/result.txt"
+elif [ "$READY" = "1" ] && [ "$STABLE" = "0" ]; then
+  log "!! 网页已经 ready，但窗口/进程随后消失（不是 JS 问题，是宿主层）"
+  grep -E "WIN DEATH|Killing .*${PKG}|onRenderProcessGone|lowmemorykiller" "$OUT/logcat.txt" | tail -8 | tee -a "$OUT/run.log"
+  echo "READY_THEN_DIED" > "$OUT/result.txt"
 elif [ "$ALIVE" -lt 10 ]; then
   log "!! 进程提前退出但没有 FATAL"
   grep -E "DEBUG|Fatal signal|lowmemorykiller|ANR" "$OUT/logcat.txt" | tail -30 | tee -a "$OUT/run.log"

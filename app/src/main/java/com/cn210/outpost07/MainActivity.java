@@ -81,7 +81,15 @@ public class MainActivity extends Activity {
      * 大 HDRI + 29 个 GLB），固定 20 秒会把「只是慢」误判成「挂了」，反过来
      * 掩盖真正的问题。现在网页每 2 秒上报一次「阶段 + 进度」，只要内容在变就继续等。
      */
-    private static final long STALL_TIMEOUT_MS = 90_000L;
+    /**
+     * 【实测调整】90 s → 240 s。
+     * 模拟器（软件渲染）里从 "init 87%" 走到 "init 100%" 实测要 90~140 秒
+     * （大 HDRI + 29 个 GLB + 全屏 AO/Bloom 在 SwiftShader 上跑），
+     * 90 s 会在真正 ready 之前就把面板弹出来，把"慢"判成"挂"。
+     * 真机上这段一般在 5~15 秒内；240 s 只是给最慢的环境留余量，
+     * 而且一旦收到 ready，面板会自动收起（见 JsBridge.heartbeat）。
+     */
+    private static final long STALL_TIMEOUT_MS = 240_000L;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ArrayDeque<String> logLines = new ArrayDeque<>();
@@ -428,15 +436,50 @@ public class MainActivity extends Activity {
         ui.postDelayed(this::watchdog, 5_000L);
     }
 
+    /**
+     * 追加一行日志。
+     *
+     * 【真机/模拟器实测崩溃】原实现在这里直接调用 errorText.setText(renderLog())：
+     *   java.lang.IllegalStateException: View with id 16908290: android.widget.FrameLayout
+     *     #onMeasure() did not set the measured dimension by calling setMeasuredDimension()
+     *   在 LinearLayout.measureVertical → FrameLayout.onMeasure 的布局过程里被调到了。
+     * 触发条件不难凑齐：上一次运行崩溃过 → onCreate 里 showError("上次运行时崩溃了")
+     * 让诊断面板一直是 VISIBLE → 网页每输出一条 console 就 setText 一次
+     * （日志最多 240 行，等于把一大段多行文本反复塞进 TextView，每次都 requestLayout），
+     * 一旦撞上遍历（traversal）就重入崩溃。
+     *
+     * 现在：① 只在面板可见时才更新；② 用 post 推到下一轮消息队列，绝不在遍历中执行；
+     *      ③ 400 ms 节流，避免每条 console 都触发一次全量布局。
+     */
     private void addLog(String tag, String message) {
         String line = "[" + tag + "] " + message;
         synchronized (logLines) {
             logLines.addLast(line);
             while (logLines.size() > LOG_CAPACITY) logLines.removeFirst();
         }
-        if (errorPanel != null && errorPanel.getVisibility() == View.VISIBLE) {
-            errorText.setText(renderLog());
-        }
+        scheduleLogRefresh();
+    }
+
+    private volatile long lastLogRefreshAt = 0L;
+    private boolean logRefreshPending = false;
+
+    private void scheduleLogRefresh() {
+        if (errorPanel == null || errorPanel.getVisibility() != View.VISIBLE) return;
+        if (logRefreshPending) return;
+        long now = System.currentTimeMillis();
+        long wait = Math.max(0L, 400L - (now - lastLogRefreshAt));
+        logRefreshPending = true;
+        ui.postDelayed(() -> {
+            logRefreshPending = false;
+            lastLogRefreshAt = System.currentTimeMillis();
+            if (errorPanel == null || errorPanel.getVisibility() != View.VISIBLE) return;
+            if (isFinishing() || isDestroyed()) return;
+            try {
+                errorText.setText(renderLog());
+            } catch (Throwable ignored) {
+                // 诊断面板本身不应该把 App 弄崩
+            }
+        }, wait);
     }
 
     private String renderLog() {
