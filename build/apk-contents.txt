@@ -3,7 +3,7 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
 ---------  ---------- -----   ----
        56  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
      2464  1981-01-01 01:01   classes.dex
-    34208  1981-01-01 01:01   classes2.dex
+    34580  1981-01-01 01:01   classes2.dex
    112076  1981-01-01 01:01   classes3.dex
      1062  1981-01-01 01:01   assets/www/assets/audio/KENNEY-LICENSE.md
     14032  1981-01-01 01:01   assets/www/assets/audio/blaster.ogg
@@ -84,4 +84,4 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
       212  1981-01-01 01:01   res/xml/data_extraction_rules.xml
      3144  1981-01-01 01:01   resources.arsc
 ---------                     -------
-  8583182                     82 files
+  8583554                     82 files
