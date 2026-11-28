@@ -5,6 +5,17 @@
 
 import { CONFIG } from './Config.js';
 
+/**
+ * 【阶段 6】三档画质的取舍说明（全部基于移动端经验阈值，未经真机验证）
+ *
+ *   - pixelRatioCap：移动端 GPU 填充率是主要瓶颈，超过 1.5 的像素比在 1080p 屏上
+ *     等于渲染 2.25 倍像素，收益（锐度）远小于代价。
+ *   - shadowMapSize：1024² 在 26m 正交范围里约 2.5cm/texel，足够；2048² 是桌面档。
+ *   - ao：SSAO 在手机上是"每像素 16 次采样 + 一次全屏模糊"，中档只保留最省的 SSAO，
+ *     低档直接关（行业普遍做法）。
+ *   - anisotropy：8× 各向异性过滤在手机上有可观的纹理带宽开销，桌面才值得。
+ *   - effectScale：粒子/特效密度，低档 0.6 让火花少 40% 但仍然"有反馈"。
+ */
 export const QUALITY_PRESETS = {
   low: {
     label: 'LOW',

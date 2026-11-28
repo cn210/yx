@@ -486,7 +486,8 @@ body:not(.touch-ui) .touch-only {
   stroke-linecap: round;
   opacity: 0;
   transform: scale(1.45);
-  transition: opacity 0.1s, transform 0.1s;
+  /* 阶段 5：命中标记用弹性曲线（先冲出去再回弹），比线性淡出更有"打到"的感觉 */
+  transition: opacity 0.09s ease-out, transform 0.14s cubic-bezier(0.2, 1.8, 0.45, 1);
   filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
 }
 #hitmarker.show {
@@ -532,7 +533,9 @@ body:not(.touch-ui) .touch-only {
   color: #ffb066;
   text-shadow: 0 0 16px rgba(255, 130, 50, 0.8);
   opacity: 0;
-  transition: opacity 0.18s, transform 0.18s;
+  /* 阶段 5：弹性入场（overshoot），退场走线性 */
+  transition: opacity 0.16s ease-out,
+    transform 0.22s cubic-bezier(0.18, 1.6, 0.4, 1);
 }
 #kill-banner.show {
   opacity: 1;
@@ -562,6 +565,20 @@ body:not(.touch-ui) .touch-only {
   height: 100%;
   background: linear-gradient(90deg, #7be0a5, #c8f06a);
   box-shadow: 0 0 10px rgba(140, 230, 160, 0.6);
+  /* 阶段 5：掉血/回血的宽度变化带缓动，避免"瞬间跳一下" */
+  transition: width 0.16s ease-out, background 0.25s linear;
+}
+/* 低血量脉冲（<28% 时 JS 会给 #hud 加 .critical 类）*/
+#hud.critical .meter .bar > i {
+  animation: hpPulse 0.9s ease-in-out infinite;
+}
+@keyframes hpPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.45); }
+}
+#hud.critical .meter .label {
+  color: #ff6b52;
+  animation: hpPulse 0.9s ease-in-out infinite;
 }
 
 /* ---------------- 准星 ---------------- */

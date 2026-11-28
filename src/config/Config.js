@@ -105,11 +105,35 @@ export const CONFIG = {
 
   /** 命中特效（阶段 3） */
   fx: {
-    decals: { max: 32, size: 0.16 },
+    // 【阶段 6】弹孔上限 32 → 20：移动端少 12 个透明面片的 overdraw，视觉上仍然"打过的墙有痕迹"
+    // —— 基于经验阈值的下调，未经真机验证
+    decals: { max: 20, size: 0.16 },
     sparks: { count: 12, speed: 3.4, size: 0.075, life: 0.4 },
     // 敌人被击中的"命中点"效果：偏红的血雾/装甲碎屑（机械敌人用火花+红闪）
     enemySparks: { count: 8, speed: 2.4, size: 0.055, life: 0.3, color: 0xff8a5a },
     hitMarker: { duration: 0.16 },
+  },
+
+  /**
+   * 性能（阶段 6）
+   * 所有阈值都是**移动端 WebGL 的保守经验值**，没有真机数据支撑（沙盒是 SwiftShader 软件渲染，
+   * 测出来的帧时间没有参考意义）。理由写在每一项旁边。
+   */
+  performance: {
+    // 敌人距离分档（米）：<=tier1 全速；tier1~tier2 半速；>tier2 三分之一速
+    // 8m 内敌人要保证反应灵敏；22m 外已接近攻击距离上限，动作变化几乎看不出
+    enemyLod: {
+      tier1Distance: 8,
+      tier2Distance: 22,
+      tier1Stride: 2,   // AI 决策：每 2 帧一次
+      tier2Stride: 3,   // AI 决策：每 3 帧一次
+      animStride1: 2,   // 动画 mixer：每 2 帧一次
+      animStride2: 3,   // 动画 mixer：每 3 帧一次
+    },
+    // 阴影：只让"近处会动/有轮廓"的东西投影（远处天际线、碎屑不投影）
+    shadowCasters: { maxDistance: 34 },
+    // 贴图：单张上限（移动端 2K 上限是常识阈值；本工程最大 1024，暂不触发）
+    maxTextureSize: 2048,
   },
 
   /** 敌人 AI（阶段 4） */

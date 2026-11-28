@@ -101,6 +101,7 @@ export class ShotSystem {
     // ---------- 4. 枪口层 ----------
     this.muzzleFlash?.fire(cfg.muzzle.lightIntensity);
     this.viewmodel.kick();
+    // 玩家自己的枪声不空间化（第一人称贴近听者，空间化反而会左右偏移）
     this.audio?.play('fire', { rate: 0.94 + Math.random() * 0.12, volume: 0.8 });
     // 弹壳/机械声细节：极轻的重复音
     this.viewmodel.kickPitch = cfg.recoil.kick;
@@ -127,13 +128,18 @@ export class ShotSystem {
     if (result.type === 'enemy') {
       this.stats.hits += 1;
       if (result.part === 'head') this.stats.headshots += 1;
-      const dmg = this.enemies.damage(result.unit, cfg.damage, result.part);
+      // 传弹道方向：受击硬直会沿这个方向给敌人一个推力（打击感）
+      const dmg = this.enemies.damage(result.unit, cfg.damage, result.part, _dir);
       if (dmg?.killed) {
         this.stats.kills += 1;
         this.hud?.kill();
-        this.audio?.play('enemy_destroy', { volume: 0.85 });
+        this.audio?.play('enemy_destroy', { volume: 0.85, pos: result.point });
       } else {
-        this.audio?.play('enemy_hurt', { rate: 0.9 + Math.random() * 0.25, volume: 0.7 });
+        this.audio?.play('enemy_hurt', {
+          rate: 0.9 + Math.random() * 0.25,
+          volume: 0.7,
+          pos: result.point,
+        });
       }
       // 敌人身上：火花 + 红闪
       const cfgE = CONFIG.fx.enemySparks;
@@ -163,7 +169,14 @@ export class ShotSystem {
       life: fxCfg.sparks.life,
     });
     this._flashImpact(result.point);
-    this.audio?.play('impact', { volume: 0.5, rate: 0.9 + Math.random() * 0.2 });
+    // 撞击声带世界坐标 → 走空间化（左侧墙面命中，声音在左耳）
+    this.audio?.play('impact', {
+      volume: 0.5,
+      rate: 0.9 + Math.random() * 0.2,
+      pos: result.point,
+      refDistance: 3,
+      maxDistance: 40,
+    });
     return true;
   }
 

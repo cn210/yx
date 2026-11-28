@@ -15,8 +15,16 @@ import { LoadingManager } from 'three';
 export class Assets {
   constructor(renderer) {
     this.renderer = renderer;
+    this._silentUrls = new Set();
     this.manager = new LoadingManager();
-    this.manager.onError = (url) => console.error('[Assets] failed to load', url);
+    this.manager.onError = (url) => {
+      // 可选资源（例如只有部分贴图集才带的 metalness.jpg）静默跳过，不当成错误刷屏
+      if (this._silentUrls.has(url) || [...this._silentUrls].some((p) => url.endsWith(p))) {
+        console.info('[Assets] 可选资源缺失，已跳过', url);
+        return;
+      }
+      console.error('[Assets] failed to load', url);
+    };
 
     this.gltfLoader = new GLTFLoader(this.manager);
     this.textureLoader = new THREE.TextureLoader(this.manager);
@@ -38,7 +46,9 @@ export class Assets {
    *   - Vite build 产物            http://host/xxx/index   → assets/...
    *   - Android WebViewAssetLoader https://appassets.../    → assets/...
    */
-  _url(path) {
+  _url(path, { silent = false } = {}) {
+    // silent 只是给"可选资源"用的标记（本工程里只有部分贴图集带 metalness.jpg）
+    if (silent) this._silentUrls.add(path);
     return path;
   }
 
@@ -64,8 +74,8 @@ export class Assets {
   }
 
   /** 加载纹理；srgb=true 用于颜色贴图 */
-  async texture(path, { srgb = false, repeat = null, anisotropy = null } = {}) {
-    const url = this._url(path);
+  async texture(path, { srgb = false, repeat = null, anisotropy = null, optional = false } = {}) {
+    const url = this._url(path, { silent: optional });
     const key = `${url}|${srgb}|${repeat ? repeat.join('x') : ''}`;
     if (!this._textures.has(key)) {
       this._textures.set(
@@ -85,12 +95,14 @@ export class Assets {
   }
 
   async textureSet(basePath, repeat = [1, 1]) {
-    const [color, normal, roughness] = await Promise.all([
+    const [color, normal, roughness, metalness] = await Promise.all([
       this.texture(basePath + '/color.jpg', { srgb: true, repeat }),
       this.texture(basePath + '/normal.jpg', { repeat }),
       this.texture(basePath + '/roughness.jpg', { repeat }),
+      // 只有部分贴图集带 metalness（metal/ 有，ground/concrete/brick 没有）
+      this.texture(basePath + '/metalness.jpg', { repeat, optional: true }).catch(() => null),
     ]);
-    return { color, normal, roughness };
+    return { color, normal, roughness, metalness };
   }
 
   dispose() {

@@ -2,14 +2,18 @@
 
 一个真正意义上的 3D 第一人称射击网页 demo，视觉目标对齐现代独立游戏：真实 GLTF 模型、HDRI 环境光照、PBR 材质（法线 / 粗糙度贴图）、阴影、Bloom + AO 后期管线、ACES 色调映射。
 
-> **当前进度：阶段 4 已完成** — 敌人 AI 状态机 / 感知（距离+视野+遮挡+听觉）/ 分帧轮询 /
-> 玩家受伤与死亡重生 / 60 秒 8 敌人压测零泄漏。
+> **当前进度：阶段 1-6 全部完成。**
 > 阶段 1：HDRI 环境光 + PBR 地面/墙体 + 相机漫游 + 后期管线。
 > 阶段 2：真实 GLTF 第一人称武器（双相机视图模型）+ 敌人骨骼角色。
 > 阶段 3：射击 / 命中判定 / 三层视觉反馈 / 弹药换弹 / 敌人受击死亡。
-> 阶段 5-6 见 [docs/ROADMAP.md](docs/ROADMAP.md)。
+> 阶段 4：敌人 AI 状态机 / 感知（距离+视野+遮挡+听觉）/ 分帧轮询 / 玩家生存。
+> 阶段 5：音效空间化 / 受击打击感（硬直+抖动）/ 弹孔贴图重绘 / UI 缓动。
+> 阶段 6：视锥剔除 / 几何合并 / 距离降频 / 贴图降分辨率 / ORM 合并 —— 整帧 draw call 1500 → 377。
+>
+> 性能取舍全部标注了「基于经验阈值、未经真机验证」，清单见 **[docs/PERF-NOTES.md](docs/PERF-NOTES.md)**。
+> LOD 尚未做（现状与建议见 [docs/STAGE-05-06.md](docs/STAGE-05-06.md) §6.5），等你决定。
 
-![stage 4 — 敌人在开阔场地交战](shots/s4-02-attack.jpg)
+![stage 5/6 — 几何合并后的场地](shots/s5-01-merged.jpg)
 
 ---
 
@@ -124,7 +128,7 @@ public/
       modular/              # Quaternius Modular Sci-Fi（墙/地砖/立柱/箱/梯/门…）
       weapons/              # Quaternius 武器（阶段 2：视图模型）
       enemies/              # Quaternius Cyberpunk 敌人（阶段 2 模型 / 阶段 4 AI）
-    audio/                  # Kenney 音效（阶段 5 使用）
+    audio/                  # Kenney 音效（阶段 5 空间化）
 src/
   main.js                   # 入口：读取 URL 参数 → 启动 Game
   config/
@@ -163,14 +167,17 @@ tools/
 docs/
   ANDROID.md                # 手机端（Code on the Go）编译与操作说明
   ASSETS.md                 # 资源清单 + 来源 + 许可证
-  ROADMAP.md                # 阶段 5-6 计划
+  ROADMAP.md                # 阶段 5-6 完成情况 + 后续可选项
+  PERF-NOTES.md             # 所有「经验阈值·未真机验证」的决策清单（真机测试用）
+  STAGE-05-06.md            # 阶段 5 打磨 + 阶段 6 性能优化（含 LOD 现状与建议）
   STAGE-01.md               # 阶段 1 验收说明 + 自检清单
   STAGE-02.md               # 阶段 2：武器视图模型 / 敌人 / 比例校准
   STAGE-03.md               # 阶段 3：射击判定 / 特效对象池 / 弹药
   STAGE-04.md               # 阶段 4：敌人 AI / 感知 / 玩家生存 / 压测
 ```
 
-**禁止事项自检**：没有任何 Canvas2D 绘制游戏画面（唯一的 canvas 用途是场景内标牌的纹理贴图）；
+**禁止事项自检**：没有任何 Canvas2D 绘制游戏画面（canvas 只用于两处**纹理**：场景内标牌贴图、
+阶段 6 的 ORM 通道合成；都不是画面渲染）；
 主角/武器/敌人/结构件全部是 GLTF；没有跳过光照和阴影；逻辑按模块拆分，无单文件巨石。
 
 ---
@@ -181,7 +188,7 @@ docs/
 | --- | --- | --- |
 | HDRI 环境图 | [Poly Haven](https://polyhaven.com/) `kloppenheim_06_puresky` | CC0 |
 | 模块化场景 / 武器 / 敌人模型 | [Quaternius](https://quaternius.com/)（Modular Sci-Fi、Sci-Fi Guns、Cyberpunk） | CC0 |
-| PBR 贴图（asphalt / concrete / brick / metal / ground） | [ambientCG](https://ambientcg.com/) | CC0 |
+| PBR 贴图（concrete / brick / metal / ground） | [ambientCG](https://ambientcg.com/) | CC0 |
 | 音效 | [Kenney](https://kenney.nl/) Starter-Kit-FPS | CC0 / MIT |
 
 细节见 [docs/ASSETS.md](docs/ASSETS.md)。

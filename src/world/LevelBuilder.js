@@ -16,6 +16,7 @@
 import * as THREE from 'three';
 import { CONFIG, PALETTE } from '../config/Config.js';
 import { applyTriplanar, makePBRMaterial, makeEmissiveMaterial } from '../util/PBRMaterials.js';
+import { mergeStaticMeshes } from '../util/StaticMerge.js';
 
 const AREA = { minX: -22, maxX: 22, minZ: -24, maxZ: 18 }; // 竞技场范围
 const WALL_HEIGHT = 3.6;
@@ -50,6 +51,32 @@ export class LevelBuilder {
     onProgress(0.82, '布置道具与自发光细节…');
     this._buildProps();
     this._buildSignage();
+
+    // ---------- 阶段 6：静态几何合并 ----------
+    // GLTF 模块是逐个克隆摆放的，120+ 个物件 → 300+ draw call（实测主场景前向 314 次）。
+    // 按"材质 + 是否投影"合并后每组只剩 1 次 draw call。远景 skyline 不参与（它本来就被雾吞掉，
+    // 合并成一个大包围盒反而失去视锥剔除能力）。
+    onProgress(0.94, '合并静态几何体（降低 draw call）…');
+    this.mergeStats = mergeStaticMeshes(this.group, {
+      name: 'LevelMerged',
+      cellSize: 10,
+      filter: (o) => {
+        let p = o.parent;
+        while (p) {
+          if (p.name === 'Skyline') return false;
+          p = p.parent;
+        }
+        return true;
+      },
+    });
+
+    // 远景也合并，但格子开大（远景是环形排布，太小的格子会被切成上百份，
+    // 反而比合并前更多 draw call —— 32m 一格后圆周上大约剩十来份）
+    this.skylineMergeStats = mergeStaticMeshes(this.skyline, {
+      name: 'SkylineMerged',
+      cellSize: 32,
+    });
+
     this._finalizeStats();
     onProgress(1, '场景就绪');
     return this.stats;
@@ -209,6 +236,12 @@ export class LevelBuilder {
   // ------------------------------------------------------------ 远景
   _buildSkyline() {
     const rng = seededRandom(11);
+    // 远景单独挂一个 group：这些"全场都能看到、永远不会动"的剪影不参与合并，
+    // 也不投射阴影（它们离场地 30~120m，阴影相机只覆盖 ±26m，投了也是浪费 —— 阶段 6）
+    const skyline = new THREE.Group();
+    skyline.name = 'Skyline';
+    this.group.add(skyline);
+    this.skyline = skyline;
 
     // 围墙外的仓储建筑（较低，露出天际线）
     const warehouseMat = new THREE.MeshStandardMaterial({
@@ -227,7 +260,7 @@ export class LevelBuilder {
       const b = new THREE.Mesh(new THREE.BoxGeometry(wid, hgt, wid * 0.7), warehouseMat);
       b.position.set(Math.sin(angle) * radius, hgt / 2 - 0.4, Math.cos(angle) * radius - 6);
       b.rotation.y = angle;
-      this.group.add(b);
+      skyline.add(b);
 
       // 屋顶女儿墙（四面矮墙）+ 阴影，让建筑轮廓更有层次
       for (const [ox, oz, w2, d2] of [
@@ -243,8 +276,8 @@ export class LevelBuilder {
           b.position.z - Math.sin(angle) * ox - Math.cos(angle) * oz,
         );
         parapet.rotation.y = angle;
-        parapet.castShadow = true;
-        this.group.add(parapet);
+        parapet.castShadow = false; // 远景不投影（阴影相机只覆盖 ±26m，投了纯浪费）
+        skyline.add(parapet);
       }
 
       // 亮着的窗
@@ -259,7 +292,7 @@ export class LevelBuilder {
             -Math.sin(angle) * (wid * 0.36) - Math.cos(angle) * (k - winCount / 2) * 2.2,
           ));
         win.rotation.y = angle;
-        this.group.add(win);
+        skyline.add(win);
       }
     }
 
@@ -278,7 +311,7 @@ export class LevelBuilder {
       const b = new THREE.Mesh(new THREE.BoxGeometry(wid, hgt, wid * (0.7 + rng() * 0.7)), farMat);
       b.position.set(Math.sin(angle) * radius, hgt / 2 - 1, Math.cos(angle) * radius);
       b.rotation.y = rng() * Math.PI;
-      this.group.add(b);
+      skyline.add(b);
     }
 
     // 场内瞭望塔（在竞技场北侧，提供画面纵深与视觉焦点）
@@ -326,7 +359,7 @@ export class LevelBuilder {
     mast.position.y = 11.4;
     tower.add(mast);
     tower.position.set(0, 0, -19.5);
-    this.group.add(tower);
+    skyline.add(tower);
     this.tower = tower;
 
     // 高杆照明塔（场外，剪影 + 顶部小光点）
@@ -338,14 +371,14 @@ export class LevelBuilder {
     for (const [x, z] of lamps) {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 15, 8), poleMat);
       pole.position.set(x, 7.5, z);
-      this.group.add(pole);
+      skyline.add(pole);
       const head = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.3, 1.0), poleMat);
       head.position.set(x, 15, z);
-      this.group.add(head);
+      skyline.add(head);
       for (const dx of [-0.9, 0, 0.9]) {
         const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.6), lampMat);
         lamp.position.set(x + dx, 14.8, z);
-        this.group.add(lamp);
+        skyline.add(lamp);
       }
     }
   }
@@ -368,7 +401,38 @@ export class LevelBuilder {
     );
     const M = Object.fromEntries(names.map((n, i) => [n, gltfs[i]]));
 
-    const spawn = (key, { pos, rotY = 0, scale = 1, name = key, collide = true, metalness = 0.35, roughness = 0.55 }) => {
+    // ---- 阶段 6：材质缓存 ----
+    // 原先每个克隆出来的 mesh 都 new 一份 MeshStandardMaterial（实测 259 个唯一材质），
+    // 直接后果是：① draw call 无法合并（按材质分组会碎成上百组）
+    //             ② 每个材质一份 uniform，shader program 也要多编译
+    // 材质只依赖"源颜色 + metalness + roughness"，所以按这三者做键复用。
+    const matCache = new Map();
+    const kitMaterial = (src, metalness, roughness) => {
+      const color = src.color.clone().multiplyScalar(0.62);
+      const key = `${color.getHexString()}|${metalness}|${roughness}`;
+      if (matCache.has(key)) return matCache.get(key);
+      const mat = new THREE.MeshStandardMaterial({
+        color,
+        metalness,
+        roughness,
+        envMapIntensity: 0.85,
+      });
+      // 金属/白色部件更暗一点，避免在太阳下大面积过曝（游戏感来自明暗节奏）
+      applyTriplanar(mat, kitTextures, {
+        scale: 1.35,
+        normalScale: 0.9,
+        detailStrength: 0.5,
+        detailTint: new THREE.Color(0.62, 0.62, 0.62),
+      });
+      matCache.set(key, mat);
+      this.pbrMaterials.push(mat);
+      return mat;
+    };
+
+    const spawn = (key, {
+      pos, rotY = 0, scale = 1, name = key, collide = true,
+      metalness = 0.35, roughness = 0.55, castShadow = true,
+    }) => {
       const obj = M[key].scene.clone(true);
       obj.position.set(...pos);
       obj.rotation.y = rotY;
@@ -376,25 +440,9 @@ export class LevelBuilder {
       obj.name = name;
       obj.traverse((o) => {
         if (!o.isMesh) return;
-        o.castShadow = true;
+        o.castShadow = castShadow;
         o.receiveShadow = true;
-        const src = o.material;
-        const mat = new THREE.MeshStandardMaterial({
-          color: src.color.clone(),
-          metalness,
-          roughness,
-          envMapIntensity: 0.85,
-        });
-        // 金属/白色部件更暗一点，避免在太阳下大面积过曝（游戏感来自明暗节奏）
-        mat.color.multiplyScalar(0.62);
-        applyTriplanar(mat, kitTextures, {
-          scale: 1.35,
-          normalScale: 0.9,
-          detailStrength: 0.5,
-          detailTint: new THREE.Color(0.62, 0.62, 0.62),
-        });
-        o.material = mat;
-        this.pbrMaterials.push(mat);
+        o.material = kitMaterial(o.material, metalness, roughness);
         this.stats.triangles += o.geometry.index
           ? o.geometry.index.count / 3
           : o.geometry.attributes.position.count / 3;
@@ -490,6 +538,9 @@ export class LevelBuilder {
   _buildProps() {
     const glowCyan = makeEmissiveMaterial(PALETTE.cyan, 1.6, 0x0a1012);
     const glowOrange = makeEmissiveMaterial(PALETTE.accent, 1.4, 0x100a06);
+    // 阶段 6：灯柱/弹药箱各自共享一个材质（原先每个物件 new 一份，导致合并时碎成很多组）
+    const poleMat = new THREE.MeshStandardMaterial({ color: 0x2a3035, roughness: 0.5, metalness: 0.8 });
+    const ammoMat = new THREE.MeshStandardMaterial({ color: 0x4a4f3f, roughness: 0.6, metalness: 0.35 });
 
     // 地面应急灯柱（自发光头 + 点光源在 Environment 中）
     for (const [x, z, color, hgt] of [
@@ -500,12 +551,10 @@ export class LevelBuilder {
       [7.4, -15.0, glowCyan, 0.85],
       [-16.0, -1.0, glowOrange, 0.75],
     ]) {
-      const body = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.05, 0.07, hgt, 8),
-        new THREE.MeshStandardMaterial({ color: 0x2a3035, roughness: 0.5, metalness: 0.8 }),
-      );
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, hgt, 8), poleMat);
       body.position.set(x, hgt / 2, z);
-      body.castShadow = true;
+      // 阶段 6：6cm 粗的灯柱投影在阴影贴图里几乎看不出来，省掉这次阴影 pass 绘制
+      body.castShadow = false;
       this.group.add(body);
       const cap = new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 10), color);
       cap.position.set(x, hgt + 0.05, z);
@@ -533,7 +582,6 @@ export class LevelBuilder {
     this.group.add(debris);
 
     // 平台上的弹药箱（阶段 3 会复用为拾取物位置）
-    const ammoMat = new THREE.MeshStandardMaterial({ color: 0x4a4f3f, roughness: 0.6, metalness: 0.35 });
     for (const [x, z] of [[-3.6, -3.0], [3.4, -7.4]]) {
       const box = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 0.4), ammoMat);
       box.position.set(x, PLATFORM.y + 0.18, z);

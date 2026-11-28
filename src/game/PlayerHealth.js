@@ -96,18 +96,24 @@ export class PlayerHealth {
     }
 
     // 受击红闪
+    // 注意：_flash 从 hitFlashDuration 起算、倒计时到 0，所以 t = _flash/duration 是 1→0。
+    // 边缘常驻红边只跟血量有关，两者取最大值。血量 16% 时约 0.40，低血量时肉眼可辨。
     if (this._flash > 0) {
       this._flash = Math.max(0, this._flash - dt);
       const t = this._flash / CONFIG.survival.hitFlashDuration;
       if (this.root) {
         this.root.style.opacity = String(t * 0.85);
-        // 血量越低，常驻红边越明显
+        // 血量越低，常驻红边越明显（阶段 5：从 0.7 提到 1.15，低血量时才"看得见危险"）
         const lowHp = 1 - this.healthPct;
-        this.root.style.opacity = String(Math.max(t * 0.85, lowHp > 0.6 ? (lowHp - 0.6) * 0.7 : 0));
+        this.root.style.opacity = String(
+          Math.max(t * 0.85, lowHp > 0.5 ? Math.min(0.5, (lowHp - 0.5) * 1.15) : 0),
+        );
       }
     } else if (this.root) {
       const lowHp = 1 - this.healthPct;
-      this.root.style.opacity = String(lowHp > 0.6 ? (lowHp - 0.6) * 0.7 : 0);
+      this.root.style.opacity = String(
+        lowHp > 0.5 ? Math.min(0.5, (lowHp - 0.5) * 1.15) : 0,
+      );
     }
 
     // 方向指示

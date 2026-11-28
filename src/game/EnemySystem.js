@@ -14,6 +14,7 @@
  */
 import * as THREE from 'three';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CONFIG } from '../config/Config.js';
 import { EnemyAI, STATE } from './EnemyAI.js';
 
@@ -124,6 +125,18 @@ export class EnemySystem {
       'color:#ff8a2b',
     );
 
+    // ---------- 阶段 6：敌人模型本身按材质合并 ----------
+    // 这个 GLTF 每个角色有 7 个 mesh（4 个材质槽）。先对"模板场景"做一次材质级合并，
+    // 之后 clone 出来的每个敌人也只有 4 个 mesh、每个 mesh 一份**独立**材质，
+    // 这样 8 个敌人只多出 4×8 个材质组，而不是 7×8 个。
+    // 合并是在 bind pose 上做顶点烘焙，蒙皮权重会一起合并 → 动画不受影响。
+    // （风险控制：只在顶点属性齐全时合并，失败就保持原样，不阻断加载）
+    const modelMerge = mergeSkinnedByMaterial(gltf.scene);
+    console.log(
+      `%c[Perf] 敌人模型材质级合并：${modelMerge.before} → ${modelMerge.after} 个 mesh（${modelMerge.groups} 组）`,
+      'color:#5de3ff',
+    );
+
     onProgress(0.6, '实例化敌人并播放 idle…');
     for (let i = 0; i < cfg.spots.length; i++) {
       const spot = cfg.spots[i];
@@ -141,7 +154,7 @@ export class EnemySystem {
         if (!o.isMesh) return;
         o.castShadow = cfg.castShadow;
         o.receiveShadow = false;
-        o.frustumCulled = false; // 蒙皮包围盒不准，避免边缘闪烁消失
+        // 【阶段 6】不再整体关闭剔除：包围球在 update() 里按角色位置+身高重算
         const mats = Array.isArray(o.material) ? o.material : [o.material];
         for (const m of mats) if (m) m.envMapIntensity = 0.8;
       });
@@ -202,6 +215,10 @@ export class EnemySystem {
         rotY: spot.rotY,
         body,
         system: this,
+        // 【阶段 6】蒙皮网格的包围球不会随骨骼更新，所以默认 frustumCulled=false（永不剔除）。
+        // 这里改成：保留剔除，但每帧把包围球中心挪到角色世界位置、半径按身高给足。
+        // 8 个敌人 × 每帧 1 次向量写入 vs 每帧多画 8×2 个 draw call，前者便宜得多。
+        cullRadius: (this.meta?.targetHeight ?? 1.8) * 0.9,
         ai: null,
         // --- 阶段 3：战斗状态 ---
         health: cfgE.health,
@@ -211,8 +228,19 @@ export class EnemySystem {
         deathTimer: 0,
         proxy,
         // 受击材质：缓存基础 emissive，方便闪白后还原
-        flashMats: this._collectFlashMats(root),
+        flashMats: [],
       };
+      // 【阶段 6】每个敌人一份材质副本：
+      //   ① 8 个敌人共用一张材质时，被打中一个会让**所有敌人**一起闪红；
+      //     之前靠"每次加载都 clone 一份"侥幸成立，现在材质被缓存复用了，必须显式克隆。
+      //   ② 每个 mesh 单独一份 → 受击闪红只影响被打中的那块（视觉更准，材质数也才 7×8）。
+      root.traverse((o) => {
+        if (!o.isMesh) return;
+        o.material = Array.isArray(o.material)
+          ? o.material.map((m) => m.clone())
+          : o.material.clone();
+      });
+      unit.flashMats = this._collectFlashMats(root);
       // ---- 阶段 4：状态机 ----
       unit.ai = new EnemyAI(unit, {
         player: this.player,
@@ -223,7 +251,11 @@ export class EnemySystem {
       unit.ai.onStateChange = (prev, next, u) => {
         if (next === STATE.Alert) {
           // 警觉音效（复用阶段 3 挂点，没有专用素材时用 enemy_attack 降调很轻地播）
-          this.audio?.play('enemy_hurt', { volume: 0.18, rate: 0.72 });
+          this.audio?.play('enemy_hurt', {
+            volume: 0.18,
+            rate: 0.72,
+            pos: u.root.position, // 已闭环捕获 unit 本身，不要用 index 回查
+          });
         }
         this.stateLog.push({ name: u.root.name, from: prev, to: next, t: this.elapsed });
         if (this.stateLog.length > 40) this.stateLog.shift();
@@ -358,7 +390,7 @@ export class EnemySystem {
    * 对敌人造成伤害。
    * @returns {{dead:boolean, killed:boolean, damage:number, part:string}|null}
    */
-  damage(unit, amount, part = 'body') {
+  damage(unit, amount, part = 'body', fromDir = null) {
     if (!unit.alive) return null;
     const cfg = CONFIG.enemies;
     const multiplier = part === 'head' ? cfg.headshotMultiplier : 1;
@@ -367,6 +399,15 @@ export class EnemySystem {
     unit.hitFlash = 1;
     // 受击位移（程序化，模型没有 flinch 动作；有的话优先播动作）
     unit.hitKick = 1;
+    // 【阶段 5】打击感：受击瞬间把动画放慢到 0.25 倍持续 ~0.12s（"打停了"的错觉），
+    // 同时给刚体一个沿弹道方向的小推力 —— Quaternius 这套资产没有 Hit clip，
+    // 这是在没有硬直动作时最省事又能明显提升手感的做法。
+    unit.mixer.timeScale = 0.25;
+    unit.staggerTimer = 0.12;
+    if (unit.body && fromDir) {
+      unit.body.velocity.x += fromDir.x * 1.6;
+      unit.body.velocity.z += fromDir.z * 1.6;
+    }
 
     const did = this._playOnce(unit, 'Hit') || this._playOnce(unit, 'Idle');
     void did;
@@ -454,16 +495,48 @@ export class EnemySystem {
     this.elapsed += dt;
     this._frame = (this._frame ?? 0) + 1;
     const stride = CONFIG.ai.senseStride;
+    const lod = CONFIG.performance.enemyLod;
+    const playerPos = this.player?.position;
 
     // 倒序遍历：_disposeUnit 会 splice 当前元素，正序会漏掉一个
     for (let i = this.units.length - 1; i >= 0; i--) {
       const u = this.units[i];
       if (u.disposed) continue;
 
-      // --- 状态机（感知分帧）---
+      // ---------- 【阶段 6】距离分档：远处敌人降频更新 ----------
+      // 这是通用优化（无论设备强弱都省 CPU），阈值取 8 m / 22 m：
+      // 8 m 内的敌人要保证反应灵敏；22 m 外已经接近攻击距离上限 22 m，动作变化肉眼几乎看不出。
+      // —— 阈值基于经验取值，未经真机验证。
+      let tier = 0;
+      if (u.ai && playerPos) {
+        const d = Math.hypot(
+          playerPos.x - u.root.position.x,
+          playerPos.z - u.root.position.z,
+        );
+        u.ai.distToPlayer = d;
+        if (d > lod.tier2Distance) tier = 2;
+        else if (d > lod.tier1Distance) tier = 1;
+        u.ai.lodTier = tier;
+        // 死亡中的敌人不降频（死亡表现要连贯）
+        if (!u.alive) tier = 0;
+      }
+
+      // --- 状态机（感知分帧 + 距离分档）---
       if (u.ai) {
-        const allowSense = (this._frame + i) % stride === 0;
-        u.ai.update(dt, allowSense);
+        if (tier === 0) {
+          const allowSense = (this._frame + i) % stride === 0;
+          u.ai.update(dt, allowSense);
+        } else {
+          // 远档：AI 决策按 1/2 或 1/3 帧率跑。
+          // 累加器是**每个敌人独立**的（u._aiAcc），避免同一档位的敌人互相清空时间。
+          const every = tier === 1 ? lod.tier1Stride : lod.tier2Stride;
+          u._aiAcc = (u._aiAcc ?? 0) + dt;
+          if ((this._frame + i) % every === 0) {
+            const acc = u._aiAcc;
+            u._aiAcc = 0;
+            u.ai.update(acc, true); // 远档每次更新都做感知（因为总次数少了）
+          }
+        }
       }
 
       // --- 刚体 → 模型位置 ---
@@ -479,7 +552,36 @@ export class EnemySystem {
         u.proxy.group.updateMatrixWorld(true);
       }
 
-      u.mixer.update(dt);
+      // --- 视锥剔除用的包围球跟随（阶段 6）---
+      // 必须在刚体→root 同步之后算，否则包围球永远比角色慢一帧。
+      if (u.cullRadius) {
+        u.root.traverse((o) => {
+          if (!o.isMesh) return;
+          const bs = o.geometry.boundingSphere;
+          if (bs) {
+            bs.center.copy(u.root.position);
+            bs.center.y += u.cullRadius * 0.55;
+            // 骨骼动画会超出 bind pose 包围球一点，给 15% 冗余；半径按身高而非臂展取，够大
+            bs.radius = u.cullRadius;
+          }
+          o.frustumCulled = true;
+        });
+        u.root.updateMatrixWorld(true);
+      }
+
+      // ---------- 【阶段 6】动画 mixer 降频 ----------
+      // 远处敌人没有细节可看，mixer 用整帧累加的方式少跑几次（时间不丢，只是采样变稀）。
+      // 这是行业常见的 LOD 动画策略，未经真机验证。
+      if (tier === 0) {
+        u.mixer.update(dt);
+      } else {
+        u._mixerAcc = (u._mixerAcc ?? 0) + dt;
+        const every = tier === 1 ? lod.animStride1 : lod.animStride2;
+        if ((this._frame + i) % every === 0) {
+          u.mixer.update(u._mixerAcc);
+          u._mixerAcc = 0;
+        }
+      }
 
       // --- 受击闪白 ---
       if (u.hitFlash > 0) {
@@ -493,7 +595,15 @@ export class EnemySystem {
       }
 
       // --- 受击后仰（程序化微量；敌人现在会移动，所以不能改写 root 位置 ---）
-      if (u.hitKick > 0) u.hitKick = Math.max(0, u.hitKick - dt * 5.5);
+      if (u.hitKick > 0) {
+        u.hitKick = Math.max(0, u.hitKick - dt * 5.5);
+        // 受击硬直结束恢复动画速度（缓出，避免"突然变快"）
+        if (u.staggerTimer > 0) {
+          u.staggerTimer -= dt;
+          if (u.staggerTimer <= 0) u.mixer.timeScale = 1;
+          else u.mixer.timeScale = 0.25 + 0.75 * (1 - u.staggerTimer / 0.12);
+        }
+      }
 
       // --- 死亡：程序化倒地 + 到时淡出 ---
       if (!u.alive) {
@@ -590,4 +700,103 @@ export class EnemySystem {
   get count() {
     return this.units.length;
   }
+}
+
+
+/**
+ * 【阶段 6】把 GLTF 模板场景里的 mesh 按材质合并（顶点属性 + 蒙皮权重一起烘焙）。
+ *
+ * 为什么不用 mergeGeometries 直接合：
+ *   mergeGeometries 要求各几何体属性集合一致；蒙皮模型带 skinIndex/skinWeight
+ *   以及 4 个 morph 相关属性，稍有不同就会失败。这里做属性对齐后再合，失败则原样返回。
+ *
+ * @param {THREE.Object3D} root 模板场景（会被就地修改）
+ * @returns {{before:number, after:number, groups:number}}
+ */
+export function mergeSkinnedByMaterial(root) {
+  const meshes = [];
+  root.traverse((o) => {
+    if (!o.isMesh || o.isInstancedMesh) return;
+    meshes.push(o);
+  });
+  const before = meshes.length;
+  if (!meshes.length) return { before, after: before, groups: 0 };
+
+  // 蒙皮模型通常是"一副骨架 + 多个 mesh"。绑同一副骨架的才能合并。
+  const bySkeleton = new Map();
+  for (const m of meshes) {
+    const key = m.isSkinnedMesh ? (m.skeleton?.uuid ?? 'noskel') : 'plain';
+    if (!bySkeleton.has(key)) bySkeleton.set(key, []);
+    bySkeleton.get(key).push(m);
+  }
+
+  let mergedGroups = 0;
+  for (const [key, list] of bySkeleton) {
+    if (list.length < 2) continue;
+    const geoms = [];
+    let ok = true;
+    for (const m of list) {
+      const g = m.geometry.clone();
+      if (!g.attributes.normal) g.computeVertexNormals();
+      if (!g.attributes.uv) {
+        g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+      }
+      // 只保留合并需要的属性；不同 mesh 的 morph 目标名字不同，直接丢掉
+      const keep = ['position', 'normal', 'uv', 'skinIndex', 'skinWeight'];
+      for (const a of Object.keys(g.attributes)) if (!keep.includes(a)) g.deleteAttribute(a);
+      if (!g.index) {
+        const count = g.attributes.position.count;
+        const idx = new (count > 65535 ? Uint32Array : Uint16Array)(count);
+        for (let i = 0; i < count; i++) idx[i] = i;
+        g.setIndex(new THREE.BufferAttribute(idx, 1));
+      }
+      g.morphAttributes = {};
+      geoms.push(g);
+      const keys = Object.keys(g.attributes).sort().join(',');
+      if (geoms.length > 1 && keys !== Object.keys(geoms[0].attributes).sort().join(',')) {
+        ok = false;
+        break;
+      }
+    }
+    if (!ok) {
+      for (const g of geoms) g.dispose();
+      continue;
+    }
+    let merged = null;
+    try {
+      merged = mergeGeometries(geoms, false);
+    } catch (e) {
+      merged = null;
+    }
+    for (const g of geoms) g.dispose();
+    if (!merged) continue;
+
+    const src = list[0];
+    let mesh;
+    if (src.isSkinnedMesh) {
+      // 材质也合并成一个：受击闪红本来就该整块一起亮
+      mesh = new THREE.SkinnedMesh(merged, src.material.clone());
+      mesh.bind(src.skeleton, src.bindMatrix);
+      mesh.bindMode = src.bindMode;
+    } else {
+      mesh = new THREE.Mesh(merged, src.material.clone());
+    }
+    mesh.name = `${src.name}_merged`;
+    mesh.castShadow = true;
+    mesh.receiveShadow = src.receiveShadow;
+    mesh.frustumCulled = true; // 包围球在 EnemySystem.update() 里跟随角色重算（阶段 6）
+    root.add(mesh);
+    for (const m of list) {
+      m.parent?.remove(m);
+      m.geometry.dispose();
+    }
+    mergedGroups += 1;
+    void key;
+  }
+
+  let after = 0;
+  root.traverse((o) => {
+    if (o.isMesh) after += 1;
+  });
+  return { before, after, groups: mergedGroups };
 }

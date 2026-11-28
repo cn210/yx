@@ -48,6 +48,8 @@ export class HUD {
       this.healthBar.style.boxShadow =
         pct > 0.28 ? '0 0 10px rgba(140, 230, 160, 0.6)' : '0 0 12px rgba(255, 70, 40, 0.8)';
       if (this.healthLabel) this.healthLabel.textContent = `HP ${Math.round(hp)}`;
+      // 阶段 5：低血量时 HUD 进入临界态（血条脉冲 + 标签变色）
+      document.getElementById('hud')?.classList.toggle('critical', pct > 0 && pct < 0.28);
     }
   }
 

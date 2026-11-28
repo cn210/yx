@@ -45,6 +45,9 @@ export class EnemyAI {
 
     this.state = STATE.Idle;
     this.stateTime = 0;
+    // 【阶段 6】距离分档：远处敌人降频更新（见 EnemySystem.update）
+    this.lodTier = 0; // 0 = 近（全速），1 = 中（1/2），2 = 远（1/3）
+    this.distToPlayer = 0;
     this.target = new THREE.Vector3();
     this.lastKnown = new THREE.Vector3();
     this.hasTarget = false;
@@ -316,9 +319,13 @@ export class EnemyAI {
     // ---------- ③ 曳光 + 音效（复用阶段 3 的挂点） ----------
     this.fx.enemyMuzzle?.(origin, aim);
     this.fx.tracer?.(origin, origin.clone().addScaledVector(aim, 30), true);
+    // 敌人枪声带世界坐标 → 空间化，玩家能听出是哪一边开的枪
     this.audio?.play('enemy_attack', {
       volume: 0.42,
       rate: 0.92 + Math.random() * 0.16,
+      pos: origin,
+      refDistance: 5,
+      maxDistance: 55,
     });
 
     // ---------- ④ 受弹判定：弹道到玩家躯干线的最近距离 ----------

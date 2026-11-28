@@ -244,7 +244,12 @@ export class Game {
       hud: this.hud,
       quality: this.quality,
     });
-    this.shots.onRecoil = (pitch, yaw) => this.player.addRecoil(pitch, yaw);
+    this.shots.onRecoil = (pitch, yaw) => {
+      this.player.addRecoil(pitch, yaw);
+      // 【阶段 5】打击感：开火时相机做一次极短的纵向抖动（0.35 cm），
+      // 比纯后坐更"实在"，但幅度小到不会晕。overlay 在 setViewOffset 之外叠加，不污染 recoil 状态。
+      this._camShake = 0.0035;
+    };
     // 枪声传播：附近敌人听到后进入 Alert（阶段 4 听觉）
     this.shots.onNoise = (pos, loudness) => {
       for (const u of this.enemies?.units ?? []) u.ai?.hear(pos, loudness);
@@ -431,6 +436,25 @@ export class Game {
       new THREE.Vector3(this.camera.position.x, 0, this.camera.position.z),
     );
 
+    // 相机抖动（阶段 5）：用 setViewOffset 做亚像素级位移，恢复时清零。
+    // 为什么不用改 camera.position：位置会被 Player.updateCamera 每帧覆盖，改了也留不住。
+    if (this._camShake > 0) {
+      this._camShake = Math.max(0, this._camShake - dt * 0.055);
+      const amp = this._camShake;
+      const ox = (Math.random() - 0.5) * amp * this.renderer.domElement.width;
+      const oy = (Math.random() - 0.5) * amp * this.renderer.domElement.height;
+      this.camera.setViewOffset(
+        this.renderer.domElement.width, this.renderer.domElement.height,
+        ox, oy,
+        this.renderer.domElement.width, this.renderer.domElement.height,
+      );
+    } else if (this.camera.view?.enabled) {
+      this.camera.clearViewOffset();
+    }
+
+    // 空间音频：把相机位姿写给 AudioContext.listener（阶段 5）
+    this.audio?.setListener?.(this.camera.position, this.camera.quaternion);
+
     this.postfx.render(this.elapsed);
 
     this._frameStats = {
@@ -502,6 +526,8 @@ export class Game {
       ['AO', this.postfx.aoPass?.enabled ? CONFIG.postfx.ao.type : 'OFF', this.postfx.aoPass?.enabled ? 'ok' : 'warn'],
       ['色调映射', 'ACESFilmic', 'ok'],
       ['动态光源', String(this.environment.practicalLights.length + 1), 'ok'],
+      ['合并', this.level?.mergeStats ? `${this.level.mergeStats.merged} 件 → ${this.level.mergeStats.groups} 组` : '—'],
+      ['敌人分档', this.enemies ? this.enemies.units.map((u) => u.ai?.lodTier ?? 0).join('') : '—'],
       ['武器', this.weapon?.ready ? `GLTF ${(this.weaponMetaLength ?? 0).toFixed(2)}m` : 'NO', this.weapon?.ready ? 'ok' : 'warn'],
       ['武器相机', `FOV ${Math.round(this.rendererOwner.weaponCamera.fov)} · clearDepth`, 'ok'],
       ['敌人', this.enemies ? `${this.enemies.count} (idle)` : 'OFF', this.enemies ? 'ok' : 'warn'],

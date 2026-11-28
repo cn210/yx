@@ -145,7 +145,49 @@ export function applyTriplanar(material, textures, {
   return material;
 }
 
-/** 独立的地面/墙面材质：直接使用 UV（PlaneGeometry 自带 uv） */
+/**
+ * 独立的地面/墙面材质：直接使用 UV（PlaneGeometry 自带 uv）
+ *
+ * 【阶段 6】ORM 合并通道：
+ *   three 的 roughnessMap 采样 .g、metalnessMap 采样 .b、aoMap 采样 .r，
+ *   三张图可以合成一张 RGB 贴图（这就是 glTF 标准的 ORM 排布）。
+ *   做法是把 metalness 灰度搬进 roughness 图的 B 通道，然后
+ *   `roughnessMap = metalnessMap = 这张 ORM` —— **省一次贴图绑定和一次采样**。
+ *   低风险：通道语义和 three 的实现完全一致，不需要改 shader。
+ *   只有在这张贴图集自带 metalness 图时才合并（没有就保持原样，不做假数据）。
+ */
+export function makeORMTexture(texSet) {
+  if (!texSet.metalness) return null;
+  const rough = texSet.roughness;
+  const metal = texSet.metalness;
+  const w = metal.image?.width ?? metal.image?.naturalWidth;
+  const h = metal.image?.height ?? metal.image?.naturalHeight;
+  if (!w || !h) return null;
+
+  // 在 canvas 上把 metalness 灰度写进 B 通道，R 通道留白（不用 AO，见文档说明）
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(metal.image, 0, 0, w, h);
+  const imgData = ctx.getImageData(0, 0, w, h);
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const m = d[i]; // 灰度
+    d[i] = 255; // R（AO 位，未使用）
+    d[i + 2] = m; // B = metalness
+  }
+  ctx.putImageData(imgData, 0, 0);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.copy(rough.repeat);
+  tex.colorSpace = THREE.LinearSRGBColorSpace;
+  tex.anisotropy = rough.anisotropy ?? 4;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 export function makePBRMaterial(texSet, {
   repeat = [8, 8],
   color = 0xffffff,
@@ -165,10 +207,13 @@ export function makePBRMaterial(texSet, {
   normalMap.colorSpace = THREE.LinearSRGBColorSpace;
   roughnessMap.colorSpace = THREE.LinearSRGBColorSpace;
 
+  // ORM：能合就合（省一次采样），合不了就用单独的 roughness 图
+  const orm = makeORMTexture(texSet);
   return new THREE.MeshStandardMaterial({
     map,
     normalMap,
-    roughnessMap,
+    roughnessMap: orm ?? roughnessMap,
+    metalnessMap: orm ?? undefined,
     normalScale: new THREE.Vector2(normalScale, normalScale),
     color,
     roughness,
