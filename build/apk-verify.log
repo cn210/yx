@@ -1,6 +1,6 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 4526792 Nov 28 18:36 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner 4268703 Nov 28 18:36 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 4526792 Nov 28 18:38 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner 4268703 Nov 28 18:38 app/build/outputs/apk/release/app-release.apk
 
 == 包内容 ==
 www 文件数：58
@@ -46,3 +46,65 @@ supports-screens: 'small' 'normal' 'large' 'xlarge'
 supports-any-density: 'true'
 locales: '--_--'
 densities: '160' '240' '320' '480' '640' '65534'
+已锁横屏：uses-feature android.hardware.screen.landscape ✔
+包名 / minSdk / targetSdk / 启动 Activity / GLES3 全部符合预期 ✔
+
+== apksigner verify ==
+-- app/build/outputs/apk/debug/app-debug.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 8eeb02880c5beccfc90bb466f353c9c6a71d26f37d5a4a0b75ce056d9336b7fa
+Signer #1 certificate SHA-1 digest: 4dbcf03cafea0be724df9dbe25f63ac56ff6902a
+Signer #1 certificate MD5 digest: 9b11f1f5a85495df7e3c2d014f1f6268
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 7b57dfd6fec4844902be867914adc01c247268e3706423ebab1d48354d544977
+Signer #1 public key SHA-1 digest: 2b07ae680cf751931791c83994b6b901b9751629
+Signer #1 public key MD5 digest: efd6df6f8f530e27bc2076b0939a0c85
+签名有效 ✔
+-- app/build/outputs/apk/release/app-release.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=, O=, C=PT
+Signer #1 certificate SHA-256 digest: 2f85e0060308a4bf9bc1afec44cf9ddcc33aa0bf1bd6dfea205c595058cbee65
+Signer #1 certificate SHA-1 digest: 191518c17382668f662f9ed24ff4acd5ce3b7c0e
+Signer #1 certificate MD5 digest: cc626346c077594ed6ad4923c135402a
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: bba338be38fb507804b516e61c5b7a45d6b4811273256acf0dec3e9c1148a3f8
+Signer #1 public key SHA-1 digest: 606746d3477f91ca8030e222455dcf020a0d2a8b
+Signer #1 public key MD5 digest: 2eaa12ef65c6ecec89bba463c283864e
+签名有效 ✔
+
+== 依赖树（必须为空）==
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :app:dependencies
+
+------------------------------------------------------------
+Project ':app'
+------------------------------------------------------------
+
+debugRuntimeClasspath - Resolved configuration for runtime for variant: debug
+No dependencies
+
+A web-based, searchable dependency report is available by adding the --scan option.
+
+BUILD SUCCESSFUL in 10s
+1 actionable task: 1 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
+依赖树为空 ✔
