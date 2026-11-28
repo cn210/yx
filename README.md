@@ -17,6 +17,15 @@
 
 ---
 
+## 交接文档
+
+- **[docs/HANDOFF-PROMPT.md](docs/HANDOFF-PROMPT.md)** — 给下一个 AI 的完整工作说明书
+  （架构、CI 工作流、WebView 兼容铁律、13 个已修 bug、已知占位清单）
+- **[docs/POSTMORTEM-ANDROID.md](docs/POSTMORTEM-ANDROID.md)** — 本轮"装不上/闪退/黑屏"
+  的完整排障记录与可复用经验
+
+---
+
 ## 快速开始
 
 ### A. 直接装 Android APK（手机端）
