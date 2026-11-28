@@ -10,27 +10,26 @@ Success
 
 == 启动 ==
 Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
-Status: ok
-LaunchState: COLD
+Status: timeout
+LaunchState: UNKNOWN (-1)
 Activity: com.cn210.outpost07/.MainActivity
-TotalTime: 5934
-WaitTime: 6039
+WaitTime: 12822
 Complete
-!! 第 30 秒时进程消失（闪退）
-存活采样：29/300 秒 · ready=0
+!! 第 12 秒时进程消失（闪退）
+存活采样：11/300 秒 · ready=0
 display:     mBaseDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 2340, largest app 1080 x 2340, smallest app 1080 x 2340, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 1080 x 2340, density 440 (440.0 x 440.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
     mOverrideDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 2340 x 1080, largest app 2204 x 2138, smallest app 1080 x 948, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 1, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 2204 x 1014, density 440 (440.0 x 440.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 60.000004, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
-当前焦点窗口：  mCurrentFocus=Window{7667bed u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+当前焦点窗口：  mCurrentFocus=Window{f01823d u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
 !! App 不在前台，先重新拉起一次再截图
-  * Task{f4a1579 #10 type=standard A=10192:com.cn210.outpost07 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
-    topResumedActivity=ActivityRecord{8d93240 u0 com.cn210.outpost07/.MainActivity t10}
-    * Hist  #0: ActivityRecord{8d93240 u0 com.cn210.outpost07/.MainActivity t10}
+  * Task{292906d #9 type=standard A=10192:com.cn210.outpost07 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{7eccf89 u0 com.cn210.outpost07/.MainActivity t9}
+    * Hist  #0: ActivityRecord{7eccf89 u0 com.cn210.outpost07/.MainActivity t9}
       packageName=com.cn210.outpost07 processName=com.cn210.outpost07
-      app=ProcessRecord{4d00e56 4659:com.cn210.outpost07/u0a192}
+      app=ProcessRecord{17a1204 4491:com.cn210.outpost07/u0a192}
 截图判定：unknown
 !! 进程被系统连带杀掉（GMS FontsProvider 所在的进程死亡），属于模拟器环境问题
-11-28 19:59:42.237   525  2823 E ActivityManager: ANR in com.google.android.gms.persistent
-11-28 20:00:10.956   525  4108 E ActivityManager: ANR in com.google.android.gms.persistent
-11-28 20:00:14.098   525  2058 I ActivityManager: Killing 2205:com.cn210.outpost07/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+11-28 20:07:16.560   525  2836 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+11-28 20:07:31.593   525  4151 E ActivityManager: ANR in com.google.android.gms.persistent
+11-28 20:07:32.286   525   539 I ActivityManager: Killing 3240:com.cn210.outpost07/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
 
 == 结果 ==
