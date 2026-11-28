@@ -21,7 +21,11 @@
 
 ### A. 直接装 Android APK（手机端）
 
-本仓库根目录就是完整的 **Gradle 工程**，用 **Code on the Go** 打开仓库，
+**最快**：手机浏览器打开
+`https://github.com/cn210/yx/raw/apk-artifacts/app-release.apk` 直接下载安装
+（每次 CI 构建成功后自动更新）。
+
+或者本仓库根目录本身就是完整的 **Gradle 工程**，用 **Code on the Go** 打开仓库，
 运行 `assembleDebug`（或 `assembleRelease`）即可，详见 **[docs/ANDROID.md](docs/ANDROID.md)**。
 签名文件与 `assets/www/` 网页产物都已就位，无需 Node 环境。
 

@@ -191,11 +191,17 @@ Logcat 里用 tag `OUTPOST07` 可以看到网页的控制台输出（加载进�
 4. `apksigner verify`：debug 和 release 的签名都有效；
 5. `:app:dependencies` 的 `debugRuntimeClasspath` 必须是 **No dependencies**。
 
-### 怎么拿编好的 APK
+### 怎么拿编好的 APK（三种方式，任选）
 
-Actions 运行页 → 对应 run → 页面底部 **Artifacts** → `outpost07-apk`
-（含 `app-debug.apk` + `app-release.apk`，保留 14 天）。
-手机上装 release 版体积更小（约 4.3 MB）。
+| 方式 | 地址 | 适合 |
+| --- | --- | --- |
+| **手机直接下载** | `https://github.com/cn210/yx/raw/apk-artifacts/app-release.apk` | 手机浏览器点开就能装 |
+| Actions Artifacts | 运行页底部 → `outpost07-apk`（保留 14 天） | 留存历史版本 |
+| 自己编 | Code on the Go 里 `assembleDebug` | 改了代码后 |
+
+`apk-artifacts` 分支由 CI 每次成功后**覆盖推送**，里面永远只有最新一次的
+`app-debug.apk` + `app-release.apk` + 一个说明 README；纯产物、无源码，可随时删。
+手机上推荐装 release（约 4.25 MB，正式签名）。
 
 ### 为什么 CI 会写 `ci-logs` 分支
 
