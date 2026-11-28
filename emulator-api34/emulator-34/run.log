@@ -13,24 +13,43 @@ Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.MainActivity
-TotalTime: 10265
-WaitTime: 10271
+TotalTime: 7990
+WaitTime: 8023
 Complete
-!! 第 9 秒时进程消失（闪退）
-存活采样：8/150 秒 · ready=0
-        source=ActivityRecord{ac21e27 u0 com.cn210.outpost07/.MainActivity t8} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+第 90 秒检测到 heartbeat: ready
+存活采样：90/150 秒 · ready=1
+        source=ActivityRecord{8685f4b u0 com.cn210.outpost07/.MainActivity t8} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
 截图判定：unknown
-!! 进程提前退出但没有 FATAL
-11-28 18:14:42.156   529  2416 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
-11-28 18:14:42.171   529  2416 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 19882ms, latency 255ms
-11-28 18:14:43.533   529  3631 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_4453059936533868372.txt
-11-28 18:14:45.359   529  3632 E ActivityManager: ANR in com.google.android.gms.persistent
-11-28 18:14:45.776   529  3632 D ActivityManager: Completed ANR of com.google.android.gms.persistent in 2484ms, latency 384ms
-11-28 18:15:01.542   529  4143 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_1309116780678275879.txt
-11-28 18:15:03.009   529  4144 E ActivityManager: ANR in com.google.android.gms.persistent
-11-28 18:15:03.020   529  4144 D ActivityManager: Completed ANR of com.google.android.gms.persistent in 1476ms, latency 57ms
-11-28 18:15:03.548  3646  3646 I ContentCaptureHelper: Setting logging level to DEBUG
-11-28 18:15:04.656  1814  1814 I ContentCaptureHelper: Setting logging level to DEBUG
-11-28 18:15:08.439  1814  1814 I ContentCaptureHelper: Setting logging level to DEBUG
+App 正常运行 ✔
+11-28 18:21:59.071  2851  2851 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-UW2e475q.js:5153
+11-28 18:22:27.847  1829  4973 W earchbox:search: Long monitor contention with owner ThreadPoolForeg (4972) at org.chromium.net.AndroidCertVerifyResult org.chromium.net.X509Util.verifyServerCertificates(byte[][], java.lang.String, java.lang.String)(PG:22) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 113ms
+11-28 18:22:54.914  2851  2851 E OUTPOST07: 加载卡住了（超过 90 秒没有进展）
+11-28 18:22:54.914  2851  2851 E OUTPOST07: 最后心跳：init
+11-28 18:22:54.914  2851  2851 E OUTPOST07: 页面已加载完成。
+11-28 18:22:54.914  2851  2851 E OUTPOST07: 
+11-28 18:22:54.914  2851  2851 E OUTPOST07: 常见原因：
+11-28 18:22:54.914  2851  2851 E OUTPOST07: · 显存不足，WebGL 创建纹理时卡死（低端机常见）
+11-28 18:22:54.914  2851  2851 E OUTPOST07: · 资源读取失败（assets/www 不完整）
+11-28 18:22:54.914  2851  2851 E OUTPOST07: · System WebView 版本过旧
+11-28 18:22:54.914  2851  2851 E OUTPOST07: 
+11-28 18:22:54.914  2851  2851 E OUTPOST07: 真机上可以试试点「重新加载」，或把日志发出来。
+11-28 18:23:29.779  2851  2851 E OUTPOST07: 加载卡住了（超过 90 秒没有进展）
+11-28 18:23:29.779  2851  2851 E OUTPOST07: 最后心跳：init 87%
+11-28 18:23:29.779  2851  2851 E OUTPOST07: 页面已加载完成。
+11-28 18:23:29.779  2851  2851 E OUTPOST07: 
+11-28 18:23:29.779  2851  2851 E OUTPOST07: 常见原因：
+11-28 18:23:29.779  2851  2851 E OUTPOST07: · 显存不足，WebGL 创建纹理时卡死（低端机常见）
+11-28 18:23:29.779  2851  2851 E OUTPOST07: · 资源读取失败（assets/www 不完整）
+11-28 18:23:29.779  2851  2851 E OUTPOST07: · System WebView 版本过旧
+11-28 18:23:29.779  2851  2851 E OUTPOST07: 
+11-28 18:23:29.779  2851  2851 E OUTPOST07: 真机上可以试试点「重新加载」，或把日志发出来。
+11-28 18:23:33.999  5141  5960 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@e88b55e
+11-28 18:23:58.101  2851  3213 D OUTPOST07: heartbeat: init 100%
+11-28 18:23:58.247  2851  2851 D OUTPOST07: [LOG] [Game] 初始化完成，用时 137.11s  @index-UW2e475q.js:5181
+11-28 18:23:58.277  2851  3213 D OUTPOST07: [info] OUTPOST 07 — ready
+11-28 18:23:58.278  2851  2851 D OUTPOST07: [LOG] %c OUTPOST 07 — ready color:#5de3ff;font-weight:bold  @index-UW2e475q.js:5181
+11-28 18:23:59.976  2851  3213 D OUTPOST07: heartbeat: ready 100%
+11-28 18:24:13.751   530  1765 I ActivityManager: Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 2991) has died: cch+5 CEM 
+11-28 18:24:13.755   530  1765 W ActivityManager: Scheduling restart of crashed service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
 
 == 结果 ==
