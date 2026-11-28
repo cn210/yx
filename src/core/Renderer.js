@@ -78,7 +78,15 @@ export class Renderer {
     this.camera.updateProjectionMatrix();
     this.weaponCamera.aspect = width / height;
     this.weaponCamera.updateProjectionMatrix();
+    // 第三个参数 updateStyle=false 时 canvas 的 CSS 尺寸不会被 three 改写，
+    // 完全依赖样式表 —— 而老内核（API 26 的 Chromium 69）在"旋转后不重建"的
+    // 场景里会把 absolute + 100% 算成 0 宽。这里显式写像素尺寸，绕开百分比。
     this.renderer.setSize(width, height, false);
+    const c = this.renderer.domElement;
+    if (c && c.style) {
+      c.style.width = `${width}px`;
+      c.style.height = `${height}px`;
+    }
   }
 
   setExposure(value) {
