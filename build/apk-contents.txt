@@ -62,7 +62,7 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
     17478  1981-01-01 01:01   assets/www/assets/textures/metal/metalness.jpg
      3359  1981-01-01 01:01   assets/www/assets/textures/metal/normal.jpg
     11880  1981-01-01 01:01   assets/www/assets/textures/metal/roughness.jpg
-    10404  1981-01-01 01:01   assets/www/index.html
+    12272  1981-01-01 01:01   assets/www/index.html
      2680  1981-01-01 01:01   AndroidManifest.xml
       788  1981-01-01 01:01   res/drawable-v24/$ic_launcher_foreground__0.xml
      1572  1981-01-01 01:01   res/drawable-v24/ic_launcher_foreground.xml
@@ -84,4 +84,4 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
       212  1981-01-01 01:01   res/xml/data_extraction_rules.xml
      3144  1981-01-01 01:01   resources.arsc
 ---------                     -------
-  8574922                     82 files
+  8576790                     82 files
