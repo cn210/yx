@@ -1,6 +1,6 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 4531740 Nov 28 22:55 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner 4272943 Nov 28 22:56 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 4533384 Nov 28 23:29 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner 4274319 Nov 28 23:29 app/build/outputs/apk/release/app-release.apk
 
 == 包内容 ==
 www 文件数：58
@@ -9,10 +9,10 @@ www 文件数：58
 
 == web 产物语法检查 ==
 
-检查目录：/home/runner/work/yx/yx/app/src/main/assets/www（7.97 MB）
+检查目录：/home/runner/work/yx/yx/app/src/main/assets/www（7.98 MB）
 
   ✔ 内联脚本 #0 语法正确（5804 字符）
-  ✔ bundle 无 ?? / ?. 残留（902 KB）
+  ✔ bundle 无 ?? / ?. 残留（905 KB）
   ✔ 运行时 API 在 index.html 都有 polyfill 兜底
   ✔ bundle 中有启动心跳 window.__hb
   ✔ bundle 语法正确
@@ -61,14 +61,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 5415f31f3af954e6cb608409c4214c7999779f0381d4100393c4ccdfc7c1aa23
-Signer #1 certificate SHA-1 digest: 8fc6896aa439fb21c885666f7c86719f049064d8
-Signer #1 certificate MD5 digest: 534c86c6bd62feadc75856511ff14c70
+Signer #1 certificate SHA-256 digest: cc09d0e06550e6baf45845db97157f4b5a4f052dc8404d5886262bff13123145
+Signer #1 certificate SHA-1 digest: 52ee4004a30e9011e571d0e6e89135b5120110b6
+Signer #1 certificate MD5 digest: 7fb6eeed72497fee5ef57d65fe062368
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: 79071e014e24496b82803200c5a14aa7ca066ebbd8b7906ff7fb259f5321aa4c
-Signer #1 public key SHA-1 digest: f9a57d6a617af550c87b559833ff5a7b5ca43644
-Signer #1 public key MD5 digest: 7f5bc5d7f66474696eb4dceba0cc4cc0
+Signer #1 public key SHA-256 digest: e992607f48cc538f5f1c81ed149230636881b7ab0d04b2bbdb7c738c9a947fbe
+Signer #1 public key SHA-1 digest: 3440756866a5f8da8417d79e0933a1a91106820e
+Signer #1 public key MD5 digest: d5ee791711c0c13d9845328a2c9aed64
 签名有效 ✔
 -- app/build/outputs/apk/release/app-release.apk
 Verifies
@@ -105,7 +105,7 @@ No dependencies
 
 A web-based, searchable dependency report is available by adding the --scan option.
 
-BUILD SUCCESSFUL in 7s
+BUILD SUCCESSFUL in 10s
 1 actionable task: 1 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
 依赖树为空 ✔
