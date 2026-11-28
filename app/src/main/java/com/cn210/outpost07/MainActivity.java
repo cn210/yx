@@ -468,6 +468,9 @@ public class MainActivity extends Activity {
      */
     private void addLog(String tag, String message) {
         String line = "[" + tag + "] " + message;
+        // 同时写 logcat：原来只进内存队列，于是 CI 里导出 logcat 看不到任何 console/probe 记录，
+        // 排障时等于没有（实测踩到：probe 的视口尺寸就是这么丢的）。
+        Log.d(TAG, line);
         synchronized (logLines) {
             logLines.addLast(line);
             while (logLines.size() > LOG_CAPACITY) logLines.removeFirst();
