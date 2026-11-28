@@ -14,28 +14,40 @@ Daemon will be stopped at the end of the build
 > Task :app:compressDebugAssets
 
 > Task :app:compileDebugJavaWithJavac
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:631: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:640: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
                     View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                         ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:632: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:641: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
                             | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:633: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:642: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
                             | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:634: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:643: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
                             | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:635: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:644: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
                             | View.SYSTEM_UI_FLAG_FULLSCREEN
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:636: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:645: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
                             | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:630: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:639: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
             getWindow().getDecorView().setSystemUiVisibility(
                                       ^
-7 warnings
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:717: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+                          ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:717: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+                                              ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:727: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+                          ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:727: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+                                              ^
+11 warnings
 
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:processDebugJavaRes NO-SOURCE
@@ -68,6 +80,6 @@ Daemon will be stopped at the end of the build
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 27s
+BUILD SUCCESSFUL in 29s
 33 actionable tasks: 33 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
