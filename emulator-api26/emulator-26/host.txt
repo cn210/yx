@@ -1,44 +1,73 @@
-11-28 18:50:01.583  3633  3633 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-11-28 18:50:01.635  3633  3633 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
-11-28 18:50:01.877  1665  1676 I ActivityManager: Start proc 3706:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0
-11-28 18:50:02.823  3706  3739 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-11-28 18:50:06.759  1665  2005 I ActivityManager: Start proc 3869:com.android.chrome/u0a48 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
-11-28 18:50:08.160  3633  3953 D OUTPOST07: heartbeat: script-start
-11-28 18:50:09.308  3633  3953 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
-11-28 18:50:09.311  3633  3953 D OUTPOST07: heartbeat: creating-game
-11-28 18:50:09.314  3633  3953 D OUTPOST07: heartbeat: init
-11-28 18:50:09.924  3633  3633 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-UW2e475q.js:5085
-11-28 18:50:10.187  3633  3953 D OUTPOST07: heartbeat: init 12%
-11-28 18:50:10.203  3633  3697 W OUTPOST07: asset not found: favicon.ico
-11-28 18:50:22.895  3633  3697 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
-11-28 18:50:22.977  3633  3728 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
-11-28 18:50:23.041  3633  3697 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
-11-28 18:50:23.484  3633  3953 D OUTPOST07: heartbeat: init 30.76%
-11-28 18:50:23.673  3633  3633 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-UW2e475q.js:5081
-11-28 18:50:23.697  3633  3633 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-UW2e475q.js:5081
-11-28 18:50:23.727  3633  3633 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
-11-28 18:50:23.799  3633  3633 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
-11-28 18:50:24.391  3633  3953 D OUTPOST07: heartbeat: init 51%
-11-28 18:50:27.735  3633  3953 D OUTPOST07: heartbeat: init 80%
-11-28 18:50:27.803  3633  3633 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-UW2e475q.js:5153
-11-28 18:50:27.803  3633  3633 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-UW2e475q.js:5153
-11-28 18:50:28.956  3633  3633 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-UW2e475q.js:5153
-11-28 18:50:28.957  3633  3633 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-UW2e475q.js:5153
-11-28 18:50:29.525  3633  3953 D OUTPOST07: heartbeat: init 87%
-11-28 18:50:29.693  1795  2749 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
-11-28 18:52:02.223  3633  3633 E OUTPOST07: 加载卡住了（超过 90 秒没有进展）
-11-28 18:52:02.223  3633  3633 E OUTPOST07: 最后心跳：init 87%
-11-28 18:52:02.223  3633  3633 E OUTPOST07: 页面已加载完成。
-11-28 18:52:02.223  3633  3633 E OUTPOST07: 
-11-28 18:52:02.223  3633  3633 E OUTPOST07: 常见原因：
-11-28 18:52:02.223  3633  3633 E OUTPOST07: · 显存不足，WebGL 创建纹理时卡死（低端机常见）
-11-28 18:52:02.223  3633  3633 E OUTPOST07: · 资源读取失败（assets/www 不完整）
-11-28 18:52:02.223  3633  3633 E OUTPOST07: · System WebView 版本过旧
-11-28 18:52:02.223  3633  3633 E OUTPOST07: 
-11-28 18:52:02.223  3633  3633 E OUTPOST07: 真机上可以试试点「重新加载」，或把日志发出来。
-11-28 18:52:05.679  3633  3953 D OUTPOST07: heartbeat: init 100%
-11-28 18:52:05.722  3633  3633 D OUTPOST07: [LOG] [Game] 初始化完成，用时 116.38s  @index-UW2e475q.js:5181
-11-28 18:52:05.739  3633  3953 D OUTPOST07: [info] OUTPOST 07 — ready
-11-28 18:52:05.740  3633  3633 D OUTPOST07: [LOG] %c OUTPOST 07 — ready  @index-UW2e475q.js:5181
-11-28 18:52:06.163  3633  3953 D OUTPOST07: heartbeat: ready 100%
-11-28 18:52:11.027  1665  2601 W ActivityManager: Scheduling restart of crashed service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0 in 1000ms
+11-28 18:57:53.501  3599  3599 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+11-28 18:57:53.653  3599  3599 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+11-28 18:57:53.943  1666  1806 I ActivityManager: Start proc 3690:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0
+11-28 18:57:54.461  3690  3756 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+11-28 18:57:59.016  1666  2671 I ActivityManager: Start proc 3854:com.android.chrome/u0a45 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+11-28 18:58:01.695  3599  4010 D OUTPOST07: heartbeat: script-start
+11-28 18:58:01.993  3599  4010 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
+11-28 18:58:01.998  3599  4010 D OUTPOST07: heartbeat: creating-game
+11-28 18:58:02.004  3599  4010 D OUTPOST07: heartbeat: init
+11-28 18:58:02.990  3599  3599 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-BbIfBGxc.js:5085
+11-28 18:58:03.298  3599  3686 W OUTPOST07: asset not found: favicon.ico
+11-28 18:58:03.716  3599  4010 D OUTPOST07: heartbeat: init 12%
+11-28 18:58:16.270  3599  3697 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
+11-28 18:58:16.283  3599  3686 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
+11-28 18:58:16.342  3599  3697 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
+11-28 18:58:16.700  3599  4010 D OUTPOST07: heartbeat: init 30.76%
+11-28 18:58:16.895  3599  3599 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-BbIfBGxc.js:5081
+11-28 18:58:16.900  3599  3599 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-BbIfBGxc.js:5081
+11-28 18:58:16.911  3599  3599 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
+11-28 18:58:16.912  3599  3599 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
+11-28 18:58:16.982  3599  3599 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
+11-28 18:58:16.983  3599  3599 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
+11-28 18:58:18.516  3599  4010 D OUTPOST07: heartbeat: init 51%
+11-28 18:58:21.124  3599  4010 D OUTPOST07: heartbeat: init 80%
+11-28 18:58:21.203  3599  3599 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-BbIfBGxc.js:5153
+11-28 18:58:21.203  3599  3599 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-BbIfBGxc.js:5153
+11-28 18:58:22.808  3599  3599 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-BbIfBGxc.js:5153
+11-28 18:58:22.808  3599  3599 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-BbIfBGxc.js:5153
+11-28 18:58:23.401  3599  4010 D OUTPOST07: heartbeat: init 87%
+11-28 18:58:31.466  1777  3017 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+11-28 18:59:54.240  3599  3599 E OUTPOST07: 加载卡住了（超过 90 秒没有进展）
+11-28 18:59:54.240  3599  3599 E OUTPOST07: 最后心跳：init 87%
+11-28 18:59:54.240  3599  3599 E OUTPOST07: 页面已加载完成。
+11-28 18:59:54.240  3599  3599 E OUTPOST07: 
+11-28 18:59:54.240  3599  3599 E OUTPOST07: 常见原因：
+11-28 18:59:54.240  3599  3599 E OUTPOST07: · 显存不足，WebGL 创建纹理时卡死（低端机常见）
+11-28 18:59:54.240  3599  3599 E OUTPOST07: · 资源读取失败（assets/www 不完整）
+11-28 18:59:54.240  3599  3599 E OUTPOST07: · System WebView 版本过旧
+11-28 18:59:54.240  3599  3599 E OUTPOST07: 
+11-28 18:59:54.240  3599  3599 E OUTPOST07: 真机上可以试试点「重新加载」，或把日志发出来。
+11-28 19:00:17.665  3599  4010 D OUTPOST07: heartbeat: init 100%
+11-28 19:00:17.726  3599  3599 D OUTPOST07: [LOG] [Game] 初始化完成，用时 135.69s  @index-BbIfBGxc.js:5181
+11-28 19:00:17.738  3599  4010 D OUTPOST07: heartbeat: ready
+11-28 19:00:17.743  3599  4010 D OUTPOST07: [info] OUTPOST 07 — ready
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 未捕获异常已写入 last-crash.txt
+11-28 19:00:17.750  3599  3599 E OUTPOST07: java.lang.IllegalStateException: View with id 16908290: android.widget.FrameLayout#onMeasure() did not set the measured dimension by calling setMeasuredDimension()
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.View.measure(View.java:22014)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.widget.LinearLayout.measureChildBeforeLayout(LinearLayout.java:1514)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.widget.LinearLayout.measureVertical(LinearLayout.java:806)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.widget.LinearLayout.onMeasure(LinearLayout.java:685)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.View.measure(View.java:22002)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.widget.FrameLayout.onMeasure(FrameLayout.java:185)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at com.android.internal.policy.DecorView.onMeasure(DecorView.java:721)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.View.measure(View.java:22002)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.ViewRootImpl.performMeasure(ViewRootImpl.java:2410)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.ViewRootImpl.measureHierarchy(ViewRootImpl.java:1498)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:1751)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:1386)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:6733)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:911)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.Choreographer.doCallbacks(Choreographer.java:723)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.Choreographer.doFrame(Choreographer.java:658)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:897)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.os.Handler.handleCallback(Handler.java:789)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.os.Handler.dispatchMessage(Handler.java:98)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.os.Looper.loop(Looper.java:164)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+11-28 19:00:17.764  3599  4010 D OUTPOST07: heartbeat: ready 100%
