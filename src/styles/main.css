@@ -11,9 +11,17 @@
   --cyan: #5de3ff;
   --panel: rgba(8, 12, 15, 0.82);
   --line: rgba(120, 160, 175, 0.22);
-  --font-ui: 'Rajdhani', 'Barlow Condensed', system-ui, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  /* 说明：这里刻意不引用任何外部/系统扩展字体，只用 generic family。
+     原因（实测发现）：我们把 APK 装进模拟器 API 34 时，logcat 反复出现
+       Killing <pid>:com.cn210.outpost07 (adj 0): depends on provider
+       com.google.android.gms/.fonts.provider.FontsProvider in dying proc
+       com.google.android.gms.persistent
+     即 WebView 一旦向系统字体服务查询字体（含 'system-ui' 这类回退链），
+     就会建立对 GMS 字体 Provider 的依赖；模拟器里 GMS ANR 崩掉时会把我们连坐杀掉。
+     真机上这也会拉长首屏字体解析。既然本来就只用系统默认字体渲染，直接写 generic
+     family 即可，行为一致、零额外依赖。 */
+  --font-ui: sans-serif;
+  --font-mono: monospace;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
