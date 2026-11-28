@@ -281,8 +281,13 @@ jobs:
           mkdir -p app/build/outputs/apk/debug app/build/outputs/apk/release
           DEB=$(find app/build/outputs/apk -name 'app-debug.apk' | head -1)
           REL=$(find app/build/outputs/apk -name 'app-release.apk' | head -1)
-          mv "$DEB" app/build/outputs/apk/debug/app-debug.apk
-          [ -n "$REL" ] && mv "$REL" app/build/outputs/apk/release/app-release.apk || true
+          # 注意：artifact 解压后路径可能已经和目标一致，此时 mv 会报 "same file"
+          if [ "$DEB" != "app/build/outputs/apk/debug/app-debug.apk" ]; then
+            mv "$DEB" app/build/outputs/apk/debug/app-debug.apk
+          fi
+          if [ -n "$REL" ] && [ "$REL" != "app/build/outputs/apk/release/app-release.apk" ]; then
+            mv "$REL" app/build/outputs/apk/release/app-release.apk
+          fi
           ls -l app/build/outputs/apk/debug/ app/build/outputs/apk/release/ || true
 
       - name: Enable KVM
