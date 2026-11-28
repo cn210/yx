@@ -34,6 +34,7 @@ export function report(level, message) {
 function stage(name) {
   window.__stage = name;
   window.__hb = true;
+  window.__lastStageAt = Date.now();
   try {
     host?.heartbeat?.(name);
   } catch {
@@ -76,6 +77,19 @@ window.addEventListener('unhandledrejection', (e) => {
 });
 
 stage('script-start');
+
+// 每 2 秒上报一次「阶段 + 加载进度」：
+// 宿主的看门狗靠这个区分「卡死了」和「只是慢」——
+// 模拟器/低端机上初始化要 30 秒以上是正常的，不能一刀切超时。
+setInterval(() => {
+  const bar = document.getElementById('load-bar');
+  const pct = bar ? bar.style.width || '0%' : '0%';
+  try {
+    host?.heartbeat?.(`${window.__stage || 'unknown'} ${pct}`);
+  } catch {
+    /* ignore */
+  }
+}, 2000);
 
 // ---------------------------------------------------------------- 环境自检
 function checkEnvironment() {

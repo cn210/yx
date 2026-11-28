@@ -319,4 +319,5 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MATRIX_SUFFIX: "-api${{ matrix.api }}"
         run: ./scripts/ci-publish-logs.sh

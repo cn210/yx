@@ -74,8 +74,14 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String INDEX_URL = "https://" + HOST + "/assets/www/index.html";
 
-    /** 网页在这一时间内没有报心跳，就认定启动失败（毫秒）。 */
-    private static final long BOOT_TIMEOUT_MS = 20_000L;
+    /**
+     * 看门狗：只在「心跳内容长时间不变」时判定失败，而不是从启动开始死等固定秒数。
+     *
+     * <p>为什么不用固定超时：模拟器 / 低端机上首帧初始化实测要 30–60 秒（软件渲染、
+     * 大 HDRI + 29 个 GLB），固定 20 秒会把「只是慢」误判成「挂了」，反过来
+     * 掩盖真正的问题。现在网页每 2 秒上报一次「阶段 + 进度」，只要内容在变就继续等。
+     */
+    private static final long STALL_TIMEOUT_MS = 45_000L;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ArrayDeque<String> logLines = new ArrayDeque<>();
@@ -90,6 +96,8 @@ public class MainActivity extends Activity {
 
     private boolean pageLoaded = false;
     private boolean jsAlive = false;
+    private boolean isReady = false;
+    private long createdInitedAt = 0L;
     private String lastFatalTitle = null;
 
     // ------------------------------------------------------------------ 生命周期
@@ -119,6 +127,7 @@ public class MainActivity extends Activity {
 
     /** 原生初始化主体（原 onCreate 内容）。 */
     private void initUi() {
+        createdInitedAt = System.currentTimeMillis();
 
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         // 刘海屏机型：允许画面延伸到挖孔区域（API 28+）。放在代码里而不是 themes.xml，
@@ -154,8 +163,8 @@ public class MainActivity extends Activity {
                 + " (API " + Build.VERSION.SDK_INT + ") · " + Build.MANUFACTURER + " " + Build.MODEL);
         addLog("app", "WebView 内核： " + webViewPackageInfo());
 
-        // 网页没起来就别让用户对着黑屏，20 秒后自动把原因摊开
-        ui.postDelayed(this::checkAlive, BOOT_TIMEOUT_MS + 6_000L);
+        // 网页没起来就别让用户对着黑屏：从首帧起持续监测，一旦"没有进展"就摊开原因
+        ui.postDelayed(this::watchdog, 15_000L);
     }
 
     /** 读上次崩溃记录（有就返回，没有返回 null），读完立刻删除避免反复提示。 */
@@ -326,12 +335,23 @@ public class MainActivity extends Activity {
 
     // ------------------------------------------------------------------ 自诊断
 
+    /** 最近一次心跳的内容与时间，用来判断是否"卡住"而不是"慢"。 */
+    private volatile String lastBeat = "";
+    private volatile long lastBeatAt = 0L;
+
     /** JS 侧通过 window.AndroidHost 调进来的接口。 */
     private class JsBridge {
         @JavascriptInterface
         public void heartbeat(String stage) {
             jsAlive = true;
-            Log.d(TAG, "heartbeat: " + stage);
+            if (stage != null && stage.startsWith("ready")) isReady = true;
+            if (stage != null && !stage.equals(lastBeat)) {
+                lastBeat = stage;
+                lastBeatAt = System.currentTimeMillis();
+                Log.d(TAG, "heartbeat: " + stage);
+            }
+            // 读屏时不出错就行
+            if (lastBeatAt == 0L) lastBeatAt = System.currentTimeMillis();
         }
 
         @JavascriptInterface
@@ -367,21 +387,38 @@ public class MainActivity extends Activity {
         });
     }
 
-    /** 启动超时检查：页面加载完了但 JS 从没报过心跳 → 把 console 日志摊开。 */
-    private void checkAlive() {
-        if (jsAlive || lastFatalTitle != null) return;
-        probe();
-        ui.postDelayed(() -> {
-            if (jsAlive || lastFatalTitle != null) return;
-            showError("网页没有启动起来",
-                    "页面" + (pageLoaded ? "加载完成" : "始终没加载完成")
-                            + "，但 JS 一直没有上报心跳。\n\n"
+    /**
+     * 看门狗：每 5 秒检查一次。
+     * <ul>
+     *   <li>已经 ready 或者已经报过错 → 什么都不做；</li>
+     *   <li>心跳内容还在变（阶段/进度在推进）→ 继续等，慢不算失败；</li>
+     *   <li>超过 {@link #STALL_TIMEOUT_MS} 没有任何进展 → 把原因摊开。</li>
+     * </ul>
+     */
+    private void watchdog() {
+        if (lastFatalTitle != null) return;
+        if (isReady) return;
+
+        long now = System.currentTimeMillis();
+        long idle = lastBeatAt == 0L ? -1L : now - lastBeatAt;
+
+        if (!jsAlive) {
+            if (idle < 0 && now - createdInitedAt > 12_000L) {
+                probe();  // 一直没心跳：先探一次再下结论
+            }
+        } else if (idle > STALL_TIMEOUT_MS) {
+            probe();
+            showError("加载卡住了（超过 " + (STALL_TIMEOUT_MS / 1000) + " 秒没有进展）",
+                    "最后心跳：" + lastBeat + "\n"
+                            + "页面" + (pageLoaded ? "已加载完成" : "尚未加载完成") + "。\n\n"
                             + "常见原因：\n"
-                            + "· System WebView 版本过旧，解析不了打包后的 JS 语法\n"
-                            + "· WebGL2 上下文创建失败（显存不足 / 被系统限制）\n"
-                            + "· 资源读取失败（assets/www 不完整）\n\n"
-                            + "下面的日志里通常能直接看到 SyntaxError 或 WebGL 相关的报错。");
-        }, 4_000L);
+                            + "· 显存不足，WebGL 创建纹理时卡死（低端机常见）\n"
+                            + "· 资源读取失败（assets/www 不完整）\n"
+                            + "· System WebView 版本过旧\n\n"
+                            + "真机上可以试试点「重新加载」，或把日志发出来。");
+            return;
+        }
+        ui.postDelayed(this::watchdog, 5_000L);
     }
 
     private void addLog(String tag, String message) {

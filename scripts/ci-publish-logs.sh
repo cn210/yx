@@ -12,6 +12,10 @@ set -uo pipefail
 BRANCH="ci-logs"
 REPO_DIR=$(mktemp -d)
 REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+# 只覆盖本次 job 自己的子目录：
+# 之前是 orphan + force push 整个分支，API 26 和 API 34 两个 matrix 任务会互相覆盖，
+# 结果 ci-logs 里只剩其中一个（logcat 就这么丢过一次）。
+SUBDIR="${GITHUB_JOB:-job}${MATRIX_SUFFIX:-}"
 
 # 汇总一份看完就懂的摘要
 {
@@ -28,13 +32,25 @@ REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.g
   git init -q
   git config user.name  "ci-log-bot"
   git config user.email "ci-log-bot@users.noreply.github.com"
-  git checkout -q --orphan "$BRANCH" 2>/dev/null || true
-  rm -rf ./* 2>/dev/null
-  mkdir -p "${GITHUB_JOB:-job}"
-  cp -r "$GITHUB_WORKSPACE/.ci-logs/." "${GITHUB_JOB:-job}/" 2>/dev/null
+  if git fetch -q --depth=1 "$REMOTE" "$BRANCH" 2>/dev/null; then
+    git checkout -q -B "$BRANCH" FETCH_HEAD
+  else
+    git checkout -q --orphan "$BRANCH"
+    git rm -rq --cached . 2>/dev/null || true
+  fi
+  rm -rf "./${SUBDIR}"
+  mkdir -p "./${SUBDIR}"
+  cp -r "$GITHUB_WORKSPACE/.ci-logs/." "./${SUBDIR}/" 2>/dev/null
   git add -A
-  git -c commit.gpgsign=false commit -q -m "logs: ${GITHUB_JOB:-job} ${GITHUB_RUN_ID:-} $(date -u +%FT%TZ) ${GITHUB_SHA:0:7}" || exit 0
-  git push -f -q "$REMOTE" "$BRANCH" || echo "推送日志失败（权限？）"
+  git -c commit.gpgsign=false commit -q -m "logs: ${SUBDIR} run ${GITHUB_RUN_ID:-} $(date -u +%FT%TZ) ${GITHUB_SHA:0:7}" || {
+    echo "没有变化，跳过推送"; exit 0; }
+  for attempt in 1 2 3; do
+    if git push -q "$REMOTE" "$BRANCH"; then echo "日志已推送：${SUBDIR}"; exit 0; fi
+    echo "推送失败，第 ${attempt} 次重试…"
+    git fetch -q --depth=1 "$REMOTE" "$BRANCH" && git rebase -q FETCH_HEAD || true
+    sleep 2
+  done
+  echo "推送日志最终失败"
 ) || echo "日志打包失败"
 
 rm -rf "$REPO_DIR"

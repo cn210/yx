@@ -17,7 +17,7 @@ OUT=".ci-logs/emulator-${API}"
 mkdir -p "$OUT"
 APK=app/build/outputs/apk/debug/app-debug.apk
 PKG=com.cn210.outpost07
-WAIT_SECONDS="${WAIT_SECONDS:-60}"
+WAIT_SECONDS="${WAIT_SECONDS:-150}"
 
 log() { echo "$@" | tee -a "$OUT/run.log"; }
 
@@ -41,6 +41,7 @@ adb shell settings put global window_animation_scale 0 2>/dev/null || true
 adb shell am start -W -n "$PKG/.MainActivity" 2>&1 | tee -a "$OUT/run.log"
 
 ALIVE=0
+READY=0
 for i in $(seq 1 "$WAIT_SECONDS"); do
   sleep 1
   if adb shell pidof "$PKG" > /dev/null 2>&1; then
@@ -49,11 +50,19 @@ for i in $(seq 1 "$WAIT_SECONDS"); do
     log "!! 第 ${i} 秒时进程消失（闪退）"
     break
   fi
+  # 每秒抓一次 logcat 里的心跳，看到 ready 就提前结束（模拟器慢，别死等）
+  if adb logcat -d -s OUTPOST07 2>/dev/null | grep -q "heartbeat: ready"; then
+    READY=1
+    log "第 ${i} 秒检测到 heartbeat: ready"
+    break
+  fi
 done
-log "存活采样：${ALIVE}/${WAIT_SECONDS} 秒"
+log "存活采样：${ALIVE}/${WAIT_SECONDS} 秒 · ready=${READY}"
 
 # 关掉系统的"全屏提示"浮层，否则截图永远是那句 "Viewing full screen"
+# 关掉系统的"全屏提示"浮层（它会盖住游戏画面）
 adb shell input keyevent KEYCODE_BACK 2>/dev/null || true
+adb shell input tap 540 2100 2>/dev/null || true
 sleep 1
 adb exec-out screencap -p > "$OUT/screen.png" 2>/dev/null || true
 adb logcat -d -v threadtime > "$OUT/logcat.txt" 2>/dev/null || true
