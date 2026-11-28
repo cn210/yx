@@ -14,8 +14,8 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
      5885  1981-01-01 01:01   assets/www/assets/audio/land.ogg
     11694  1981-01-01 01:01   assets/www/assets/audio/weapon_change.ogg
   3614377  1981-01-01 01:01   assets/www/assets/hdri/puresky_evening_srgb.hdr
-   928728  1981-01-01 01:01   assets/www/assets/index-Cenf_8ig.js
-    22567  1981-01-01 01:01   assets/www/assets/index-IWv4ZzfX.css
+   931057  1981-01-01 01:01   assets/www/assets/index-B38RTgbV.js
+    23876  1981-01-01 01:01   assets/www/assets/index-ei5v2NfV.css
    324096  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_2Legs_Gun.glb
    324204  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_Flying_Gun.glb
    711592  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_Large_Gun.glb
@@ -62,7 +62,7 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
     17478  1981-01-01 01:01   assets/www/assets/textures/metal/metalness.jpg
      3359  1981-01-01 01:01   assets/www/assets/textures/metal/normal.jpg
     11880  1981-01-01 01:01   assets/www/assets/textures/metal/roughness.jpg
-    13579  1981-01-01 01:01   assets/www/index.html
+    13904  1981-01-01 01:01   assets/www/index.html
      2748  1981-01-01 01:01   AndroidManifest.xml
       788  1981-01-01 01:01   res/drawable-v24/$ic_launcher_foreground__0.xml
      1572  1981-01-01 01:01   res/drawable-v24/ic_launcher_foreground.xml
@@ -84,4 +84,4 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
       212  1981-01-01 01:01   res/xml/data_extraction_rules.xml
      3144  1981-01-01 01:01   resources.arsc
 ---------                     -------
-  8597011                     82 files
+  8600974                     82 files
