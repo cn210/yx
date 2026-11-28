@@ -359,6 +359,9 @@ public class MainActivity extends Activity {
                 if (lastFatalTitle != null && lastFatalTitle.startsWith("加载卡住")) {
                     hideError();
                 }
+                // ready 之后再量一次布局：加载过程中的 0 尺寸是正常的（菜单还隐藏着），
+                // 真正要看的是"画面已经该显示出来之后"的尺寸。
+                ui.postDelayed(MainActivity.this::probe, 800L);
             }
             if (stage != null && !stage.equals(lastBeat)) {
                 lastBeat = stage;
