@@ -13,15 +13,17 @@ Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.MainActivity
-TotalTime: 11410
-WaitTime: 11628
+TotalTime: 11232
+WaitTime: 11286
 Complete
-!! 第 6 秒时进程消失（闪退）
-存活采样：5/150 秒 · ready=0
-        source=ActivityRecord{aec1505 u0 com.cn210.outpost07/.MainActivity t8} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+!! 第 10 秒时进程消失（闪退）
+存活采样：9/150 秒 · ready=0
+        source=ActivityRecord{e019ea7 u0 com.cn210.outpost07/.MainActivity t8} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
 截图判定：unknown
 !! 进程被系统连带杀掉（GMS FontsProvider 所在的进程死亡），属于模拟器环境问题
-11-28 18:43:22.796   529  3894 E ActivityManager: ANR in com.google.android.gms.persistent
-11-28 18:43:23.208   529   607 I ActivityManager: Killing 3157:com.cn210.outpost07/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+11-28 18:51:21.115   521  2510 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+11-28 18:51:22.244   521  2510 E ActivityManager: ANR in com.google.android.gms.persistent
+11-28 18:51:43.632   521  4071 E ActivityManager: ANR in com.google.android.gms.persistent
+11-28 18:51:44.817   521   543 I ActivityManager: Killing 3277:com.cn210.outpost07/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
 
 == 结果 ==
