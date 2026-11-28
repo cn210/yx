@@ -1,38 +1,44 @@
-11-28 16:28:52.755  1663  1958 I ActivityManager: Start proc 3709:com.android.chrome/u0a43 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
-11-28 16:28:54.837  3827  3827 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-11-28 16:28:54.846  1663  1958 I ActivityManager: Start proc 3869:com.android.chrome:webview_service/u0a43 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
-11-28 16:28:54.856  3827  3827 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
-11-28 16:28:54.952  1663  1958 I ActivityManager: Start proc 3896:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0
-11-28 16:28:55.245  3896  3925 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-11-28 16:28:58.891  3827  4026 D OUTPOST07: heartbeat: script-start
-11-28 16:29:01.082  3827  4026 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
-11-28 16:29:01.090  3827  4026 D OUTPOST07: heartbeat: creating-game
-11-28 16:29:01.102  3827  4026 D OUTPOST07: heartbeat: init
-11-28 16:29:01.676  3827  3827 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-CvRCggX9.js:5085
-11-28 16:29:02.028  3827  4026 D OUTPOST07: heartbeat: init 12%
-11-28 16:29:02.039  3827  3913 W OUTPOST07: asset not found: favicon.ico
-11-28 16:29:13.586  3827  3913 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
-11-28 16:29:13.609  3827  3914 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
-11-28 16:29:13.674  3827  3913 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
-11-28 16:29:14.103  3827  4026 D OUTPOST07: heartbeat: init 30.76%
-11-28 16:29:14.349  3827  3827 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
-11-28 16:29:14.414  3827  3827 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
-11-28 16:29:14.420  3827  3827 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
-11-28 16:29:14.461  3827  3827 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 16:29:14.475  3827  3827 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 16:29:14.496  3827  3827 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 16:29:14.547  3827  3827 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 16:29:15.401  3827  4026 D OUTPOST07: heartbeat: init 51%
-11-28 16:29:17.749  3827  4026 D OUTPOST07: heartbeat: init 80%
-11-28 16:29:17.805  3827  3827 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-CvRCggX9.js:5149
-11-28 16:29:17.807  3827  3827 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-CvRCggX9.js:5149
-11-28 16:29:18.848  3827  3827 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-CvRCggX9.js:5149
-11-28 16:29:18.848  3827  3827 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-CvRCggX9.js:5149
-11-28 16:29:19.095  3827  4026 D OUTPOST07: heartbeat: init 87%
-11-28 16:29:47.990  1779  2827 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
-11-28 16:30:38.921  3827  4026 D OUTPOST07: heartbeat: init 100%
-11-28 16:30:39.152  3827  3827 D OUTPOST07: [LOG] [Game] 初始化完成，用时 98.05s  @index-CvRCggX9.js:5177
-11-28 16:30:39.164  3827  4026 D OUTPOST07: heartbeat: ready
-11-28 16:30:39.167  3827  4026 D OUTPOST07: [info] OUTPOST 07 — ready
-11-28 16:30:39.174  3827  3827 D OUTPOST07: [LOG] %c OUTPOST 07 — ready  @index-CvRCggX9.js:5177
-11-28 16:30:42.573  1663  1958 W ActivityManager: Scheduling restart of crashed service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0 in 1000ms
+11-28 17:26:22.691  3441  3441 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+11-28 17:26:22.754  3441  3441 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+11-28 17:26:22.873  1663  3394 I ActivityManager: Start proc 3476:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0
+11-28 17:26:23.584  3476  3504 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+11-28 17:26:27.672  3441  3569 D OUTPOST07: heartbeat: script-start
+11-28 17:26:29.225  3441  3569 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
+11-28 17:26:29.229  3441  3569 D OUTPOST07: heartbeat: creating-game
+11-28 17:26:29.232  3441  3569 D OUTPOST07: heartbeat: init
+11-28 17:26:29.941  3441  3441 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-CvRCggX9.js:5085
+11-28 17:26:30.304  3441  3569 D OUTPOST07: heartbeat: init 12%
+11-28 17:26:30.383  3441  3473 W OUTPOST07: asset not found: favicon.ico
+11-28 17:26:37.553  1663  1674 I ActivityManager: Start proc 3942:com.android.chrome/u0a53 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+11-28 17:26:43.168  3441  3483 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
+11-28 17:26:43.185  3441  3473 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
+11-28 17:26:43.292  3441  3473 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
+11-28 17:26:43.574  3441  3569 D OUTPOST07: heartbeat: init 30.76%
+11-28 17:26:43.777  3441  3441 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
+11-28 17:26:43.801  3441  3441 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
+11-28 17:26:43.844  3441  3441 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
+11-28 17:26:43.943  3441  3441 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 17:26:43.955  3441  3441 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 17:26:48.127  3441  3569 D OUTPOST07: heartbeat: init 80%
+11-28 17:26:49.401  3441  3441 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-CvRCggX9.js:5149
+11-28 17:26:49.404  3441  3441 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-CvRCggX9.js:5149
+11-28 17:26:49.409  3441  3441 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-CvRCggX9.js:5149
+11-28 17:26:49.410  3441  3441 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-CvRCggX9.js:5149
+11-28 17:26:50.447  3441  3569 D OUTPOST07: heartbeat: init 87%
+11-28 17:27:01.777  1781  2888 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+11-28 17:28:23.014  3441  3441 E OUTPOST07: 加载卡住了（超过 90 秒没有进展）
+11-28 17:28:23.014  3441  3441 E OUTPOST07: 最后心跳：init 87%
+11-28 17:28:23.014  3441  3441 E OUTPOST07: 页面已加载完成。
+11-28 17:28:23.014  3441  3441 E OUTPOST07: 
+11-28 17:28:23.014  3441  3441 E OUTPOST07: 常见原因：
+11-28 17:28:23.014  3441  3441 E OUTPOST07: · 显存不足，WebGL 创建纹理时卡死（低端机常见）
+11-28 17:28:23.014  3441  3441 E OUTPOST07: · 资源读取失败（assets/www 不完整）
+11-28 17:28:23.014  3441  3441 E OUTPOST07: · System WebView 版本过旧
+11-28 17:28:23.014  3441  3441 E OUTPOST07: 
+11-28 17:28:23.014  3441  3441 E OUTPOST07: 真机上可以试试点「重新加载」，或把日志发出来。
+11-28 17:28:30.386  3441  3569 D OUTPOST07: heartbeat: init 100%
+11-28 17:28:30.419  3441  3441 D OUTPOST07: [LOG] [Game] 初始化完成，用时 121.18s  @index-CvRCggX9.js:5177
+11-28 17:28:30.452  3441  3569 D OUTPOST07: [info] OUTPOST 07 — ready
+11-28 17:28:30.464  3441  3441 D OUTPOST07: [LOG] %c OUTPOST 07 — ready  @index-CvRCggX9.js:5177
+11-28 17:28:31.674  3441  3569 D OUTPOST07: heartbeat: ready 100%
+11-28 17:28:35.928  1663  1957 W ActivityManager: Scheduling restart of crashed service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0 in 1000ms
