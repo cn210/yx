@@ -1,0 +1,79 @@
+/**
+ * Config.js — 全局可调参数（唯一数据源）
+ * 阶段 1：渲染管线 / 光照 / 材质强度 的所有旋钮都集中在这里，方便后续阶段调参。
+ */
+
+export const CONFIG = {
+  renderer: {
+    // ACESFilmic 色调映射（在 OutputPass 中执行，见 Renderer.js）
+    toneMapping: 'ACESFilmic',
+    exposure: 1.0,
+    pixelRatioCap: 1.75,
+    shadowMapSize: 2048,
+    // PCF 阴影（three r187 已移除 PCFSoft 实现）；柔化通过 shadow.radius 实现
+    shadowType: 'PCF',
+  },
+
+  postfx: {
+    enabled: true,
+    // --- Bloom（辉光）：只让高光/发光物体溢出 ---
+    bloom: { strength: 0.5, radius: 0.6, threshold: 1.05 },
+    // --- SSAO / GTAO（环境光遮蔽）---
+    // 'GTAO' = 地平线基础 AO（质量更高），'SSAO' = 经典屏幕空间 AO
+    ao: { enabled: true, type: 'GTAO', radius: 0.55, scale: 1.5, thickness: 1.0, blendIntensity: 1.0 },
+    // --- 轻微暗角 Vignette + 胶片颗粒 + 色差 ---
+    grade: { vignette: 0.58, grain: 0.022, chromatic: 0.0007, saturation: 1.1, contrast: 1.06 },
+  },
+
+  scene: {
+    fogColor: 0x3c4a58,
+    fogNear: 26,
+    fogFar: 118,
+  },
+
+  lighting: {
+    // 太阳（方向光）方位：按「艺术化低角度光」设定，用于拉长投影、强化体积感。
+    // 如需与 HDRI 太阳严格对齐：node tools/analyze-hdr.mjs public/assets/hdri/puresky_evening_srgb.hdr
+    sun: { intensity: 3.0, color: 0xffcf9e, elevationDeg: 9, azimuthDeg: -24, shadowBias: -0.00028, normalBias: 0.02 },
+    // 环境补光（半球光），只用来托底，主要环境光来自 HDRI
+    hemi: { sky: 0x6f93b8, ground: 0x241d17, intensity: 0.3 },
+    // 环境贴图反射强度
+    environmentIntensity: 0.55,
+    // 补充动态点光（阶段 1 用：场景边缘的应急灯，带来明暗层次）
+    practicals: [
+      { pos: [11.6, 1.0, -9.4], color: 0x64d8ff, intensity: 30, distance: 16 },
+      { pos: [-11.9, 0.9, 8.2], color: 0xff7a3c, intensity: 34, distance: 16 },
+      { pos: [0.0, 1.1, -14.6], color: 0xa9c8ff, intensity: 16, distance: 13 },
+      { pos: [0.0, 9.2, -19.5], color: 0xffd9a0, intensity: 90, distance: 34 },
+      { pos: [30.0, 15.0, 22.0], color: 0xfff0d0, intensity: 300, distance: 58 },
+      { pos: [-30.0, 15.0, 22.0], color: 0xfff0d0, intensity: 300, distance: 58 },
+    ],
+  },
+
+  camera: {
+    fov: 74,
+    near: 0.08,
+    far: 260,
+    eyeHeight: 1.72,
+    // 阶段 1：鼠标灵敏度
+    sensitivity: 0.62,
+    bob: { amplitude: 0.035, frequency: 9.4 },
+  },
+
+  player: {
+    radius: 0.36,
+    walkSpeed: 4.6,
+    sprintSpeed: 7.4,
+    accel: 46,
+    friction: 12,
+    jumpVelocity: 5.2,
+    gravity: -19.6,
+  },
+};
+
+export const PALETTE = {
+  accent: 0xff8a2b,
+  cyan: 0x5de3ff,
+  steel: 0x8d959b,
+  dark: 0x14181c,
+};

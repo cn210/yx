@@ -1,0 +1,82 @@
+/**
+ * Renderer.js — WebGL 渲染器 + 场景相机 + 阴影配置
+ * 关键点：
+ *  - ACESFilmicToneMapping（曝光控制）
+ *  - 阴影贴图开启（PCFSoft），太阳方向光投影
+ *  - 输出色彩空间 sRGB
+ */
+import * as THREE from 'three';
+import { CONFIG } from '../config/Config.js';
+import { resolveQuality } from '../config/Quality.js';
+
+export const SHADOW_TYPE = {
+  PCFSoft: THREE.PCFSoftShadowMap,
+  PCF: THREE.PCFShadowMap,
+  VSM: THREE.VSMShadowMap,
+};
+
+export class Renderer {
+  constructor(canvas, qualityName = 'high') {
+    this.quality = resolveQuality(qualityName);
+
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: false, // 抗锯齿交给 SMAA / 高分屏；关闭以获得更好性能
+      powerPreference: 'high-performance',
+      stencil: false,
+    });
+
+    const r = this.renderer;
+    r.setPixelRatio(Math.min(window.devicePixelRatio, this.quality.pixelRatioCap));
+    r.setSize(window.innerWidth, window.innerHeight, false);
+    r.outputColorSpace = THREE.SRGBColorSpace;
+    r.toneMapping = THREE.ACESFilmicToneMapping;
+    r.toneMappingExposure = CONFIG.renderer.exposure;
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = SHADOW_TYPE[CONFIG.renderer.shadowType];
+    r.shadowMap.autoUpdate = true;
+    // 后期处理会多次 render，手动重置统计才能反映整帧开销
+    r.info.autoReset = false;
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(
+      CONFIG.camera.fov,
+      window.innerWidth / window.innerHeight,
+      CONFIG.camera.near,
+      CONFIG.camera.far,
+    );
+    this.camera.position.set(0, CONFIG.camera.eyeHeight, 16);
+
+    this.scale = 1; // 由性能监视器动态调整（阶段 6）
+  }
+
+  /** 相机当前渲染分辨率缩放（用于动态分辨率） */
+  applyRenderScale(scale) {
+    this.scale = scale;
+    this.renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, this.quality.pixelRatioCap) * scale,
+    );
+  }
+
+  resize(width, height) {
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(width, height, false);
+  }
+
+  setExposure(value) {
+    this.renderer.toneMappingExposure = value;
+  }
+
+  get info() {
+    const gl = this.renderer.getContext();
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    return {
+      renderer: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown',
+      drawCalls: this.renderer.info.render.calls,
+      triangles: this.renderer.info.render.triangles,
+      programs: this.renderer.info.programs?.length ?? 0,
+      textures: this.renderer.info.memory.textures,
+    };
+  }
+}

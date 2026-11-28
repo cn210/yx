@@ -1,0 +1,36 @@
+{
+  "name": "outpost-07-fps",
+  "version": "1.0.0",
+  "description": "OUTPOST 07 \u2014 a modern-looking 3D FPS web demo (Three.js + cannon-es)",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "dev:preview": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "node tools/static-server.mjs",
+    "shots": "node tools/shoot.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cn210/yx.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cn210/yx/issues"
+  },
+  "homepage": "https://github.com/cn210/yx#readme",
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.0",
+    "puppeteer-core": "^24.43.1",
+    "vite": "^7.3.8"
+  },
+  "private": true,
+  "type": "module"
+}

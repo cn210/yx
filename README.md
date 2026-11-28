@@ -1,1 +1,140 @@
-# yx
+# OUTPOST 07 — 3D FPS Web Demo
+
+一个真正意义上的 3D 第一人称射击网页 demo，视觉目标对齐现代独立游戏：真实 GLTF 模型、HDRI 环境光照、PBR 材质（法线 / 粗糙度贴图）、阴影、Bloom + AO 后期管线、ACES 色调映射。
+
+> **当前进度：阶段 1 已完成**（空场景 + HDRI 环境光 + PBR 地面/墙体 + 相机漫游 + 后期管线）。
+> 阶段 2-6 见 [docs/ROADMAP.md](docs/ROADMAP.md)。
+
+![stage 1](shots/s1_final_a.png)
+
+---
+
+## 快速开始
+
+```bash
+npm install          # 安装 three / cannon-es / vite
+npm run dev          # → http://localhost:5173
+```
+
+点击页面中央的按钮进入第一人称视角（浏览器要求用户手势才能锁定鼠标）。
+
+| 操作 | 键位 |
+| --- | --- |
+| 移动 | `W` `A` `S` `D` |
+| 冲刺 | `Shift` |
+| 跳跃 | `Space` |
+| 调试面板（渲染自检） | `F1` |
+| 释放鼠标 | `Esc` |
+| 画质档位 | `?quality=low\|medium\|high` |
+| 自动打开调试面板 | `?debug=1` |
+
+### 两种运行方式
+
+| 方式 | 命令 | 说明 |
+| --- | --- | --- |
+| Vite dev server | `npm run dev` | 推荐，热更新 |
+| 零依赖静态服务器 | `npm run serve` | `node tools/static-server.mjs 4173` |
+
+运行时不依赖打包器：`index.html` 用 **import map** 把 `three`、`three/addons/`、`cannon-es` 指向 `vendor/` 中的 ES Module 副本（`tools/vendor.mjs` 生成）。所以直接起静态服务器也能跑。
+
+---
+
+## 技术栈（严格遵守）
+
+| 环节 | 实现 |
+| --- | --- |
+| 渲染 | Three.js **r187**（`vendor/three/three.module.js`） |
+| 物理 | **cannon-es** 0.20（重力、玩家胶囊碰撞、静态盒体、射线检测） |
+| 模型 | **GLTFLoader** 加载 Quaternius `.glb` 模块化套件（墙体/地砖/立柱/箱体/终端/楼梯） |
+| 后期 | `three/addons/postprocessing`：EffectComposer + **GTAO/SSAO** + **UnrealBloom** + 自定义 Vignette/Grade + OutputPass（ACES） |
+| 光照 | **RGBELoader** 加载 Poly Haven `.hdr` → PMREM 环境贴图；方向光太阳 + 阴影贴图 |
+| 材质 | `MeshStandardMaterial`（PBR）+ normalMap + roughnessMap；**全部使用三平面投影**，不依赖低模 UV |
+
+### 关键实现说明
+
+1. **PBR 贴图如何用在不带 UV 的低模上**
+   Quaternius 套件是“单色 + 顶点色”的低多边形资产，没有 UV。`src/util/PBRMaterials.js` 用 `onBeforeCompile`
+   给 `MeshStandardMaterial` 注入**三平面（triplanar）采样**：世界坐标沿 X/Y/Z 投影分别采样
+   法线贴图、粗糙度贴图、金属/混凝土细节反照率，再按法线权重混合。所以墙面、箱体、地砖都有真实的
+   微表面凹凸与粗糙度变化，而不是纯色。
+2. **HDR 管线的顺序**
+   场景渲染到 `HalfFloatType` 目标（线性 HDR）→ AO → Bloom（在线性空间判断阈值，光晕干净）→
+   Grade（暗角/颗粒/色差）→ OutputPass（ACESFilmic + sRGB）。色调映射放在最后一步，避免先
+   映射再泛光导致的高光裁切。
+3. **方向光与 HDRI 的关系**
+   `tools/analyze-hdr.mjs` 会解析 `.hdr` 的 RGBE 扫描线，找出最亮像素（太阳）并换算成方位角/仰角。
+   当前场景为了“长投影 + 强明暗节奏”采用了 9° 的低角度光（比 HDRI 里的太阳更低），
+   这是一个刻意的艺术化选择；把工具输出的角度填进 `src/config/Config.js` 即可严格对齐。
+4. **阴影跟随玩家**
+   太阳的阴影相机每帧平移到玩家周围（±26 m 正交范围），2048² 贴图在有限范围内保持锐利。
+
+---
+
+## 目录结构
+
+```
+index.html                  # 页面骨架 + import map + HUD/菜单 DOM
+vite.config.js              # 0.0.0.0 绑定 + allowedHosts（沙盒预览需要）
+vendor/                     # 运行时可用的 three / cannon-es ES Module 副本
+  three/three.module.js
+  three/addons/…            # PointerLockControls / GLTFLoader / 后期 Pass
+  cannon-es.js
+public/
+  assets/
+    hdri/                   # Poly Haven HDRI（已转为 sRGB 立方图采样友好的 2048×1024）
+    textures/
+      ground/  asphalt/  concrete/  brick/  metal/   # albedo + normal + roughness
+    models/
+      modular/              # Quaternius Modular Sci-Fi（墙/地砖/立柱/箱/梯/门…）
+      weapons/              # Quaternius Modular Sci-Fi Guns（阶段 2 使用）
+      enemies/              # Quaternius Cyberpunk 敌人（阶段 4 使用）
+    audio/                  # Kenney 音效（阶段 5 使用）
+src/
+  main.js                   # 入口：读取 URL 参数 → 启动 Game
+  config/
+    Config.js               # 所有可调参数（光照/后期/玩家/相机）
+    Quality.js              # low / medium / high 画质档位
+  core/Renderer.js          # WebGLRenderer + 相机 + 阴影配置 + 统计
+  rendering/PostFX.js       # 后期管线（AO / Bloom / Grade / ACES Output）
+  physics/PhysicsWorld.js   # cannon-es 世界、静态盒体、射线
+  world/
+    Environment.js          # HDRI + PMREM + 太阳/半球/点光 + 阴影跟随 + 雾
+    LevelBuilder.js         # 地面/围墙/远景/模块化结构/道具/标识
+  game/
+    Game.js                 # 顶层编排与主循环、调试面板数据
+    Player.js               # 第一人称控制器（PointerLock + 物理 + bob/后坐力接口）
+    Input.js                # 键盘/鼠标状态
+  ui/
+    LoadingScreen.js        # 加载进度与终端风格日志
+    DebugPanel.js           # F1 渲染诊断面板（自检用）
+  styles/main.css           # HUD / 菜单 / 加载界面样式
+  util/
+    Assets.js               # GLTF / 纹理加载与缓存
+    PBRMaterials.js         # 三平面 PBR 注入、地面材质、自发光材质
+    MathUtils.js            # clamp / damp / 包围盒适配等
+tools/
+  vendor.mjs                # 同步 three addons 到 vendor/
+  static-server.mjs         # 零依赖静态服务器
+  shoot.mjs / tune.mjs / probe.mjs   # 无头浏览器截图与冒烟测试（开发自检）
+  analyze-hdr.mjs           # 解析 .hdr 找太阳方位（用于对齐方向光）
+docs/
+  ASSETS.md                 # 资源清单 + 来源 + 许可证
+  ROADMAP.md                # 阶段 2-6 计划
+  STAGE-01.md               # 阶段 1 验收说明 + 自检清单
+```
+
+**禁止事项自检**：没有任何 Canvas2D 绘制游戏画面（唯一的 canvas 用途是场景内标牌的纹理贴图）；
+主角/武器/敌人/结构件全部是 GLTF；没有跳过光照和阴影；逻辑按模块拆分，无单文件巨石。
+
+---
+
+## 资源与许可
+
+| 资源 | 来源 | 许可 |
+| --- | --- | --- |
+| HDRI 环境图 | [Poly Haven](https://polyhaven.com/) `kloppenheim_06_puresky` | CC0 |
+| 模块化场景 / 武器 / 敌人模型 | [Quaternius](https://quaternius.com/)（Modular Sci-Fi、Sci-Fi Guns、Cyberpunk） | CC0 |
+| PBR 贴图（asphalt / concrete / brick / metal / ground） | [ambientCG](https://ambientcg.com/) | CC0 |
+| 音效 | [Kenney](https://kenney.nl/) Starter-Kit-FPS | CC0 / MIT |
+
+细节见 [docs/ASSETS.md](docs/ASSETS.md)。

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OUTPOST 07 — 3D FPS Demo (Stage 1)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/three.module.js",
+          "three/addons/": "/vendor/three/addons/",
+          "cannon-es": "/vendor/cannon-es.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport"></canvas>
+
+      <!-- ========== 加载界面 ========== -->
+      <div id="loading-screen">
+        <div class="load-inner">
+          <div class="brand">
+            <span class="brand-mark">◈</span>
+            <h1>OUTPOST <em>07</em></h1>
+            <p class="subtitle">TACTICAL TRAINING SIMULATION — STAGE 01</p>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="load-bar"></div></div>
+          <div class="load-status" id="load-status">INITIALIZING RENDER PIPELINE…</div>
+          <div class="load-log" id="load-log"></div>
+        </div>
+      </div>
+
+      <!-- ========== 开始 / 暂停 面板 ========== -->
+      <div id="menu" class="hidden">
+        <div class="menu-inner">
+          <div class="brand small">
+            <span class="brand-mark">◈</span>
+            <h1>OUTPOST <em>07</em></h1>
+          </div>
+          <p class="tagline">HDRI 环境光 · PBR 材质 · 阴影 · 后期处理管线<br><span class="en">HDRI IBL · PBR MATERIALS · SHADOW MAPS · POST PROCESSING</span></p>
+          <button id="btn-play" class="btn-primary">点击进入 CLICK TO ENTER — WASD / MOUSE</button>
+          <ul class="controls-hint">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 MOVE</li>
+            <li><kbd>Shift</kbd> 冲刺 SPRINT</li>
+            <li><kbd>Space</kbd> 跳跃 JUMP</li>
+            <li><kbd>F1</kbd> 调试面板 DIAGNOSTICS</li>
+            <li><kbd>Esc</kbd> 释放鼠标 RELEASE</li>
+          </ul>
+          <div class="credits">
+            HDRI: Poly Haven (CC0) · Modular kit: Quaternius (CC0) · PBR textures: ambientCG (CC0)
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 调试 / 自检面板 (F1) ========== -->
+      <aside id="debug" class="hidden">
+        <h2>RENDER DIAGNOSTICS</h2>
+        <dl id="debug-list"></dl>
+      </aside>
+
+      <!-- ========== 准星 (阶段 1 仅占位) ========== -->
+      <div id="crosshair" class="hidden">
+        <span class="dot"></span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
