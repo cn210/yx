@@ -89,9 +89,11 @@ sleep 1
 # 【布局诊断】锁横屏后网页仍按竖屏宽度排版，先把设备方向/显示尺寸打出来，
 # 并且强制 Activity 重新布局一次（旋转事件会让 WebView 重新算 CSS 视口）。
 log "display: $(adb shell dumpsys display 2>/dev/null | grep -m2 -E 'mDisplayInfo|smallest' | tr -d '\r')"
-adb shell settings put system accelerometer_rotation 0 > /dev/null 2>&1 || true
-adb shell settings put system user_rotation 1 > /dev/null 2>&1 || true   # 1 = 90° 横屏
-sleep 2
+# 注意：不要在这里用 `settings put system user_rotation` 强制旋转。
+# API 26 模拟器实测：改了之后系统会自己再转一次，Activity 被重建，
+# 但 WebView 里 CSS 视口的重算与 Activity 的方向事件对不上，
+# 结果就是"锁了横屏、innerWidth 也是横的，但画面按竖屏排版 + 背景纯黑"。
+# 交给 Manifest 的 sensorLandscape 自己处理即可。
 FOCUS=$(adb shell dumpsys window 2>/dev/null | grep -m1 -E "mCurrentFocus|mFocusedApp" || true)
 log "当前焦点窗口：${FOCUS:-unknown}"
 if ! echo "$FOCUS" | grep -q "$PKG"; then

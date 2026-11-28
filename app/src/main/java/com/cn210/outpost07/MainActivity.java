@@ -405,6 +405,15 @@ public class MainActivity extends Activity {
                         + "orient:screen.orientation?screen.orientation.type:null,"
                         + "wvW:" + (webView == null ? -1 : webView.getWidth())
                         + ",wvH:" + (webView == null ? -1 : webView.getHeight())
+                        + ",wvScreenW:" + screenWidthPx()
+                        + ",wvScreenH:" + screenHeightPx()
+                        // canvas 的实际像素尺寸与 CSS 尺寸：布局坏没坏一看就知道
+                        + ",cvW:" + new String("(function(){var c=document.querySelector('canvas');return c?c.width:-1;}())").toString()
+                        + ",cvH:" + new String("(function(){var c=document.querySelector('canvas');return c?c.height:-1;}())").toString()
+                        + ",cvCssW:" + new String("(function(){var c=document.querySelector('canvas');return c?c.clientWidth:-1;}())").toString()
+                        + ",cvCssH:" + new String("(function(){var c=document.querySelector('canvas');return c?c.clientHeight:-1;}())").toString()
+                        + ",menuW:" + new String("(function(){var m=document.getElementById('menu');return m?Math.round(m.getBoundingClientRect().width):-1;}())").toString()
+                        + ",menuH:" + new String("(function(){var m=document.getElementById('menu');return m?Math.round(m.getBoundingClientRect().height):-1;}())").toString()
                         + "});"
                         + "}catch(e){return JSON.stringify({probeError:String(e&&e.message||e)});}})()";
         webView.evaluateJavascript(script, value -> {
@@ -698,6 +707,26 @@ public class MainActivity extends Activity {
     }
 
     // ------------------------------------------------------------------ 工具
+
+    private int screenWidthPx() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            android.graphics.Rect b = getWindowManager().getCurrentWindowMetrics().getBounds();
+            return b.width();
+        }
+        android.util.DisplayMetrics m = new android.util.DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+        return m.widthPixels;
+    }
+
+    private int screenHeightPx() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            android.graphics.Rect b = getWindowManager().getCurrentWindowMetrics().getBounds();
+            return b.height();
+        }
+        android.util.DisplayMetrics m = new android.util.DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+        return m.heightPixels;
+    }
 
     private int dp(int v) {
         return Math.round(v * getResources().getDisplayMetrics().density);
