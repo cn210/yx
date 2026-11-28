@@ -13,50 +13,24 @@ Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.MainActivity
-TotalTime: 8851
-WaitTime: 8860
+TotalTime: 10311
+WaitTime: 10377
 Complete
-第 91 秒检测到 heartbeat: ready
-存活采样：91/300 秒 · ready=1
-ready 后 3 秒进程仍存活 ✔
-当前焦点窗口：  mCurrentFocus=Window{7ac0242 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+!! 第 10 秒时进程消失（闪退）
+存活采样：9/300 秒 · ready=0
+display:     mBaseDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 2340, largest app 1080 x 2340, smallest app 1080 x 2340, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 1080 x 2340, density 440 (440.0 x 440.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
+    mOverrideDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 2340, largest app 2204 x 2138, smallest app 1080 x 948, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 1080 x 2138, density 440 (440.0 x 440.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 60.000004, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
+当前焦点窗口：  mCurrentFocus=Window{f9f743a u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
 !! App 不在前台，先重新拉起一次再截图
-  * Task{a573223 #8 type=standard A=10192:com.cn210.outpost07 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
-    topResumedActivity=ActivityRecord{b0d77dd u0 com.cn210.outpost07/.MainActivity t8}
-    * Hist  #0: ActivityRecord{b0d77dd u0 com.cn210.outpost07/.MainActivity t8}
+  * Task{fb851a5 #9 type=standard A=10192:com.cn210.outpost07 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{95f539c u0 com.cn210.outpost07/.MainActivity t9}
+    * Hist  #0: ActivityRecord{95f539c u0 com.cn210.outpost07/.MainActivity t9}
       packageName=com.cn210.outpost07 processName=com.cn210.outpost07
-      app=ProcessRecord{83ff246 3277:com.cn210.outpost07/u0a192}
+      app=ProcessRecord{8f19907 4609:com.cn210.outpost07/u0a192}
 截图判定：unknown
-App 正常运行 ✔
-11-28 19:26:35.638  3277  3446 W OUTPOST07: asset not found: favicon.ico
-11-28 19:26:47.747  3277  3446 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
-11-28 19:26:47.755  3277  3472 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
-11-28 19:26:47.805  3277  3446 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
-11-28 19:26:48.387  3277  3668 D OUTPOST07: heartbeat: init 30.76%
-11-28 19:26:48.396  3277  3277 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-BbIfBGxc.js:5081
-11-28 19:26:48.397  3277  3277 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-BbIfBGxc.js:5081
-11-28 19:26:48.401  3277  3277 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-BbIfBGxc.js:5081
-11-28 19:26:48.402  3277  3277 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:26:48.407  3277  3277 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:26:48.409  3277  3277 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:26:48.410  3277  3277 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:26:50.327  3277  3668 D OUTPOST07: heartbeat: init 80%
-11-28 19:26:50.354  3277  3277 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0 color:#ff8a2b  @index-BbIfBGxc.js:5153
-11-28 19:26:50.354  3277  3277 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-BbIfBGxc.js:5153
-11-28 19:26:52.230  3277  3668 D OUTPOST07: heartbeat: init 87%
-11-28 19:26:53.695  3277  3277 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk color:#ff8a2b  @index-BbIfBGxc.js:5153
-11-28 19:26:53.695  3277  3277 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-BbIfBGxc.js:5153
-11-28 19:26:55.701   527  4425 E ActivityManager:   4.8% 3485/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 3.8% user + 1% kernel / faults: 32392 minor 155 major
-11-28 19:26:56.126  4275  4457 W android.youtube: Long monitor contention with owner ThreadPoolForeg (4467) at void org.chromium.net.X509Util.ensureInitialized()(PG:7) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 1.667s
-11-28 19:27:23.653  1861  2343 W earchbox:search: Long monitor contention with owner BG Thread #1 (2327) at void org.chromium.net.impl.CronetUrlRequest.start()(PG:18) waiters=0 in void org.chromium.net.impl.u.run() for 271ms
-11-28 19:27:25.801  4564  4698 W .gms.persistent: Verification of long org.chromium.net.impl.CronetUrlRequestContext.c() took 456.415ms (28.48 bytecodes/s) (1768B approximate peak alloc)
-11-28 19:27:27.748  4564  4698 W .gms.persistent: Verification of void org.chromium.net.impl.CronetUploadDataStream.f() took 202.211ms (197.81 bytecodes/s) (2600B approximate peak alloc)
-11-28 19:28:38.813  3277  3668 D OUTPOST07: heartbeat: init 100%
-11-28 19:28:38.921  3277  3668 D OUTPOST07: heartbeat: ready
-11-28 19:28:38.922  3277  3668 D OUTPOST07: [info] OUTPOST 07 — ready
-11-28 19:28:39.031  3277  3277 D OUTPOST07: [LOG] [Game] 初始化完成，用时 124.80s  @index-BbIfBGxc.js:5181
-11-28 19:28:39.031  3277  3277 D OUTPOST07: [LOG] %c OUTPOST 07 — ready color:#5de3ff;font-weight:bold  @index-BbIfBGxc.js:5181
-11-28 19:28:40.226  3277  3668 D OUTPOST07: heartbeat: ready 100%
-11-28 19:28:47.838  4564  4686 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+!! 进程被系统连带杀掉（GMS FontsProvider 所在的进程死亡），属于模拟器环境问题
+11-28 19:35:05.476   522  2929 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+11-28 19:35:26.779   522  4156 E ActivityManager: ANR in com.google.android.gms.persistent
+11-28 19:35:27.493   522   607 I ActivityManager: Killing 3389:com.cn210.outpost07/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
 
 == 结果 ==
