@@ -325,7 +325,10 @@ body:not(.touch-ui) .touch-only {
 #joy-base::after {
   content: '';
   position: absolute;
-  inset: 22%;
+  top: 22%;
+  left: 22%;
+  right: 22%;
+  bottom: 22%;
   border-radius: 50%;
   border: 1px dashed rgba(93, 227, 255, 0.18);
 }
@@ -865,8 +868,8 @@ body.player-dead #crosshair {
 /* ============================================================================
    竖屏提示
    APK 里 Manifest 已经把 Activity 锁成 sensorLandscape，正常不会走到这里；
-   这条规则是给「浏览器直接打开」和「用户开了系统级强制旋转」两种情况兜底：
-   竖屏时盖一层提示，避免拿着竖屏玩一个横向构图的 FPS。
+   这条规则是给「浏览器直接打开」和「用户开了系统级强制旋转」两种情况兜底，
+   避免拿着竖屏玩一个横向构图的 FPS。
    ============================================================================ */
 #rotate-hint {
   position: fixed;

@@ -1,0 +1,912 @@
+/* ============================================================
+   OUTPOST 07 — UI
+   全屏 WebGL + CSS 叠加 HUD；同时适配桌面（鼠标）与手机（触屏）
+   ============================================================ */
+
+:root {
+  --ink: #d9e2e6;
+  --dim: #7d8b92;
+  --accent: #ff8a2b;
+  --accent-soft: #ffb066;
+  --cyan: #5de3ff;
+  --panel: rgba(8, 12, 15, 0.82);
+  --line: rgba(120, 160, 175, 0.22);
+  /* 说明：这里刻意不引用任何外部/系统扩展字体，只用 generic family。
+     原因（实测发现）：我们把 APK 装进模拟器 API 34 时，logcat 反复出现
+       Killing <pid>:com.cn210.outpost07 (adj 0): depends on provider
+       com.google.android.gms/.fonts.provider.FontsProvider in dying proc
+       com.google.android.gms.persistent
+     即 WebView 一旦向系统字体服务查询字体（含 'system-ui' 这类回退链），
+     就会建立对 GMS 字体 Provider 的依赖；模拟器里 GMS ANR 崩掉时会把我们连坐杀掉。
+     真机上这也会拉长首屏字体解析。既然本来就只用系统默认字体渲染，直接写 generic
+     family 即可，行为一致、零额外依赖。 */
+  --font-ui: sans-serif;
+  --font-mono: monospace;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05070a;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+/* #app / #viewport 改用 absolute（原来是 fixed）。
+   API 26 的 WebView 69 在被 resize 之后不会重新计算 position:fixed 元素，
+   实测 getBoundingClientRect() 直接返回 0 宽（canvas 与 menu 一起塌掉），
+   而 body/HTML 的尺寸是对的（851x393）。absolute 相对 body 定位，
+   不依赖那个不靠谱的"固定定位视口"，尺寸随文档走。 */
+#app {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* 不要写 height: 100dvh —— dvh 是 Chrome 108+ 才有的单位，
+     API 26 出厂那版 WebView（Chromium 69）直接把它当非法声明丢弃。
+     这里用 100%，只在支持时用 dvh 覆盖（地址栏收缩的场景才用得上，
+     APK 里是全屏 WebView，其实用不到）。 */
+  height: 100%;
+}
+@supports (height: 100dvh) {
+  #app {
+    height: 100dvh;
+  }
+}
+
+#viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  /* 演示：显式像素尺寸由 resize() 写进 style，这里退化成 100% 只做兜底。
+     老内核（Chromium 69）对 absolute + 百分比高度在"祖先链有 fixed → absolute"
+     的混合场景里会算出 0，所以 resize 时把 innerWidth/innerHeight 直接写进行内样式。 */
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: default;
+  touch-action: none;
+}
+
+body.playing #viewport {
+  cursor: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 截图工具用：强制隐藏（覆盖 !important 链） */
+.force-hidden {
+  display: none !important;
+}
+
+/* ---------------- 加载界面 ---------------- */
+#loading-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+  background:
+    radial-gradient(circle at 50% 45%, rgba(30, 48, 58, 0.55), rgba(3, 5, 7, 0.97) 62%),
+    #04060a;
+  z-index: 40;
+  transition: opacity 0.7s ease;
+}
+#loading-screen.fade {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.load-inner {
+  width: min(560px, 86vw);
+  text-align: center;
+}
+
+.brand h1 {
+  margin: 0.1em 0 0;
+  font-size: clamp(26px, 6vw, 54px);
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.brand h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.brand-mark {
+  color: var(--cyan);
+  font-size: 20px;
+  letter-spacing: 0;
+  text-shadow: 0 0 18px rgba(93, 227, 255, 0.85);
+}
+.subtitle {
+  margin: 6px 0 0;
+  font-size: clamp(9px, 2.2vw, 11px);
+  letter-spacing: 0.32em;
+  color: var(--dim);
+}
+.brand.small h1 {
+  font-size: clamp(22px, 5vw, 34px);
+}
+
+.bar-track {
+  margin: clamp(18px, 5vh, 34px) auto 10px;
+  height: 3px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--accent));
+  box-shadow: 0 0 14px rgba(255, 138, 43, 0.8);
+  transition: width 0.28s ease;
+}
+.load-status {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+  text-align: left;
+}
+.load-log {
+  margin-top: 12px;
+  height: 74px;
+  overflow: hidden;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  color: rgba(125, 139, 146, 0.7);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+}
+.load-log b {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+/* ---------------- 菜单 ---------------- */
+#menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20px + var(--safe-top)) 18px calc(20px + var(--safe-bottom));
+  background: radial-gradient(circle at 50% 50%, rgba(4, 6, 10, 0.3), rgba(4, 6, 10, 0.85));
+  backdrop-filter: blur(2px);
+}
+.menu-inner {
+  text-align: center;
+  /* 同理：vw 在"Activity 自行处理旋转"的老 WebView 上会保留旋转前的值，
+     这里用百分比（相对 #menu 的宽度），旋转后不需要重新解析 vw。 */
+  width: min(620px, 92%);
+  max-height: 100%;
+  overflow-y: auto;
+}
+.tagline {
+  color: var(--dim);
+  font-size: clamp(11px, 3vw, 13px);
+  letter-spacing: 0.08em;
+  margin: 10px 0 clamp(16px, 4vh, 30px);
+}
+.tagline .en {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  color: rgba(125, 139, 146, 0.72);
+}
+
+.btn-primary {
+  appearance: none;
+  border: 1px solid rgba(255, 138, 43, 0.55);
+  background: linear-gradient(180deg, rgba(255, 138, 43, 0.18), rgba(255, 138, 43, 0.05));
+  color: #ffe6d2;
+  padding: clamp(12px, 3vw, 15px) clamp(22px, 6vw, 34px);
+  font: 600 clamp(12px, 3.4vw, 14px) / 1 var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.12s;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.btn-primary:hover,
+.btn-primary:active {
+  background: linear-gradient(180deg, rgba(255, 138, 43, 0.32), rgba(255, 138, 43, 0.08));
+  box-shadow: 0 0 26px rgba(255, 138, 43, 0.35);
+}
+
+.controls-hint {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: clamp(16px, 4vh, 30px) 0 0;
+  font-size: clamp(10px, 2.8vw, 11.5px);
+  color: var(--dim);
+  letter-spacing: 0.05em;
+}
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 2px 6px;
+  margin-right: 3px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #cfdae0;
+  background: rgba(255, 255, 255, 0.04);
+}
+.credits {
+  margin-top: clamp(14px, 4vh, 26px);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: rgba(125, 139, 146, 0.6);
+}
+
+/* 桌面/触屏提示切换：默认都显示，脚本给 body 打标后只显示对应的 */
+body.touch-ui .desktop-only {
+  display: none !important;
+}
+body:not(.touch-ui) .touch-only {
+  display: none !important;
+}
+
+/* ---------------- 触屏操控 ---------------- */
+#touch-ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+#touch-zones {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#joy-base {
+  position: absolute;
+  left: 18vw;
+  bottom: calc(110px + var(--safe-bottom));
+  width: 124px;
+  height: 124px;
+  margin: -62px 0 0 -62px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(93, 227, 255, 0.32);
+  background: radial-gradient(circle, rgba(93, 227, 255, 0.09), rgba(93, 227, 255, 0.02) 70%, transparent);
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity 0.2s;
+}
+#joy-base::after {
+  content: '';
+  position: absolute;
+  top: 22%;
+  left: 22%;
+  right: 22%;
+  bottom: 22%;
+  border-radius: 50%;
+  border: 1px dashed rgba(93, 227, 255, 0.18);
+}
+#joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 220, 190, 0.95), rgba(255, 138, 43, 0.85) 70%);
+  box-shadow: 0 0 18px rgba(255, 138, 43, 0.5);
+  will-change: transform;
+}
+#touch-ui.joy-active #joy-base {
+  opacity: 1;
+}
+
+#touch-buttons {
+  position: absolute;
+  right: calc(18px + var(--safe-right));
+  bottom: calc(28px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: auto;
+}
+.tbtn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(150, 200, 220, 0.35);
+  background: rgba(10, 16, 20, 0.55);
+  backdrop-filter: blur(3px);
+  color: #cfe9f5;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  touch-action: none;
+  transition: transform 0.08s, background 0.15s, border-color 0.15s;
+}
+.tbtn.fire {
+  width: 86px;
+  height: 86px;
+  border-color: rgba(255, 90, 60, 0.55);
+  color: #ffb3a0;
+  background: rgba(38, 12, 8, 0.5);
+}
+.tbtn.fire.pressed {
+  background: rgba(255, 90, 60, 0.35);
+  transform: scale(0.94);
+}
+.tbtn.big {
+  width: 78px;
+  height: 78px;
+  border-color: rgba(255, 138, 43, 0.5);
+  color: #ffd9bd;
+}
+.tbtn svg {
+  width: 52%;
+  height: 52%;
+  fill: currentColor;
+}
+.tbtn.pressed {
+  transform: scale(0.93);
+  background: rgba(255, 138, 43, 0.28);
+}
+.tbtn.active {
+  border-color: var(--accent);
+  background: rgba(255, 138, 43, 0.24);
+  color: #fff1e3;
+}
+
+#btn-pause {
+  position: absolute;
+  top: calc(10px + var(--safe-top));
+  right: calc(10px + var(--safe-right));
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(150, 200, 220, 0.25);
+  background: rgba(8, 12, 15, 0.55);
+  color: #b9cbd4;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+#btn-pause svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ---------------- HUD ---------------- */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  pointer-events: none;
+  padding: calc(12px + var(--safe-top)) calc(14px + var(--safe-right))
+    calc(12px + var(--safe-bottom)) calc(14px + var(--safe-left));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hud-top {
+  display: flex;
+  justify-content: flex-start;
+}
+.hud-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  color: rgba(160, 185, 196, 0.6);
+  border-left: 2px solid rgba(255, 138, 43, 0.6);
+  padding-left: 8px;
+}
+.hud-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ---------------- 弹药 ---------------- */
+.ammo-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  min-width: 104px;
+}
+.ammo-count {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+#ammo-current {
+  font-size: clamp(22px, 5.4vw, 34px);
+  font-weight: 700;
+  color: #eaf6fb;
+  text-shadow: 0 0 14px rgba(93, 227, 255, 0.45);
+  transition: color 0.12s, text-shadow 0.12s;
+}
+#ammo-current.low {
+  color: #ffc46b;
+  text-shadow: 0 0 14px rgba(255, 170, 60, 0.6);
+}
+#ammo-current.empty {
+  color: #ff6b52;
+  text-shadow: 0 0 16px rgba(255, 70, 40, 0.75);
+}
+#ammo-reserve {
+  font-size: 12px;
+  color: rgba(190, 210, 220, 0.6);
+  letter-spacing: 0.06em;
+}
+.ammo-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: rgba(150, 170, 180, 0.55);
+}
+#reload-wrap {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#reload-wrap.active {
+  opacity: 1;
+}
+#reload-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #5de3ff, #ffb066);
+  box-shadow: 0 0 10px rgba(93, 227, 255, 0.7);
+}
+
+/* ---------------- 命中标记 / 伤害数字 / 击杀 ---------------- */
+#hitmarker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  transform: scale(1.45);
+  /* 阶段 5：命中标记用弹性曲线（先冲出去再回弹），比线性淡出更有"打到"的感觉 */
+  transition: opacity 0.09s ease-out, transform 0.14s cubic-bezier(0.2, 1.8, 0.45, 1);
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
+}
+#hitmarker.show {
+  opacity: 1;
+  transform: scale(1);
+}
+#hitmarker.head {
+  stroke: #ffb066;
+  filter: drop-shadow(0 0 6px rgba(255, 120, 40, 0.9));
+}
+#damage-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.dmg-num {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffe8d0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  animation: dmgFloat 0.7s ease-out forwards;
+}
+.dmg-num.head {
+  color: #ffb066;
+  font-size: 15px;
+}
+@keyframes dmgFloat {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(0.8); }
+  18% { opacity: 1; transform: translate(-50%, -60%) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
+}
+#kill-banner {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  transform: translate(-50%, 0) scale(0.9);
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 2.6vw, 15px);
+  letter-spacing: 0.32em;
+  color: #ffb066;
+  text-shadow: 0 0 16px rgba(255, 130, 50, 0.8);
+  opacity: 0;
+  /* 阶段 5：弹性入场（overshoot），退场走线性 */
+  transition: opacity 0.16s ease-out,
+    transform 0.22s cubic-bezier(0.18, 1.6, 0.4, 1);
+}
+#kill-banner.show {
+  opacity: 1;
+  transform: translate(-50%, -8px) scale(1);
+}
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(220px, 42vw);
+}
+.meter .label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent-soft);
+  letter-spacing: 0.16em;
+}
+.meter .bar {
+  flex: 1;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  transform: skewX(-18deg);
+  overflow: hidden;
+}
+.meter .bar > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7be0a5, #c8f06a);
+  box-shadow: 0 0 10px rgba(140, 230, 160, 0.6);
+  /* 阶段 5：掉血/回血的宽度变化带缓动，避免"瞬间跳一下" */
+  transition: width 0.16s ease-out, background 0.25s linear;
+}
+/* 低血量脉冲（<28% 时 JS 会给 #hud 加 .critical 类）*/
+#hud.critical .meter .bar > i {
+  animation: hpPulse 0.9s ease-in-out infinite;
+}
+@keyframes hpPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.45); }
+}
+#hud.critical .meter .label {
+  color: #ff6b52;
+  animation: hpPulse 0.9s ease-in-out infinite;
+}
+
+/* ---------------- 准星 ---------------- */
+#crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 11;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#crosshair .dot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(230, 245, 255, 0.9);
+  box-shadow: 0 0 6px rgba(93, 227, 255, 0.9);
+  transition: background 0.1s, box-shadow 0.1s;
+}
+#crosshair .ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 1px solid rgba(220, 240, 255, 0.28);
+  border-radius: 50%;
+  transition: transform 0.12s ease-out, border-color 0.12s, opacity 0.12s;
+}
+/* 命中：环收紧 + 变白 */
+#crosshair.hit .ring {
+  transform: scale(0.62);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+#crosshair.hit .dot {
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 1);
+}
+/* 爆头：暖橙 */
+#crosshair.hit-head .ring {
+  transform: scale(0.55);
+  border-color: rgba(255, 176, 102, 1);
+}
+#crosshair.hit-head .dot {
+  background: #ffb066;
+  box-shadow: 0 0 12px rgba(255, 140, 60, 1);
+}
+/* 换弹：环旋转 */
+#crosshair.reloading .ring {
+  border-color: rgba(93, 227, 255, 0.8);
+  animation: crossSpin 0.9s linear infinite;
+}
+@keyframes crossSpin {
+  to { transform: rotate(360deg); }
+}
+/* 空弹：整体变暗 */
+#crosshair.dry .ring {
+  border-color: rgba(255, 90, 60, 0.55);
+}
+#crosshair.dry .dot {
+  background: rgba(255, 90, 60, 0.85);
+  box-shadow: 0 0 8px rgba(255, 70, 40, 0.7);
+}
+
+/* ---------------- 调试面板 ---------------- */
+#debug {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: calc(12px + var(--safe-left));
+  z-index: 25;
+  min-width: min(268px, 70vw);
+  max-height: 70dvh;
+  overflow: auto;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.6;
+  color: #b9c6cc;
+  backdrop-filter: blur(6px);
+}
+#debug h2 {
+  margin: 0 0 7px;
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+#debug dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 12px;
+}
+#debug dt {
+  color: var(--dim);
+}
+#debug dd {
+  margin: 0;
+  text-align: right;
+  color: #dce8ee;
+}
+#debug dd.ok {
+  color: #7ee0a3;
+}
+#debug dd.warn {
+  color: #ffc857;
+}
+
+/* ---------------- 横屏小屏（手机横握）微调 ---------------- */
+@media (max-height: 460px) {
+  #joy-base {
+    bottom: calc(74px + var(--safe-bottom));
+    width: 104px;
+    height: 104px;
+    margin: -52px 0 0 -52px;
+  }
+  #joy-knob {
+    width: 44px;
+    height: 44px;
+  }
+  .tbtn {
+    width: 52px;
+    height: 52px;
+  }
+  .tbtn.fire {
+  width: 86px;
+  height: 86px;
+  border-color: rgba(255, 90, 60, 0.55);
+  color: #ffb3a0;
+  background: rgba(38, 12, 8, 0.5);
+}
+.tbtn.fire.pressed {
+  background: rgba(255, 90, 60, 0.35);
+  transform: scale(0.94);
+}
+.tbtn.big {
+    width: 64px;
+    height: 64px;
+  }
+  .tagline .en,
+  .credits {
+    display: none;
+  }
+  .controls-hint {
+    margin-top: 12px;
+  }
+}
+
+
+/* ---------------- 受击反馈 ---------------- */
+#damage-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 42%, rgba(190, 20, 12, 0.55) 78%, rgba(120, 6, 4, 0.85) 100%);
+}
+#damage-direction {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(62vmin, 480px);
+  height: min(62vmin, 480px);
+  margin: calc(min(62vmin, 480px) / -2) 0 0 calc(min(62vmin, 480px) / -2);
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  /* 一个向上的弧形缺口，用 rotate 指到受击方向 */
+  background: conic-gradient(
+    from -28deg,
+    transparent 0deg,
+    rgba(255, 70, 40, 0.85) 20deg,
+    transparent 56deg,
+    transparent 360deg
+  );
+  mask-image: radial-gradient(circle, transparent 58%, #000 72%, #000 88%, transparent 96%);
+  -webkit-mask-image: radial-gradient(circle, transparent 58%, #000 72%, #000 88%, transparent 96%);
+}
+
+/* ---------------- 死亡遮罩 ---------------- */
+#death-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(40, 4, 2, 0.35), rgba(10, 2, 1, 0.85));
+  transition: opacity 0.35s; /* 死亡遮罩是状态式显隐，这里保留过渡 */
+}
+#death-screen.show {
+  opacity: 1;
+}
+.death-inner {
+  text-align: center;
+}
+.death-inner h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(20px, 5vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: #ff5a3c;
+  text-shadow: 0 0 26px rgba(255, 60, 30, 0.8);
+}
+.death-inner p {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(230, 200, 190, 0.7);
+}
+.death-inner .en {
+  color: rgba(230, 200, 190, 0.42);
+}
+body.player-dead #crosshair {
+  opacity: 0.15;
+}
+
+/* ============================================================================
+   竖屏提示
+   APK 里 Manifest 已经把 Activity 锁成 sensorLandscape，正常不会走到这里；
+   这条规则是给「浏览器直接打开」和「用户开了系统级强制旋转」两种情况兜底，
+   避免拿着竖屏玩一个横向构图的 FPS。
+   ============================================================================ */
+#rotate-hint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: none;
+  place-items: center;
+  background: #05070a;
+  color: #5de3ff;
+  font-family: var(--font-mono);
+  text-align: center;
+}
+#rotate-hint .rotate-inner {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  opacity: 0.9;
+}
+#rotate-hint p {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  line-height: 1.9;
+  color: #d4deeb;
+}
+#rotate-hint .en {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  color: rgba(93, 227, 255, 0.55);
+}
+/* 只在"触屏 + 竖屏"时出现（桌面窄窗口不打扰） */
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate-hint {
+    display: grid;
+  }
+}

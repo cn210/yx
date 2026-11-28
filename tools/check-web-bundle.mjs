@@ -95,6 +95,49 @@ for (const ref of refs) {
 }
 ok.push(`index.html 引用的 ${refs.length} 个静态文件都存在`);
 
+// ---------- 3.5 CSS 兼容性（Chromium 69 = Android 8 出厂 WebView） ----------
+// 这些是"新语法/新属性"，老内核会**整条丢弃**，症状极隐蔽：
+// 例如 inset:0 被丢弃 → #app 宽高塌成 0 → 画面只剩一条竖条 + 纯黑。
+// 特别注意：源码里写四向属性没用，esbuild 的 CSS 压缩会把它们合并回 inset:0。
+//
+// 检查前必须先剥掉注释（cssMinify:false 会保留注释，注释里的说明文字会被正则误伤），
+// 并且要区分两种"inset"：
+//   inset: 22%                    ← 缩进简写属性，Chrome 87+，必须拦
+//   env(safe-area-inset-top)      ← 环境变量名，Chrome 69 就支持，不能误伤
+const cssFiles = fs.readdirSync(path.join(DIST, 'assets'))
+  .filter((f) => f.endsWith('.css'))
+  .map((f) => path.join(DIST, 'assets', f));
+const cssProblems = [];
+let dvhAllowed = 0;
+for (const f of cssFiles) {
+  const css = fs.readFileSync(f, 'utf8');
+  const name = path.basename(f);
+  const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+  // inset 简写：冒号前不能是 "safe-area-" 之类的前缀
+  const insetHits = [...cssNoComments.matchAll(/(?:^|[;{\s])inset\s*:/gm)];
+  if (insetHits.length) {
+    cssProblems.push(`${name} 里出现 ${insetHits.length} 处 inset 简写（Chrome 87+）。老内核会丢弃整条声明 → 布局塌陷`);
+  }
+
+  // dvh：只允许出现在 @supports (height: 100dvh) 的**条件**里（那是特性检测，安全）；
+  // 出现在属性值里（height: 100dvh）则老内核直接丢弃，也不能算错——但要在报告里点出来。
+  const dvhInValue = [...cssNoComments.matchAll(/[a-z-]+\s*:\s*[^;{}]*\bdvh\b/g)]
+    .filter((m) => !/^\s*height\s*:\s*100dvh/.test(m[0]));
+  if (/\(height:\s*100dvh\)/.test(cssNoComments)) dvhAllowed += 1;
+  if (dvhInValue.length) {
+    cssProblems.push(
+      `${name} 里有用 dvh 作为属性值的地方（${dvhInValue.length} 处，Chrome 108+）。` +
+      '若该属性是布局关键尺寸，老内核会丢弃整条 → 请改用 % 并用 @supports 覆盖',
+    );
+  }
+}
+if (cssProblems.length) {
+  for (const m of cssProblems) fail(m);
+} else {
+  ok.push(`CSS 无 inset 简写 / 危险的 dvh（${cssFiles.length} 个文件，@supports 特性检测 ${dvhAllowed} 处）`);
+}
+
 // ---------- 4. 关键资源 ----------
 const required = [
   'assets/hdri/puresky_evening_srgb.hdr',
