@@ -12,58 +12,44 @@ Success
 Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 Status: ok
 Activity: com.cn210.outpost07/.MainActivity
-ThisTime: 3529
-TotalTime: 3529
-WaitTime: 3568
+ThisTime: 3027
+TotalTime: 3027
+WaitTime: 3099
 Complete
-第 66 秒检测到 heartbeat: ready
-存活采样：66/150 秒 · ready=1
+第 71 秒检测到 heartbeat: ready
+存活采样：71/300 秒 · ready=1
+ready 后 3 秒进程仍存活 ✔
 截图判定：unknown
-
-== 崩溃堆栈（本 App） ==
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: Process: com.cn210.outpost07, PID: 3599
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: java.lang.IllegalStateException: View with id 16908290: android.widget.FrameLayout#onMeasure() did not set the measured dimension by calling setMeasuredDimension()
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.View.measure(View.java:22014)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.widget.LinearLayout.measureChildBeforeLayout(LinearLayout.java:1514)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.widget.LinearLayout.measureVertical(LinearLayout.java:806)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.widget.LinearLayout.onMeasure(LinearLayout.java:685)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.View.measure(View.java:22002)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.widget.FrameLayout.onMeasure(FrameLayout.java:185)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at com.android.internal.policy.DecorView.onMeasure(DecorView.java:721)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.View.measure(View.java:22002)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.ViewRootImpl.performMeasure(ViewRootImpl.java:2410)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.ViewRootImpl.measureHierarchy(ViewRootImpl.java:1498)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:1751)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:1386)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:6733)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:911)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.Choreographer.doCallbacks(Choreographer.java:723)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.Choreographer.doFrame(Choreographer.java:658)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:897)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:789)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:98)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:164)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:6541)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
-11-28 19:00:17.738  3599  3599 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
-11-28 19:00:17.743  3599  4010 D OUTPOST07: [info] OUTPOST 07 — ready
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 未捕获异常已写入 last-crash.txt
-11-28 19:00:17.750  3599  3599 E OUTPOST07: java.lang.IllegalStateException: View with id 16908290: android.widget.FrameLayout#onMeasure() did not set the measured dimension by calling setMeasuredDimension()
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.View.measure(View.java:22014)
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.widget.LinearLayout.measureChildBeforeLayout(LinearLayout.java:1514)
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.widget.LinearLayout.measureVertical(LinearLayout.java:806)
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.widget.LinearLayout.onMeasure(LinearLayout.java:685)
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.View.measure(View.java:22002)
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.widget.FrameLayout.onMeasure(FrameLayout.java:185)
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at com.android.internal.policy.DecorView.onMeasure(DecorView.java:721)
-11-28 19:00:17.750  3599  3599 E OUTPOST07: 	at android.view.View.measure(View.java:22002)
---
-11-28 19:00:17.771  1666  1984 W ActivityManager:   Force finishing activity com.cn210.outpost07/.MainActivity
-11-28 19:00:17.802  1666  1682 I ActivityManager: Showing crash dialog for package com.cn210.outpost07 u0
+App 正常运行 ✔
+11-28 19:06:56.714  3383  3498 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
+11-28 19:06:56.718  3383  3498 D OUTPOST07: heartbeat: creating-game
+11-28 19:06:56.726  3383  3498 D OUTPOST07: heartbeat: init
+11-28 19:06:57.950  3383  3383 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-BbIfBGxc.js:5085
+11-28 19:06:58.255  3383  3498 D OUTPOST07: heartbeat: init 12%
+11-28 19:06:58.378  3383  3421 W OUTPOST07: asset not found: favicon.ico
+11-28 19:07:11.197  3383  3431 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
+11-28 19:07:11.256  3383  3430 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
+11-28 19:07:11.321  3383  3431 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
+11-28 19:07:11.963  3383  3498 D OUTPOST07: heartbeat: init 30.76%
+11-28 19:07:11.988  1669  1810 I ActivityManager: Start proc 3976:com.android.chrome/u0a44 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+11-28 19:07:12.221  3383  3383 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-BbIfBGxc.js:5081
+11-28 19:07:12.222  3383  3383 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-BbIfBGxc.js:5081
+11-28 19:07:12.222  3383  3383 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
+11-28 19:07:12.223  3383  3383 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
+11-28 19:07:13.363  3383  3498 D OUTPOST07: heartbeat: init 51%
+11-28 19:07:16.133  3383  3498 D OUTPOST07: heartbeat: init 80%
+11-28 19:07:16.396  3383  3383 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-BbIfBGxc.js:5153
+11-28 19:07:16.397  3383  3383 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-BbIfBGxc.js:5153
+11-28 19:07:18.129  3383  3383 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-BbIfBGxc.js:5153
+11-28 19:07:18.129  3383  3383 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-BbIfBGxc.js:5153
+11-28 19:07:18.647  3383  3498 D OUTPOST07: heartbeat: init 87%
+11-28 19:07:35.975  1782  2845 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+11-28 19:09:13.018  3383  3498 D OUTPOST07: heartbeat: init 100%
+11-28 19:09:13.263  3383  3498 D OUTPOST07: heartbeat: ready
+11-28 19:09:13.266  3383  3498 D OUTPOST07: [info] OUTPOST 07 — ready
+11-28 19:09:13.280  3383  3383 D OUTPOST07: [LOG] [Game] 初始化完成，用时 136.52s  @index-BbIfBGxc.js:5181
+11-28 19:09:13.280  3383  3383 D OUTPOST07: [LOG] %c OUTPOST 07 — ready  @index-BbIfBGxc.js:5181
+11-28 19:09:14.987  3383  3498 D OUTPOST07: heartbeat: ready 100%
+11-28 19:09:19.204  1669  3248 W ActivityManager: Scheduling restart of crashed service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0 in 1000ms
 
 == 结果 ==
