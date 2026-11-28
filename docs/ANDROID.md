@@ -170,3 +170,52 @@ Logcat 里用 tag `OUTPOST07` 可以看到网页的控制台输出（加载进�
 
 引入前请确认 Code on the Go 的 maven 仓库里确实存在对应 AAR，否则会回到本文档开头那个报错。
 
+---
+
+## 8. CI 真实编译（GitHub Actions）
+
+`.github/workflows/android-build.yml` 每次 push / PR 都会在 GitHub 的 runner 上
+**真正跑一遍 Gradle**（同一份 `build.gradle.kts`、同一个 `gradle-wrapper.properties`），
+所以「这个 APK 到底能不能编出来」不再靠猜。
+
+| Job | 做什么 | 失败意味着 |
+| --- | --- | --- |
+| `Build APK (debug + release)` | `assembleDebug` → `assembleRelease` → `lintDebug` → 单测 → APK 校验 → 上传产物 | 代码或资源有编译错误 |
+| `NDK cross-compile smoke test` | 装 NDK r27c，用 `aarch64-linux-android26-clang++` 编一个 `.so`，`file` 确认是 AArch64 ELF | NDK 工具链不可用（本项目没有 native 代码，这个 job 不阻塞） |
+
+`scripts/ci-verify-apk.sh` 会做这些**真机级**校验（不是"编译过了就算"）：
+
+1. `assets/www/index.html` 和打包后的 JS 在包里（否则装上是黑屏）；
+2. 包里没有 `androidx/`（依赖被重新引入就会重演 §7 的老问题）；
+3. `aapt2 dump badging`：包名、`minSdk 26`、`targetSdk 36`、启动 Activity、GLES 3.0 声明；
+4. `apksigner verify`：debug 和 release 的签名都有效；
+5. `:app:dependencies` 的 `debugRuntimeClasspath` 必须是 **No dependencies**。
+
+### 怎么拿编好的 APK
+
+Actions 运行页 → 对应 run → 页面底部 **Artifacts** → `outpost07-apk`
+（含 `app-debug.apk` + `app-release.apk`，保留 14 天）。
+手机上装 release 版体积更小（约 4.3 MB）。
+
+### 为什么 CI 会写 `ci-logs` 分支
+
+Actions 的运行日志存在 `*.blob.core.windows.net`，部分受限网络环境读不到。
+所以 workflow 在每个 job 结束（包括失败）时，把 `assembleDebug.log` 等日志推到
+`ci-logs` 分支；排障时 `git fetch origin ci-logs` 就能看到完整日志。
+这个分支是**纯日志、无源码**，可以随时删。
+
+### 关键数字（最近一次绿色构建）
+
+| 项 | 值 |
+| --- | --- |
+| `assembleDebug` | 33 个 task，约 28 s |
+| debug APK | 4.4 MB / 82 条目 / 58 个 www 文件 |
+| release APK | 4.25 MB |
+| 运行时依赖 | 无（`classes.dex` 只剩本工程自己的类） |
+| 签名 | debug = Android Debug；release = `release.keystore`（v2 scheme） |
+
+> `gradle.properties` 里的 `android.builtInKotlin=false` 很关键：AGP 9 默认会给
+> 每个模块塞 `kotlin-stdlib:2.2.10` + `org.jetbrains:annotations:13.0`，
+> 这两个包会让 APK 多出 2.4 MB 的 dex，并且是手机上离线 maven 仓库的不确定项。
+> 本工程一行 Kotlin 都没有，关掉后 classpath 真正归零。
+

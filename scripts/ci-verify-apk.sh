@@ -49,10 +49,13 @@ log ""
 log "== aapt2 badging =="
 if [ -x "$AAPT2" ]; then
   "$AAPT2" dump badging "$DBG" 2>&1 | tee -a "$LOG" | grep -E "^(package|sdkVersion|targetSdkVersion|application-label|launchable-activity|uses-feature)" || true
-  "$AAPT2" dump badging "$DBG" 2>&1 | grep -q "launchable-activity: name='com.example.myapplication.MainActivity'" \
-    || log "!! launchable-activity 不符合预期"
-  "$AAPT2" dump badging "$DBG" 2>&1 | grep -q "sdkVersion:'26'" || log "!! minSdk 不是 26"
-  "$AAPT2" dump badging "$DBG" 2>&1 | grep -q "targetSdkVersion:'36'" || log "!! targetSdk 不是 36"
+  BADGING=$("$AAPT2" dump badging "$DBG" 2>&1)
+  echo "$BADGING" | grep -q "launchable-activity: name='com.example.myapplication.MainActivity'" \
+    || fail "launchable-activity 不是 MainActivity（点了图标起不来）"
+  echo "$BADGING" | grep -q "minSdkVersion:'26'" || fail "minSdk 不是 26"
+  echo "$BADGING" | grep -q "targetSdkVersion:'36'" || fail "targetSdk 不是 36"
+  echo "$BADGING" | grep -q "uses-gl-es: '0x30000'" || fail "没有声明 GLES 3.0 要求"
+  log "包名 / minSdk / targetSdk / 启动 Activity / GLES3 全部符合预期 ✔"
 else
   log "找不到 aapt2，跳过"
 fi
@@ -64,7 +67,7 @@ if [ -x "$APKSIGNER" ]; then
     [ -f "$apk" ] || continue
     log "-- $apk"
     "$APKSIGNER" verify --verbose --print-certs "$apk" 2>&1 | tee -a "$LOG" | head -20
-    "$APKSIGNER" verify "$apk" > /dev/null 2>&1 && log "签名有效" || fail "$apk 签名校验失败"
+    "$APKSIGNER" verify "$apk" > /dev/null 2>&1 && log "签名有效 ✔" || fail "$apk 签名校验失败"
   done
 else
   log "找不到 apksigner，跳过"

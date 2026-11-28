@@ -25,6 +25,9 @@
 运行 `assembleDebug`（或 `assembleRelease`）即可，详见 **[docs/ANDROID.md](docs/ANDROID.md)**。
 签名文件与 `assets/www/` 网页产物都已就位，无需 Node 环境。
 
+> 每次 push 都会在 GitHub Actions 上跑一遍真实编译（debug + release + APK 校验），
+> 绿色运行页的 **Artifacts** 里可以直接下 `app-debug.apk` / `app-release.apk`。
+>
 > APK 是纯 **WebView 外壳，零第三方依赖**（无 AppCompat / androidx）：
 > 首次同步只需 Gradle + AGP，不会因为手机上缺少某个 AAR 而构建失败。
 > 原因见 docs/ANDROID.md §7。
