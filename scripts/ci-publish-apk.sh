@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# 把编好的 APK 推到独立分支 apk-artifacts，手机浏览器可直接下载安装：
+#   https://github.com/<owner>/<repo>/raw/apk-artifacts/app-release.apk
+#
+# 每个 commit 覆盖式推送（orphan + force），分支里永远只有最新一次的产物。
+set -uo pipefail
+
+DBG=app/build/outputs/apk/debug/app-debug.apk
+REL=app/build/outputs/apk/release/app-release.apk
+[ -f "$DBG" ] && [ -f "$REL" ] || { echo "没有 APK，跳过"; exit 0; }
+[ -n "${GITHUB_TOKEN:-}" ] || { echo "缺少 GITHUB_TOKEN，跳过"; exit 0; }
+
+BRANCH="apk-artifacts"
+TMP=$(mktemp -d)
+REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+cp "$DBG" "$TMP/app-debug.apk"
+cp "$REL" "$TMP/app-release.apk"
+
+cat > "$TMP/README.md" <<INFO
+# OUTPOST 07 — 最新构建产物
+
+由 GitHub Actions 自动推送，**每次构建覆盖**，不要在这个分支上做任何修改。
+
+| 文件 | 说明 |
+| --- | --- |
+| [app-release.apk](./app-release.apk) | 正式签名，体积更小，推荐安装这个 |
+| [app-debug.apk](./app-debug.apk) | debug 签名，可接 logcat |
+
+- 构建：\`${GITHUB_SHA:0:7}\`（${GITHUB_REF_NAME:-?}）
+- 时间：$(date -u +%FT%TZ)
+- 运行：[GitHub Actions run ${GITHUB_RUN_ID:-?}](https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID:-})
+
+手机安装：点上面的 .apk 链接下载，允许"安装未知来源应用"后打开即可。
+系统要求：Android 8.0 (API 26) 及以上，WebView 需支持 WebGL2。
+INFO
+
+(
+  cd "$TMP" || exit 1
+  git init -q
+  git config user.name  "ci-artifact-bot"
+  git config user.email "ci-artifact-bot@users.noreply.github.com"
+  git checkout -q --orphan "$BRANCH" 2>/dev/null || true
+  git add -A
+  git -c commit.gpgsign=false commit -q -m "apk: ${GITHUB_SHA:0:7} $(date -u +%FT%TZ)" || exit 0
+  git push -f -q "$REMOTE" "$BRANCH" && echo "APK 已发布到 $BRANCH 分支"
+) || echo "APK 发布失败"
+
+rm -rf "$TMP"

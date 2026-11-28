@@ -123,6 +123,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./scripts/ci-publish-logs.sh
 
+      # 手机浏览器可直接下载：https://github.com/<repo>/raw/apk-artifacts/app-release.apk
+      - name: Publish APK to apk-artifacts branch
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./scripts/ci-publish-apk.sh
+
   # -------------------------------------------------------------------------
   # NDK 交叉编译冒烟测试：本项目没有 native 代码，这一步只证明
   # 「NDK 装得上、aarch64-linux-android26 编译器可用、产物是 AArch64 ELF」。
