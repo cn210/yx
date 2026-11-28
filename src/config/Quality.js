@@ -50,6 +50,19 @@ export const QUALITY_PRESETS = {
     effectScale: 1,
     viewmodelFovScale: 1,
   },
+  // 超清：原生像素比（封顶 2.0，再往上纯烧电）、各向异性 16、关闭一切特效降采样。
+  // 这是用户自己选的档——选了就照此渲染，游戏绝不私自降。
+  ultra: {
+    label: 'ULTRA 超清',
+    pixelRatioCap: 2.0,
+    shadowMapSize: 2048,
+    ao: { enabled: true, type: 'GTAO' },
+    bloom: CONFIG.postfx.bloom,
+    anisotropy: 16,
+    fogFar: CONFIG.scene.fogFar,
+    effectScale: 1,
+    viewmodelFovScale: 1,
+  },
 };
 
 export function resolveQuality(name = 'high') {

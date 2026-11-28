@@ -28,7 +28,7 @@ export const CONFIG = {
     // 'GTAO' = 地平线基础 AO（质量更高），'SSAO' = 经典屏幕空间 AO
     ao: { enabled: true, type: 'GTAO', radius: 0.55, scale: 1.5, thickness: 1.0, blendIntensity: 1.0 },
     // --- 轻微暗角 Vignette + 胶片颗粒 + 色差 ---
-    grade: { vignette: 0.58, grain: 0.022, chromatic: 0.0007, saturation: 1.1, contrast: 1.06 },
+    grade: { vignette: 0.58, grain: 0.008, chromatic: 0.0007, saturation: 1.1, contrast: 1.06 },
   },
 
   scene: {
@@ -97,6 +97,7 @@ export const CONFIG = {
       name: 'AR-07',
       magSize: 30,
       reserve: 120,
+      maxReserve: 360, // 备弹上限（拾取补给时封顶）
       fireInterval: 0.098, // ≈ 612 RPM
       reloadTime: 1.65,
       damage: 26,
@@ -220,6 +221,8 @@ export const CONFIG = {
     accel: 46,
     friction: 12,
     jumpVelocity: 5.2,
+    stepHeight: 0.42, // 矮台阶自动踏步高度（米）：低于此高度直接走上去，不用跳
+    stepForward: 0.5, // 踏步前探距离（半径+余量）
     gravity: -19.6,
   },
 };

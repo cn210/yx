@@ -21,7 +21,7 @@ export class Renderer {
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: false, // 抗锯齿交给 SMAA / 高分屏；关闭以获得更好性能
+      antialias: true, // 后期管线的 RT 另开 MSAA samples（见 PostFX），这里保持开启兜底直渲路径
       powerPreference: 'high-performance',
       stencil: false,
     });

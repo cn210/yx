@@ -910,3 +910,10 @@ body.player-dead #crosshair {
     display: grid;
   }
 }
+
+/* 画质选择（用户手动，游戏不自动降） */
+.quality-row { display:flex; gap:8px; align-items:center; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+.quality-row span { opacity:.75; font-size:13px; letter-spacing:.15em; }
+.quality-row button { background:rgba(20,28,34,.75); color:#cfd8dc; border:1px solid rgba(120,180,200,.35); padding:7px 13px; border-radius:6px; font-size:13px; }
+.quality-row button.active { background:#ff8a2b; border-color:#ff8a2b; color:#14100a; font-weight:700; }
+.quality-note { text-align:center; opacity:.55; font-size:11px; margin-top:6px; }

@@ -53,7 +53,7 @@ export class Game {
     this.debugPanel = new DebugPanel();
     this.touchMode = options.touchMode ?? isTouchDevice();
     this.paused = true; // 进入游戏前处于暂停（菜单）状态
-    this._adaptive = { enabled: true, lowStreak: 0, applied: 0 };
+    this._adaptive = { enabled: false }; // 已废弃：画质只由用户选择，禁止自动降质（保留字段防旧引用报错）
     window.__game = this;
   }
 
@@ -64,6 +64,18 @@ export class Game {
     // ---------- 渲染器 ----------
     this.loading.setProgress(3, '创建 WebGL 渲染器…');
     this.rendererOwner = new Renderer(this.canvas, this.qualityName);
+    // 【修复：后台切回全屏变白】WebView 切后台后 GPU 上下文可能被系统回收（context lost），
+    // 画布变成空白且不会自己恢复。监听丢失/恢复：恢复后直接整页重载（资源都在本地 APK 里，重载可靠）；
+    // 只丢不恢复的机型则在回到前台时由 visibilitychange 兜底检测并重载。
+    this.canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      console.error('[Game] WebGL context lost — 等待恢复后重载');
+      this._contextLost = true;
+    });
+    this.canvas.addEventListener('webglcontextrestored', () => location.reload());
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && this._contextLost) location.reload();
+    });
     this.renderer = this.rendererOwner.renderer;
     this.scene = this.rendererOwner.scene;
     this.camera = this.rendererOwner.camera;
@@ -457,6 +469,7 @@ export class Game {
     });
 
     if (this.enemies) this.enemies.update(dt);
+    this._updateAmmoPickups(dt);
     this.health.update(dt, this.camera);
 
     if (this._enemyFlashTimer > 0) {
@@ -497,7 +510,8 @@ export class Game {
       triangles: this.renderer.info.render.triangles,
     };
 
-    this._maybeAdaptQuality(dt);
+    // 【已移除自动降质】原先 FPS<34 会私自关 AO + 渲染缩放 0.78，用户反馈画质被偷偷降低。
+    // 画质只由用户在菜单里选（见 main.js 的画质选择），游戏不再自行更改。
 
     if (this.debugPanel.visible && this.elapsed - this._lastDebug > 0.15) {
       this._lastDebug = this.elapsed;
@@ -508,6 +522,31 @@ export class Game {
   };
 
   /** 手机端自动降级：连续 2.5s 低于 34fps 就降一档（最多一次），提升到 55fps 以上不回升 */
+  /** 弹药补给：走近亮着的弹药箱自动拾取 +60 备弹，25 秒后刷新 */
+  _updateAmmoPickups(dt) {
+    const spots = this.level?.ammoSpots;
+    if (!spots?.length || !this.weaponState) return;
+    const pp = this.player.body.position;
+    for (const spot of spots) {
+      if (!spot.active) {
+        spot.timer -= dt;
+        if (spot.timer <= 0) { spot.active = true; spot.group.visible = true; }
+        continue;
+      }
+      spot.group.rotation.y += dt * 0.7;
+      const d = Math.hypot(pp.x - spot.position.x, pp.z - spot.position.z);
+      if (d < 1.7 && Math.abs(pp.y - spot.position.y) < 2.2) {
+        const got = this.weaponState.addReserve(60);
+        if (got > 0) {
+          spot.active = false; spot.timer = 25; spot.group.visible = false;
+          this.hud?.notify?.(`+${got} 弹药补给 AMMO`);
+          console.info(`[Ammo] 拾取补给 +${got}，备弹 ${this.weaponState.reserve}`);
+          if (this.weaponState.ammo === 0) this.weaponState.startReload();
+        }
+      }
+    }
+  }
+
   /** 用相机四元数的一帧差分得到"视角位移"，武器 sway 用（桌面/触屏通用） */
   _consumeLookDelta() {
     const q = this.camera.quaternion;
@@ -526,17 +565,6 @@ export class Game {
     return delta;
   }
 
-  _maybeAdaptQuality() {
-    if (!this._adaptive.enabled || this._adaptive.applied >= 1) return;
-    if (this.elapsed < 4) return;
-    if (this.fps < 34) {
-      this._adaptive.applied = 1;
-      this.postfx.toggleAO(false);
-      this.rendererOwner.applyRenderScale(0.78);
-      this.postfx.setSize(window.innerWidth, window.innerHeight);
-      console.info('[Game] 触发自动降级：关闭 AO + 渲染缩放 0.78');
-    }
-  }
 
   _updateFPS(dt) {
     this.frameTimes.push(dt);

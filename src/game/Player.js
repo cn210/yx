@@ -171,6 +171,33 @@ export class Player {
       this._lastGroundedAt = -1e9;
     }
 
+    // --- 矮台阶自动踏步 ---
+    // 球形刚体撞上 0.22m 平台边/矮箱边时，接触法线偏水平，会被当成墙挡住
+    // （这就是"台阶这么矮却卡住"的原因）。做法：脚下前方探一根向下射线，
+    // 若前方地面比脚底高出 0.04~stepHeight，就把刚体抬到那个高度——效果等同走上台阶。
+    // 高于 stepHeight 的仍是墙，不会爬墙。
+    if (active && this.grounded && (axis.x !== 0 || axis.z !== 0)) {
+      const mvx = body.velocity.x, mvz = body.velocity.z;
+      const ml = Math.hypot(mvx, mvz);
+      if (ml > 0.4) {
+        const dx = mvx / ml, dz = mvz / ml;
+        const footY = body.position.y - p.radius;
+        const aheadX = body.position.x + dx * p.stepForward;
+        const aheadZ = body.position.z + dz * p.stepForward;
+        const hitY = this.physics.raycastDownHit(
+          new THREE.Vector3(aheadX, footY + p.stepHeight + 0.25, aheadZ),
+          p.stepHeight + 0.5,
+        );
+        if (hitY !== null) {
+          const rise = hitY - footY;
+          if (rise > 0.04 && rise <= p.stepHeight) {
+            body.position.y = hitY + p.radius + 0.02;
+            if (body.velocity.y < 0) body.velocity.y = 0;
+          }
+        }
+      }
+    }
+
     // --- 地面检测 ---
     this.grounded = this.physics.raycastDown(
       new THREE.Vector3(body.position.x, body.position.y, body.position.z),

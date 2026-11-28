@@ -31,6 +31,7 @@ export class LevelBuilder {
     this.group.name = 'Level';
     this.scene.add(this.group);
     this.colliders = [];
+    this.ammoSpots = []; // 弹药补给点（Game 轮询拾取）
     this.stats = { meshes: 0, triangles: 0 };
     this.texSets = {};
     this.pbrMaterials = [];
@@ -63,7 +64,7 @@ export class LevelBuilder {
       filter: (o) => {
         let p = o.parent;
         while (p) {
-          if (p.name === 'Skyline') return false;
+          if (p.name === 'Skyline' || p.name === 'AmmoPickup') return false; // 补给箱要能旋转/隐藏，不能被静态合并吞掉
           p = p.parent;
         }
         return true;
@@ -457,6 +458,28 @@ export class LevelBuilder {
         this.stats.meshes += 1;
       });
       this.group.add(obj);
+      // 【墙体厚度】Wall_* 是薄壳低模（几何本身近乎一张面），双面渲染只能保证"看得见背面"，
+      // 近看仍是一张纸。这里按包围盒塞一个实体芯：最小水平厚度 0.26m，
+      // 从侧面/破口看过去是实墙而不是贴图。芯比外壳略小一圈避免共面闪烁。
+      if (key.startsWith('Wall_')) {
+        const bb = new THREE.Box3().setFromObject(obj);
+        const sz = bb.getSize(new THREE.Vector3());
+        const ct = bb.getCenter(new THREE.Vector3());
+        if (!this._wallCoreMat) {
+          this._wallCoreMat = makePBRMaterial(this.texSets.concrete, {
+            repeat: [2, 1], roughness: 0.95, metalness: 0.02, normalScale: 1.1, color: 0x8f9599,
+          });
+          this.pbrMaterials.push(this._wallCoreMat);
+        }
+        const core = new THREE.Mesh(
+          new THREE.BoxGeometry(Math.max(sz.x * 0.96, 0.26), sz.y * 0.98, Math.max(sz.z * 0.96, 0.26)),
+          this._wallCoreMat,
+        );
+        core.position.copy(ct);
+        core.castShadow = true; core.receiveShadow = true;
+        core.name = 'WallCore';
+        this.group.add(core);
+      }
       if (collide) {
         const box = new THREE.Box3().setFromObject(obj);
         this.colliders.push({ box, name });
@@ -589,14 +612,21 @@ export class LevelBuilder {
     }
     this.group.add(debris);
 
-    // 平台上的弹药箱（阶段 3 会复用为拾取物位置）
-    for (const [x, z] of [[-3.6, -3.0], [3.4, -7.4]]) {
+    // 弹药补给箱（可拾取，见 Game._updateAmmoPickups）：军绿箱体 + 橙色发光条，走近自动拾取
+    const stripeMat = makeEmissiveMaterial(PALETTE.accent, 2.2, 0x140c04);
+    for (const [x, z, baseY] of [[-3.6, -3.0, PLATFORM.y], [3.4, -7.4, PLATFORM.y], [13.5, 4.5, 0], [-13.0, 11.0, 0]]) {
+      const g = new THREE.Group();
+      g.position.set(x, baseY, z);
       const box = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 0.4), ammoMat);
-      box.position.set(x, PLATFORM.y + 0.18, z);
-      box.rotation.y = x * 0.3;
-      box.castShadow = true;
-      box.receiveShadow = true;
-      this.group.add(box);
+      box.position.y = 0.18;
+      box.castShadow = true; box.receiveShadow = true;
+      g.add(box);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.07, 0.42), stripeMat);
+      stripe.position.y = 0.3;
+      g.add(stripe);
+      g.name = 'AmmoPickup';
+      this.group.add(g);
+      this.ammoSpots.push({ position: new THREE.Vector3(x, baseY, z), group: g, active: true, timer: 0 });
     }
   }
 

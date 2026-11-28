@@ -99,6 +99,14 @@ export class HUD {
     }
   }
 
+  /** 通用提示横幅（拾取补给等，复用击杀横幅的动画但自带文案） */
+  notify(text) {
+    if (!this.killEl) return;
+    this._killTimer = 1.4;
+    this.killEl.textContent = text;
+    this.killEl.classList.add('show');
+  }
+
   _popDamage(amount, headshot) {
     const el = document.createElement('span');
     el.className = `dmg-num${headshot ? ' head' : ''}`;

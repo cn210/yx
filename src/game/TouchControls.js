@@ -130,9 +130,10 @@ export class TouchControls {
        * 并且在按住按钮期间记录它的 identifier，滑动一律不参与视角。
        */
       let heldId = null;
+      let lastX = 0, lastY = 0;
       const press2 = (e) => {
         const t = e.changedTouches?.[0];
-        if (t) heldId = t.identifier;
+        if (t) { heldId = t.identifier; lastX = t.clientX; lastY = t.clientY; }
         press(e);
       };
       const release2 = (e) => {
@@ -142,6 +143,16 @@ export class TouchControls {
       const swallowMove = (e) => {
         e.preventDefault();
         e.stopPropagation();
+        // 【长按开火滑动调方向】开火键不能只是"吞掉滑动"（上一版为了防视角乱飘把 move 全吞了，
+        // 结果按住开火就转不了向）。现在：开火键上的滑动直接转成视角增量——
+        // 按住开火 + 滑动 = 边打边瞄，这才是 FPS 的手感；且增量只来自这根手指，不会乱飘。
+        if (name !== 'fire') return;
+        const t = [...e.changedTouches].find((c) => c.identifier === heldId) ?? e.changedTouches[0];
+        if (!t) return;
+        const dx = (t.clientX - lastX) * this.lookSensitivity * 0.0032;
+        const dy = (t.clientY - lastY) * this.lookSensitivity * 0.0032;
+        lastX = t.clientX; lastY = t.clientY;
+        this.lookSmooth.x += dx; this.lookSmooth.y += dy;
       };
       btn.addEventListener('touchstart', press2, { passive: false });
       btn.addEventListener('touchmove', swallowMove, { passive: false });

@@ -82,6 +82,14 @@ export class Weapon {
     return 1 - this.reloadTimer / this.cfg.reloadTime;
   }
 
+  /** 拾取补给：增加备弹，返回实际增加量（上限 maxReserve） */
+  addReserve(amount) {
+    const cap = this.cfg.maxReserve ?? this.cfg.reserve * 3;
+    const before = this.reserve;
+    this.reserve = Math.min(cap, this.reserve + amount);
+    return this.reserve - before;
+  }
+
   refill() {
     this.ammo = this.magSize;
     this.reserve = this.cfg.reserve;

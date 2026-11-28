@@ -96,6 +96,16 @@ export class PhysicsWorld {
    * 正确做法：向下射线不吃背面剔除（只关心"下面有没有面"），
    * 同时显式限定只和静态关卡（碰撞组 1）求交，避免打到角色自己。
    */
+  /** 向下射线并返回命中点 Y（台阶辅助用）；没命中返回 null */
+  raycastDownHit(from, maxDistance = 1.2) {
+    const ray = new CANNON.RaycastResult();
+    const start = new CANNON.Vec3(from.x, from.y, from.z);
+    const end = new CANNON.Vec3(from.x, from.y - maxDistance, from.z);
+    this.world.raycastClosest(start, end,
+      { skipBackfaces: false, collisionFilterGroup: 1, collisionFilterMask: 1 }, ray);
+    return ray.hasHit ? ray.hitPointWorld.y : null;
+  }
+
   raycastDown(from, maxDistance = 1.2) {
     const ray = new CANNON.RaycastResult();
     const start = new CANNON.Vec3(from.x, from.y, from.z);

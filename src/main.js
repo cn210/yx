@@ -118,7 +118,22 @@ if (!checkEnvironment()) {
 // ---------------------------------------------------------------- 启动
 const params = new URLSearchParams(location.search);
 const isTouch = params.get('touch') === '1' || (params.get('touch') !== '0' && isTouchDevice());
-const quality = params.get('quality') ?? (isTouch ? 'medium' : 'high');
+// 画质：只听用户的（URL 参数 > 上次选择 > 默认高清）。游戏内绝不自动降质——FPS 低也不动，
+// 这是用户明确的要求：负载是用户自己的选择。
+let storedQuality = null;
+try { storedQuality = localStorage.getItem('outpost-quality'); } catch { /* WebView 禁用存储时忽略 */ }
+const quality = params.get('quality') ?? storedQuality ?? 'high';
+
+// 菜单画质按钮：点选即保存并带参数重载（画质涉及像素比/阴影/AO，重建渲染管线最可靠）
+document.querySelectorAll('[data-quality]').forEach((b) => {
+  b.classList.toggle('active', b.dataset.quality === quality);
+  b.addEventListener('click', () => {
+    try { localStorage.setItem('outpost-quality', b.dataset.quality); } catch { /* ignore */ }
+    const u = new URL(location.href);
+    u.searchParams.set('quality', b.dataset.quality);
+    location.href = u.toString();
+  });
+});
 
 if (isTouch) document.body.classList.add('touch-ui');
 
