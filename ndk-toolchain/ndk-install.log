@@ -1,0 +1,16 @@
+SDK=/usr/local/lib/android/sdk
+ANDROID_HOME=/usr/local/lib/android/sdk ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+build-tools
+cmake
+cmdline-tools
+extras
+licenses
+ndk
+packages-list.txt
+platform-tools
+platforms
+27.2.12479018
+27.3.13750724
+29.0.14206865
+30.0.16248370
+NDK 已在镜像里，跳过下载
