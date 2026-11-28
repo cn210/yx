@@ -13,44 +13,79 @@ Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.MainActivity
-TotalTime: 9284
-WaitTime: 9311
+TotalTime: 9869
+WaitTime: 9895
 Complete
-!! 第 12 秒时进程消失（闪退）
-存活采样：11/150 秒 · ready=0
-      Window{611820f u0 com.cn210.outpost07/com.cn210.outpost07.MainActivity}:
-        mControlTarget=Window{611820f u0 com.cn210.outpost07/com.cn210.outpost07.MainActivity}
-        mControlTarget=Window{611820f u0 com.cn210.outpost07/com.cn210.outpost07.MainActivity}
+第 57 秒检测到 heartbeat: ready
+存活采样：57/150 秒 · ready=1
+  * Task{2b38511 #8 type=standard A=10192:com.cn210.outpost07 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{d1033d9 u0 com.cn210.outpost07/.MainActivity t8}
+    * Hist  #0: ActivityRecord{d1033d9 u0 com.cn210.outpost07/.MainActivity t8}
+      packageName=com.cn210.outpost07 processName=com.cn210.outpost07
+      app=ProcessRecord{7dfa4df 3301:com.cn210.outpost07/u0a192}
 截图判定：unknown
-App 正常运行 ✔
-11-28 15:43:52.707   530   563 I ActivityManager: Start proc 2977:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
-11-28 15:43:56.925   530   563 I ActivityManager: Start proc 3294:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
-11-28 15:43:57.651  3000  3277 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-11-28 15:43:58.149  3294  3294 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-11-28 15:44:00.641   530   563 I ActivityManager: Start proc 3499:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
-11-28 15:44:03.782  3000  3633 D OUTPOST07: heartbeat: script-start
-11-28 15:44:04.870  3499  3662 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
-11-28 15:44:07.981  3000  3633 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
-11-28 15:44:07.996  3000  3633 D OUTPOST07: heartbeat: creating-game
-11-28 15:44:07.997  3000  3633 D OUTPOST07: heartbeat: init
-11-28 15:44:08.676  3000  3000 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-CvRCggX9.js:5085
-11-28 15:44:08.964  3000  3633 D OUTPOST07: heartbeat: init 12%
-11-28 15:44:08.983  3000  3277 W OUTPOST07: asset not found: favicon.ico
-11-28 15:44:10.014  3295  3807 W id.gms.unstable: Verification of void org.chromium.base.ApplicationStatus.<clinit>() took 160.792ms (74.63 bytecodes/s) (1584B approximate peak alloc)
-11-28 15:44:17.512   530  3811 E ActivityManager:   2.8% 3294/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 1.8% user + 0.9% kernel / faults: 14575 minor 5 major
-11-28 15:44:17.535  3000  3277 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
-11-28 15:44:17.559  3000  3556 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
-11-28 15:44:17.566  3000  3576 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
-11-28 15:44:18.273  3000  3633 D OUTPOST07: heartbeat: init 30.76%
-11-28 15:44:18.702  3000  3000 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-CvRCggX9.js:5081
-11-28 15:44:18.702  3000  3000 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-CvRCggX9.js:5081
-11-28 15:44:18.703  3000  3000 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-CvRCggX9.js:5081
-11-28 15:44:18.706  3000  3000 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 15:44:18.707  3000  3000 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 15:44:18.707  3000  3000 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 15:44:18.707  3000  3000 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 15:44:19.937  3000  3633 D OUTPOST07: heartbeat: init 51%
-11-28 15:44:20.697   530  2279 W ActivityManager: Exception when unbinding service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0
-11-28 15:44:20.698   530  2279 I ActivityManager: Killing 3294:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 900): isolated not needed
+
+== 崩溃堆栈 ==
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: FATAL EXCEPTION: Blocking Thread #3
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: Process: com.google.android.gm, PID: 2068
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: android.os.RemoteException: The com.google.android.gms.auth.accounts provider is not available.
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at qwz.k(PG:7)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at aaaa.a(PG:4)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at zxe.g(PG:9)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at zxa.invokeSuspend(PG:4)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at zxa.invoke(PG:2)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at zxc.invokeSuspend(PG:3)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at bbcd.resumeWith(PG:5)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at bbjb.run(PG:8)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at bbjo.k(PG:15)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at bbej.t(PG:10)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at bbej.w(PG:2)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at kle.apply(PG:29)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at aemz.a(PG:17)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at avfd.a(PG:3)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at avep.c(PG:2)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at aver.run(PG:9)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at yqa.run(PG:1)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at wvy.run(PG:9)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1012)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	at yqd.run(PG:6)
+11-28 15:53:01.587  2068  2446 E AndroidRuntime: 	Suppressed: bbiz: [bbku{Cancelling}@e1b5ebf, ErrorLogging[avgy@f3fb98c[ypr@6f2d8d5[Running, pool size = 13, active threads = 7, queued tasks = 0, completed tasks = 63]]]]
+11-28 15:53:01.590   523  3234 I DropBoxManagerService: add tag=system_app_crash isTagEnabled=true flags=0x2
+11-28 15:53:01.615   335   362 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.14ms>
+11-28 15:53:01.628  1805  2327 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+11-28 15:53:01.630   335   362 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.05ms>
+11-28 15:53:01.631   335   362 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.09ms>
+11-28 15:53:01.632  1712  2802 W PackageParser: Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+11-28 15:53:01.642  3119  3119 I DialerNotificationChannelManager: com.android.dialer.notification.channel.NotificationChannelManager.initChannels:87 doing an expensive initialization of all notification channels, desired channel IDs: {phone_ongoing_call, phone_incoming_call, phone_low_priority, phone_voicemail, phone_missed_call, phone_feedback, phone_default}, existing channel IDs: {}
+11-28 15:53:01.652  3119  3224 I DialerLocaleProvider: com.android.dialer.callrecording.impl.localeprovider.LocaleProvider.getNetworkCountryMatchesSimCountryInternal:149 NetworkCountryCode: US, SimCountryIso: US
+11-28 15:53:01.654   335   362 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.06ms>
+11-28 15:53:01.663   335   362 I netd    : tetherGetStats() -> {[]} <0.42ms>
+11-28 15:53:01.668   852   852 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+11-28 15:53:01.670   852   852 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+11-28 15:53:01.681   523   619 D ActivityManager: freezing 2401 com.android.keychain
+11-28 15:53:01.692   852   852 D GlobalActionsDialogLite: Service changed before actions created
+11-28 15:53:01.692   852   852 D GlobalActionsDialogLite: Service changed before actions created
+11-28 15:53:01.692   852   852 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+11-28 15:53:01.693  1442  2174 W bwft    : Succeeded but not registered: com.google.android.apps.gsa.pcp.user#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-28 15:53:01.712  1752  3187 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+11-28 15:53:01.712  1752  3208 W s.youtube.music: Long monitor contention with owner pool-29-thread-1 (3187) at void wcn.a(wcm)(PG:14) waiters=0 in void wcn.a(wcm) for 422ms
+11-28 15:53:01.713  1752  3208 W DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+11-28 15:53:01.722   195   195 I tombstoned: received crash request for pid 1068
+11-28 15:53:01.722   195   195 I tombstoned: found intercept fd 512 for pid 1068 and type kDebuggerdJavaBacktrace
+11-28 15:53:01.723   195   195 W tombstoned: skipping tombstone file creation due to intercept
+11-28 15:53:01.723  1068  1074 I m.android.phone: Wrote stack traces to tombstoned
+11-28 15:53:01.735  1442  2170 W bwft    : Succeeded but not registered: com.google.android.libraries.performance.primes#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+11-28 15:53:01.737   335   362 I netd    : networkSetPermissionForNetwork(101, 1) <1.96ms>
+11-28 15:53:01.743   523   965 W system_server: Long monitor contention with owner binder:523_5 (841) at boolean com.android.server.job.JobSchedulerService.isBatteryCharging()(JobSchedulerService.java:4964) waiters=3 in int com.android.server.job.JobSchedulerService.scheduleAsPackage(android.app.job.JobInfo, android.app.job.JobWorkItem, int, java.lang.String, int, java.lang.String, java.lang.String) for 313ms
+11-28 15:53:01.744   523  1750 W system_server: Long monitor contention with owner binder:523_5 (841) at boolean com.android.server.job.JobSchedulerService.isBatteryCharging()(JobSchedulerService.java:4964) waiters=5 in java.util.List com.android.server.job.JobSchedulerService.getPendingJobsInNamespace(int, java.lang.String) for 279ms
+11-28 15:53:01.750  1805  2838 W earchbox:search: Long monitor contention with owner Blocking Thread #17 (2827) at void com.google.android.apps.gsa.j.d.d(com.google.android.apps.gsa.j.c)(PG:16) waiters=1 in void com.google.android.apps.gsa.j.d.d(com.google.android.apps.gsa.j.c) for 417ms
+11-28 15:53:01.753   523  2771 I system_server: libdebuggerd_client: done dumping process 1068
+11-28 15:53:01.757   523  2771 I ActivityManager: Collecting stacks for pid 1055
+11-28 15:53:01.757   523  2771 I system_server: libdebuggerd_client: started dumping process 1055
+11-28 15:53:01.757   195   195 I tombstoned: registered intercept for pid 1055 and type kDebuggerdJavaBacktrace
+11-28 15:53:01.758  1055  1058 I com.android.se: Thread[2,tid=1058,WaitingInMainSignalCatcherLoop,Thread*=0x79545eaad630,peer=0x12e001c8,"Signal Catcher"]: reacting to signal 3
+11-28 15:53:01.758  1055  1058 I com.android.se: 
 
 == 结果 ==
