@@ -1,34 +1,31 @@
-11-28 18:29:58.928   523   558 I ActivityManager: Start proc 3123:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
-11-28 18:29:59.159  3123  3123 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-11-28 18:29:59.318  2982  3119 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-11-28 18:30:01.323   523   558 I ActivityManager: Start proc 3253:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
-11-28 18:30:04.336  2982  3346 D OUTPOST07: heartbeat: script-start
-11-28 18:30:05.960  2982  3346 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
-11-28 18:30:05.963  2982  3346 D OUTPOST07: heartbeat: creating-game
-11-28 18:30:05.970  2982  3346 D OUTPOST07: heartbeat: init
-11-28 18:30:06.052  3253  3394 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
-11-28 18:30:06.375  2982  2982 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-UW2e475q.js:5085
-11-28 18:30:06.537  2982  3346 D OUTPOST07: heartbeat: init 12%
-11-28 18:30:06.622  2982  3119 W OUTPOST07: asset not found: favicon.ico
-11-28 18:30:15.717  2982  3143 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
-11-28 18:30:15.767  2982  3218 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
-11-28 18:30:15.772  2982  3143 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
-11-28 18:30:16.077  2982  3346 D OUTPOST07: heartbeat: init 30.76%
-11-28 18:30:16.159  2982  2982 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-UW2e475q.js:5081
-11-28 18:30:16.160  2982  2982 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-UW2e475q.js:5081
-11-28 18:30:16.160  2982  2982 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-UW2e475q.js:5081
-11-28 18:30:16.160  2982  2982 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
-11-28 18:30:16.160  2982  2982 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
-11-28 18:30:16.205  2982  2982 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
-11-28 18:30:16.206  2982  2982 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
-11-28 18:30:16.742  2982  3346 D OUTPOST07: heartbeat: init 51%
-11-28 18:30:17.538  2982  2982 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0 color:#ff8a2b  @index-UW2e475q.js:5153
-11-28 18:30:17.556  2982  2982 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-UW2e475q.js:5153
-11-28 18:30:19.073  2982  3346 D OUTPOST07: heartbeat: init 87%
-11-28 18:30:20.169  2982  2982 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk color:#ff8a2b  @index-UW2e475q.js:5153
-11-28 18:30:20.169  2982  2982 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-UW2e475q.js:5153
-11-28 18:30:32.371  3583  3770 W .gms.persistent: Verification of void org.chromium.net.impl.CronetUrlRequestContext.g() took 461.524ms (34.67 bytecodes/s) (1592B approximate peak alloc)
-11-28 18:30:38.438   523  4499 E ActivityManager:   3.5% 3123/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 2.6% user + 0.9% kernel / faults: 38972 minor 164 major
-11-28 18:30:39.317  1554  1622 W putmethod.latin: Verification of void org.chromium.net.impl.CronetUrlRequest.onError(int, int, int, java.lang.String, long) took 124.816ms (1121.64 bytecodes/s) (4536B approximate peak alloc)
-11-28 18:30:41.693   523   834 I ActivityManager: Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 3123) has died: fg  BTOP
-11-28 18:30:41.695   523   834 W ActivityManager: Scheduling restart of crashed service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0 in 353645ms for connection
+11-28 18:43:02.700   529   566 I ActivityManager: Start proc 3271:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+11-28 18:43:02.977  1825  3104 W earchbox:search: Long monitor contention with owner ThreadPoolForeg (3160) at void org.chromium.net.X509Util.ensureInitialized()(PG:3) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 1.040s
+11-28 18:43:05.360   529   566 I ActivityManager: Start proc 3416:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
+11-28 18:43:05.557  3416  3416 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-28 18:43:06.659  3157  3440 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+11-28 18:43:06.897  3157  3440 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.cn210.outpost07/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+11-28 18:43:06.897  3157  3440 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+11-28 18:43:06.901  3157  3440 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.cn210.outpost07/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+11-28 18:43:06.901  3157  3440 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+11-28 18:43:07.310   529   566 I ActivityManager: Start proc 3531:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-28 18:43:10.184  3531  3648 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+11-28 18:43:10.363  3157  3669 D OUTPOST07: heartbeat: script-start
+11-28 18:43:11.648  3157  3669 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
+11-28 18:43:11.649  3157  3669 D OUTPOST07: heartbeat: creating-game
+11-28 18:43:11.651  3157  3669 D OUTPOST07: heartbeat: init
+11-28 18:43:11.895  3157  3157 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-UW2e475q.js:5085
+11-28 18:43:11.999  3157  3454 W OUTPOST07: asset not found: favicon.ico
+11-28 18:43:21.172  3157  3466 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
+11-28 18:43:21.200  3157  3440 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
+11-28 18:43:21.259  3157  3454 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
+11-28 18:43:21.533  3157  3669 D OUTPOST07: heartbeat: init 30.76%
+11-28 18:43:21.541  3157  3157 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-UW2e475q.js:5081
+11-28 18:43:21.558  3157  3157 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-UW2e475q.js:5081
+11-28 18:43:21.565  3157  3157 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-UW2e475q.js:5081
+11-28 18:43:21.567  3157  3157 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
+11-28 18:43:21.662  3157  3157 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
+11-28 18:43:21.664  3157  3157 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
+11-28 18:43:21.671  3157  3157 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-UW2e475q.js:1
+11-28 18:43:22.796   529  3894 E ActivityManager:   1% 3416/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 0.6% user + 0.3% kernel / faults: 642 minor 20 major
+11-28 18:43:23.343   529  1757 W ActivityManager: Exception when unbinding service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0
+11-28 18:43:23.343   529  1757 I ActivityManager: Killing 3416:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 900): isolated not needed
