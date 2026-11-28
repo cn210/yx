@@ -129,12 +129,17 @@ public class MainActivity extends Activity {
                     WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(lp);
         }
-        enterImmersiveMode();
-
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(5, 7, 10));
         root.setOnClickListener(v -> onCheatTap());
         setContentView(root);
+
+        // ⚠️ 关键：沉浸式必须在 setContentView 之后。
+        // setContentView 之前 DecorView 还不存在，API 30+ 的
+        // getWindow().getInsetsController() 会抛 NullPointerException
+        // （PhoneWindow.getInsetsController → mDecor 为 null），
+        // 而它在 onCreate 里 → 进程当场崩溃 → 真机表现就是"一打开就闪退"。
+        enterImmersiveMode();
 
         createWebView();
         buildErrorPanel();
@@ -502,7 +507,15 @@ public class MainActivity extends Activity {
 
     private void enterImmersiveMode() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController c = getWindow().getInsetsController();
+            WindowInsetsController c;
+            try {
+                // DecorView 还没 attach 时这里会 NPE（见 initUi 里的注释），
+                // 全屏只是"锦上添花"，绝不能因为它让进程挂掉
+                c = getWindow().getInsetsController();
+            } catch (Throwable t) {
+                Log.w(TAG, "insetsController 不可用，稍后重试：" + t);
+                return;
+            }
             if (c != null) {
                 c.hide(WindowInsets.Type.systemBars());
                 c.setSystemBarsBehavior(

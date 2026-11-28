@@ -67,9 +67,18 @@ elif [ "$ALIVE" -lt 10 ]; then
   echo "DIED_NO_FATAL" > "$OUT/result.txt"
 else
   log "App 仍在运行 ✔"
-  # 把屏幕上的状态文字也提取出来（我们用 ContentProvider 暴露不了，只能靠 logcat 里的宿主日志）
-  grep -E "OUTPOST07|chromium|WebGL" "$OUT/logcat.txt" | tail -40 | tee -a "$OUT/run.log"
-  echo "RUNNING" > "$OUT/result.txt"
+  # 把宿主的诊断日志挑出来：这是判断"黑屏但没崩"的唯一依据
+  grep -E "OUTPOST07|chromium|WebGL|SyntaxError" "$OUT/logcat.txt" | tail -60 > "$OUT/host.txt"
+  cat "$OUT/host.txt" | tee -a "$OUT/run.log"
+  if grep -qE "OUTPOST07.*(初始化失败|崩溃|E OUTPOST07|WebView 渲染)" "$OUT/logcat.txt"; then
+    log "!! 进程活着，但原生层报错了（见 host.txt）"
+    echo "RUNNING_WITH_ERRORS" > "$OUT/result.txt"
+  elif grep -qE "(SyntaxError|Uncaught|ERR_|net::)" "$OUT/logcat.txt"; then
+    log "!! 进程活着，但网页侧有报错（见 host.txt）"
+    echo "RUNNING_WEB_ERRORS" > "$OUT/result.txt"
+  else
+    echo "RUNNING" > "$OUT/result.txt"
+  fi
 fi
 
 log ""
