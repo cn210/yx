@@ -80,10 +80,19 @@ else
 fi
 
 # 关掉系统的"全屏提示"浮层，否则截图永远是那句 "Viewing full screen"
-# 关掉系统的"全屏提示"浮层（它会盖住游戏画面）
-adb shell input keyevent KEYCODE_BACK 2>/dev/null || true
-adb shell input tap 861 675 2>/dev/null || true   # 万一还有浮层，点 "Got it"
+# 【踩过的坑】这里原来发了 KEYCODE_BACK —— 在 API 26 上 BACK 会直接把 Activity 退掉，
+# 于是截图拍到的是桌面（看起来像"App 退出了"，其实是脚本自己按了返回键）。
+# 现在改成：只点 "Got it" 按钮，并在截图前断言 App 仍在前台。
+adb shell input tap 861 675 2>/dev/null || true   # "Got it" / "Got It"
 sleep 1
+
+FOCUS=$(adb shell dumpsys window 2>/dev/null | grep -m1 -E "mCurrentFocus|mFocusedApp" || true)
+log "当前焦点窗口：${FOCUS:-unknown}"
+if ! echo "$FOCUS" | grep -q "$PKG"; then
+  log "!! App 不在前台，先重新拉起一次再截图"
+  adb shell am start -n "$PKG/.MainActivity" > /dev/null 2>&1 || true
+  sleep 5
+fi
 adb exec-out screencap -p > "$OUT/screen.png" 2>/dev/null || true
 adb logcat -d -v threadtime > "$OUT/logcat.txt" 2>/dev/null || true
 adb shell dumpsys activity activities 2>/dev/null | grep -m5 "$PKG" >> "$OUT/run.log" || true
