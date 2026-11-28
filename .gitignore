@@ -18,3 +18,6 @@ local.properties
 
 # CI 运行产物（日志只在 runner 上用，不入库）
 .ci-logs/
+
+# 模拟器冒烟测试产物（只上传到 ci-logs 分支）
+.ci-logs/
