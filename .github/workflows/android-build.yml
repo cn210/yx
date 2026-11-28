@@ -101,6 +101,20 @@ jobs:
       - name: Unit tests
         run: ./scripts/ci-gradle.sh testDebugUnitTest
 
+      # 关键诊断：确认 APK 里到底有哪些运行时依赖。
+      # AGP 9 默认启用「内置 Kotlin 支持」，会悄悄给每个模块加 kotlin-stdlib；
+      # 而 Code on the Go 的离线 maven 仓库不一定有它。这里把 classpath 记下来。
+      - name: Dependency report
+        run: |
+          set -uo pipefail
+          mkdir -p .ci-logs
+          ./gradlew --no-daemon --console=plain :app:dependencies \
+              --configuration debugRuntimeClasspath > .ci-logs/dependencies.txt 2>&1 || true
+          ./gradlew --no-daemon --console=plain :app:dependencies \
+              --configuration debugCompileClasspath > .ci-logs/dependencies-compile.txt 2>&1 || true
+          echo "=== debugRuntimeClasspath ==="
+          cat .ci-logs/dependencies.txt | head -60
+
       - name: Verify APK contents
         run: ./scripts/ci-verify-apk.sh
 
