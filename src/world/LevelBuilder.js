@@ -169,12 +169,16 @@ export class LevelBuilder {
 
   // ------------------------------------------------------------ 围墙
   _buildPerimeter() {
+    // 【修复「墙背面是空的」】围墙是 0.5 m 厚的 Box，本身有六个面，
+    // 但材质默认 FrontSide —— 玩家一旦贴到墙上或从围墙外侧/上方看，
+    // 背面被剔除就露出"空的"。这里双面渲染。
     const mat = makePBRMaterial(this.texSets.brick, {
       repeat: [11, 1.35],
       roughness: 0.96,
       metalness: 0.02,
       normalScale: 1.3,
       color: 0x9a9fa2,
+      doubleSide: true,
     });
     const w = AREA.maxX - AREA.minX;
     const d = AREA.maxZ - AREA.minZ;
@@ -423,6 +427,10 @@ export class LevelBuilder {
         normalScale: 0.9,
         detailStrength: 0.5,
         detailTint: new THREE.Color(0.62, 0.62, 0.62),
+        // 【修复「墙背面是空的」】Quaternius 的模块化套件是薄壳低模
+        // （边界边实测：Wall_1=234 条、Props_Crate=848 条），
+        // 单面渲染时从内侧看过去整面消失。双面后内壁可见。
+        doubleSide: true,
       });
       matCache.set(key, mat);
       this.pbrMaterials.push(mat);

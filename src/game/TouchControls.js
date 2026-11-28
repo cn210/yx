@@ -35,8 +35,12 @@ export class TouchControls {
     const zone = document.getElementById('touch-zones');
     const target = zone ?? window;
 
+    const isOnButton = (target) => !!(target && target.closest?.('#touch-buttons, #btn-pause'));
+
     const onStart = (e) => {
       for (const t of e.changedTouches) {
+        // 落在按钮上的触摸不参与摇杆/视角判定（按钮自己处理，见下方 btn 监听）
+        if (isOnButton(t.target) || isOnButton(e.target)) continue;
         const x = t.clientX;
         const y = t.clientY;
         if (x < window.innerWidth * 0.42 && this.moveTouchId === null) {
@@ -53,7 +57,9 @@ export class TouchControls {
     };
 
     const onMove = (e) => {
+      // 按钮已经 stopPropagation，这里再兜一层：不是自己认领的触摸一律不处理
       for (const t of e.changedTouches) {
+        if (isOnButton(t.target) || isOnButton(e.target)) continue;
         if (t.identifier === this.moveTouchId) {
           this._updateStick(t.clientX, t.clientY);
         } else if (t.identifier === this.lookTouchId) {
@@ -109,9 +115,38 @@ export class TouchControls {
         btn.classList.remove('pressed');
         if (name !== 'sprint') this.input.setVirtualButton(name, false);
       };
-      btn.addEventListener('touchstart', press, { passive: false });
-      btn.addEventListener('touchend', release, { passive: false });
-      btn.addEventListener('touchcancel', release, { passive: false });
+      /**
+       * 【修复「按着开火键拖动视角 = 视角自己乱飘」】
+       *
+       * 手指按在按钮上时，touchstart 被按钮的 e.stopPropagation() 吞掉了，
+       * 于是 TouchControls 的 lookTouchId 仍然是 null。
+       * 但手指只要开始滑动，touchmove 是从整个 document 冒泡上来的
+       * （按钮上并没有监听 move），onMove 里看到 lookTouchId === null
+       * 就会把这次"拖按钮"当成新的视角触摸，从按钮位置开始连续累积视角增量 ——
+       * 玩家按住开火再挪一下手指，画面就会甩出去。
+       * 真机上这个手感会被读成"后坐力太大 / 镜头控制不住"。
+       *
+       * 修法：按钮自己接管 touchmove（阻断冒泡），
+       * 并且在按住按钮期间记录它的 identifier，滑动一律不参与视角。
+       */
+      let heldId = null;
+      const press2 = (e) => {
+        const t = e.changedTouches?.[0];
+        if (t) heldId = t.identifier;
+        press(e);
+      };
+      const release2 = (e) => {
+        heldId = null;
+        release(e);
+      };
+      const swallowMove = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      };
+      btn.addEventListener('touchstart', press2, { passive: false });
+      btn.addEventListener('touchmove', swallowMove, { passive: false });
+      btn.addEventListener('touchend', release2, { passive: false });
+      btn.addEventListener('touchcancel', release2, { passive: false });
     });
   }
 
@@ -157,6 +192,24 @@ export class TouchControls {
 
   setVisible(v) {
     this.root?.classList.toggle('hidden', !(v && this.enabled));
+  }
+
+  /**
+   * 【修复「冲刺（右下角闪电按钮）点了没反应」】
+   *
+   * 冲刺是 toggle 型按钮：内部状态有**两份** ——
+   *   this.sprintToggled（按钮高亮用） 和 input.virtual.sprint（玩家速度用）。
+   * 而 Game._setPaused(true) 会调 input.resetVirtual() 把后者清成 false，
+   * 却没人动前者。结果：
+   *   开一局 → 点闪电（高亮、生效）→ 暂停 → 继续
+   *   → 按钮看起来还亮着，但 virtual.sprint 已经是 false
+   *   → 玩家再点一次反而把它"关掉" → 表现就是"技能用不了"。
+   * 所以暂停时必须两边一起清。
+   */
+  resetSprint() {
+    this.sprintToggled = false;
+    this.input.setVirtualButton('sprint', false);
+    this.btnSprint?.classList.remove('active');
   }
 }
 

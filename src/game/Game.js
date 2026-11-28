@@ -248,7 +248,7 @@ export class Game {
       this.player.addRecoil(pitch, yaw);
       // 【阶段 5】打击感：开火时相机做一次极短的纵向抖动（0.35 cm），
       // 比纯后坐更"实在"，但幅度小到不会晕。overlay 在 setViewOffset 之外叠加，不污染 recoil 状态。
-      this._camShake = 0.0035;
+      this._camShake = 0.0018; // 感知抖动：0.0035 → 0.0018（真机反馈"开枪晃得看不清"）
     };
     // 枪声传播：附近敌人听到后进入 Alert（阶段 4 听觉）
     this.shots.onNoise = (pos, loudness) => {
@@ -335,6 +335,8 @@ export class Game {
     this.touch.setVisible(!paused);
     if (paused) {
       this.touch.input.resetVirtual();
+      // 冲刺是 toggle 型按钮，必须和 virtual.sprint 一起清（见 TouchControls.resetSprint）
+      this.touch.resetSprint?.();
       if (!this.touchMode) this.player.controls.unlock();
     }
     const btn = document.getElementById('btn-play');

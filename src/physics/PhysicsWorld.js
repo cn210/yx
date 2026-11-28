@@ -80,12 +80,32 @@ export class PhysicsWorld {
     return body;
   }
 
-  /** 向下射线：判断是否站在地面上 */
+  /**
+   * 向下射线：判断是否站在地面上。
+   *
+   * 【致命 bug 修复】原来的实现用 `skipBackfaces: true`，而地面是一个
+   * `CANNON.Plane`（法线 +Y、只在 y=0 半空间）。射线从上往下打，命中点法线是
+   * +Y，而射线方向也是 -Y —— 在 cannon-es 里这被判成"打到背面"，于是
+   * **整块地面永远返回 hasHit=false**：
+   *   - 玩家永远 grounded=false → 跳跃按钮完全按不动（现象就是这个）
+   *   - 水平加速度被压到 25%（airborne 分支）→ 手感发飘
+   *   - 角色靠物理体落到 y=radius 后停住，看起来"能站"，掩盖了这个问题
+   * 死亡重生后 body 被瞬间放到 y=1.2，下落过程中偶然有一帧射线打到
+   * 覆盖物（CoverWall / CenterPad 是 Box，能命中），于是"死两次之后跳一下突然能用"。
+   *
+   * 正确做法：向下射线不吃背面剔除（只关心"下面有没有面"），
+   * 同时显式限定只和静态关卡（碰撞组 1）求交，避免打到角色自己。
+   */
   raycastDown(from, maxDistance = 1.2) {
     const ray = new CANNON.RaycastResult();
     const start = new CANNON.Vec3(from.x, from.y, from.z);
     const end = new CANNON.Vec3(from.x, from.y - maxDistance, from.z);
-    this.world.raycastClosest(start, end, { skipBackfaces: true }, ray);
+    this.world.raycastClosest(
+      start,
+      end,
+      { skipBackfaces: false, collisionFilterGroup: 1, collisionFilterMask: 1 },
+      ray,
+    );
     return ray.hasHit;
   }
 

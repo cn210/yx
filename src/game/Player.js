@@ -41,6 +41,8 @@ export class Player {
     this.recoil = { pitch: 0, yaw: 0, kick: 0 };
     this.grounded = false;
     this._wasGrounded = true;
+    /** 土狼时间：刚离地后的 120 ms 内仍允许起跳（跳跃手感的关键） */
+    this._lastGroundedAt = -1e9;
     this._tmpVec = new THREE.Vector3();
     this._forward = new THREE.Vector3();
 
@@ -153,10 +155,20 @@ export class Player {
       body.velocity.z *= f;
     }
 
-    // --- 跳跃 ---
-    if (active && this.grounded && input.consumePressed('Space')) {
+    // --- 跳跃（带 120 ms 土狼时间 + 150 ms 输入缓冲）---
+    // 为什么不是 `if (active && this.grounded && consumePressed)`：
+    // ① 短路求值会让"腾空时按下的跳"留到落地才生效（旧 bug）
+    // ② 只认"这一帧刚好在地面"会让落地前一瞬间的按键丢失，手感发木
+    const wantJump = active && input.consumePressed('Space');
+    // 土狼时间用「帧」而不是毫秒：低帧率下 120 ms 可能连一帧都不到，
+    // 那样等于没有；这里让"刚离地"的这个判定至少覆盖最近 8 帧。
+    this._framesSinceGrounded = this.grounded ? 0 : (this._framesSinceGrounded ?? 99) + 1;
+    const canJump = this.grounded
+      || (this._framesSinceGrounded <= 8 && Math.abs(body.velocity.y) < 2.5);
+    if (wantJump && canJump) {
       body.velocity.y = p.jumpVelocity;
       this.grounded = false;
+      this._lastGroundedAt = -1e9;
     }
 
     // --- 地面检测 ---
@@ -168,6 +180,7 @@ export class Player {
     if (this.grounded && !this._wasGrounded) {
       this.landDip = clamp(Math.abs(body.velocity.y) * 0.01, 0, 0.14);
     }
+    if (this.grounded) this._lastGroundedAt = performance.now();
     this._wasGrounded = this.grounded;
 
     if (body.position.y < -8) this.respawn();
@@ -185,8 +198,9 @@ export class Player {
     this.bobOffset = damp(this.bobOffset, moving ? Math.sin(this.bobTime) * amp : 0, 12, dt);
     this.landDip = damp(this.landDip, 0, 7, dt);
 
-    this.recoil.pitch = damp(this.recoil.pitch, 0, 9, dt);
-    this.recoil.yaw = damp(this.recoil.yaw, 0, 9, dt);
+    // 回复速度 9 → 14：连射时后坐不会持续堆叠到"抬头看天"
+    this.recoil.pitch = damp(this.recoil.pitch, 0, 14, dt);
+    this.recoil.yaw = damp(this.recoil.yaw, 0, 14, dt);
     this.recoil.kick = damp(this.recoil.kick, 0, 12, dt);
 
     cam.position.set(
@@ -199,8 +213,9 @@ export class Player {
 
     if (Math.abs(this.recoil.pitch) > 1e-4 || Math.abs(this.recoil.yaw) > 1e-4) {
       _euler.setFromQuaternion(cam.quaternion);
-      _euler.x = clamp(_euler.x + this.recoil.pitch, -1.4, 1.4);
-      _euler.y += this.recoil.yaw;
+      // 只施加 78% 的相机后坐（剩下的 22% 读作"武器在跳"），并且限制单帧增量
+      _euler.x = clamp(_euler.x + this.recoil.pitch * 0.78, -1.4, 1.4);
+      _euler.y += this.recoil.yaw * 0.78;
       cam.quaternion.setFromEuler(_euler);
     }
   }

@@ -109,10 +109,14 @@ export class ShotSystem {
     this.onNoise?.(_origin, 1);
 
     // 相机后坐力（阶段 2 已有接口）
+    // 兜底：整个后坐系统可以被 CONFIG.recoilScale 统一缩放（默认 1）。
+    // 用户实测"后坐力严重影响体验"之后，Config 里的基础值已经下调，
+    // 这里再留一个全局旋钮，方便后续只改一个数就整体调手感。
     const rec = cfg.recoil;
+    const recoilScale = CONFIG.recoilScale ?? 1;
     this.onRecoil?.(
-      -rec.pitch * (0.75 + Math.random() * 0.5),
-      (Math.random() - 0.5) * rec.yaw,
+      -rec.pitch * (0.75 + Math.random() * 0.5) * recoilScale,
+      (Math.random() - 0.5) * rec.yaw * recoilScale,
     );
 
     // ---------- 5. 弹道层 ----------

@@ -4,6 +4,12 @@
  */
 
 export const CONFIG = {
+  /**
+   * 后坐力总开关（0 = 完全不后坐，1 = 使用 weapons.*.recoil 的原始值，2 = 翻倍）。
+   * 调手感时只改这一个数，不用去翻武器配置。
+   */
+  recoilScale: 1,
+
   renderer: {
     // ACESFilmic 色调映射（在 OutputPass 中执行，见 Renderer.js）
     toneMapping: 'ACESFilmic',
@@ -75,7 +81,8 @@ export const CONFIG = {
     ads: { pos: [0.045, -0.075, -0.46], rot: [-0.01, -0.02, 0.0] },
     sway: 0.055, // 视角拖动时武器的滞后位移（米/弧度）
     bob: { x: 0.014, y: 0.011, roll: 0.012 },
-    kick: { z: 0.045, rot: 0.075, recover: 12 }, // 后坐力（阶段 3 接入开火）
+    // 武器自身位移（读作"枪在跳"而不是"镜头在跳"）
+    kick: { z: 0.028, rot: 0.05, recover: 14 },
     // 武器在 weaponScene 里的观感补光（weaponScene 无环境光/HDRI）
     lights: [
       { type: 'hemi', sky: 0x9ec7ff, ground: 0x2a1c12, intensity: 1.15 },
@@ -97,7 +104,15 @@ export const CONFIG = {
       range: 120,
       auto: true,
       // 后坐力（每发）：相机上抬 + 武器位移
-      recoil: { pitch: 0.011, yaw: 0.004, kick: 0.55 },
+      //
+      // 【手感调参说明】原值 { pitch: 0.011, yaw: 0.004, kick: 0.55 } 在真机上被判定
+      // "后坐力太大，严重影响体验"。量化如下：
+      //   单发 = 0.011 rad ≈ 0.63°，射速 10.2 发/秒，弹匣 30 发全部打光 ≈ 16°，
+      //   而且准星不会自动回位（recoil 只是把相机 pitch 永久推上去）。
+      // 现在改为：单发 0.0042 rad ≈ 0.24°，yaw 0.0012，回复速度 9 → 14，
+      // 满弹匣连射累计 ≈ 6°，配合"开火时 22% 比例的武器/准星位移"读作后坐，
+      // 不再读作"镜头被拽走"。
+      recoil: { pitch: 0.0042, yaw: 0.0012, kick: 0.34 },
       tracer: { width: 0.016, life: 0.055 },
       muzzle: { scale: 0.13, lightIntensity: 7 },
     },

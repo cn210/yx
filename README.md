@@ -21,6 +21,8 @@
 
 - **[docs/HANDOFF-PROMPT.md](docs/HANDOFF-PROMPT.md)** — 给下一个 AI 的完整工作说明书
   （架构、CI 工作流、WebView 兼容铁律、13 个已修 bug、已知占位清单）
+- **[docs/FIXES-2026-11.md](docs/FIXES-2026-11.md)** — 最近一轮真机反馈四项问题
+  （后坐力 / 跳跃 / 墙背面 / 竖屏）的根因与修复
 - **[docs/POSTMORTEM-ANDROID.md](docs/POSTMORTEM-ANDROID.md)** — 本轮"装不上/闪退/黑屏"
   的完整排障记录与可复用经验
 

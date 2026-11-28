@@ -806,3 +806,46 @@ body:not(.touch-ui) .touch-only {
 body.player-dead #crosshair {
   opacity: 0.15;
 }
+
+/* ============================================================================
+   竖屏提示
+   APK 里 Manifest 已经把 Activity 锁成 sensorLandscape，正常不会走到这里；
+   这条规则是给「浏览器直接打开」和「用户开了系统级强制旋转」两种情况兜底：
+   竖屏时盖一层提示，避免拿着竖屏玩一个横向构图的 FPS。
+   ============================================================================ */
+#rotate-hint {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  place-items: center;
+  background: #05070a;
+  color: #5de3ff;
+  font-family: var(--font-mono);
+  text-align: center;
+}
+#rotate-hint .rotate-inner {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  opacity: 0.9;
+}
+#rotate-hint p {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  line-height: 1.9;
+  color: #d4deeb;
+}
+#rotate-hint .en {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  color: rgba(93, 227, 255, 0.55);
+}
+/* 只在"触屏 + 竖屏"时出现（桌面窄窗口不打扰） */
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate-hint {
+    display: grid;
+  }
+}

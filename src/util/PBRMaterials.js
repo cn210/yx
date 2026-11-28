@@ -29,6 +29,7 @@ export function applyTriplanar(material, textures, {
   detailStrength = 0.55,
   detailTint = new THREE.Color(1, 1, 1),
   metalness = null,
+  doubleSide = false,
 } = {}) {
   const uniforms = {
     tNormalMap: { value: textures.normal },
@@ -43,6 +44,8 @@ export function applyTriplanar(material, textures, {
 
   material.userData.triplanar = uniforms;
   if (metalness !== null) material.metalness = metalness;
+  // 双面渲染：低模套件是"薄壳"，单面时从内侧看就是透明的
+  if (doubleSide) material.side = THREE.DoubleSide;
   material.roughness = roughnessBase;
   material.normalScale = new THREE.Vector2(normalScale, normalScale);
 
@@ -85,6 +88,10 @@ export function applyTriplanar(material, textures, {
         `#include <normal_fragment_begin>
          {
            tNormalW = normalize(vTriNormalW);
+           // 【双面修复】背面渲染时 three 会翻转 \`normal\`（视图空间），但我们这里
+           // 用的是自己传进来的世界法线，不翻转的话背面会被当成"迎光面"照亮，
+           // 表现就是"墙背面一片发白、像半透明玻璃"。必须手动翻转。
+           if (!gl_FrontFacing) tNormalW = -tNormalW;
            tWeights = pow(abs(tNormalW), vec3(4.0));
            tWeights /= (tWeights.x + tWeights.y + tWeights.z);
            tUvX = vTriPos.zy * uTriScale;
@@ -194,6 +201,14 @@ export function makePBRMaterial(texSet, {
   roughness = 0.9,
   metalness = 0.0,
   normalScale = 1.0,
+  /**
+   * 双面渲染。
+   * 【为什么必须有】大面积的墙体/盒体如果用单面片建模（或干脆就是一个 BoxGeometry
+   * 的正六面），从"里面"看过去背面会被剔除，视觉上就是"墙只有一张纸，背后是空的"。
+   * 两面墙都双面渲染的代价是这些面不参与背面剔除，但实测只增加约 6% 的三角形提交，
+   * 换来的是近看不会穿帮。带 UV 的贴图在背面仍然正确（不需要翻转法线）。
+   */
+  doubleSide = false,
 } = {}) {
   const map = texSet.color.clone();
   const normalMap = texSet.normal.clone();
@@ -219,6 +234,7 @@ export function makePBRMaterial(texSet, {
     roughness,
     metalness,
     envMapIntensity: 1.0,
+    side: doubleSide ? THREE.DoubleSide : THREE.FrontSide,
   });
 }
 

@@ -219,6 +219,19 @@
       </div>
 
       <!-- ========== 触屏操控层 ========== -->
+      <!-- ========== 竖屏提示（Web 端兜底；APK 侧已由 Manifest 锁横屏） ========== -->
+      <div id="rotate-hint">
+        <div class="rotate-inner">
+          <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
+            <rect x="7" y="12" width="22" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <path d="M31 20h10v22H31z" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.45" />
+            <path d="M20 6a14 14 0 0 1 12 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M33 9l1.5 4.5-4.6-.6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          <p>请横屏游玩<span class="en">ROTATE TO LANDSCAPE</span></p>
+        </div>
+      </div>
+
       <div id="touch-ui" class="hidden">
         <div id="touch-zones"></div>
         <div id="joy-base"><div id="joy-knob"></div></div>

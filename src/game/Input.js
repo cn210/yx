@@ -21,8 +21,27 @@ export class Input {
       lookY: 0,
       sprint: false,
       fire: false,
+      jump: false,
     };
-    this._jumpQueued = false;
+    /**
+     * 跳跃缓冲。
+     *
+     * 【修复的两个真机 bug】
+     * ① 原来是 `_jumpQueued = true`，而 Player 只在 `active && grounded` 时
+     *    才会 consumePressed('Space')，于是腾空时按下的跳被永久保存，
+     *    等下一次落地突然自己起跳 —— "跳一下没反应，过一会儿自己跳了"。
+     * ② 换成"按毫秒计数"也不行：真机/软件渲染下单帧可能长达 200~900 ms，
+     *    150 ms 的窗口会在两个事件之间就过期，按键直接丢失（已实测复现）。
+     * → 最终用「帧」计量：一个带计数的触发器，逐帧衰减，被取走即清零。
+     */
+    this._jumpQueuedAt = 0;
+    /**
+     * 跳跃缓冲的有效帧数。用「帧」而不是「毫秒」计量，原因是低端设备/软件渲染下
+     * 一帧可能长达 200~900 ms，毫秒窗口会让按键直接失效（实测印证过）。
+     * 12 帧：60 fps 下约 200 ms（标准跳跃缓冲），4 fps 下仍不会漏。
+     */
+    this._jumpBufferFrames = 0;
+    this.JUMP_BUFFER_FRAMES = 12;
     this._dom = domElement;
 
     this._onKeyDown = (e) => {
@@ -76,7 +95,10 @@ export class Input {
 
   setVirtualButton(name, down) {
     if (name === 'jump') {
-      if (down && !this.virtual.jump) this._jumpQueued = true;
+      if (down && !this.virtual.jump) {
+        this._jumpQueuedAt = performance.now();
+        this._jumpBufferFrames = this.JUMP_BUFFER_FRAMES;
+      }
       this.virtual.jump = down;
       return;
     }
@@ -107,8 +129,9 @@ export class Input {
   }
 
   consumePressed(code) {
-    if (code === 'Space' && this._jumpQueued) {
-      this._jumpQueued = false;
+    if (code === 'Space' && this._jumpBufferFrames > 0) {
+      this._jumpBufferFrames = 0;
+      this._jumpQueuedAt = 0;
       return true;
     }
     if (this.justPressed.has(code)) {
@@ -142,6 +165,9 @@ export class Input {
   }
 
   endFrame() {
+    // 跳跃缓冲逐帧衰减：还没被 Player 取走就说明当时不在地面，等落地再算，
+    // 但只等这么多帧，避免"隔了很久突然自己跳一下"。
+    if (this._jumpBufferFrames > 0) this._jumpBufferFrames -= 1;
     this.justPressed.clear();
     this.mouse.dx = 0;
     this.mouse.dy = 0;
