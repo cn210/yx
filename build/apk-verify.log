@@ -1,6 +1,6 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 4525464 Nov 28 15:57 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner 4267475 Nov 28 15:57 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 4525548 Nov 28 16:06 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner 4267551 Nov 28 16:06 app/build/outputs/apk/release/app-release.apk
 
 == 包内容 ==
 www 文件数：58
@@ -57,14 +57,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: a40c5bcbf08650a7ce4ec3de76c1585e1c1dd35dd4467cbaa691ae3051fb0219
-Signer #1 certificate SHA-1 digest: 28c449ae036f9dc75cf064b6dd1c3253115eb508
-Signer #1 certificate MD5 digest: 4d7323473602cffcb37f44fef56fc2b3
+Signer #1 certificate SHA-256 digest: e0efee61396997db6f8f86cdfec29701f9a63cca54ffe1b2f00ce8235507b734
+Signer #1 certificate SHA-1 digest: 01b642639b439704a1c450b1851e97ca523970b9
+Signer #1 certificate MD5 digest: 78d3026416f49ee8900d44598cb1c6ea
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: 790be08952dba935dc331efafbe65ec4e0c6213144aa8068dc2d93829dcaf8e8
-Signer #1 public key SHA-1 digest: d62a7657a4d21800c54d56ab86e611d9121ef211
-Signer #1 public key MD5 digest: b560039fecef3d2254fbe38c72f53a30
+Signer #1 public key SHA-256 digest: 00d4b383417c591903ebb8ca61da6c8ac8773152604f57d4fbd4bd1895a332cf
+Signer #1 public key SHA-1 digest: 45887ed26254a13cbb323dafe8ea250fa770a4b5
+Signer #1 public key MD5 digest: 964ca3e3133e25136a4d74f30e61ab17
 签名有效 ✔
 -- app/build/outputs/apk/release/app-release.apk
 Verifies
@@ -101,7 +101,7 @@ No dependencies
 
 A web-based, searchable dependency report is available by adding the --scan option.
 
-BUILD SUCCESSFUL in 6s
+BUILD SUCCESSFUL in 8s
 1 actionable task: 1 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
 依赖树为空 ✔

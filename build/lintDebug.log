@@ -20,10 +20,10 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugManifestForPackage UP-TO-DATE
 > Task :app:processDebugResources UP-TO-DATE
 > Task :app:preDebugAndroidTestBuild SKIPPED
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:extractProguardFiles
-> Task :app:generateDebugAndroidTestLintModel
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:generateDebugLintReportModel
+> Task :app:generateDebugAndroidTestLintModel
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:generateDebugUnitTestLintModel
 > Task :app:lintAnalyzeDebugAndroidTest
@@ -306,5 +306,5 @@ Stack: `RuntimeException:LintDriver$Companion.handleDetectorError(LintDriver.kt:
 	... 2 more
 
 
-BUILD FAILED in 13s
+BUILD FAILED in 17s
 25 actionable tasks: 8 executed, 17 up-to-date
