@@ -19,7 +19,7 @@ page.on('console', (m) => { if (m.type() !== 'warning') logs.push(`[${m.type()}]
 page.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
 await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForFunction('window.__diag && window.__diag().ready === true', { timeout: 180000 });
-await page.evaluate(() => window.__game.setUIHidden(true));
+if (process.env.HIDE_UI !== '0') await page.evaluate(() => window.__game.setUIHidden(true));
 for (const s of shots) {
   if (s.js) await page.evaluate(s.js);
   if (s.cam) await page.evaluate((p, l) => window.__game.debugSetCamera(p, l), s.cam.slice(0, 3), s.cam.slice(3, 6));

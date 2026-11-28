@@ -1,7 +1,7 @@
 # 阶段 1 验收报告 — 空场景 + HDRI 环境光 + PBR 地面/墙体 + 相机漫游
 
 > 时间：2026-11-28 · 版本：`stage-1` · 质量档位：`high`
-> 截图：`shots/stage1-01-spawn.png` ~ `stage1-04-look-up.png`（1600×900，无 UI 覆盖层）
+> 截图：`shots/stage1-01-spawn.jpg` ~ `stage1-04-look-up.jpg`（1600×900，无 UI 覆盖层）
 
 ---
 

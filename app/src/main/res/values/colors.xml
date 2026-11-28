@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与网页游戏的背景色一致，避免启动瞬间白屏 -->
+    <color name="game_background">#FF05070A</color>
+</resources>

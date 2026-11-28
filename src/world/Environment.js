@@ -50,13 +50,13 @@ export class Environment {
   }
 
   /** 太阳方向光（castShadow）+ 半球补光 + 若干点光 */
-  setupLights() {
+  setupLights(quality = null) {
     const cfg = CONFIG.lighting;
 
     // --- 太阳 ---
     const sun = new THREE.DirectionalLight(cfg.sun.color, cfg.sun.intensity);
     sun.castShadow = true;
-    const size = CONFIG.renderer.shadowMapSize;
+    const size = quality?.shadowMapSize ?? CONFIG.renderer.shadowMapSize;
     sun.shadow.mapSize.set(size, size);
     sun.shadow.camera.near = 0.5;
     sun.shadow.camera.far = 120;
@@ -92,7 +92,9 @@ export class Environment {
     this.hemi = hemi;
 
     // --- 动态应急灯（点光源，带衰减，产生 Bloom 光斑与高光）---
-    for (const p of cfg.practicals) {
+    // 手机上点光数量过多会显著增加每像素光照开销，只保留前 4 盏
+    const maxPracticals = quality && quality.anisotropy <= 4 ? 4 : cfg.practicals.length;
+    for (const p of cfg.practicals.slice(0, maxPracticals)) {
       const light = new THREE.PointLight(p.color, p.intensity, p.distance, 2);
       light.position.fromArray(p.pos);
       light.castShadow = false; // 点光阴影成本高，阶段 1 关闭

@@ -3,3 +3,15 @@ dist/
 .tmp/
 *.log
 .DS_Store
+
+# 由 npm run android:web 生成。
+# 为了让 Code on the Go 直接编译 APK（没有 Node 环境），这份产物是**入库**的，
+# 只有改动网页代码后才需要重新生成（见 docs/ANDROID.md）。
+
+# Android / Gradle
+.gradle/
+build/
+app/build/
+local.properties
+.cg/
+.idea/

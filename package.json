@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "serve": "node tools/static-server.mjs",
-    "shots": "node tools/shoot.mjs"
+    "shots": "node tools/shoot.mjs",
+    "android:web": "vite build && node tools/sync-web-to-android.mjs"
   },
   "repository": {
     "type": "git",

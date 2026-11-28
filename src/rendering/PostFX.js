@@ -98,6 +98,8 @@ export class PostFX {
     this.gradePass = null;
     this.outputPass = null;
     this.enabled = CONFIG.postfx.enabled;
+    // 手机上把 Bloom/AO 的渲染目标降分辨率（视觉差异很小，但省一大截带宽）
+    this.effectScale = quality.effectScale ?? 1;
 
     this._build();
   }
@@ -122,14 +124,14 @@ export class PostFX {
     const aoCfg = this.quality.ao ?? CONFIG.postfx.ao;
     if (aoCfg.enabled) {
       if (aoCfg.type === 'SSAO') {
-        const ssao = new SSAOPass(scene, camera, size.x, size.y, 24);
+        const ssao = new SSAOPass(scene, camera, size.x * this.effectScale, size.y * this.effectScale, 16);
         // SSAOPass 的 AO 结果直接乘进 readBuffer（原地修改）。这里用默认输出模式。
         ssao.kernelRadius = 9;
         ssao.minDistance = 0.0015;
         ssao.maxDistance = 0.11;
         this.aoPass = ssao;
       } else {
-        const gtao = new GTAOPass(scene, camera, size.x, size.y);
+        const gtao = new GTAOPass(scene, camera, size.x * this.effectScale, size.y * this.effectScale);
         gtao.output = GTAOPass.OUTPUT.Default;
         gtao.blendIntensity = CONFIG.postfx.ao.blendIntensity;
         const aoParams = gtao.gtaoMaterial.uniforms;
@@ -146,7 +148,7 @@ export class PostFX {
     // 3) Bloom
     const bloomCfg = this.quality.bloom ?? CONFIG.postfx.bloom;
     this.bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(size.x, size.y),
+      new THREE.Vector2(size.x * this.effectScale, size.y * this.effectScale),
       bloomCfg.strength,
       bloomCfg.radius,
       bloomCfg.threshold,
@@ -167,7 +169,12 @@ export class PostFX {
     this.composer.setPixelRatio(this.renderer.getPixelRatio());
     this.composer.setSize(width, height);
     this.gradePass.uniforms.resolution.value.set(width, height);
-    if (this.aoPass?.setSize) this.aoPass.setSize(width, height);
+    if (this.aoPass?.setSize) {
+      this.aoPass.setSize(width * this.effectScale, height * this.effectScale);
+    }
+    if (this.bloomPass?.setSize) {
+      this.bloomPass.setSize(width * this.effectScale, height * this.effectScale);
+    }
   }
 
   setExposure(v) {

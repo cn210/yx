@@ -7,7 +7,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// 默认服务仓库根目录；SERVE_ROOT 可指向 dist/ 产物目录
+const ROOT = process.env.SERVE_ROOT
+  ? path.resolve(process.env.SERVE_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.argv[2] || process.env.PORT || 4173);
 
 const MIME = {

@@ -28,6 +28,7 @@ export class Renderer {
 
     const r = this.renderer;
     r.setPixelRatio(Math.min(window.devicePixelRatio, this.quality.pixelRatioCap));
+    // 手机浏览器（iOS Safari / Chrome Android）限制显存，按需开启抗锯齿的替代方案由 PostFX 处理
     r.setSize(window.innerWidth, window.innerHeight, false);
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;

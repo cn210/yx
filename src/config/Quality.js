@@ -14,6 +14,7 @@ export const QUALITY_PRESETS = {
     bloom: { strength: 0.4, radius: 0.5, threshold: 1.0 },
     anisotropy: 2,
     fogFar: 96,
+    effectScale: 0.6,
   },
   medium: {
     label: 'MEDIUM',
@@ -23,6 +24,7 @@ export const QUALITY_PRESETS = {
     bloom: { strength: 0.5, radius: 0.55, threshold: 0.95 },
     anisotropy: 4,
     fogFar: 118,
+    effectScale: 0.5,
   },
   high: {
     label: 'HIGH',
@@ -32,6 +34,7 @@ export const QUALITY_PRESETS = {
     bloom: CONFIG.postfx.bloom,
     anisotropy: 8,
     fogFar: CONFIG.scene.fogFar,
+    effectScale: 1,
   },
 };
 

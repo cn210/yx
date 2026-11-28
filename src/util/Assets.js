@@ -31,9 +31,15 @@ export class Assets {
     };
   }
 
-  /** 相对 public/ 的路径（不带前导 /） */
+  /**
+   * 资源路径解析。
+   * 这里刻意保持"相对路径"（不加前导 /），这样同一份代码可以跑在：
+   *   - Vite dev server            http://host/            → assets/...
+   *   - Vite build 产物            http://host/xxx/index   → assets/...
+   *   - Android WebViewAssetLoader https://appassets.../    → assets/...
+   */
   _url(path) {
-    return path.startsWith('/') || path.startsWith('http') ? path : `/${path}`;
+    return path;
   }
 
   /** 加载 GLB/GLTF，返回 { scene, animations } */

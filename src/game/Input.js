@@ -1,18 +1,34 @@
 /**
- * Input.js — 键盘/鼠标输入状态（与具体控制器解耦）
+ * Input.js — 输入状态（键盘/鼠标 + 虚拟摇杆/触屏共用一套接口）
+ *
+ * 设计：所有"意图"统一收敛到这里，
+ *  - 桌面：WASD + 鼠标（PointerLock）
+ *  - 手机：左侧虚拟摇杆（移动）+ 右侧拖拽（视角）+ 右下按钮（跳跃/冲刺/开火）
+ * 上层（Player / WeaponSystem）只读 intent，不关心输入来源。
  */
+
 export class Input {
   constructor(domElement = window) {
     this.keys = new Set();
     this.justPressed = new Set();
     this.mouse = { dx: 0, dy: 0, left: false, right: false };
+
+    // --- 虚拟输入（触屏写入）---
+    this.virtual = {
+      moveX: 0,
+      moveZ: 0,
+      lookX: 0,
+      lookY: 0,
+      sprint: false,
+      fire: false,
+    };
+    this._jumpQueued = false;
     this._dom = domElement;
 
     this._onKeyDown = (e) => {
       const code = e.code;
       if (!this.keys.has(code)) this.justPressed.add(code);
       this.keys.add(code);
-      // 防止空格滚动页面
       if (['Space', 'ArrowUp', 'ArrowDown'].includes(code)) e.preventDefault();
     };
     this._onKeyUp = (e) => this.keys.delete(e.code);
@@ -21,7 +37,10 @@ export class Input {
       this.mouse.dy += e.movementY || 0;
     };
     this._onMouseDown = (e) => {
-      if (e.button === 0) this.mouse.left = true;
+      if (e.button === 0) {
+        this.mouse.left = true;
+        this.justPressed.add('Mouse0');
+      }
       if (e.button === 2) this.mouse.right = true;
     };
     this._onMouseUp = (e) => {
@@ -32,6 +51,7 @@ export class Input {
       this.keys.clear();
       this.mouse.left = false;
       this.mouse.right = false;
+      this.resetVirtual();
     };
 
     this._dom.addEventListener('keydown', this._onKeyDown);
@@ -43,12 +63,54 @@ export class Input {
     window.addEventListener('blur', this._onBlur);
   }
 
+  // ---------------------------------------------------------------- 虚拟输入 API
+  setVirtualMove(x, z) {
+    this.virtual.moveX = x;
+    this.virtual.moveZ = z;
+  }
+
+  addLook(dx, dy) {
+    this.virtual.lookX += dx;
+    this.virtual.lookY += dy;
+  }
+
+  setVirtualButton(name, down) {
+    if (name === 'jump') {
+      if (down && !this.virtual.jump) this._jumpQueued = true;
+      this.virtual.jump = down;
+      return;
+    }
+    if (name === 'fire') {
+      if (down && !this.virtual.fire) this.justPressed.add('Mouse0');
+      this.virtual.fire = down;
+      return;
+    }
+    if (name === 'sprint') {
+      this.virtual.sprint = down;
+      return;
+    }
+  }
+
+  resetVirtual() {
+    this.virtual.moveX = 0;
+    this.virtual.moveZ = 0;
+    this.virtual.lookX = 0;
+    this.virtual.lookY = 0;
+    this.virtual.sprint = false;
+    this.virtual.fire = false;
+    this.virtual.jump = false;
+  }
+
+  // ---------------------------------------------------------------- 查询
   isDown(code) {
     return this.keys.has(code);
   }
 
-  /** 消费“本帧刚按下”，避免重复触发 */
   consumePressed(code) {
+    if (code === 'Space' && this._jumpQueued) {
+      this._jumpQueued = false;
+      return true;
+    }
     if (this.justPressed.has(code)) {
       this.justPressed.delete(code);
       return true;
@@ -56,21 +118,33 @@ export class Input {
     return false;
   }
 
-  /** 每帧末尾清空瞬时状态 */
+  /** 消费掉本帧的视角增量（触屏用），返回 {x, y} */
+  consumeLookDelta() {
+    const d = { x: this.virtual.lookX, y: this.virtual.lookY };
+    this.virtual.lookX = 0;
+    this.virtual.lookY = 0;
+    return d;
+  }
+
+  get moveAxis() {
+    const kx = (this.isDown('KeyD') ? 1 : 0) - (this.isDown('KeyA') ? 1 : 0);
+    const kz = (this.isDown('KeyW') ? 1 : 0) - (this.isDown('KeyS') ? 1 : 0);
+    if (kx !== 0 || kz !== 0) return { x: kx, z: kz };
+    return { x: this.virtual.moveX, z: this.virtual.moveZ };
+  }
+
+  get sprinting() {
+    return this.isDown('ShiftLeft') || this.isDown('ShiftRight') || this.virtual.sprint;
+  }
+
+  get firing() {
+    return this.mouse.left || this.virtual.fire;
+  }
+
   endFrame() {
     this.justPressed.clear();
     this.mouse.dx = 0;
     this.mouse.dy = 0;
-  }
-
-  get moveAxis() {
-    const x = (this.isDown('KeyD') ? 1 : 0) - (this.isDown('KeyA') ? 1 : 0);
-    const z = (this.isDown('KeyW') ? 1 : 0) - (this.isDown('KeyS') ? 1 : 0);
-    return { x, z };
-  }
-
-  get sprinting() {
-    return this.isDown('ShiftLeft') || this.isDown('ShiftRight');
   }
 
   dispose() {

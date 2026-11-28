@@ -5,35 +5,50 @@
 > **当前进度：阶段 1 已完成**（空场景 + HDRI 环境光 + PBR 地面/墙体 + 相机漫游 + 后期管线）。
 > 阶段 2-6 见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
-![stage 1](shots/s1_final_a.png)
+![stage 1](shots/s1_final_a.jpg)
 
 ---
 
 ## 快速开始
+
+### A. 直接装 Android APK（手机端）
+
+本仓库根目录就是完整的 **Gradle 工程**，用 **Code on the Go** 打开仓库，
+运行 `assembleDebug`（或 `assembleRelease`）即可，详见 **[docs/ANDROID.md](docs/ANDROID.md)**。
+签名文件与 `assets/www/` 网页产物都已就位，无需 Node 环境。
+
+### B. 网页调试（电脑）
 
 ```bash
 npm install          # 安装 three / cannon-es / vite
 npm run dev          # → http://localhost:5173
 ```
 
-点击页面中央的按钮进入第一人称视角（浏览器要求用户手势才能锁定鼠标）。
+| 操作 | 桌面 | 手机 |
+| --- | --- | --- |
+| 移动 | `W` `A` `S` `D` | 左侧虚拟摇杆 |
+| 视角 | 鼠标（点击锁定） | 右侧拖拽 |
+| 冲刺 | `Shift` | 右下 ⚡（切换） |
+| 跳跃 | `Space` | 右下 ↑ |
+| 暂停 | `Esc` | 右上 ⏸ |
+| 调试面板 | `F1` | — |
 
-| 操作 | 键位 |
-| --- | --- |
-| 移动 | `W` `A` `S` `D` |
-| 冲刺 | `Shift` |
-| 跳跃 | `Space` |
-| 调试面板（渲染自检） | `F1` |
-| 释放鼠标 | `Esc` |
-| 画质档位 | `?quality=low\|medium\|high` |
-| 自动打开调试面板 | `?debug=1` |
+URL 参数：`?quality=low\|medium\|high`、`?touch=1`（在电脑上预览手机布局）、`?debug=1`。
 
-### 两种运行方式
+### C. 重新生成 APK 内的网页产物
+
+```bash
+npm run android:web   # vite build + 同步到 app/src/main/assets/www/
+```
+
+### 运行方式
 
 | 方式 | 命令 | 说明 |
 | --- | --- | --- |
 | Vite dev server | `npm run dev` | 推荐，热更新 |
+| 生产构建预览 | `npm run build && SERVE_ROOT=dist npm run serve` | 验证 build 产物 |
 | 零依赖静态服务器 | `npm run serve` | `node tools/static-server.mjs 4173` |
+| 同步到 Android | `npm run android:web` | 生成 APK 内嵌的 `assets/www/` |
 
 运行时不依赖打包器：`index.html` 用 **import map** 把 `three`、`three/addons/`、`cannon-es` 指向 `vendor/` 中的 ES Module 副本（`tools/vendor.mjs` 生成）。所以直接起静态服务器也能跑。
 
@@ -112,12 +127,17 @@ src/
     Assets.js               # GLTF / 纹理加载与缓存
     PBRMaterials.js         # 三平面 PBR 注入、地面材质、自发光材质
     MathUtils.js            # clamp / damp / 包围盒适配等
+app/                        # ← Android 工程（Gradle 根工程的一部分）
+  src/main/java/…/MainActivity.java   # 全屏 WebView 宿主
+  src/main/assets/www/                # 网页产物（npm run android:web 生成，已入库）
 tools/
   vendor.mjs                # 同步 three addons 到 vendor/
+  sync-web-to-android.mjs   # vite build → assets/www/
   static-server.mjs         # 零依赖静态服务器
   shoot.mjs / tune.mjs / probe.mjs   # 无头浏览器截图与冒烟测试（开发自检）
   analyze-hdr.mjs           # 解析 .hdr 找太阳方位（用于对齐方向光）
 docs/
+  ANDROID.md                # 手机端（Code on the Go）编译与操作说明
   ASSETS.md                 # 资源清单 + 来源 + 许可证
   ROADMAP.md                # 阶段 2-6 计划
   STAGE-01.md               # 阶段 1 验收说明 + 自检清单

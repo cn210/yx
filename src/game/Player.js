@@ -1,9 +1,11 @@
 /**
- * Player.js — 第一人称控制器（阶段 1：视角 + 移动 + 碰撞 + 视角抖动）
+ * Player.js — 第一人称控制器
  *
- *  - PointerLockControls：鼠标锁定环视
- *  - cannon-es：球体动态刚体 + 静态碰撞盒（墙/平台/箱子），提供真实重力与滑动碰撞
- *  - 视角抖动：行走时轻微 bob，落地时下沉，为后续后坐力预留 recoil 接口
+ * 支持两套输入，行为一致：
+ *  - 桌面：PointerLockControls（鼠标锁定）+ WASD
+ *  - 手机：TouchControls 写入 Input（虚拟摇杆 + 拖拽视角），不调用 Pointer Lock
+ *
+ * 物理：cannon-es 球体刚体（固定旋转），地面检测用向下射线；视角抖动 / 落地下沉 / 后坐力接口。
  */
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
@@ -11,31 +13,36 @@ import { PointerLockControls } from 'three/addons/controls/PointerLockControls.j
 import { CONFIG } from '../config/Config.js';
 import { clamp, damp } from '../util/MathUtils.js';
 
+const _euler = new THREE.Euler(0, 0, 0, 'YXZ');
+
 export class Player {
-  constructor(camera, canvas, physics, input) {
+  constructor(camera, canvas, physics, input, options = {}) {
     this.camera = camera;
     this.canvas = canvas;
-    this.physics = physics; // PhysicsWorld 实例
+    this.physics = physics;
     this.input = input;
     this.enabled = true;
+    this.touchMode = options.touchMode ?? false;
 
+    // 桌面：Pointer Lock 控制器（手机端不启用，避免 requestPointerLock 失败）
     this.controls = new PointerLockControls(camera, canvas);
     this.controls.pointerSpeed = CONFIG.camera.sensitivity;
-    this.controls.minPolarAngle = Math.PI * 0.12;
-    this.controls.maxPolarAngle = Math.PI * 0.88;
+    this.controls.minPolarAngle = Math.PI * 0.1;
+    this.controls.maxPolarAngle = Math.PI * 0.9;
+    if (this.touchMode) this.controls.disconnect();
 
     this.eyeHeight = CONFIG.camera.eyeHeight;
-    // 初始朝向：面向场景中心（-Z 方向）
+    this.pitch = 0;
     camera.rotation.set(0, 0, 0, 'YXZ');
+
     this.bobTime = 0;
     this.bobOffset = 0;
     this.landDip = 0;
-    this.recoil = { pitch: 0, yaw: 0, kick: 0 }; // 阶段 3 射击后坐力用
-    this.velocityInput = new THREE.Vector2(0, 0);
+    this.recoil = { pitch: 0, yaw: 0, kick: 0 };
     this.grounded = false;
-    this._tmpVec = new THREE.Vector3();
     this._wasGrounded = true;
-    this.stepDistance = 0;
+    this._tmpVec = new THREE.Vector3();
+    this._forward = new THREE.Vector3();
 
     this._createBody();
     this._bindLockEvents();
@@ -43,12 +50,11 @@ export class Player {
 
   _createBody() {
     const p = CONFIG.player;
-    const shape = new CANNON.Sphere(p.radius);
     const body = new CANNON.Body({
       mass: 78,
-      shape,
+      shape: new CANNON.Sphere(p.radius),
       material: this.physics.playerMaterial,
-      linearDamping: 0.0,
+      linearDamping: 0,
       fixedRotation: true,
       allowSleep: false,
     });
@@ -56,44 +62,50 @@ export class Player {
     body.updateMassProperties();
     this.physics.world.addBody(body);
     this.body = body;
-
-    // 防止穿透：限制最大速度
-    this.maxSpeed = p.sprintSpeed * 1.15;
   }
 
   _bindLockEvents() {
-    this._onLock = () => {
-      document.getElementById('menu')?.classList.add('hidden');
-      document.getElementById('crosshair')?.classList.remove('hidden');
-    };
-    this._onUnlock = () => {
-      if (this.isGameplayStarted) {
-        document.getElementById('menu')?.classList.remove('hidden');
-        document.getElementById('crosshair')?.classList.add('hidden');
-      }
-    };
+    // 只做状态标记，DOM 显隐统一由 Game._setPaused 处理
+    this._onLock = () => {};
+    this._onUnlock = () => {};
     this.controls.addEventListener('lock', this._onLock);
     this.controls.addEventListener('unlock', this._onUnlock);
   }
 
+  /** 桌面：锁定鼠标；手机：直接开始（无需锁定） */
+  requestLock() {
+    this.isGameplayStarted = true;
+    if (this.touchMode) return;
+    this.controls.lock();
+  }
+
+  /** 是否处于可操控状态 */
   get isLocked() {
-    return this.controls.isLocked;
+    return this.touchMode ? this.isGameplayStarted === true : this.controls.isLocked;
+  }
+
+  get active() {
+    return this.touchMode ? !!this.isGameplayStarted : this.controls.isLocked;
   }
 
   get position() {
     return this.body.position;
   }
 
-  requestLock() {
-    this.isGameplayStarted = true;
-    this.controls.lock();
-  }
-
-  /** 阶段 3 预留：开火后坐力 */
   addRecoil(pitchKick, yawKick = 0) {
     this.recoil.pitch += pitchKick;
     this.recoil.yaw += yawKick;
     this.recoil.kick = 1;
+  }
+
+  /** 触屏视角：直接改相机朝向（与 PointerLock 的欧拉角约定一致） */
+  applyLookDelta(dx, dy) {
+    _euler.setFromQuaternion(this.camera.quaternion);
+    _euler.y -= dx * 0.55;
+    _euler.x -= dy * 0.55;
+    const limit = Math.PI * 0.5 - 0.08;
+    _euler.x = clamp(_euler.x, -limit, limit);
+    this.camera.quaternion.setFromEuler(_euler);
   }
 
   update(dt) {
@@ -102,51 +114,57 @@ export class Player {
     const p = CONFIG.player;
     const body = this.body;
     const input = this.input;
+    const active = this.active;
 
-    // --- 移动方向（水平，基于相机朝向）---
-    const axis = input.moveAxis;
+    // 触屏视角
+    if (this.touchMode) {
+      const d = input.consumeLookDelta();
+      if (d.x || d.y) this.applyLookDelta(d.x, d.y);
+    }
+
+    // --- 水平移动（相对相机朝向）---
+    const axis = active ? input.moveAxis : { x: 0, z: 0 };
     const speed = input.sprinting ? p.sprintSpeed : p.walkSpeed;
 
-    const forward = this._tmpVec.set(0, 0, -1).applyQuaternion(this.camera.quaternion);
-    forward.y = 0;
-    forward.normalize();
-    const right = new THREE.Vector3(forward.z, 0, -forward.x); // 右向量（水平）
+    this._forward.set(0, 0, -1).applyQuaternion(this.camera.quaternion);
+    this._forward.y = 0;
+    this._forward.normalize();
+    const rightX = -this._forward.z;
+    const rightZ = this._forward.x;
 
-    const desired = new THREE.Vector3()
-      .addScaledVector(forward, axis.z)
-      .addScaledVector(right, axis.x);
-    if (desired.lengthSq() > 0) desired.normalize().multiplyScalar(speed);
+    let desiredX = this._forward.x * axis.z + rightX * axis.x;
+    let desiredZ = this._forward.z * axis.z + rightZ * axis.x;
+    const mag = Math.hypot(desiredX, desiredZ);
+    if (mag > 1) {
+      desiredX /= mag;
+      desiredZ /= mag;
+    }
+    desiredX *= speed;
+    desiredZ *= speed;
 
-    // --- 加速/减速（地面响应强，空中较弱）---
-    const accel = this.grounded ? p.accel : p.accel * 0.22;
-    const vx = body.velocity.x;
-    const vz = body.velocity.z;
-    const targetX = desired.x;
-    const targetZ = desired.z;
-    const rate = 1 - Math.exp(-accel * dt * 0.12);
-    body.velocity.x = vx + (targetX - vx) * rate;
-    body.velocity.z = vz + (targetZ - vz) * rate;
+    const accel = this.grounded ? p.accel : p.accel * 0.25;
+    const t = 1 - Math.exp(-accel * dt * 0.11);
+    body.velocity.x += (desiredX - body.velocity.x) * t;
+    body.velocity.z += (desiredZ - body.velocity.z) * t;
 
-    // 没有输入时更强的摩擦，防止“滑冰”
-    if (desired.lengthSq() === 0 && this.grounded) {
+    if (axis.x === 0 && axis.z === 0 && this.grounded) {
       const f = Math.exp(-p.friction * dt);
       body.velocity.x *= f;
       body.velocity.z *= f;
     }
 
     // --- 跳跃 ---
-    if (this.grounded && input.consumePressed('Space')) {
+    if (active && this.grounded && input.consumePressed('Space')) {
       body.velocity.y = p.jumpVelocity;
       this.grounded = false;
     }
 
-    // --- 地面检测（向下短射线）---
+    // --- 地面检测 ---
     this.grounded = this.physics.raycastDown(
       new THREE.Vector3(body.position.x, body.position.y, body.position.z),
       p.radius + 0.18,
     );
 
-    // --- 落地反馈 ---
     if (this.grounded && !this._wasGrounded) {
       this.landDip = clamp(Math.abs(body.velocity.y) * 0.01, 0, 0.14);
     }
@@ -155,23 +173,18 @@ export class Player {
     if (body.position.y < -8) this.respawn();
   }
 
-  /** 相机跟随（在物理步进之后调用，避免抖动） */
+  /** 物理步进之后调用，避免相机抖动 */
   updateCamera(dt) {
     const body = this.body;
     const cam = this.camera;
 
-    // 行走 bob
-    const horizontalSpeed = Math.hypot(body.velocity.x, body.velocity.z);
-    const moving = horizontalSpeed > 0.6 && this.grounded;
-    if (moving) this.bobTime += dt * CONFIG.camera.bob.frequency * (horizontalSpeed / 4.6);
-    const bobAmp = CONFIG.camera.bob.amplitude * clamp(horizontalSpeed / 6, 0, 1.2);
-    const bobTarget = moving ? Math.sin(this.bobTime) * bobAmp : 0;
-    this.bobOffset = damp(this.bobOffset, bobTarget, 12, dt);
-
-    // 落地下沉
+    const hSpeed = Math.hypot(body.velocity.x, body.velocity.z);
+    const moving = hSpeed > 0.6 && this.grounded;
+    if (moving) this.bobTime += dt * CONFIG.camera.bob.frequency * (hSpeed / 4.6);
+    const amp = CONFIG.camera.bob.amplitude * clamp(hSpeed / 6, 0, 1.2);
+    this.bobOffset = damp(this.bobOffset, moving ? Math.sin(this.bobTime) * amp : 0, 12, dt);
     this.landDip = damp(this.landDip, 0, 7, dt);
 
-    // 后坐力回复（阶段 3 使用）
     this.recoil.pitch = damp(this.recoil.pitch, 0, 9, dt);
     this.recoil.yaw = damp(this.recoil.yaw, 0, 9, dt);
     this.recoil.kick = damp(this.recoil.kick, 0, 12, dt);
@@ -182,15 +195,13 @@ export class Player {
       body.position.z,
     );
 
-    // 侧向摇摆（走路时镜头轻微横摆）
-    const swayX = moving ? Math.cos(this.bobTime * 0.5) * 0.006 : 0;
-    cam.rotation.z = damp(cam.rotation.z, swayX, 9, dt);
+    cam.rotation.z = damp(cam.rotation.z, moving ? Math.cos(this.bobTime * 0.5) * 0.006 : 0, 9, dt);
 
-    if (this.recoil.pitch !== 0 || this.recoil.yaw !== 0) {
-      const e = new THREE.Euler().setFromQuaternion(cam.quaternion, 'YXZ');
-      e.x = clamp(e.x + this.recoil.pitch, -1.4, 1.4);
-      e.y += this.recoil.yaw;
-      cam.quaternion.setFromEuler(e);
+    if (Math.abs(this.recoil.pitch) > 1e-4 || Math.abs(this.recoil.yaw) > 1e-4) {
+      _euler.setFromQuaternion(cam.quaternion);
+      _euler.x = clamp(_euler.x + this.recoil.pitch, -1.4, 1.4);
+      _euler.y += this.recoil.yaw;
+      cam.quaternion.setFromEuler(_euler);
     }
   }
 

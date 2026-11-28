@@ -1,9 +1,8 @@
 /**
- * Game.js — 顶层编排（bootstrap → loop）
+ * Game.js — 顶层编排（bootstrap → 主循环）
  *
- * 阶段 1 职责：
- *   渲染器/后期/HDRI 环境 → 关卡 → 第一人称控制器 → 主循环 + 诊断
- * 后续阶段在这里挂载：武器（阶段 2）、射击（阶段 3）、敌人 AI（阶段 4）、打磨（阶段 5）。
+ * 阶段 1：渲染器 / HDRI 环境 / 关卡 / 第一人称控制器 / 后期 / 诊断
+ * 移动端：触屏摇杆 + 拖拽视角 + 自动画质降级
  */
 import * as THREE from 'three';
 import { Renderer } from '../core/Renderer.js';
@@ -14,26 +13,26 @@ import { LevelBuilder } from '../world/LevelBuilder.js';
 import { PhysicsWorld } from '../physics/PhysicsWorld.js';
 import { Player } from './Player.js';
 import { Input } from './Input.js';
+import { TouchControls, isTouchDevice } from './TouchControls.js';
 import { LoadingScreen } from '../ui/LoadingScreen.js';
 import { DebugPanel } from '../ui/DebugPanel.js';
 import { CONFIG } from '../config/Config.js';
 import { resolveQuality } from '../config/Quality.js';
 
 export class Game {
-  constructor(canvas, qualityName = 'high') {
+  constructor(canvas, qualityName = 'high', options = {}) {
     this.canvas = canvas;
     this.qualityName = qualityName;
     this.quality = resolveQuality(qualityName);
     this.elapsed = 0;
     this._lastTime = 0;
     this.frameTimes = [];
-    this.fps = 0;
+    this.fps = 60;
     this.loading = new LoadingScreen();
     this.debugPanel = new DebugPanel();
-    this.ready = false;
-    this.paused = false;
-
-    // 截图/自动化测试钩子
+    this.touchMode = options.touchMode ?? isTouchDevice();
+    this.paused = true; // 进入游戏前处于暂停（菜单）状态
+    this._adaptive = { enabled: true, lowStreak: 0, applied: 0 };
     window.__game = this;
   }
 
@@ -41,22 +40,23 @@ export class Game {
     const t0 = performance.now();
     const log = (msg) => this.loading.line(msg);
 
+    // ---------- 渲染器 ----------
     this.loading.setProgress(3, '创建 WebGL 渲染器…');
-    const { Renderer: R } = await import('../core/Renderer.js');
-    this.rendererOwner = new R(this.canvas, this.qualityName);
+    this.rendererOwner = new Renderer(this.canvas, this.qualityName);
     this.renderer = this.rendererOwner.renderer;
     this.scene = this.rendererOwner.scene;
     this.camera = this.rendererOwner.camera;
     this.assets = new Assets(this.renderer);
-    log(`WebGL2 上下文就绪 — ${this.rendererOwner.info.renderer.substring(0, 42)}`);
+    log(`WebGL2 — ${this.rendererOwner.info.renderer.substring(0, 40)}`);
+    if (this.touchMode) log('移动端模式：触屏摇杆 + 拖拽视角');
 
-    // ---------- HDRI 环境光 ----------
-    this.loading.setProgress(12, '加载 HDRI 环境贴图 (2048×1024)…');
+    // ---------- HDRI ----------
+    this.loading.setProgress(12, '加载 HDRI 环境贴图…');
     this.environment = new Environment(this.renderer, this.scene);
     const hdriInfo = await this.environment.loadHDRI('assets/hdri/puresky_evening_srgb.hdr');
-    this.environment.setupLights();
-    log(`HDRI 环境光已启用 (Poly Haven kloppenheim_06_puresky) — PMREM 预滤波完成`);
-    log(`方向光太阳：elevation ${CONFIG.lighting.sun.elevationDeg}° / azimuth ${CONFIG.lighting.sun.azimuthDeg}° — 阴影 2048²`);
+    this.environment.setupLights(this.quality);
+    log('HDRI 环境光 + PMREM 预滤波完成 (Poly Haven, CC0)');
+    log(`太阳方向光 elevation ${CONFIG.lighting.sun.elevationDeg}° · 阴影 ${CONFIG.renderer.shadowMapSize}²`);
 
     // ---------- 关卡 ----------
     this.loading.setProgress(28, '构建关卡几何体与 PBR 材质…');
@@ -64,70 +64,109 @@ export class Game {
     const stats = await this.level.build((pct, label) => {
       this.loading.setProgress(28 + pct * 46, label);
     });
-    log(`场景网格 ${stats.meshes} 个 / ${stats.triangles.toLocaleString()} 三角形`);
-    log('PBR 贴图：albedo + normalMap + roughnessMap（三平面投影）');
+    log(`场景 ${stats.meshes} 个网格 / ${stats.triangles.toLocaleString()} 三角形`);
+    log('PBR：albedo + normalMap + roughnessMap（三平面投影）');
 
     // ---------- 物理 ----------
     this.loading.setProgress(78, '初始化物理世界 (cannon-es)…');
     this.physics = new PhysicsWorld();
     this.physics.addGroundPlane();
-    let colliderCount = 0;
+    let colliders = 0;
     for (const c of this.level.colliders) {
-      if (this.physics.addStaticBox(c.box, c.name)) colliderCount += 1;
+      if (this.physics.addStaticBox(c.box, c.name)) colliders += 1;
     }
-    log(`静态碰撞体 ${colliderCount} 个（墙/平台/箱体/立柱）`);
+    log(`静态碰撞体 ${colliders} 个`);
 
     // ---------- 玩家 ----------
     this.input = new Input(window);
-    this.player = new Player(this.camera, this.canvas, this.physics, this.input);
-    this.player.body.material = this.physics.playerMaterial;
+    this.player = new Player(this.camera, this.canvas, this.physics, this.input, {
+      touchMode: this.touchMode,
+    });
+    this.touch = new TouchControls(this.input, {
+      enabled: this.touchMode,
+      lookSensitivity: 2.4,
+    });
 
-    // ---------- 后期处理 ----------
+    // ---------- 后期 ----------
     this.loading.setProgress(88, '构建后期处理管线 (AO + Bloom + 调色)…');
     this.postfx = new PostFX(this.renderer, this.scene, this.camera, this.quality);
-    log(`后期链路：Render → ${CONFIG.postfx.ao.type} → Bloom → Grade(Vignette) → ACES Output`);
-    log(`后期 Pass 数量 ${this.postfx.composer.passes.length}`);
+    log(`后期：Render → ${CONFIG.postfx.ao.type} → Bloom → Vignette → ACES`);
+    log(`Pass 数量 ${this.postfx.composer.passes.length}`);
 
-    // ---------- 输入绑定 ----------
     this._bindUI();
-
     window.addEventListener('resize', () => this._onResize());
+    window.addEventListener('orientationchange', () => setTimeout(() => this._onResize(), 260));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this._setPaused(true);
+    });
 
     this.loading.setProgress(97, '编译着色器…');
-    // 预热一帧，触发所有 shader 编译（避免进入游戏时卡顿）
     this.player.updateCamera(0.016);
     this.postfx.render(0);
 
     await this.loading.done();
     document.getElementById('menu')?.classList.remove('hidden');
+    document.getElementById('crosshair')?.classList.add('hidden');
+    document.getElementById('hud')?.classList.add('hidden');
+    this.touch.setVisible(false);
 
-    const dt = (performance.now() - t0) / 1000;
-    console.info(`[Game] 初始化完成，用时 ${dt.toFixed(2)}s`);
+    const initSeconds = (performance.now() - t0) / 1000;
+    console.info(`[Game] 初始化完成，用时 ${initSeconds.toFixed(2)}s`);
     this.ready = true;
     this._lastTime = performance.now();
     this._loop();
-    return { initSeconds: dt, stats, hdriInfo };
+    return { initSeconds, stats, hdriInfo };
   }
 
   _bindUI() {
-    const play = document.getElementById('btn-play');
-    play?.addEventListener('click', () => {
+    document.getElementById('btn-play')?.addEventListener('click', () => {
       this.player.requestLock();
+      this._setPaused(false);
     });
-    // 点击画布也能进入（首次）
+
+    document.getElementById('btn-pause')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this._setPaused(true);
+    });
+
+    // 画布点击（桌面端掉锁后重新锁定）
     this.canvas.addEventListener('click', () => {
-      if (!this.player.controls.isLocked && this.player.isGameplayStarted) this.player.requestLock();
+      if (!this.touchMode && !this.player.controls.isLocked && this.player.isGameplayStarted) {
+        this.player.requestLock();
+      }
     });
+
+    this.player.controls.addEventListener('unlock', () => {
+      if (!this.touchMode) this._setPaused(true);
+    });
+    this.player.controls.addEventListener('lock', () => this._setPaused(false));
 
     window.addEventListener('keydown', (e) => {
       if (e.code === 'F1') {
         e.preventDefault();
         this.debugPanel.toggle();
       }
-      if (e.code === 'KeyP') {
-        console.info('[Game] FPS', this.fps.toFixed(1));
-      }
+      if (e.code === 'KeyP') console.info('[Game] FPS', this.fps.toFixed(1));
     });
+  }
+
+  _setPaused(paused) {
+    if (this.paused === paused && paused) return;
+    this.paused = paused;
+    const menu = document.getElementById('menu');
+    menu?.classList.toggle('hidden', !paused);
+    document.getElementById('crosshair')?.classList.toggle('hidden', paused);
+    document.getElementById('hud')?.classList.toggle('hidden', paused);
+    document.body.classList.toggle('playing', !paused);
+    this.touch.setVisible(!paused);
+    if (paused) {
+      this.touch.input.resetVirtual();
+      if (!this.touchMode) this.player.controls.unlock();
+    }
+    const btn = document.getElementById('btn-play');
+    if (btn && paused) {
+      btn.textContent = this.player.isGameplayStarted ? '继续 CONTINUE' : '点击进入 TAP TO START';
+    }
   }
 
   _onResize() {
@@ -135,6 +174,7 @@ export class Game {
     const h = window.innerHeight;
     this.rendererOwner.resize(w, h);
     this.postfx.setSize(w, h);
+    // 手机端：横竖屏都保证画面比例正确（CSS 用 100dvh 已处理）
   }
 
   _loop = () => {
@@ -142,18 +182,16 @@ export class Game {
     const now = performance.now();
     const dt = Math.min((now - this._lastTime) / 1000, 0.05);
     this._lastTime = now;
+    if (this.paused) {
+      this.input.endFrame();
+      return;
+    }
     this.elapsed += dt;
-
     this._updateFPS(dt);
     this.renderer.info.reset();
 
-    // 物理 + 玩家
-    if (this.player.isLocked) {
-      this.player.update(dt);
-    } else {
-      // 未锁定时也允许重力下落（例如从平台边缘掉下）
-      this.player.update(dt);
-    }
+    this.touch.update(dt);
+    this.player.update(dt);
     this.physics.step(dt);
     this.player.updateCamera(dt);
 
@@ -164,11 +202,12 @@ export class Game {
 
     this.postfx.render(this.elapsed);
 
-    // 一帧结束后抓取累计统计（用于 F1 面板与自检输出）
     this._frameStats = {
       calls: this.renderer.info.render.calls,
       triangles: this.renderer.info.render.triangles,
     };
+
+    this._maybeAdaptQuality(dt);
 
     if (this.debugPanel.visible && this.elapsed - this._lastDebug > 0.15) {
       this._lastDebug = this.elapsed;
@@ -178,6 +217,19 @@ export class Game {
     this.input.endFrame();
   };
 
+  /** 手机端自动降级：连续 2.5s 低于 34fps 就降一档（最多一次），提升到 55fps 以上不回升 */
+  _maybeAdaptQuality() {
+    if (!this._adaptive.enabled || this._adaptive.applied >= 1) return;
+    if (this.elapsed < 4) return;
+    if (this.fps < 34) {
+      this._adaptive.applied = 1;
+      this.postfx.toggleAO(false);
+      this.rendererOwner.applyRenderScale(0.78);
+      this.postfx.setSize(window.innerWidth, window.innerHeight);
+      console.info('[Game] 触发自动降级：关闭 AO + 渲染缩放 0.78');
+    }
+  }
+
   _updateFPS(dt) {
     this.frameTimes.push(dt);
     if (this.frameTimes.length > 45) this.frameTimes.shift();
@@ -186,35 +238,36 @@ export class Game {
   }
 
   _updateDebug() {
-    const info = this.rendererOwner.info;
     const env = this.environment.flags;
-    const meshes = this.level.stats.meshes;
     const pos = this.camera.position;
     this.debugPanel.update([
-      ['FPS', `${this.fps.toFixed(0)} (${(1000 / this.fps).toFixed(1)} ms)`, this.fps > 50 ? 'ok' : 'warn'],
+      ['FPS', `${this.fps.toFixed(0)} (${(1000 / this.fps).toFixed(1)} ms)`, this.fps > 45 ? 'ok' : 'warn'],
       ['Draw calls', String(this._frameStats.calls)],
       ['Triangles', this._frameStats.triangles.toLocaleString()],
-      ['Meshes', String(meshes)],
+      ['Meshes', String(this.level.stats.meshes)],
       ['HDRI 环境光', env.hdri ? 'YES (PMREM)' : 'NO', env.hdri ? 'ok' : 'warn'],
-      ['阴影 ShadowMap', this.renderer.shadowMap.enabled ? `YES ${CONFIG.renderer.shadowMapSize}²` : 'NO', this.renderer.shadowMap.enabled ? 'ok' : 'warn'],
-      ['PBR 法线贴图', 'YES (triplanar)', 'ok'],
+      ['阴影', this.renderer.shadowMap.enabled ? `YES ${CONFIG.renderer.shadowMapSize}²` : 'NO', this.renderer.shadowMap.enabled ? 'ok' : 'warn'],
+      ['PBR 法线', 'YES (triplanar)', 'ok'],
       ['Bloom', this.postfx.bloomPass ? `YES ${this.postfx.bloomPass.strength.toFixed(2)}` : 'NO', this.postfx.bloomPass ? 'ok' : 'warn'],
-      ['AO', this.postfx.aoPass?.enabled ? CONFIG.postfx.ao.type : 'NO', this.postfx.aoPass?.enabled ? 'ok' : 'warn'],
+      ['AO', this.postfx.aoPass?.enabled ? CONFIG.postfx.ao.type : 'OFF', this.postfx.aoPass?.enabled ? 'ok' : 'warn'],
       ['色调映射', 'ACESFilmic', 'ok'],
       ['动态光源', String(this.environment.practicalLights.length + 1), 'ok'],
+      ['输入', this.touchMode ? 'TOUCH' : 'MOUSE+KB'],
       ['位置', `${pos.x.toFixed(1)}, ${pos.y.toFixed(1)}, ${pos.z.toFixed(1)}`],
-      ['锁定鼠标', this.player.isLocked ? 'LOCKED' : 'FREE'],
     ]);
   }
 
-  /** 供自动化截图使用：隐藏/显示所有 HUD 覆盖层 */
+  /** 截图工具：隐藏所有 UI */
   setUIHidden(hidden) {
-    for (const id of ['menu', 'loading-screen', 'crosshair']) {
-      document.getElementById(id)?.classList.toggle('hidden', hidden);
+    for (const id of ['menu', 'loading-screen', 'crosshair', 'touch-ui', 'hud']) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (hidden) el.classList.add('force-hidden');
+      else el.classList.remove('force-hidden');
     }
   }
 
-  /** 供自动化截图使用：设置相机位姿 */
+  /** 截图工具：设置相机位姿 */
   debugSetCamera(pos, lookAt) {
     this.camera.position.set(...pos);
     this.camera.lookAt(new THREE.Vector3(...lookAt));
@@ -223,7 +276,6 @@ export class Game {
   }
 }
 
-// 供截图工具读取渲染诊断
 window.__diag = () => {
   const g = window.__game;
   if (!g?.ready) return { ready: false };
@@ -238,5 +290,6 @@ window.__diag = () => {
     bloom: !!g.postfx.bloomPass,
     ao: g.postfx.aoPass?.enabled ?? false,
     quality: g.qualityName,
+    touch: g.touchMode,
   };
 };

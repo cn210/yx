@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#05070a" />
+    <title>OUTPOST 07 — 3D FPS Demo</title>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/",
+          "cannon-es": "./vendor/cannon-es.js"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-DCCgl-Wa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Be0_koub.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport"></canvas>
+
+      <!-- ========== 加载界面 ========== -->
+      <div id="loading-screen">
+        <div class="load-inner">
+          <div class="brand">
+            <span class="brand-mark">◈</span>
+            <h1>OUTPOST <em>07</em></h1>
+            <p class="subtitle">TACTICAL TRAINING SIMULATION</p>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="load-bar"></div></div>
+          <div class="load-status" id="load-status">INITIALIZING…</div>
+          <div class="load-log" id="load-log"></div>
+        </div>
+      </div>
+
+      <!-- ========== 开始 / 暂停面板 ========== -->
+      <div id="menu" class="hidden">
+        <div class="menu-inner">
+          <div class="brand small">
+            <span class="brand-mark">◈</span>
+            <h1>OUTPOST <em>07</em></h1>
+          </div>
+          <p class="tagline">
+            HDRI 环境光 · PBR 材质 · 阴影 · 后期管线
+            <br /><span class="en">HDRI IBL · PBR · SHADOWS · AO + BLOOM</span>
+          </p>
+          <button id="btn-play" class="btn-primary">点击进入 TAP TO START</button>
+
+          <ul class="controls-hint desktop-only">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</li>
+            <li><kbd>Shift</kbd> 冲刺</li>
+            <li><kbd>Space</kbd> 跳跃</li>
+            <li><kbd>F1</kbd> 诊断</li>
+            <li><kbd>Esc</kbd> 释放鼠标</li>
+          </ul>
+          <ul class="controls-hint touch-only">
+            <li>左侧摇杆 — 移动</li>
+            <li>右侧拖拽 — 视角</li>
+            <li>右下按钮 — 跳 / 冲刺</li>
+          </ul>
+
+          <div class="credits">
+            HDRI: Poly Haven (CC0) · Models: Quaternius (CC0) · Textures: ambientCG (CC0)
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 触屏操控层 ========== -->
+      <div id="touch-ui" class="hidden">
+        <div id="touch-zones"></div>
+        <div id="joy-base"><div id="joy-knob"></div></div>
+        <div id="touch-buttons">
+          <button class="tbtn" data-btn="sprint" aria-label="sprint">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+          </button>
+          <button class="tbtn big" data-btn="jump" aria-label="jump">
+            <svg viewBox="0 0 24 24"><path d="M12 4l6 7h-4v9h-4v-9H6l6-7z" /></svg>
+          </button>
+        </div>
+        <button id="btn-pause" aria-label="pause">
+          <svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
+        </button>
+      </div>
+
+      <!-- ========== HUD（阶段 5 会补充弹药/血条） ========== -->
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <span class="hud-tag">OUTPOST 07</span>
+        </div>
+        <div class="hud-bottom">
+          <div class="meter health">
+            <span class="label">HP</span>
+            <div class="bar"><i style="width: 100%"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 准星 ========== -->
+      <div id="crosshair" class="hidden">
+        <span class="dot"></span>
+      </div>
+
+      <!-- ========== F1 诊断面板 ========== -->
+      <aside id="debug" class="hidden">
+        <h2>RENDER DIAGNOSTICS</h2>
+        <dl id="debug-list"></dl>
+      </aside>
+    </div>
+  </body>
+</html>
