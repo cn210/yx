@@ -1,6 +1,6 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 4528420 Nov 28 20:02 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner 4270095 Nov 28 20:03 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 4528468 Nov 28 20:10 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner 4270135 Nov 28 20:10 app/build/outputs/apk/release/app-release.apk
 
 == 包内容 ==
 www 文件数：58
@@ -9,7 +9,7 @@ www 文件数：58
 
 == web 产物语法检查 ==
 
-检查目录：/home/runner/work/yx/yx/app/src/main/assets/www（7.96 MB）
+检查目录：/home/runner/work/yx/yx/app/src/main/assets/www（7.97 MB）
 
   ✔ 内联脚本 #0 语法正确（5804 字符）
   ✔ bundle 无 ?? / ?. 残留（902 KB）
@@ -60,14 +60,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 76a1ad31333b81ff70dea774323817b0edab98c60341f71830643ac954f78154
-Signer #1 certificate SHA-1 digest: 1aad0553702b7c86160f2929fe41e4c70c96f0f8
-Signer #1 certificate MD5 digest: 4f2bc39bde3838893118964d3ed973d1
+Signer #1 certificate SHA-256 digest: 0902f5c36d26ac76695ac34824d73a5ceee13ba88577ed10ba4e8755affff284
+Signer #1 certificate SHA-1 digest: 59a5b29917e6032f87b6dc3c8d66f06fdced5302
+Signer #1 certificate MD5 digest: 68fb524c9d0a802e8b4c15ecff26c141
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: f003120904f4984b13829eb9f6f1d355f642cbfb95ad395960d08c6ace526e18
-Signer #1 public key SHA-1 digest: 07db790458b957aca33a2e5daa4864e6d9035198
-Signer #1 public key MD5 digest: 117923e2fe7c615721c57868d856b2e0
+Signer #1 public key SHA-256 digest: 94d119547609e5ada5393cb8b703dc67b45f00190ee5c8b04deb19842df6cba8
+Signer #1 public key SHA-1 digest: 5f13e278ea0d86e3c01c87a969ea054865bc404d
+Signer #1 public key MD5 digest: 574460ee1f362fd7aaacd055c66c9ea6
 签名有效 ✔
 -- app/build/outputs/apk/release/app-release.apk
 Verifies
@@ -104,7 +104,7 @@ No dependencies
 
 A web-based, searchable dependency report is available by adding the --scan option.
 
-BUILD SUCCESSFUL in 10s
+BUILD SUCCESSFUL in 7s
 1 actionable task: 1 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
 依赖树为空 ✔
