@@ -98,15 +98,22 @@ fi
 log "截图判定：$BLACK"
 
 # ---------- 最终判定 ----------
-if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt"; then
+# 只认我们自己的进程：模拟器镜像里 Gmail / GMS 自己也会崩，别误判
+OUR_CRASH=$(awk '/FATAL EXCEPTION/{buf=$0; keep=0; next} keep{print} /^$/{if(keep) exit}' "$OUT/logcat.txt" 2>/dev/null | head -5)
+if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt" && \
+   grep -A 12 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -q "$PKG"; then
   log ""
-  log "== 崩溃堆栈 =="
-  grep -A 60 "FATAL EXCEPTION" "$OUT/logcat.txt" | head -80 | tee -a "$OUT/run.log"
+  log "== 崩溃堆栈（本 App） =="
+  grep -A 60 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -A 40 "$PKG" | head -60 | tee -a "$OUT/run.log"
   echo "CRASHED" > "$OUT/result.txt"
 elif [ "$ALIVE" -lt 10 ]; then
   log "!! 进程提前退出但没有 FATAL"
   grep -E "DEBUG|Fatal signal|lowmemorykiller|ANR" "$OUT/logcat.txt" | tail -30 | tee -a "$OUT/run.log"
   echo "DIED_NO_FATAL" > "$OUT/result.txt"
+elif grep -q "FATAL EXCEPTION" "$OUT/logcat.txt"; then
+  log "!! 有 FATAL EXCEPTION，但不是本 App 的（模拟器里的 Gmail/GMS 自己崩），忽略"
+  tail -30 "$OUT/host.txt" | tee -a "$OUT/run.log"
+  echo "RUNNING_WEB_ERRORS" > "$OUT/result.txt"
 elif grep -qE "OUTPOST07.*(初始化失败|崩溃|渲染进程)" "$OUT/logcat.txt"; then
   log "!! 进程活着，但原生层报错"
   tail -40 "$OUT/host.txt" | tee -a "$OUT/run.log"

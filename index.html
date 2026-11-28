@@ -93,6 +93,41 @@
         if (!window.queueMicrotask) {
           window.queueMicrotask = function (cb) { Promise.resolve().then(cb); };
         }
+        // three.js 的 WebGLRenderer 会用 FinalizationRegistry 跟踪 GPU 资源回收。
+        // 它只是"资源释放的优化"，不做也不会影响正确性，所以给个空实现即可。
+        if (!window.FinalizationRegistry) {
+          var FR = function (cb) { this._cb = cb; };
+          FR.prototype.register = function () {};
+          FR.prototype.unregister = function () { return false; };
+          window.FinalizationRegistry = FR;
+        }
+        if (!window.WeakRef) {
+          var WR = function (t) { this._t = t; };
+          WR.prototype.deref = function () { return this._t; };
+          window.WeakRef = WR;
+        }
+        if (!window.requestIdleCallback) {
+          window.requestIdleCallback = function (cb) {
+            var start = Date.now();
+            return setTimeout(function () {
+              cb({ didTimeout: false, timeRemaining: function () { return Math.max(0, 50 - (Date.now() - start)); } });
+            }, 1);
+          };
+          window.cancelIdleCallback = function (id) { clearTimeout(id); };
+        }
+        if (!window.ResizeObserver) {
+          // 本项目没用到 ResizeObserver，但第三方库可能探测它；给个空壳避免 ReferenceError
+          window.ResizeObserver = function (cb) { this._cb = cb; };
+          window.ResizeObserver.prototype.observe = function () {};
+          window.ResizeObserver.prototype.unobserve = function () {};
+          window.ResizeObserver.prototype.disconnect = function () {};
+        }
+        if (!window.IntersectionObserver) {
+          window.IntersectionObserver = function (cb) { this._cb = cb; };
+          window.IntersectionObserver.prototype.observe = function () {};
+          window.IntersectionObserver.prototype.unobserve = function () {};
+          window.IntersectionObserver.prototype.disconnect = function () {};
+        }
       })();
 
       (function () {

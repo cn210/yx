@@ -62,7 +62,11 @@ if (!bundleName) {
     }
     // 老 WebView（Android 8 出厂那版 = Chromium 69）缺这些运行时 API，
     // esbuild 不会补，只能在 index.html 里 polyfill。这里断言二者至少有一个。
-    const runtimeApis = ['globalThis', 'Object.fromEntries', 'Promise.allSettled', 'matchAll', 'queueMicrotask'];
+    const runtimeApis = [
+      'globalThis', 'Object.fromEntries', 'Promise.allSettled', 'matchAll', 'queueMicrotask',
+      // three.js 直接依赖；Chrome 69（Android 8 出厂 WebView）没有
+      'FinalizationRegistry', 'WeakRef', 'requestIdleCallback', 'ResizeObserver', 'IntersectionObserver',
+    ];
     const inlineCode = scripts.map(([, body]) => body).join('\n');
     const missing = runtimeApis.filter((api) => code.includes(api) && !inlineCode.includes(api));
     if (missing.length) {
