@@ -1,69 +1,74 @@
-11-28 19:49:31.578  3143  3280 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-11-28 19:49:32.010   530   564 I ActivityManager: Start proc 3318:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
-11-28 19:49:32.288  3318  3318 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-11-28 19:49:33.731   530   564 I ActivityManager: Start proc 3401:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
-11-28 19:49:34.051  3143  3143 D OUTPOST07: [app] 启动 · Android 14 (API 34) · Google sdk_gphone64_x86_64
-11-28 19:49:34.051  3143  3143 D OUTPOST07: [app] WebView 内核： com.google.android.webview 113.0.5672.136 (Chromium 113.0.5672.136)
-11-28 19:49:34.932  3143  3143 D OUTPOST07: [app] 启动 · Android 14 (API 34) · Google sdk_gphone64_x86_64
-11-28 19:49:34.932  3143  3143 D OUTPOST07: [app] WebView 内核： com.google.android.webview 113.0.5672.136 (Chromium 113.0.5672.136)
-11-28 19:49:38.983  3143  3591 D OUTPOST07: heartbeat: script-start
-11-28 19:49:39.301  3401  3555 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
-11-28 19:49:40.939  3143  3591 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
-11-28 19:49:40.945  3143  3591 D OUTPOST07: heartbeat: creating-game
-11-28 19:49:40.945  3143  3591 D OUTPOST07: heartbeat: init
-11-28 19:49:41.256  3143  3143 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
-11-28 19:49:41.435  3143  3143 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-BbIfBGxc.js:5085
-11-28 19:49:41.435  3143  3143 D OUTPOST07: [js] [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-BbIfBGxc.js:5085
-11-28 19:49:41.528  3143  3591 D OUTPOST07: heartbeat: init 12%
-11-28 19:49:41.529  3143  3143 D OUTPOST07: [nav] 页面加载完成：https://appassets.androidplatform.net/assets/www/index.html
-11-28 19:49:41.629  3143  3300 W OUTPOST07: asset not found: favicon.ico
-11-28 19:49:41.629  3143  3300 D OUTPOST07: [404] favicon.ico
-11-28 19:49:57.297  3143  3311 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
-11-28 19:49:57.304  3143  3311 D OUTPOST07: [404] www/assets/textures/ground/metalness.jpg
-11-28 19:49:57.308  3143  3540 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
-11-28 19:49:57.308  3143  3540 D OUTPOST07: [404] www/assets/textures/concrete/metalness.jpg
-11-28 19:49:57.345  3143  3280 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
-11-28 19:49:57.350  3143  3280 D OUTPOST07: [404] www/assets/textures/brick/metalness.jpg
-11-28 19:49:57.774  3143  3143 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"init\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1082,\"cvH\":530,\"cvCssW\":802,\"cvCssH\":393,\"menuW\":0,\"menuH\":0}"
-11-28 19:49:57.833  3143  3591 D OUTPOST07: heartbeat: init 30.76%
-11-28 19:49:58.375  3143  3143 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-BbIfBGxc.js:5081
-11-28 19:49:58.377  3143  3143 D OUTPOST07: [js] [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-BbIfBGxc.js:5081
-11-28 19:49:58.438  3143  3143 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-BbIfBGxc.js:5081
-11-28 19:49:58.438  3143  3143 D OUTPOST07: [js] [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-BbIfBGxc.js:5081
-11-28 19:49:58.439  3143  3143 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-BbIfBGxc.js:5081
-11-28 19:49:58.439  3143  3143 D OUTPOST07: [js] [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-BbIfBGxc.js:5081
-11-28 19:49:58.440  3143  3143 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:49:58.440  3143  3143 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:49:58.442  3143  3143 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:49:58.442  3143  3143 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:49:58.444  3143  3143 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:49:58.444  3143  3143 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:49:58.448  3143  3143 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:49:58.448  3143  3143 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BbIfBGxc.js:1
-11-28 19:50:00.322  3143  3591 D OUTPOST07: heartbeat: init 80%
-11-28 19:50:00.378  3143  3143 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0 color:#ff8a2b  @index-BbIfBGxc.js:5153
-11-28 19:50:00.378  3143  3143 D OUTPOST07: [js] [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0 color:#ff8a2b  @index-BbIfBGxc.js:5153
-11-28 19:50:00.385  3143  3143 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-BbIfBGxc.js:5153
-11-28 19:50:00.385  3143  3143 D OUTPOST07: [js] [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-BbIfBGxc.js:5153
-11-28 19:50:00.993  3143  3143 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk color:#ff8a2b  @index-BbIfBGxc.js:5153
-11-28 19:50:00.993  3143  3143 D OUTPOST07: [js] [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk color:#ff8a2b  @index-BbIfBGxc.js:5153
-11-28 19:50:01.043  3143  3143 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-BbIfBGxc.js:5153
-11-28 19:50:01.043  3143  3143 D OUTPOST07: [js] [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-BbIfBGxc.js:5153
-11-28 19:50:01.582   530  4184 E ActivityManager:   3.6% 3318/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 2.5% user + 1.1% kernel / faults: 29108 minor 720 major
-11-28 19:50:02.208  3143  3591 D OUTPOST07: heartbeat: init 87%
-11-28 19:51:14.168  4696  5531 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@7b55644
-11-28 19:52:10.515  3143  3591 D OUTPOST07: heartbeat: init 100%
-11-28 19:52:10.583  3143  3591 D OUTPOST07: heartbeat: ready
-11-28 19:52:10.592  3143  3591 D OUTPOST07: [info] OUTPOST 07 — ready
-11-28 19:52:10.988  3143  3591 D OUTPOST07: heartbeat: ready 100%
-11-28 19:52:11.260  3143  3143 D OUTPOST07: [LOG] [Game] 初始化完成，用时 149.61s  @index-BbIfBGxc.js:5181
-11-28 19:52:11.261  3143  3143 D OUTPOST07: [js] [LOG] [Game] 初始化完成，用时 149.61s  @index-BbIfBGxc.js:5181
-11-28 19:52:11.261  3143  3143 D OUTPOST07: [LOG] %c OUTPOST 07 — ready color:#5de3ff;font-weight:bold  @index-BbIfBGxc.js:5181
-11-28 19:52:11.261  3143  3143 D OUTPOST07: [js] [LOG] %c OUTPOST 07 — ready color:#5de3ff;font-weight:bold  @index-BbIfBGxc.js:5181
-11-28 19:52:11.372  3143  3143 D OUTPOST07: [info] OUTPOST 07 — ready
-11-28 19:52:19.639  3143  3143 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1082,\"cvH\":530,\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
-11-28 19:52:19.827  3143  3143 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1082,\"cvH\":530,\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
-11-28 19:52:19.980  3143  3143 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1082,\"cvH\":530,\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
-11-28 19:52:20.164  3143  3143 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1082,\"cvH\":530,\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
-11-28 19:52:21.233  3143  3143 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1082,\"cvH\":530,\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
-11-28 19:52:22.235  3143  3143 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1082,\"cvH\":530,\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
+11-28 19:59:11.122   525   561 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+11-28 19:59:11.122   525   561 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+11-28 19:59:11.123   525   561 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+11-28 19:59:14.902  2205  2408 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+11-28 19:59:15.505  2205  2412 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.cn210.outpost07/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+11-28 19:59:15.505  2205  2412 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+11-28 19:59:15.505  2205  2410 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.cn210.outpost07/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+11-28 19:59:15.505  2205  2410 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+11-28 19:59:15.634   525   563 I ActivityManager: Start proc 2439:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
+11-28 19:59:15.719  2205  2205 D OUTPOST07: [app] 启动 · Android 14 (API 34) · Google sdk_gphone64_x86_64
+11-28 19:59:15.724  2205  2205 D OUTPOST07: [app] WebView 内核： com.google.android.webview 113.0.5672.136 (Chromium 113.0.5672.136)
+11-28 19:59:16.368  2439  2439 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-28 19:59:17.148   525   563 I ActivityManager: Start proc 2514:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+11-28 19:59:20.942  2205  2636 D OUTPOST07: heartbeat: script-start
+11-28 19:59:22.521  2205  2636 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
+11-28 19:59:22.521  2205  2205 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
+11-28 19:59:22.522  2205  2636 D OUTPOST07: heartbeat: creating-game
+11-28 19:59:22.524  2205  2636 D OUTPOST07: heartbeat: init
+11-28 19:59:22.726  2205  2205 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-Bui7ZFbU.js:5085
+11-28 19:59:22.726  2205  2205 D OUTPOST07: [js] [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-Bui7ZFbU.js:5085
+11-28 19:59:22.869  2205  2205 D OUTPOST07: [nav] 页面加载完成：https://appassets.androidplatform.net/assets/www/index.html
+11-28 19:59:23.062  2205  2409 W OUTPOST07: asset not found: favicon.ico
+11-28 19:59:23.062  2205  2409 D OUTPOST07: [404] favicon.ico
+11-28 19:59:23.184  2205  2636 D OUTPOST07: heartbeat: init 12%
+11-28 19:59:23.460   525   563 I ActivityManager: Start proc 2821:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-28 19:59:34.251  2205  2422 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
+11-28 19:59:34.251  2205  2422 D OUTPOST07: [404] www/assets/textures/ground/metalness.jpg
+11-28 19:59:34.278  2205  2410 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
+11-28 19:59:34.278  2205  2410 D OUTPOST07: [404] www/assets/textures/concrete/metalness.jpg
+11-28 19:59:34.326  2205  2422 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
+11-28 19:59:34.327  2205  2422 D OUTPOST07: [404] www/assets/textures/brick/metalness.jpg
+11-28 19:59:34.938  2205  2205 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"init\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851.272705078125,\"visH\":393.0909118652344,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1148,\"cvH\":530,\"cvCssW\":851,\"cvCssH\":393,\"menuW\":0,\"menuH\":0}"
+11-28 19:59:34.948  2205  2636 D OUTPOST07: heartbeat: init 30.76%
+11-28 19:59:34.993  2205  2205 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-Bui7ZFbU.js:5081
+11-28 19:59:34.999  2205  2205 D OUTPOST07: [js] [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/ground/metalness.jpg  @index-Bui7ZFbU.js:5081
+11-28 19:59:34.999  2205  2205 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-Bui7ZFbU.js:5081
+11-28 19:59:35.001  2205  2205 D OUTPOST07: [js] [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/concrete/metalness.jpg  @index-Bui7ZFbU.js:5081
+11-28 19:59:35.001  2205  2205 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-Bui7ZFbU.js:5081
+11-28 19:59:35.001  2205  2205 D OUTPOST07: [js] [LOG] [Assets] 可选资源缺失，已跳过 assets/textures/brick/metalness.jpg  @index-Bui7ZFbU.js:5081
+11-28 19:59:35.017  2205  2205 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-Bui7ZFbU.js:1
+11-28 19:59:35.018  2205  2205 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-Bui7ZFbU.js:1
+11-28 19:59:35.018  2205  2205 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-Bui7ZFbU.js:1
+11-28 19:59:35.018  2205  2205 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-Bui7ZFbU.js:1
+11-28 19:59:35.021  2205  2205 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-Bui7ZFbU.js:1
+11-28 19:59:35.021  2205  2205 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-Bui7ZFbU.js:1
+11-28 19:59:35.021  2205  2205 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-Bui7ZFbU.js:1
+11-28 19:59:35.022  2205  2205 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-Bui7ZFbU.js:1
+11-28 19:59:36.016   525   563 I ActivityManager: Start proc 3178:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+11-28 19:59:37.090  2821  3206 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+11-28 19:59:38.529  2205  2636 D OUTPOST07: heartbeat: init 80%
+11-28 19:59:38.636  2205  2205 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0 color:#ff8a2b  @index-Bui7ZFbU.js:5153
+11-28 19:59:38.636  2205  2205 D OUTPOST07: [js] [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0 color:#ff8a2b  @index-Bui7ZFbU.js:5153
+11-28 19:59:38.636  2205  2205 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-Bui7ZFbU.js:5153
+11-28 19:59:38.636  2205  2205 D OUTPOST07: [js] [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-Bui7ZFbU.js:5153
+11-28 19:59:39.870  2205  2636 D OUTPOST07: heartbeat: init 87%
+11-28 19:59:40.381   525  2823 E ActivityManager:   5.7% 2439/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 4.6% user + 1.1% kernel / faults: 32458 minor 215 major
+11-28 19:59:40.381   525  2823 E ActivityManager:   1.5% 2439/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 0% user + 1.5% kernel / faults: 17 minor
+11-28 19:59:42.237   525  2823 E ActivityManager:   5.7% 2439/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 4.6% user + 1.1% kernel / faults: 32458 minor 215 major
+11-28 19:59:42.990  2205  2205 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk color:#ff8a2b  @index-Bui7ZFbU.js:5153
+11-28 19:59:42.991  2205  2205 D OUTPOST07: [js] [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk color:#ff8a2b  @index-Bui7ZFbU.js:5153
+11-28 19:59:42.995  2205  2205 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-Bui7ZFbU.js:5153
+11-28 19:59:42.995  2205  2205 D OUTPOST07: [js] [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-Bui7ZFbU.js:5153
+11-28 20:00:00.664  3241  3276 W id.gms.unstable: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 266.964ms (3783.27 bytecodes/s) (27720B approximate peak alloc)
+11-28 20:00:08.162  3471  3624 W .gms.persistent: Verification of void org.chromium.net.impl.CronetUrlRequest.onError(int, int, int, java.lang.String, long) took 2.638s (53.06 bytecodes/s) (4536B approximate peak alloc)
+11-28 20:00:11.056  3471  3624 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):2)
+11-28 20:00:25.129   525  2056 W ActivityManager: Exception when unbinding service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0
+11-28 20:00:25.160   525  2056 I ActivityManager: Killing 2439:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 900): isolated not needed
+11-28 20:00:32.892   525   563 I ActivityManager: Start proc 4778:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
+11-28 20:00:32.970  4659  4760 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+11-28 20:00:33.139  4659  4776 E chromium: [ERROR:simple_backend_impl.cc(79)] Failed to create directory: /data/user/0/com.cn210.outpost07/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+11-28 20:00:33.988  4659  4659 D OUTPOST07: [app] 启动 · Android 14 (API 34) · Google sdk_gphone64_x86_64
+11-28 20:00:33.988  4659  4659 D OUTPOST07: [app] WebView 内核： com.google.android.webview 113.0.5672.136 (Chromium 113.0.5672.136)
+11-28 20:00:34.256  4778  4778 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-28 20:00:37.616  4659  5012 D OUTPOST07: heartbeat: script-start
