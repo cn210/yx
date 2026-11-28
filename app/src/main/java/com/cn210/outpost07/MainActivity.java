@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
      * 大 HDRI + 29 个 GLB），固定 20 秒会把「只是慢」误判成「挂了」，反过来
      * 掩盖真正的问题。现在网页每 2 秒上报一次「阶段 + 进度」，只要内容在变就继续等。
      */
-    private static final long STALL_TIMEOUT_MS = 45_000L;
+    private static final long STALL_TIMEOUT_MS = 90_000L;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ArrayDeque<String> logLines = new ArrayDeque<>();
@@ -344,7 +344,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void heartbeat(String stage) {
             jsAlive = true;
-            if (stage != null && stage.startsWith("ready")) isReady = true;
+            if (stage != null && stage.startsWith("ready")) {
+                isReady = true;
+                // 看门狗可能已经因为"长时间没进展"报过警，但网页其实只是慢。
+                // 一旦真的 ready 就把那个面板收起来，否则会盖住游戏画面。
+                if (lastFatalTitle != null && lastFatalTitle.startsWith("加载卡住")) {
+                    hideError();
+                }
+            }
             if (stage != null && !stage.equals(lastBeat)) {
                 lastBeat = stage;
                 lastBeatAt = System.currentTimeMillis();

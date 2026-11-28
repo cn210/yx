@@ -38,6 +38,8 @@ log ""
 log "== 启动 =="
 adb logcat -c
 adb shell settings put global window_animation_scale 0 2>/dev/null || true
+# 关掉"Viewing full screen"确认浮层（否则每次截图都被它盖住一半）
+adb shell settings put secure immersive_mode_confirmations confirmed 2>/dev/null || true
 adb shell am start -W -n "$PKG/.MainActivity" 2>&1 | tee -a "$OUT/run.log"
 
 ALIVE=0
@@ -62,7 +64,7 @@ log "存活采样：${ALIVE}/${WAIT_SECONDS} 秒 · ready=${READY}"
 # 关掉系统的"全屏提示"浮层，否则截图永远是那句 "Viewing full screen"
 # 关掉系统的"全屏提示"浮层（它会盖住游戏画面）
 adb shell input keyevent KEYCODE_BACK 2>/dev/null || true
-adb shell input tap 540 2100 2>/dev/null || true
+adb shell input tap 861 675 2>/dev/null || true   # 万一还有浮层，点 "Got it"
 sleep 1
 adb exec-out screencap -p > "$OUT/screen.png" 2>/dev/null || true
 adb logcat -d -v threadtime > "$OUT/logcat.txt" 2>/dev/null || true
