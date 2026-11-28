@@ -12,48 +12,43 @@ Success
 Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 Status: ok
 Activity: com.cn210.outpost07/.MainActivity
-ThisTime: 2031
-TotalTime: 2031
-WaitTime: 2111
+ThisTime: 1760
+TotalTime: 1760
+WaitTime: 1835
 Complete
-第 62 秒检测到 heartbeat: ready
-存活采样：62/150 秒 · ready=1
-    * TaskRecord{d51b503 #6 A=com.cn210.outpost07 U=0 StackId=1 sz=1}
-      affinity=com.cn210.outpost07
-      intent={flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity}
-      realActivity=com.cn210.outpost07/.MainActivity
-      Activities=[ActivityRecord{603a777 u0 com.cn210.outpost07/.MainActivity t6}]
+第 55 秒检测到 heartbeat: ready
+存活采样：55/150 秒 · ready=1
 截图判定：unknown
 App 正常运行 ✔
-11-28 16:00:26.025  3543  3608 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
-11-28 16:00:26.283  3543  3860 D OUTPOST07: heartbeat: init 30.76%
-11-28 16:00:26.576  3543  3543 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
-11-28 16:00:26.583  3543  3543 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
-11-28 16:00:26.751  3543  3543 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 16:00:26.784  3543  3543 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 16:00:26.790  3543  3543 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
-11-28 16:00:30.616  3543  3860 D OUTPOST07: heartbeat: init 80%
-11-28 16:00:30.644  3543  3543 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-CvRCggX9.js:5149
-11-28 16:00:30.645  3543  3543 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-CvRCggX9.js:5149
-11-28 16:00:32.010  3543  3543 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-CvRCggX9.js:5149
-11-28 16:00:32.010  3543  3543 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-CvRCggX9.js:5149
-11-28 16:00:32.222  1776  2927 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
-11-28 16:00:32.428  3543  3860 D OUTPOST07: heartbeat: init 87%
-11-28 16:01:17.898  3543  3543 E OUTPOST07: 加载卡住了（超过 45 秒没有进展）
-11-28 16:01:17.898  3543  3543 E OUTPOST07: 最后心跳：init 87%
-11-28 16:01:17.898  3543  3543 E OUTPOST07: 页面已加载完成。
-11-28 16:01:17.898  3543  3543 E OUTPOST07: 
-11-28 16:01:17.898  3543  3543 E OUTPOST07: 常见原因：
-11-28 16:01:17.898  3543  3543 E OUTPOST07: · 显存不足，WebGL 创建纹理时卡死（低端机常见）
-11-28 16:01:17.898  3543  3543 E OUTPOST07: · 资源读取失败（assets/www 不完整）
-11-28 16:01:17.898  3543  3543 E OUTPOST07: · System WebView 版本过旧
-11-28 16:01:17.898  3543  3543 E OUTPOST07: 
-11-28 16:01:17.898  3543  3543 E OUTPOST07: 真机上可以试试点「重新加载」，或把日志发出来。
-11-28 16:02:07.265  3543  3860 D OUTPOST07: heartbeat: init 100%
-11-28 16:02:07.349  3543  3543 D OUTPOST07: [LOG] [Game] 初始化完成，用时 116.59s  @index-CvRCggX9.js:5177
-11-28 16:02:07.355  3543  3860 D OUTPOST07: heartbeat: ready
-11-28 16:02:07.356  3543  3860 D OUTPOST07: [info] OUTPOST 07 — ready
-11-28 16:02:07.361  3543  3543 D OUTPOST07: [LOG] %c OUTPOST 07 — ready  @index-CvRCggX9.js:5177
-11-28 16:02:08.423  3543  3860 D OUTPOST07: heartbeat: ready 100%
+11-28 16:10:07.566  3580  3881 D OUTPOST07: heartbeat: creating-game
+11-28 16:10:07.595  3580  3881 D OUTPOST07: heartbeat: init
+11-28 16:10:08.148  3580  3580 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-CvRCggX9.js:5085
+11-28 16:10:08.481  3580  3881 D OUTPOST07: heartbeat: init 12%
+11-28 16:10:08.511  3580  3628 W OUTPOST07: asset not found: favicon.ico
+11-28 16:10:21.060  3580  3619 W OUTPOST07: asset not found: www/assets/textures/ground/metalness.jpg
+11-28 16:10:21.145  3580  3619 W OUTPOST07: asset not found: www/assets/textures/concrete/metalness.jpg
+11-28 16:10:21.209  3580  3628 W OUTPOST07: asset not found: www/assets/textures/brick/metalness.jpg
+11-28 16:10:21.565  3580  3881 D OUTPOST07: heartbeat: init 30.76%
+11-28 16:10:21.772  3580  3580 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
+11-28 16:10:21.813  3580  3580 D OUTPOST07: [LOG] [Assets] 可选资源缺失，已跳过  @index-CvRCggX9.js:5081
+11-28 16:10:21.859  3580  3580 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 16:10:21.928  3580  3580 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 16:10:21.954  3580  3580 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 16:10:21.954  3580  3580 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CvRCggX9.js:1
+11-28 16:10:22.850  3580  3881 D OUTPOST07: heartbeat: init 51%
+11-28 16:10:26.295  3580  3881 D OUTPOST07: heartbeat: init 80%
+11-28 16:10:26.329  3580  3580 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-CvRCggX9.js:5149
+11-28 16:10:26.339  3580  3580 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-CvRCggX9.js:5149
+11-28 16:10:27.605  3580  3580 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-CvRCggX9.js:5149
+11-28 16:10:27.605  3580  3580 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-CvRCggX9.js:5149
+11-28 16:10:27.929  3580  3881 D OUTPOST07: heartbeat: init 87%
+11-28 16:10:34.522  1780  2790 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+11-28 16:11:53.126  3580  3881 D OUTPOST07: heartbeat: init 100%
+11-28 16:11:53.342  3580  3881 D OUTPOST07: heartbeat: ready
+11-28 16:11:53.362  3580  3580 D OUTPOST07: [LOG] [Game] 初始化完成，用时 105.74s  @index-CvRCggX9.js:5177
+11-28 16:11:53.387  3580  3881 D OUTPOST07: [info] OUTPOST 07 — ready
+11-28 16:11:53.399  3580  3580 D OUTPOST07: [LOG] %c OUTPOST 07 — ready  @index-CvRCggX9.js:5177
+11-28 16:11:53.846  3580  3881 D OUTPOST07: heartbeat: ready 100%
+11-28 16:11:58.037  1666  2579 W ActivityManager: Scheduling restart of crashed service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0 in 1000ms
 
 == 结果 ==
