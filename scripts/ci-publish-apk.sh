@@ -19,6 +19,23 @@ REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.g
 
 cp "$DBG" "$TMP/app-debug.apk"
 cp "$REL" "$TMP/app-release.apk"
+# 增量补丁（bsdiff）：用户本地留着上一版 APK 时，只需下载这个小文件在手机上打补丁。
+# 文件名带 .apk 后缀是用户定的分发约定（浏览器对 .apk 下载不限速），它不是真 APK，不要直接点安装。
+if [ -f "$GITHUB_WORKSPACE/update-delta.apk" ]; then
+  cp "$GITHUB_WORKSPACE/update-delta.apk" "$TMP/update-delta.apk"
+  {
+    echo ""
+    echo "## 增量升级（本地有上一版 APK 时优先用这个，只下几百 KB）"
+    echo ""
+    echo "1. 不要删掉你上次下载的 app-release.apk（它就是打补丁的原料）"
+    echo "2. 下载 [update-delta.apk](./update-delta.apk) 到同一个文件夹（这是补丁文件，不能直接安装）"
+    echo "3. Termux 里执行（第一次先 pkg install bsdiff）："
+    echo '   `bspatch app-release.apk app-new.apk update-delta.apk`'
+    echo "4. 点开生成的 app-new.apk 覆盖安装即可（同签名，不用卸载）"
+    echo ""
+    echo "补丁基于的旧版 SHA-256 / 目标新版 SHA-256 见构建日志；对不上版本打了也会失败，不会装坏现有游戏。"
+  } >> "$TMP/README.md"
+fi
 
 cat > "$TMP/README.md" <<INFO
 # OUTPOST 07 — 最新构建产物
