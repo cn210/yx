@@ -17,8 +17,10 @@ Daemon will be stopped at the end of the build
 > Task :app:compileReleaseNavigationResources
 > Task :app:parseReleaseLocalResources
 > Task :app:mergeReleaseResources
-> Task :app:generateReleaseRFile
 > Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:generateReleaseRFile
+> Task :app:processReleaseMainManifest
 
 > Task :app:compileReleaseJavaWithJavac
 /home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:651: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
@@ -56,8 +58,6 @@ Daemon will be stopped at the end of the build
                                               ^
 11 warnings
 
-> Task :app:extractDeepLinksRelease
-> Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
@@ -65,18 +65,18 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseArtProfile
 > Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:processReleaseResources
 > Task :app:mergeReleaseAssets
+> Task :app:processReleaseResources
+> Task :app:compressReleaseAssets
 > Task :app:dexBuilderRelease
 > Task :app:mergeReleaseGlobalSynthetics
-> Task :app:mergeDexRelease
-> Task :app:compileReleaseArtProfile
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
 > Task :app:mergeReleaseJavaResource
-> Task :app:compressReleaseAssets
-> Task :app:collectReleaseDependencies
 > Task :app:optimizeReleaseResources
+> Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
@@ -87,6 +87,6 @@ Daemon will be stopped at the end of the build
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 16s
+BUILD SUCCESSFUL in 14s
 39 actionable tasks: 39 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
