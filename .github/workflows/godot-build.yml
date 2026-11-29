@@ -195,6 +195,8 @@ jobs:
         working-directory: native-godot
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null 2>&1 || true
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import > /tmp/import2.log 2>&1 || true
+          grep -E "ERROR|Failed" /tmp/import2.log | head -5 || true
           touch tour.txt
           timeout 240 xvfb-run -a /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --path . --rendering-driver opengl3 --resolution 1280x720 >> /tmp/tour.log 2>&1 || true
           rm -f tour.txt
