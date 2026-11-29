@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - uses: actions/checkout@v5
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
@@ -33,6 +34,17 @@ jobs:
             -createManualActivationFile -logFile /work/unity-alf.log || true
           ls -la *.alf unity-alf.log 2>/dev/null || true
           tail -30 unity-alf.log 2>/dev/null || true
+          # 沙盒网络读不到 Actions 日志，把关键输出经 git 带出（沿用 ci-logs 机制）
+          mkdir -p .ci-logs
+          { echo "== ls =="; ls -la; echo "== unity-alf.log =="; cat unity-alf.log 2>/dev/null || echo "(no log file)"; } > .ci-logs/alf-diag.txt
+          cp *.alf .ci-logs/ 2>/dev/null || true
+      - name: Publish diag (.alf + editor log) to ci-logs branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls .ci-logs/ || true
+          JOB=unity-alf MATRIX_SUFFIX= bash scripts/ci-publish-logs.sh || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
