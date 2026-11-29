@@ -1,6 +1,6 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 294529014 Nov 29 08:10 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner 293706532 Nov 29 08:11 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 294529014 Nov 29 08:23 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner 293706532 Nov 29 08:23 app/build/outputs/apk/release/app-release.apk
 
 == 包内容 ==
 www 文件数：58
@@ -150,14 +150,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: d018406954551341d0cbaccde2045387074ae5c13a496800aed88a150851b99c
-Signer #1 certificate SHA-1 digest: c93460d7a49fdfaea69dc9990cf3c4ea9c0576a1
-Signer #1 certificate MD5 digest: fab22d9477d6f152eb817d00f70d7b73
+Signer #1 certificate SHA-256 digest: 7888608a34d45c50d7bb0b00f907decb587832cde3d89202e036fbe047eb8749
+Signer #1 certificate SHA-1 digest: 1128a6a7711dc39623ffdb6e9c277bbb6c8c3c7a
+Signer #1 certificate MD5 digest: ff4a38d6c01007a1ca3baec19517c6e0
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: af09da6c498927978fb08f1df3144bc650950400c33bff436bb1744cb1e45394
-Signer #1 public key SHA-1 digest: 5ea2bf83344f488b0bee754b9751f4fa9b5040c4
-Signer #1 public key MD5 digest: d9ab3ee4f26fc986918f028829bfbead
+Signer #1 public key SHA-256 digest: e8ab08f376b8d331c02e247c1f5dcf887bb8bb33abcfa674893cccf388d8bda6
+Signer #1 public key SHA-1 digest: 0d609aa0903367eabe64b9811d6b0ebe8ea43135
+Signer #1 public key MD5 digest: b1142f8ddf6f8b56e26cff49a6f758e0
 签名有效 ✔
 -- app/build/outputs/apk/release/app-release.apk
 Verifies
@@ -336,6 +336,6 @@ debugRuntimeClasspath - Resolved configuration for runtime for variant: debug
 
 A web-based, searchable dependency report is available by adding the --scan option.
 
-BUILD SUCCESSFUL in 10s
+BUILD SUCCESSFUL in 7s
 1 actionable task: 1 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
