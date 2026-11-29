@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
   push:
     paths: ['.github/workflows/unity-activate.yml']
+permissions:
+  contents: write # 把 .alf 和诊断推到 ci-logs 分支带出
+
 jobs:
   activation:
     runs-on: ubuntu-latest
