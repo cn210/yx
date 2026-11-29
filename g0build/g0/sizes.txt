@@ -1,7 +1,7 @@
 == G0 APK 体积报告 (baseline release 2026-11-29 = 4275535 bytes) ==
--rw-r--r-- 1 runner runner 294532777 Nov 29 07:49 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner 293710267 Nov 29 07:50 app/build/outputs/apk/release/app-release.apk
-debug_apk_bytes=294532777
+-rw-r--r-- 1 runner runner 294532781 Nov 29 08:01 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner 293710271 Nov 29 08:02 app/build/outputs/apk/release/app-release.apk
+debug_apk_bytes=294532781
 == APK 内 godot 相关条目 ==
  60050568  1981-01-01 01:01   lib/arm64-v8a/libgodot_android.so
  65004956  1981-01-01 01:01   lib/armeabi-v7a/libgodot_android.so
