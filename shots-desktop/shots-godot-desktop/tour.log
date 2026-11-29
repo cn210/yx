@@ -17,7 +17,101 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:247)
 
-SCRIPT ERROR: Parse Error: Cannot infer the type of "target" variable because the value doesn't have a set type.
-          at: GDScript::reload (res://scripts/main.gd:377)
-ERROR: Failed to load script "res://scripts/main.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript.cpp:2936)
+ERROR: No loader found for resource: res://assets/hdri/puresky_evening_srgb.hdr (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+WARNING: Screen-space ambient occlusion (SSAO) can only be enabled when using the Forward+ rendering backend.
+     at: environment_set_ssao (servers/rendering/storage/environment_storage.cpp:574)
+ERROR: No loader found for resource: res://assets/textures/ground/color.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/ground/normal.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/ground/roughness.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/color.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/normal.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/roughness.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/color.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/normal.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/roughness.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/color.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/normal.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/roughness.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/color.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/normal.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/brick/roughness.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/concrete/color.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/concrete/normal.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/textures/concrete/roughness.jpg (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/models/modular/Wall_1.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+WARNING: GLB load failed: res://assets/models/modular/Wall_1.glb
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ERROR: No loader found for resource: res://assets/models/modular/Wall_3.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+WARNING: GLB load failed: res://assets/models/modular/Wall_3.glb
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ERROR: No loader found for resource: res://assets/models/modular/Props_Crate.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+WARNING: GLB load failed: res://assets/models/modular/Props_Crate.glb
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ERROR: No loader found for resource: res://assets/models/modular/Props_CrateLong.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+WARNING: GLB load failed: res://assets/models/modular/Props_CrateLong.glb
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ERROR: No loader found for resource: res://assets/models/modular/Column_1.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+WARNING: GLB load failed: res://assets/models/modular/Column_1.glb
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ERROR: No loader found for resource: res://assets/models/weapons/AR_4.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+          at: _build_player (res://scripts/main.gd:218)
+ERROR: No loader found for resource: res://assets/models/enemies/Enemy_2Legs_Gun.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+          at: _build_enemy (res://scripts/main.gd:259)
+ERROR: No loader found for resource: res://assets/models/enemies/Enemy_2Legs_Gun.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+          at: _build_enemy (res://scripts/main.gd:259)
+ERROR: No loader found for resource: res://assets/models/enemies/Enemy_2Legs_Gun.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+          at: _build_enemy (res://scripts/main.gd:259)
+ERROR: No loader found for resource: res://assets/models/enemies/Enemy_2Legs_Gun.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+          at: _build_enemy (res://scripts/main.gd:259)
+ERROR: No loader found for resource: res://assets/models/enemies/Enemy_2Legs_Gun.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+          at: _build_enemy (res://scripts/main.gd:259)
+ERROR: No loader found for resource: res://assets/models/enemies/Enemy_2Legs_Gun.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+          at: _build_enemy (res://scripts/main.gd:259)
+ERROR: No loader found for resource: res://assets/models/enemies/Enemy_2Legs_Gun.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+          at: _build_enemy (res://scripts/main.gd:259)
+ERROR: No loader found for resource: res://assets/models/enemies/Enemy_2Legs_Gun.glb (expected type: )
+   at: _load (core/io/resource_loader.cpp:291)
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+          at: _build_enemy (res://scripts/main.gd:259)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2284)
