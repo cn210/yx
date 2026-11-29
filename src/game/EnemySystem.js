@@ -17,6 +17,7 @@ import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CONFIG } from '../config/Config.js';
 import { EnemyAI, STATE } from './EnemyAI.js';
+import { buildMonster } from './MonsterModel.js';
 
 const _ray = new THREE.Raycaster();
 
@@ -267,6 +268,62 @@ export class EnemySystem {
       this.units.push(unit);
     }
 
+    // ---------- 新怪物「熔核撕裂者」×2（程序化建模，无骨骼，程序化动画） ----------
+    const monsterSpots = [
+      { pos: [-11.5, 0, -15.5], rotY: 0.7 },
+      { pos: [12.5, 0, -3.5], rotY: -1.9 },
+    ];
+    for (let mi = 0; mi < monsterSpots.length; mi++) {
+      const spot = monsterSpots[mi];
+      const { group: root, parts } = buildMonster();
+      root.name = `Ravager_${mi}`;
+      // 原型高约 3.1 个单位，缩到 2.05m（比普通敌人更高大）
+      root.scale.setScalar(2.05 / 3.1);
+      root.position.set(...spot.pos);
+      root.rotation.y = spot.rotY;
+      const groundY = this._groundHeight(spot.pos);
+      root.position.y = groundY;
+      this.group.add(root);
+      root.updateMatrixWorld(true);
+      const mbox = new THREE.Box3().setFromObject(root);
+      const proxy = this._buildProxy(root, mbox, root.scale.x);
+      proxy.group.position.copy(root.position);
+      const body = this.physics?.addCharacterBody?.({
+        radius: proxy.radius * 1.05,
+        height: proxy.height * 0.82,
+        mass: 110,
+        position: [root.position.x, root.position.y + proxy.height * 0.45, root.position.z],
+      });
+      const unit = {
+        root,
+        mixer: new THREE.AnimationMixer(root), // 空 mixer（无骨骼动画，靠程序化摆动）
+        action: null, currentClip: null, clips: [], clipName: 'RavagerProcedural',
+        home: root.position.clone(), rotY: spot.rotY, body, system: this,
+        cullRadius: 1.9,
+        ai: null,
+        health: 170, maxHealth: 170, alive: true, hitFlash: 0, deathTimer: 0,
+        proxy, flashMats: [],
+        monster: true, monsterParts: parts,
+      };
+      root.traverse((o) => {
+        if (!o.isMesh) return;
+        o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
+      });
+      unit.flashMats = this._collectFlashMats(root);
+      // 克隆后重新拿发光材质（熔核脉冲动画用）
+      unit.monsterParts = parts;
+      unit.ai = new EnemyAI(unit, { player: this.player, physics: this.physics, index: 100 + mi, senseStride: CONFIG.ai.senseStride });
+      unit.ai.onStateChange = (prev, next, u) => {
+        this.stateLog.push({ name: u.root.name, from: prev, to: next, t: this.elapsed });
+        if (this.stateLog.length > 40) this.stateLog.shift();
+      };
+      unit.ai.onHitPlayer = (damage, from) => this.onPlayerHit?.(damage, from);
+      unit.ai.fx = this.aiFx ?? {};
+      unit.ai.audio = this.audio ?? null;
+      this.units.push(unit);
+    }
+    if (this.meta) this.meta.units = this.units.length;
+
     onProgress(1, '敌人就位');
     return this.meta;
   }
@@ -426,6 +483,7 @@ export class EnemySystem {
     // 尸体一直停在 Attack 状态把连发打完。这里切状态 + 取消未打完的连发。
     if (unit.ai) { unit.ai.state = 'Dead'; unit.ai.burstLeft = 0; unit.ai.burstTimer = 0; }
     unit.health = 0;
+    if (unit.monster) this.audio?.play?.('monster_growl', { volume: 0.8, rate: 0.9, pos: unit.root.position, refDistance: 4, maxDistance: 50 });
     unit.deathTimer = CONFIG.enemies.deathDuration;
 
     // 关闭碰撞代理（死后不能再被打）
@@ -607,6 +665,19 @@ export class EnemySystem {
           if (u.staggerTimer <= 0) u.mixer.timeScale = 1;
           else u.mixer.timeScale = 0.25 + 0.75 * (1 - u.staggerTimer / 0.12);
         }
+      }
+
+      // --- 新怪物程序化动画：摆臂/摆尾/熔核脉冲/头部张望 ---
+      if (u.monster && u.monsterParts) {
+        const t = this.elapsed * 2.1 + i * 1.7;
+        const mp = u.monsterParts;
+        if (mp.arms) {
+          mp.arms[0].rotation.x = Math.sin(t) * 0.38;
+          mp.arms[1].rotation.x = Math.sin(t + Math.PI) * 0.38;
+        }
+        if (mp.tail) mp.tail.forEach((seg, si) => { seg.rotation.y = Math.sin(t * 0.7 + si * 0.6) * 0.16; });
+        if (mp.head) mp.head.rotation.y = Math.sin(t * 0.43) * 0.3;
+        if (mp.core) { const p = 1 + Math.sin(t * 2.4) * 0.12; mp.core.scale.set(0.62 * p, 0.68 * p, 0.4 * p); }
       }
 
       // --- 死亡：程序化倒地 + 到时淡出 ---

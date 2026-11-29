@@ -63,7 +63,8 @@ export class Destructibles {
       });
       this.debris.push({ mesh: m, body, life: 4 });
     }
-    this.audio?.playImpact?.('wood', { volume: 0.85, pos: p });
+    this.audio?.play?.('wood_break', { volume: 0.9, pos: p, refDistance: 3, maxDistance: 45 });
+    this.audio?.playImpact?.('wood', { volume: 0.5, pos: p });
     return true;
   }
 

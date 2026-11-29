@@ -220,6 +220,12 @@ export class Game {
     const AUDIO = {
       fire: 'assets/audio/blaster_repeater.ogg',
       impact: 'assets/audio/weapon_change.ogg',
+      // 生成音效组（DSP 合成落盘素材）：按材质区分的命中声 + 木料碎裂 + 怪物咆哮
+      impact_metal: 'assets/audio/impact_metal.wav',
+      impact_wood: 'assets/audio/impact_wood.wav',
+      impact_concrete: 'assets/audio/impact_concrete.wav',
+      wood_break: 'assets/audio/wood_break.wav',
+      monster_growl: 'assets/audio/monster_growl.wav',
       reload: 'assets/audio/weapon_change.ogg',
       enemy_hurt: 'assets/audio/enemy_hurt.ogg',
       enemy_destroy: 'assets/audio/enemy_destroy.ogg',

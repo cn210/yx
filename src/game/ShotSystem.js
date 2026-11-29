@@ -184,8 +184,15 @@ export class ShotSystem {
     const material = /crate|wood|shelf/.test(matName) ? 'wood'
       : /wall|column|metal|door|terminal|vent|base|stair/.test(matName) ? 'metal'
       : 'concrete';
+    this.audio?.play('impact_' + material, {
+      volume: 0.65,
+      rate: 0.92 + Math.random() * 0.18,
+      pos: result.point,
+      refDistance: 3,
+      maxDistance: 40,
+    });
     this.audio?.playImpact?.(material, {
-      volume: 0.55,
+      volume: 0.25,
       pos: result.point,
       refDistance: 3,
       maxDistance: 40,
