@@ -53,13 +53,6 @@ jobs:
           TRES
           echo "ANDROID_HOME=${ANDROID_HOME}"
 
-      - name: Install Android build template into project (gradle build 需要)
-        run: |
-          cd /tmp/godot && unzip -q -o templates.tpz "templates/android_source.zip" && unzip -l templates/android_source.zip | head -15
-          mkdir -p $GITHUB_WORKSPACE/native-godot/android
-          unzip -q -o templates/android_source.zip -d $GITHUB_WORKSPACE/native-godot/android
-          ls $GITHUB_WORKSPACE/native-godot/android | head
-
       - name: Import project (headless)
         working-directory: native-godot
         run: /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import 2>&1 | tail -20
