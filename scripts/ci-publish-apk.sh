@@ -43,7 +43,14 @@ INFO
   git checkout -q --orphan "$BRANCH" 2>/dev/null || true
   git add -A
   git -c commit.gpgsign=false commit -q -m "apk: ${GITHUB_SHA:0:7} $(date -u +%FT%TZ)" || exit 0
-  git push -f -q "$REMOTE" "$BRANCH" && echo "APK 已发布到 $BRANCH 分支"
+  git push -f "$REMOTE" "$BRANCH" && echo "APK 已发布到 $BRANCH 分支"
 ) || echo "APK 发布失败"
+# 远程可读诊断：把发布后分支的真实 sha 写进 step summary（沙盒读不到 step 日志）
+{
+  echo "### Publish APK 诊断"
+  echo "remote apk-artifacts sha after publish:"
+  git ls-remote "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH" || true
+  ls -la app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release.apk || true
+} >> "${GITHUB_STEP_SUMMARY:-/dev/null}" 2>&1 || true
 
 rm -rf "$TMP"
