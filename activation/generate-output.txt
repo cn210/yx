@@ -1,0 +1,42 @@
+/usr/bin/unity-editor
+BugReporter
+Data
+Unity
+Unity_s.debug
+etccompress.so
+libRL.so
+libRadeonRays.so
+libRadeonRays.so.2.0
+libcompress_bc7e.so
+libembree.so
+EXIT=0
+total 216
+drwxr-xr-x 15 1001 1001  4096 Nov 29 03:37 .
+drwxr-xr-x  1 root root  4096 Nov 29 03:36 ..
+drwxr-xr-x  2 1001 1001  4096 Nov 29 03:36 .ci-logs
+drwxr-xr-x  7 1001 1001  4096 Nov 29 03:32 .git
+drwxr-xr-x  3 1001 1001  4096 Nov 29 03:32 .github
+-rw-r--r--  1 1001 1001   483 Nov 29 03:32 .gitignore
+-rw-r--r--  1 1001 1001 12459 Nov 29 03:32 README.md
+-rw-r--r--  1 root root   815 Nov 29 03:37 Unity_v2022.3.48f1.alf
+drwxr-xr-x  3 1001 1001  4096 Nov 29 03:32 app
+-rw-r--r--  1 1001 1001   314 Nov 29 03:32 build.gradle.kts
+drwxr-xr-x  2 1001 1001  4096 Nov 29 03:32 docs
+drwxr-xr-x  3 1001 1001  4096 Nov 29 03:32 gradle
+-rw-r--r--  1 1001 1001  2229 Nov 29 03:32 gradle.properties
+-rwxr-xr-x  1 1001 1001  8762 Nov 29 03:32 gradlew
+-rw-r--r--  1 1001 1001 13862 Nov 29 03:32 index.html
+drwxr-xr-x  5 1001 1001  4096 Nov 29 03:32 native-unity
+-rw-r--r--  1 1001 1001 71149 Nov 29 03:32 package-lock.json
+-rw-r--r--  1 1001 1001  1092 Nov 29 03:32 package.json
+drwxr-xr-x  3 1001 1001  4096 Nov 29 03:32 public
+-rw-r--r--  1 1001 1001  2465 Nov 29 03:32 release.keystore
+-rw-r--r--  1 1001 1001   163 Nov 29 03:32 release.properties
+drwxr-xr-x  2 1001 1001  4096 Nov 29 03:32 scripts
+-rw-r--r--  1 1001 1001   498 Nov 29 03:32 settings.gradle.kts
+drwxr-xr-x  2 1001 1001  4096 Nov 29 03:32 shots
+drwxr-xr-x 13 1001 1001  4096 Nov 29 03:32 src
+drwxr-xr-x  3 1001 1001  4096 Nov 29 03:32 tools
+-rw-r--r--  1 root root  2278 Nov 29 03:37 unity-alf.log
+drwxr-xr-x  3 1001 1001  4096 Nov 29 03:32 vendor
+-rw-r--r--  1 1001 1001  2534 Nov 29 03:32 vite.config.js
