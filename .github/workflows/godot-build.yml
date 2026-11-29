@@ -61,8 +61,20 @@ jobs:
         working-directory: native-godot
         run: |
           mkdir -p ../build/godot
-          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --export-release "Android" ../build/godot/Outpost07-godot.apk 2>&1 | tail -30
-          ls -la ../build/godot/
+          set +e
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --export-release "Android" ../build/godot/Outpost07-godot.apk > /tmp/export.log 2>&1
+          echo "export exit=$?"
+          tail -40 /tmp/export.log
+          ls -la ../build/godot/ || true
+          find .. -name "*.apk" 2>/dev/null | head
+
+      - name: Publish export log to ci-logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .ci-logs && cp /tmp/export.log .ci-logs/godot-export.log 2>/dev/null || true
+          bash scripts/ci-publish-logs.sh || true
 
       - name: Verify APK
         run: |
