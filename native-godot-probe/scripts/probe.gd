@@ -5,7 +5,7 @@ extends Node
 func _ready() -> void:
 	print("GodotModule initialized at " + Time.get_datetime_string_from_system())
 	if Engine.has_singleton("JavaClassWrapper"):
-		var bridge = JavaClassWrapper.wrap("com.cn210.outpost07.GodotProbeBridge")
+		var bridge = JavaClassWrapper.wrap("com/cn210/outpost07/GodotProbeBridge") # JNI 斜杠格式，点分会触发 JNI illegal class name 原生崩溃（实测）
 		if bridge:
 			bridge.notifyGodotReady()
 			print("GodotModule bridge notifyGodotReady() called")
