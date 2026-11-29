@@ -259,11 +259,8 @@ func _build_enemy(pos: Vector3) -> void:
 	var e: Node3D = load("res://assets/models/enemies/Enemy_2Legs_Gun.glb").instantiate()
 	e.position = pos
 	add_child(e)
-	# 归一化到 1.78m
-	var aabb := _measure_aabb(e)
-	if aabb.size.y > 0.01:
-		e.scale *= (1.78 / aabb.size.y)
-	e.position.y = 0
+	# 归一化延后到入树首帧用【全局】包围盒量（局部变换会漏掉 GLB 骨骼节点的单位缩放，实测放大十几倍）
+	e.set_meta("needs_scale", true)
 	var body := CharacterBody3D.new()
 	body.position = pos + Vector3(0, 0.1, 0)
 	var cs := CollisionShape3D.new()
@@ -334,7 +331,31 @@ const TOUR_POSES := [
 	[Vector3(-9, 0.4, -6), -1.2, 0.0],      # 8 贴墙/掩体近景
 ]
 
+func _global_aabb(n: Node3D) -> AABB:
+	var aabb := AABB()
+	var first := true
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var gi := mi as MeshInstance3D
+		if gi.mesh == null:
+			continue
+		var a: AABB = gi.global_transform * gi.mesh.get_aabb()
+		if first:
+			aabb = a
+			first = false
+		else:
+			aabb = aabb.merge(a)
+	return aabb
+
 func _process(dt: float) -> void:
+	for e in enemies:
+		var n: Node3D = e.node
+		if n.has_meta("needs_scale"):
+			n.remove_meta("needs_scale")
+			var ga := _global_aabb(n)
+			if ga.size.y > 0.01:
+				n.scale *= (1.78 / ga.size.y)
+				n.position.y -= (ga.position.y * (1.78 / ga.size.y)) - 0.0
+				n.position.y = 0.0
 	if tour_mode:
 		tour_t += dt
 		var idx := int(tour_t / 6.0) % TOUR_POSES.size()
