@@ -43,8 +43,18 @@ INFO
   git checkout -q --orphan "$BRANCH" 2>/dev/null || true
   git add -A
   git -c commit.gpgsign=false commit -q -m "apk: ${GITHUB_SHA:0:7} $(date -u +%FT%TZ)" || exit 0
+  git rev-parse HEAD > "$GITHUB_WORKSPACE/.pub-sha" 2>/dev/null || true
   git push -f "$REMOTE" "$BRANCH" && echo "APK 已发布到 $BRANCH 分支"
 ) || echo "APK 发布失败"
+# 发布后校验：远端分支 sha 必须等于刚推送的 commit，否则视为失败（禁止假绿）。
+# 已知硬限制：APK 单文件 >100MB 时 GitHub 会拒收推送（G0 后 APK 约 294MB，见 docs/G0-REPORT.md）。
+EXPECTED=$(cat "$GITHUB_WORKSPACE/.pub-sha" 2>/dev/null || echo "")
+ACTUAL=$(git ls-remote "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH" 2>/dev/null | cut -f1)
+echo "publish check: expected=$EXPECTED actual=$ACTUAL"
+if [ -z "$EXPECTED" ] || [ "$EXPECTED" != "$ACTUAL" ]; then
+  echo "::error::APK 发布校验失败（远端未更新，常见原因：APK 超过 GitHub 100MB 单文件上限）"
+  exit 1
+fi
 # 远程可读诊断：把发布后分支的真实 sha 写进 step summary（沙盒读不到 step 日志）
 {
   echo "### Publish APK 诊断"

@@ -40,6 +40,9 @@
 - 探针工程 `native-godot-probe/`、CI `.github/workflows/g0-probe.yml`（手动/相关路径触发，与主线发布隔离，**G0 APK 未发布到 apk-artifacts，主线下载链接不受影响**）
 - 证据原文：ci-logs 分支 `g0build/g0/sizes.txt`、`g0emu/emulator-34/{logcat.txt,screen.png,result.txt}`
 
+## 分发通道硬限制（复跑中新发现，比体积本身更致命）
+G0 后主线 APK 约 294MB，**超过 GitHub 单文件 100MB 上限**，`apk-artifacts` 分支的 git 推送被拒收——即现有"手机点链接下载"分发方式在全量引擎下直接失效（发布脚本已改为推送后校验远端 sha、失败必红，杜绝假绿）。G1 若继续，必须先解决分发：ABI 分包（arm64 单包约 70MB，可回到 git 分发）或其他分发渠道。
+
 ## 主线影响（如实记录）
 - G0 依赖使主线 `Verify APK contents` 的"零第三方依赖"硬断言触发拦截（守卫正常起作用，主线包未被污染发布）。已按第三路径正式把该规则修订为白名单制（仅 org.godotengine/androidx/org.jetbrains），见 scripts/ci-verify-apk.sh 修订注释。**代价**：宿主从零依赖变为需要 Maven Central 拉取依赖，Code-on-the-Go 类离线构建环境将不再适用，本路线以 GitHub Actions 构建为准。
 - 本报告提交后主线 CI 复跑结果在下一轮确认；apk-artifacts 下载链接在复跑成功前仍是上一版纯 Web 包（4.28MB）。
