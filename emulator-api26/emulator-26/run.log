@@ -12,52 +12,52 @@ Success
 Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 Status: ok
 Activity: com.cn210.outpost07/.MainActivity
-ThisTime: 3950
-TotalTime: 3950
-WaitTime: 4022
+ThisTime: 2510
+TotalTime: 2510
+WaitTime: 2531
 Complete
-第 98 秒检测到 heartbeat: ready
-存活采样：98/300 秒 · ready=1
+第 71 秒检测到 heartbeat: ready
+存活采样：71/300 秒 · ready=1
 ready 后 3 秒进程仍存活 ✔
 display:     mDisplayInfos=
     mBaseDisplayInfo=DisplayInfo{"Built-in Screen", uniqueId "local:0", app 1080 x 2340, real 1080 x 2340, largest app 1080 x 2340, smallest app 1080 x 2340, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004}], colorMode -22, supportedColorModes [-22], hdrCapabilities android.view.Display$HdrCapabilities@1d6308, rotation 0, density 440 (440.0 x 440.0) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 16666666, type BUILT_IN, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}
-当前焦点窗口：    mFocusedApp=Token{7b48aa5 ActivityRecord{934d09c u0 com.cn210.outpost07/.MainActivity t6}}
-    * TaskRecord{b85277f #6 A=com.cn210.outpost07 U=0 StackId=1 sz=1}
+当前焦点窗口：    mFocusedApp=Token{b9db817 ActivityRecord{44d6496 u0 com.cn210.outpost07/.MainActivity t6}}
+    * TaskRecord{b7db1ef #6 A=com.cn210.outpost07 U=0 StackId=1 sz=1}
       affinity=com.cn210.outpost07
       intent={flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity}
       realActivity=com.cn210.outpost07/.MainActivity
-      Activities=[ActivityRecord{934d09c u0 com.cn210.outpost07/.MainActivity t6}]
+      Activities=[ActivityRecord{44d6496 u0 com.cn210.outpost07/.MainActivity t6}]
 截图判定：unknown
 App 正常运行 ✔
-11-29 09:14:13.638  4655  4655 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BWZ6JZaU.js:1
-11-29 09:14:13.638  4655  4655 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BWZ6JZaU.js:1
-11-29 09:14:13.638  4655  4655 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BWZ6JZaU.js:1
-11-29 09:14:13.638  4655  4655 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BWZ6JZaU.js:1
-11-29 09:14:13.638  4655  4655 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BWZ6JZaU.js:1
-11-29 09:14:13.638  4655  4655 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-BWZ6JZaU.js:1
-11-29 09:14:13.933  4655  4655 D OUTPOST07: [godot] GodotProbe: 无 project.binary，跳过（主线纯 Web 模式）
-11-29 09:14:14.594  4655  4655 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"init\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 8.0.0; Android SDK built for x86_64 Build/OSR1.180418.026; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851,\"visH\":393,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2208,\"wvScreenH\":1080,\"cvW\":1489,\"cvH\":687,\"chain\":\"viewport:851x393 \u003C app:851x393 \u003C BODY:851x393 \u003C HTML:851x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":851,\"cvCssH\":393,\"menuW\":0,\"menuH\":0}"
-11-29 09:14:14.997  4655  4765 D OUTPOST07: heartbeat: init 87%
-11-29 09:14:22.938  4655  4655 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-BWZ6JZaU.js:5153
-11-29 09:14:22.939  4655  4655 D OUTPOST07: [js] [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-BWZ6JZaU.js:5153
-11-29 09:14:22.939  4655  4655 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-BWZ6JZaU.js:5153
-11-29 09:14:22.939  4655  4655 D OUTPOST07: [js] [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-BWZ6JZaU.js:5153
-11-29 09:14:22.939  4655  4655 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-BWZ6JZaU.js:5153
-11-29 09:14:22.939  4655  4655 D OUTPOST07: [js] [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-BWZ6JZaU.js:5153
-11-29 09:14:22.939  4655  4655 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-BWZ6JZaU.js:5153
-11-29 09:14:22.939  4655  4655 D OUTPOST07: [js] [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-BWZ6JZaU.js:5153
-11-29 09:16:13.165  4655  4765 D OUTPOST07: heartbeat: init 100%
-11-29 09:16:13.410  4655  4765 D OUTPOST07: heartbeat: ready
-11-29 09:16:13.416  4655  4765 D OUTPOST07: [info] OUTPOST 07 — ready
-11-29 09:16:13.621  4655  4655 D OUTPOST07: [LOG] [Game] 初始化完成，用时 127.25s  @index-BWZ6JZaU.js:5181
-11-29 09:16:13.621  4655  4655 D OUTPOST07: [js] [LOG] [Game] 初始化完成，用时 127.25s  @index-BWZ6JZaU.js:5181
-11-29 09:16:13.622  4655  4655 D OUTPOST07: [LOG] %c OUTPOST 07 — ready  @index-BWZ6JZaU.js:5181
-11-29 09:16:13.622  4655  4655 D OUTPOST07: [js] [LOG] %c OUTPOST 07 — ready  @index-BWZ6JZaU.js:5181
-11-29 09:16:14.537  4655  4655 D OUTPOST07: [info] OUTPOST 07 — ready
-11-29 09:16:14.774  4655  4765 D OUTPOST07: heartbeat: ready 100%
-11-29 09:16:15.090  4655  4655 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 8.0.0; Android SDK built for x86_64 Build/OSR1.180418.026; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851,\"visH\":393,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2208,\"wvScreenH\":1080,\"cvW\":1489,\"cvH\":687,\"chain\":\"viewport:851x393 \u003C app:851x393 \u003C BODY:851x393 \u003C HTML:851x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":851,\"cvCssH\":393,\"menuW\":851,\"menuH\":393}"
-11-29 09:16:15.696  4655  4655 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 8.0.0; Android SDK built for x86_64 Build/OSR1.180418.026; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851,\"visH\":393,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2208,\"wvScreenH\":1080,\"cvW\":1489,\"cvH\":687,\"chain\":\"viewport:851x393 \u003C app:851x393 \u003C BODY:851x393 \u003C HTML:851x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":851,\"cvCssH\":393,\"menuW\":851,\"menuH\":393}"
-11-29 09:16:17.784  4655  4655 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 8.0.0; Android SDK built for x86_64 Build/OSR1.180418.026; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851,\"visH\":393,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2208,\"wvScreenH\":1080,\"cvW\":1489,\"cvH\":687,\"chain\":\"viewport:851x393 \u003C app:851x393 \u003C BODY:851x393 \u003C HTML:851x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":851,\"cvCssH\":393,\"menuW\":851,\"menuH\":393}"
-11-29 09:16:19.740  4655  4655 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 8.0.0; Android SDK built for x86_64 Build/OSR1.180418.026; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851,\"visH\":393,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2208,\"wvScreenH\":1080,\"cvW\":1489,\"cvH\":687,\"chain\":\"viewport:851x393 \u003C app:851x393 \u003C BODY:851x393 \u003C HTML:851x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":851,\"cvCssH\":393,\"menuW\":851,\"menuH\":393}"
+11-29 14:53:28.910  4532  4532 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CfY06Wu3.js:1
+11-29 14:53:28.910  4532  4532 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CfY06Wu3.js:1
+11-29 14:53:29.039  4532  4532 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CfY06Wu3.js:1
+11-29 14:53:29.039  4532  4532 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CfY06Wu3.js:1
+11-29 14:53:29.039  4532  4532 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CfY06Wu3.js:1
+11-29 14:53:29.039  4532  4532 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CfY06Wu3.js:1
+11-29 14:53:29.045  4532  4532 D OUTPOST07: [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CfY06Wu3.js:1
+11-29 14:53:29.045  4532  4532 D OUTPOST07: [js] [WARNING] THREE.Material: parameter 'metalnessMap' has value of undefined.  @index-CfY06Wu3.js:1
+11-29 14:53:29.886  4532  4677 D OUTPOST07: heartbeat: init 80%
+11-29 14:53:29.904  4532  4532 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-CfY06Wu3.js:5153
+11-29 14:53:29.904  4532  4532 D OUTPOST07: [js] [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0  @index-CfY06Wu3.js:5153
+11-29 14:53:29.905  4532  4532 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-CfY06Wu3.js:5153
+11-29 14:53:29.905  4532  4532 D OUTPOST07: [js] [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-CfY06Wu3.js:5153
+11-29 14:53:45.836  4532  4532 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-CfY06Wu3.js:5153
+11-29 14:53:45.836  4532  4532 D OUTPOST07: [js] [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk  @index-CfY06Wu3.js:5153
+11-29 14:53:45.836  4532  4532 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-CfY06Wu3.js:5153
+11-29 14:53:45.836  4532  4532 D OUTPOST07: [js] [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组）  @index-CfY06Wu3.js:5153
+11-29 14:54:43.624  4532  4677 D OUTPOST07: heartbeat: init 100%
+11-29 14:54:43.881  4532  4677 D OUTPOST07: heartbeat: ready
+11-29 14:54:43.882  4532  4532 D OUTPOST07: [LOG] [Game] 初始化完成，用时 85.54s  @index-CfY06Wu3.js:5181
+11-29 14:54:43.882  4532  4532 D OUTPOST07: [js] [LOG] [Game] 初始化完成，用时 85.54s  @index-CfY06Wu3.js:5181
+11-29 14:54:43.886  4532  4677 D OUTPOST07: [info] OUTPOST 07 — ready
+11-29 14:54:43.886  4532  4532 D OUTPOST07: [info] OUTPOST 07 — ready
+11-29 14:54:43.888  4532  4532 D OUTPOST07: [LOG] %c OUTPOST 07 — ready  @index-CfY06Wu3.js:5181
+11-29 14:54:43.888  4532  4532 D OUTPOST07: [js] [LOG] %c OUTPOST 07 — ready  @index-CfY06Wu3.js:5181
+11-29 14:54:45.182  4532  4532 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 8.0.0; Android SDK built for x86_64 Build/OSR1.180418.026; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851,\"visH\":393,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2208,\"wvScreenH\":1080,\"cvW\":1489,\"cvH\":687,\"chain\":\"viewport:851x393 \u003C app:851x393 \u003C BODY:851x393 \u003C HTML:851x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":851,\"cvCssH\":393,\"menuW\":851,\"menuH\":393}"
+11-29 14:54:45.499  4532  4677 D OUTPOST07: heartbeat: ready 100%
+11-29 14:54:46.346  4532  4532 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 8.0.0; Android SDK built for x86_64 Build/OSR1.180418.026; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851,\"visH\":393,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2208,\"wvScreenH\":1080,\"cvW\":1489,\"cvH\":687,\"chain\":\"viewport:851x393 \u003C app:851x393 \u003C BODY:851x393 \u003C HTML:851x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":851,\"cvCssH\":393,\"menuW\":851,\"menuH\":393}"
+11-29 14:54:48.374  4532  4532 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 8.0.0; Android SDK built for x86_64 Build/OSR1.180418.026; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851,\"visH\":393,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2208,\"wvScreenH\":1080,\"cvW\":1489,\"cvH\":687,\"chain\":\"viewport:851x393 \u003C app:851x393 \u003C BODY:851x393 \u003C HTML:851x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":851,\"cvCssH\":393,\"menuW\":851,\"menuH\":393}"
+11-29 14:54:50.375  4532  4532 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 8.0.0; Android SDK built for x86_64 Build/OSR1.180418.026; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36\",\"innerW\":851,\"innerH\":393,\"outerW\":851,\"outerH\":393,\"dpr\":2.75,\"visW\":851,\"visH\":393,\"docW\":851,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2340,\"wvH\":1080,\"wvScreenW\":2208,\"wvScreenH\":1080,\"cvW\":1489,\"cvH\":687,\"chain\":\"viewport:851x393 \u003C app:851x393 \u003C BODY:851x393 \u003C HTML:851x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":851,\"cvCssH\":393,\"menuW\":851,\"menuH\":393}"
 
 == 结果 ==
