@@ -279,8 +279,10 @@ jobs:
           set -euo pipefail
           find app/build/outputs/apk -name '*.apk' -print
           mkdir -p app/build/outputs/apk/debug app/build/outputs/apk/release
-          DEB=$(find app/build/outputs/apk -name 'app-debug.apk' | head -1)
-          REL=$(find app/build/outputs/apk -name 'app-release.apk' | head -1)
+          DEB=$(find app/build/outputs/apk -name '*x86_64*debug.apk' | head -1)
+          [ -n "$DEB" ] || DEB=$(find app/build/outputs/apk -name '*debug.apk' | head -1)
+          REL=$(find app/build/outputs/apk -name '*arm64*release.apk' | head -1)
+          [ -n "$REL" ] || REL=$(find app/build/outputs/apk -name '*release.apk' | head -1)
           # 注意：artifact 解压后路径可能已经和目标一致，此时 mv 会报 "same file"
           if [ "$DEB" != "app/build/outputs/apk/debug/app-debug.apk" ]; then
             mv "$DEB" app/build/outputs/apk/debug/app-debug.apk
