@@ -1,0 +1,4 @@
+bsdiff: /usr/bin/bsdiff
+old size: none
+new path: app/build/outputs/apk/release/app-arm64-v8a-release.apk
+SKIPPED
