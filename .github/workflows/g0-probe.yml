@@ -158,7 +158,7 @@ jobs:
             API_LEVEL=34 ./scripts/ci-emulator-smoke.sh || true
             mkdir -p .ci-logs/g0emu34
             # 证据阶段：引擎在 SwiftShader 下初始化慢，单独给足时间并重试一次
-            for attempt in 1 2; do
+            ( for attempt in 1 2; do
               adb shell am force-stop com.cn210.outpost07 || true
               adb logcat -c || true
               adb shell am start -W -n com.cn210.outpost07/.MainActivity || true
@@ -167,6 +167,7 @@ jobs:
               if grep -aq "GodotModule initialized" .ci-logs/g0emu34/logcat-g0.txt; then break; fi
             done
             grep -aE "GodotModule|GodotProbe|godot_ready" .ci-logs/g0emu34/logcat-g0.txt > .ci-logs/g0emu34/godot-evidence.txt || true
+            ) || true
             true
             cp .ci-logs/emulator-34/screen.png .ci-logs/g0emu34/ 2>/dev/null || true
             cp .ci-logs/emulator-34/result.txt .ci-logs/g0emu34/ 2>/dev/null || true
