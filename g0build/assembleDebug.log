@@ -82,14 +82,14 @@ w: file:///home/runner/work/yx/yx/app/build.gradle.kts:61:5: 'fun aaptOptions(ac
 > Task :app:processDebugManifestForPackage
 > Task :app:mergeExtDexDebug
 > Task :app:mergeDebugJniLibFolders
-> Task :app:processDebugResources
 > Task :app:mergeDebugNativeLibs
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
+> Task :app:processDebugResources
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libc++_shared.so, libgodot_android.so. Run with --info option to learn more.
 
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
@@ -99,6 +99,6 @@ Unable to strip the following libraries, packaging them as they are: libc++_shar
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 2m 22s
+BUILD SUCCESSFUL in 1m 51s
 35 actionable tasks: 35 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
