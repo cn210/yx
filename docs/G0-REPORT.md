@@ -40,6 +40,10 @@
 - 探针工程 `native-godot-probe/`、CI `.github/workflows/g0-probe.yml`（手动/相关路径触发，与主线发布隔离，**G0 APK 未发布到 apk-artifacts，主线下载链接不受影响**）
 - 证据原文：ci-logs 分支 `g0build/g0/sizes.txt`、`g0emu/emulator-34/{logcat.txt,screen.png,result.txt}`
 
+## 主线影响（如实记录）
+- G0 依赖使主线 `Verify APK contents` 的"零第三方依赖"硬断言触发拦截（守卫正常起作用，主线包未被污染发布）。已按第三路径正式把该规则修订为白名单制（仅 org.godotengine/androidx/org.jetbrains），见 scripts/ci-verify-apk.sh 修订注释。**代价**：宿主从零依赖变为需要 Maven Central 拉取依赖，Code-on-the-Go 类离线构建环境将不再适用，本路线以 GitHub Actions 构建为准。
+- 本报告提交后主线 CI 复跑结果在下一轮确认；apk-artifacts 下载链接在复跑成功前仍是上一版纯 Web 包（4.28MB）。
+
 ## 复跑记录
 终版提交复跑（run 46243424575）模拟器再次遭遇 GMS 连带杀进程（KILLED_BY_SYSTEM），该轮未复现证据；四条验收的完整证据以 run 46242274866 为准（原文已存 ci-logs）。模拟器 job 偶发红灯属该环境问题，已多轮实测区分于 App 崩溃（无 FATAL EXCEPTION 指向本应用）。
 

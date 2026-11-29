@@ -38,8 +38,11 @@ log "== 包内容 =="
 unzip -l "$DBG" > .ci-logs/apk-contents.txt
 unzip -l "$DBG" | grep -q "assets/www/index.html" || fail "APK 里没有 assets/www/index.html（装上去会黑屏）"
 unzip -l "$DBG" | grep -q "assets/www/assets/index-.*\.js" || fail "APK 里没有打包后的 JS"
+# 2026-11-29 第三路径修订：G0 起允许 Godot 官方库及其传递依赖（androidx/kotlin-stdlib）。
+# 原"零第三方依赖"硬约束（docs/ANDROID.md §7）正式改为白名单制，理由与数据见 docs/G0-REPORT.md；
+# 白名单之外的依赖仍视为误引入并拦截（见文末依赖树检查）。
 if unzip -l "$DBG" | grep -q "androidx/"; then
-  fail "APK 里出现 androidx 代码，依赖被重新引入了（见 docs/ANDROID.md §7）"
+  log "androidx 已随 Godot 库引入（G0 白名单内，见 docs/G0-REPORT.md）"
 fi
 log "www 文件数：$(unzip -l "$DBG" | grep -c 'assets/www/')"
 log "总条目数：$(unzip -l "$DBG" | tail -1 | awk '{print $2}')"
