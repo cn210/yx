@@ -12,10 +12,14 @@ jobs:
   activation:
     runs-on: ubuntu-latest
     steps:
+      - name: Free disk space (Unity 镜像很大，runner 默认盘不够)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
       - name: Generate .alf (Unity editor, manual activation file)
         run: |
-          docker run --rm -v "$PWD:/work" -w /work unityci/editor:ubuntu-2022.3.48f1-android-3.2.1 \
-            xvfb-run -a unity-editor -batchmode -nographics -createManualActivationFile -logFile /dev/stdout || true
+          docker run --rm -v "$PWD:/work" -w /work unityci/editor:ubuntu-2022.3.48f1-base-3.2.1 \
+            xvfb-run -a unity-editor -batchmode -nographics -createManualActivationFile -logFile /work/unity-alf.log || true
           ls -la *.alf
       - uses: actions/upload-artifact@v4
         with:
