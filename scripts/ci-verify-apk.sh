@@ -92,13 +92,13 @@ else
 fi
 
 log ""
-log "== 依赖树（白名单制：仅 org.godotengine / androidx.* / org.jetbrains.*）=="
+log "== 依赖树（白名单制：org.godotengine / androidx.* / org.jetbrains.* / com.google.guava，后者为 androidx listenablefuture 传递依赖）=="
 ./gradlew --no-daemon --console=plain :app:dependencies --configuration debugRuntimeClasspath 2>&1 \
   | tee -a "$LOG" | grep -A3 "debugRuntimeClasspath"
 DEPS=$(./gradlew --no-daemon --console=plain :app:dependencies --configuration debugRuntimeClasspath 2>&1 \
   | grep -oE "[a-z][a-z0-9_.]*:[a-z0-9_.-]+:[0-9][^ ]*" | cut -d: -f1 | sort -u)
 log "依赖组：$(echo $DEPS | tr '\n' ' ')"
-BAD=$(echo "$DEPS" | grep -vE "^(org\.godotengine|androidx\..*|org\.jetbrains.*)$" || true)
+BAD=$(echo "$DEPS" | grep -vE "^(org\.godotengine|androidx\..*|org\.jetbrains.*|com\.google\.guava)$" || true)
 [ -z "$BAD" ] || fail "白名单之外的依赖组：$BAD"
 
 {
