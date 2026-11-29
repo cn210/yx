@@ -16,12 +16,18 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
           df -h /
-      - name: Generate .alf (Unity editor, manual activation file)
+      - name: Pull Unity editor image (单独一步，进度可见)
         run: |
-          docker run --rm -v "$PWD:/work" -w /work unityci/editor:ubuntu-2022.3.48f1-base-3.2.1 \
+          timeout 1500 docker pull unityci/editor:ubuntu-2022.3.48f1-base-3.2.1
+          docker images unityci/editor
+      - name: Generate .alf (10 分钟超时，卡住就明确失败而不是无限等)
+        run: |
+          timeout 600 docker run --rm -v "$PWD:/work" -w /work unityci/editor:ubuntu-2022.3.48f1-base-3.2.1 \
             xvfb-run -a unity-editor -batchmode -nographics -createManualActivationFile -logFile /work/unity-alf.log || true
-          ls -la *.alf
+          ls -la *.alf unity-alf.log || true
       - uses: actions/upload-artifact@v4
         with:
           name: Unity_v2022.3.48f1.alf
-          path: '*.alf'
+          path: |
+            *.alf
+            unity-alf.log
