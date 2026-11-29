@@ -1,6 +1,6 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 78862612 Nov 29 15:46 app/build/outputs/apk/debug/app-x86_64-debug.apk
--rw-r--r-- 1 runner runner 73258232 Nov 29 15:46 app/build/outputs/apk/release/app-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner 78862612 Nov 29 15:55 app/build/outputs/apk/debug/app-x86_64-debug.apk
+-rw-r--r-- 1 runner runner 73258232 Nov 29 15:55 app/build/outputs/apk/release/app-arm64-v8a-release.apk
 
 == 包内容 ==
 www 文件数：63
@@ -150,14 +150,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: c7f48d8b33eceb76d86407c8d83259e5546789d41e5bcd3ba5dcc56048d415ff
-Signer #1 certificate SHA-1 digest: 86a222360a59d5ca67ecba04d6d8dfcd9d513b33
-Signer #1 certificate MD5 digest: e885b1a1ba7c6f0e8ddc1e64bcc123e0
+Signer #1 certificate SHA-256 digest: 0f21d7362fcc599a18f3b7c125423dd84a0030339b93c9d679dd155fbf44cc73
+Signer #1 certificate SHA-1 digest: 5ca73ee033d1944c8d17fa9a0ed78e03b7a3ca52
+Signer #1 certificate MD5 digest: f86dcb2a43d9f4408224119de67fe31b
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: 075528f6c065e3d112e5d2f7db50f526366eb3023a11087d44342075c50540e7
-Signer #1 public key SHA-1 digest: 460d0d3ed035fbeb2b46cd5b57d3e829a87474c8
-Signer #1 public key MD5 digest: 26e85a57515cd61ce8aca96d97585832
+Signer #1 public key SHA-256 digest: fcf4758e3fc333e9d6598708467a7fc026a61fa7ae5b215474bc37c893b5aa93
+Signer #1 public key SHA-1 digest: 47186e484aa905262707be2ffc04aee426c84414
+Signer #1 public key MD5 digest: e07c6acdf047af195b10dc92fe4976b0
 签名有效 ✔
 -- app/build/outputs/apk/release/app-arm64-v8a-release.apk
 Verifies
