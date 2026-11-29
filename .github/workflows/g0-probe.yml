@@ -67,10 +67,20 @@ jobs:
           ls -la ../build/g0/ | tee /tmp/g0report/probe-build-dir.txt
           unzip -l ../build/g0/probe.apk > /tmp/g0report/probe-apk-full-listing.txt 2>&1
           grep -iE "pck|\.so" /tmp/g0report/probe-apk-full-listing.txt | head -20
-          # Gradle 导出不生成 .pck：项目是散文件 (project.binary + .godot/exported/*.scn + *.gdc)
-          unzip -o -q ../build/g0/probe.apk "assets/project.binary" "assets/.godot/*" "assets/scenes/*" "assets/scripts/*" -d /tmp/probeapk
-          cp -r /tmp/probeapk/assets/. ../app/src/main/assets/
-          find ../app/src/main/assets -maxdepth 2 -newer ../build/g0/probe.apk | head
+          # Gradle 导出不生成 .pck：项目是散文件 (project.binary + .godot/exported/<hash>/*.scn + *.gdc)
+          python3 - <<'PYEOF'
+          import zipfile, pathlib
+          z = zipfile.ZipFile("../build/g0/probe.apk")
+          dst = pathlib.Path("../app/src/main/assets")
+          n = 0
+          for name in z.namelist():
+              if name.startswith("assets/") and not name.endswith("/"):
+                  target = dst / name[len("assets/"):]
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(z.read(name)); n += 1
+                  print("inject:", name)
+          print("injected files:", n)
+          PYEOF
           ls -la ../app/src/main/assets/project.binary
           # 官方 godot-lib AAR 在 android_source.zip 内
           cd /tmp/godot && unzip -l templates/android_source.zip | grep -iE "\.aar" | tee /tmp/g0report/aar-in-source.txt
