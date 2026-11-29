@@ -3,7 +3,10 @@ name: Unity License Activation (manual, run me first)
 # 跑完在 Artifacts 里下载 .alf 文件 → 到 https://license.unity3d.com/manual 上传 → 拿到 .ulf 文件
 # 把 .ulf 的【全部文本】粘贴到仓库 Secrets: UNITY_LICENSE（Settings → Secrets → Actions）
 # 许可证文件不是你的账号密码，不要发给任何人（包括我），只放 Secret 里。
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/unity-activate.yml']
 jobs:
   activation:
     runs-on: ubuntu-latest
