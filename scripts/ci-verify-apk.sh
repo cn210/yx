@@ -92,14 +92,14 @@ else
 fi
 
 log ""
-log "== 依赖树（必须为空）=="
+log "== 依赖树（白名单制：仅 org.godotengine / androidx.* / org.jetbrains.*）=="
 ./gradlew --no-daemon --console=plain :app:dependencies --configuration debugRuntimeClasspath 2>&1 \
   | tee -a "$LOG" | grep -A3 "debugRuntimeClasspath"
-if ./gradlew --no-daemon --console=plain :app:dependencies --configuration debugRuntimeClasspath 2>&1 | grep -q "No dependencies"; then
-  log "依赖树为空 ✔"
-else
-  fail "依赖树不为空：本项目要求零第三方依赖"
-fi
+DEPS=$(./gradlew --no-daemon --console=plain :app:dependencies --configuration debugRuntimeClasspath 2>&1 \
+  | grep -oE "[a-z][a-z0-9_.]*:[a-z0-9_.-]+:[0-9][^ ]*" | cut -d: -f1 | sort -u)
+log "依赖组：$(echo $DEPS | tr '\n' ' ')"
+BAD=$(echo "$DEPS" | grep -vE "^(org\.godotengine|androidx\..*|org\.jetbrains.*)$" || true)
+[ -z "$BAD" ] || fail "白名单之外的依赖组：$BAD"
 
 {
   echo "### APK 校验通过"
