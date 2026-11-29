@@ -40,5 +40,8 @@
 - 探针工程 `native-godot-probe/`、CI `.github/workflows/g0-probe.yml`（手动/相关路径触发，与主线发布隔离，**G0 APK 未发布到 apk-artifacts，主线下载链接不受影响**）
 - 证据原文：ci-logs 分支 `g0build/g0/sizes.txt`、`g0emu/emulator-34/{logcat.txt,screen.png,result.txt}`
 
+## 复跑记录
+终版提交复跑（run 46243424575）模拟器再次遭遇 GMS 连带杀进程（KILLED_BY_SYSTEM），该轮未复现证据；四条验收的完整证据以 run 46242274866 为准（原文已存 ci-logs）。模拟器 job 偶发红灯属该环境问题，已多轮实测区分于 App 崩溃（无 FATAL EXCEPTION 指向本应用）。
+
 ## 一句话结论
 AAR（官方库）嵌入 WebView 宿主的闭环**可行且已实测打通**；唯一硬代价是约 +65MB/设备的引擎体积与对宿主零依赖设计的破坏——G1 立项前请用户先就体积拍板。
