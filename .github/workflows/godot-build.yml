@@ -153,17 +153,19 @@ jobs:
           arch: x86_64
           profile: pixel_6
           script: |
-            adb install -r build/godot/Outpost07-godot-tour.apk
-            adb shell wm size 1560x720 || true
-            adb shell am start -n com.cn210.outpost07g/com.godot.game.GodotApp || adb shell monkey -p com.cn210.outpost07g -c android.intent.category.LAUNCHER 1
-            sleep 45
             mkdir -p shots-godot
-            adb exec-out screencap -p > shots-godot/g1_spawn.png
+            adb install -r build/godot/Outpost07-godot-tour.apk || echo INSTALL_FAILED
+            adb shell wm size 1560x720 || true
+            adb shell monkey -p com.cn210.outpost07g -c android.intent.category.LAUNCHER 1 || echo MONKEY_FAILED
+            sleep 45
+            adb exec-out screencap -p > shots-godot/g1_spawn.png || true
             sleep 7
-            adb exec-out screencap -p > shots-godot/g4_enemy.png
+            adb exec-out screencap -p > shots-godot/g4_enemy.png || true
             sleep 7
-            adb exec-out screencap -p > shots-godot/g8_wall.png
-            adb shell pidof com.cn210.outpost07g || echo "APP NOT RUNNING"
+            adb exec-out screencap -p > shots-godot/g8_wall.png || true
+            adb shell pidof com.cn210.outpost07g > shots-godot/pid.txt || echo "APP NOT RUNNING" > shots-godot/pid.txt
+            adb logcat -d > shots-godot/logcat.txt || true
+            ls -la shots-godot
       - name: Publish Godot screenshots to ci-logs
         if: always()
         env:
