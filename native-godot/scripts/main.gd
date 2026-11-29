@@ -31,14 +31,18 @@ var jump_btn: Button
 var audio_fire: AudioStreamPlayer
 var tracer_mesh: MeshInstance3D
 var tracer_timer := 0.0
+var recoil_pitch := 0.0 # PARITY #6
 
 func _ready() -> void:
 	_build_environment()
 	_build_level()
 	_build_player()
-	_build_enemy(Vector3(0, 0, -12))
+	for spot in [Vector3(3.4, 0, -9.2), Vector3(-4.6, 0, -13.6), Vector3(9.2, 0, 3.2), Vector3(-11.5, 0, -4.0), Vector3(13.0, 0, -15.5), Vector3(-14.0, 0, 8.5), Vector3(6.0, 0, 12.5), Vector3(-2.0, 0, -20.0)]:
+		_build_enemy(spot) # PARITY #31 Web Config.enemies.spots（AI 为阶段性残留）
 	_build_hud()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	tour_mode = FileAccess.file_exists("res://tour.txt")
+	if not tour_mode:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _build_environment() -> void:
 	var we := WorldEnvironment.new()
@@ -51,9 +55,21 @@ func _build_environment() -> void:
 	sky.sky_material = mat
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.55 # PARITY #15 Web environmentIntensity
+	env.background_energy_multiplier = 0.5 # PARITY #16 Web backgroundIntensity
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 1.0 # PARITY #20
 	env.glow_enabled = true
+	env.glow_intensity = 0.5 # PARITY #21 Web bloom strength（机制不同，截图校）
+	env.glow_strength = 1.0
+	env.glow_bloom = 0.05
 	env.ssao_enabled = true
+	env.ssao_radius = 0.55 # PARITY #22（算法不同：Godot SSAO vs Web GTAO）
+	env.ssao_intensity = 1.5
+	env.fog_enabled = true # PARITY #24 线性雾 26→118
+	env.fog_light_color = Color(0x3c / 255.0, 0x4a / 255.0, 0x58 / 255.0)
+	env.fog_depth_begin = 26.0
+	env.fog_depth_end = 118.0
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
@@ -61,7 +77,37 @@ func _build_environment() -> void:
 	sun.light_energy = 3.0
 	sun.rotation_degrees = Vector3(-9, -24, 0)
 	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 120.0 # PARITY #25
 	add_child(sun)
+
+var kit_mat: StandardMaterial3D
+
+func _pbr_mat(set_name: String, uv_scale: Vector3, tint: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load("res://assets/textures/%s/color.jpg" % set_name)
+	m.normal_enabled = true
+	m.normal_texture = load("res://assets/textures/%s/normal.jpg" % set_name)
+	m.roughness_texture = load("res://assets/textures/%s/roughness.jpg" % set_name)
+	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+	m.albedo_color = tint
+	m.uv1_scale = uv_scale
+	return m
+
+func _get_kit_mat() -> StandardMaterial3D:
+	if kit_mat:
+		return kit_mat
+	kit_mat = StandardMaterial3D.new()
+	kit_mat.albedo_texture = load("res://assets/textures/metal/color.jpg")
+	kit_mat.normal_enabled = true
+	kit_mat.normal_texture = load("res://assets/textures/metal/normal.jpg")
+	kit_mat.roughness_texture = load("res://assets/textures/metal/roughness.jpg")
+	kit_mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+	kit_mat.metallic_texture = load("res://assets/textures/metal/metalness.jpg")
+	kit_mat.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
+	kit_mat.metallic = 1.0
+	kit_mat.uv1_triplanar = true # Godot 原生三平面，等效 Web 的 onBeforeCompile 三平面注入
+	kit_mat.uv1_scale = Vector3(1.35, 1.35, 1.35)
+	return kit_mat
 
 func _box(name_: String, pos: Vector3, size: Vector3, color: Color) -> StaticBody3D:
 	var body := StaticBody3D.new()
@@ -70,9 +116,19 @@ func _box(name_: String, pos: Vector3, size: Vector3, color: Color) -> StaticBod
 	var bm := BoxMesh.new()
 	bm.size = size
 	mi.mesh = bm
-	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	m.roughness = 0.85
+	var m: Material
+	match name_:
+		"Ground":
+			m = _pbr_mat("ground", Vector3(5.5, 5.25, 1), Color(0.72, 0.74, 0.75))
+		"WallN", "WallS", "WallW", "WallE":
+			m = _pbr_mat("brick", Vector3(11, 1.35, 1), Color(0.60, 0.62, 0.64))
+		"Pad":
+			m = _pbr_mat("concrete", Vector3(4, 4, 1), Color(0.65, 0.67, 0.68))
+		_:
+			var sm := StandardMaterial3D.new()
+			sm.albedo_color = color
+			sm.roughness = 0.85
+			m = sm
 	mi.material_override = m
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()
@@ -93,6 +149,8 @@ func _spawn_glb(path: String, pos: Vector3, rot_y: float, with_collision: bool) 
 	n.position = pos
 	n.rotation.y = rot_y
 	add_child(n)
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).material_override = _get_kit_mat()
 	if with_collision:
 		_add_static_collision_from_aabb(n)
 	return n
@@ -150,7 +208,7 @@ func _build_player() -> void:
 	player.add_child(cs)
 	add_child(player)
 	head = Node3D.new()
-	head.position.y = 1.62
+	head.position.y = 1.72 # PARITY #3
 	player.add_child(head)
 	cam = Camera3D.new()
 	cam.fov = 74
@@ -267,7 +325,26 @@ func _start_reload() -> void:
 		return
 	weapon_state.reload = 1.65
 
+var tour_mode := false
+var tour_t := 0.0
+const TOUR_POSES := [
+	[Vector3(0, 0.4, 16), 0.0, 0.0],        # 1 出生点全景
+	[Vector3(0, 0.62, -2), 0.0, 0.0],       # 4 面对敌人近景(平台上朝 -Z)
+	[Vector3(-9, 0.4, -6), -1.2, 0.0],      # 8 贴墙/掩体近景
+]
+
 func _process(dt: float) -> void:
+	if tour_mode:
+		tour_t += dt
+		var idx := int(tour_t / 6.0) % TOUR_POSES.size()
+		var pose: Array = TOUR_POSES[idx]
+		player.global_position = pose[0]
+		yaw = pose[1]
+		pitch = pose[2]
+		player.velocity = Vector3.ZERO
+		player.rotation.y = yaw
+		head.rotation.x = pitch
+		return
 	_update_player(dt)
 	_update_weapon(dt)
 	if tracer_timer > 0.0:
@@ -285,15 +362,19 @@ func _update_player(dt: float) -> void:
 	var dir := (player.transform.basis * Vector3(mv.x, 0, mv.y))
 	dir.y = 0
 	dir = dir.normalized() if dir.length() > 0.01 else Vector3.ZERO
-	player.velocity.x = dir.x * speed * max(abs(mv.x), abs(mv.y)) if mv.length() > 0.01 else 0.0
-	player.velocity.z = dir.z * speed * max(abs(mv.x), abs(mv.y)) if mv.length() > 0.01 else 0.0
+	# PARITY #9：水平速度指数趋近（近似 Web accel 46 / friction 12 的手感曲线）
+	var target := Vector3(dir.x, 0, dir.z) * speed * clamp(mv.length(), 0.0, 1.0)
+	var hv := Vector3(player.velocity.x, 0, player.velocity.z).lerp(target, 1.0 - exp(-10.0 * dt))
+	player.velocity.x = hv.x
+	player.velocity.z = hv.z
 	if not player.is_on_floor():
 		player.velocity.y -= GRAVITY * dt
 	elif Input.is_key_pressed(KEY_SPACE):
 		player.velocity.y = JUMP
 	player.move_and_slide()
 	player.rotation.y = yaw
-	head.rotation.x = pitch
+	recoil_pitch = recoil_pitch * exp(-14.0 * dt) # PARITY #6 后坐回弹 damp 14
+	head.rotation.x = pitch + recoil_pitch
 
 func _update_weapon(dt: float) -> void:
 	weapon_state.cool -= dt
@@ -314,8 +395,12 @@ func _fire() -> void:
 	weapon_state.ammo -= 1
 	weapon_state.cool = 0.098
 	audio_fire.play()
+	recoil_pitch += 0.0042 * randf_range(0.75, 1.25) # PARITY #6 单发后坐
 	var from := cam.global_position
-	var to := from + (-cam.global_transform.basis.z) * 120.0
+	var fwd := -cam.global_transform.basis.z
+	# PARITY #28 腰射散布 0.016 rad
+	fwd = (fwd + cam.global_transform.basis.x * randf_range(-0.016, 0.016) + cam.global_transform.basis.y * randf_range(-0.016, 0.016)).normalized()
+	var to := from + fwd * 120.0
 	var query := PhysicsRayQueryParameters3D.create(from, to)
 	query.exclude = [player.get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
@@ -324,7 +409,7 @@ func _fire() -> void:
 		end = hit.position
 		for e in enemies:
 			if e.alive and (hit.collider == e.body or (hit.collider as Node).get_parent() == e.node):
-				e.health -= 26
+				e.health -= 68 if hit.position.y > 1.35 else 26 # PARITY #30 爆头×2.2 近似（按命中高度）
 				if e.health <= 0:
 					e.alive = false
 					(e.node as Node3D).rotate_x(deg_to_rad(-80))
