@@ -3,18 +3,21 @@ Archive:  ../build/g0/probe.apk
 ---------  ---------- -----   ----
        56  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
   5926692  1981-01-01 01:01   classes.dex
-    40828  1981-01-01 01:01   classes2.dex
+    41036  1981-01-01 01:01   classes2.dex
       828  1981-01-01 01:01   classes3.dex
   6933952  1981-01-01 01:01   lib/arm64-v8a/libc++_shared.so
  65494072  1981-01-01 01:01   lib/arm64-v8a/libgodot_android.so
       623  1981-01-01 01:01   assets/.godot/exported/133200997/export-aaf540fa6210545e4507c1c9f4234b29-probe.scn
        27  1981-01-01 01:01   assets/.godot/global_script_class_cache.cfg
-       39  1981-01-01 01:01   assets/.godot/uid_cache.bin
+      402  1981-01-01 01:01   assets/.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex
+       65  1981-01-01 01:01   assets/.godot/uid_cache.bin
        44  1981-01-01 01:01   assets/_cl_
-      502  1981-01-01 01:01   assets/project.binary
+      193  1981-01-01 01:01   assets/icon.svg.import
+      208  1981-01-01 01:01   assets/icon.svg
+      557  1981-01-01 01:01   assets/project.binary
        98  1981-01-01 01:01   assets/scenes/probe.tscn.remap
        40  1981-01-01 01:01   assets/scripts/probe.gd.remap
-      643  1981-01-01 01:01   assets/scripts/probe.gdc
+      624  1981-01-01 01:01   assets/scripts/probe.gdc
      1738  1981-01-01 01:01   DebugProbesKt.bin
         6  1981-01-01 01:01   META-INF/androidx.activity_activity.version
         6  1981-01-01 01:01   META-INF/androidx.annotation_annotation-experimental.version
@@ -90,25 +93,25 @@ Archive:  ../build/g0/probe.apk
       616  1981-01-01 01:01   res/layout/splash_screen_view.xml
      2612  1981-01-01 01:01   res/layout/status_bar_ongoing_event_progress_bar.xml
       448  1981-01-01 01:01   res/mipmap-anydpi-v26/icon.xml
-     3725  1981-01-01 01:01   res/mipmap-hdpi-v4/icon.png
+     1962  1981-01-01 01:01   res/mipmap-hdpi-v4/icon.png
       120  1981-01-01 01:01   res/mipmap-hdpi-v4/icon_background.png
-     2998  1981-01-01 01:01   res/mipmap-hdpi-v4/icon_foreground.png
-     2635  1981-01-01 01:01   res/mipmap-mdpi-v4/icon.png
+     8779  1981-01-01 01:01   res/mipmap-hdpi-v4/icon_foreground.png
+     1163  1981-01-01 01:01   res/mipmap-mdpi-v4/icon.png
       106  1981-01-01 01:01   res/mipmap-mdpi-v4/icon_background.png
-     1909  1981-01-01 01:01   res/mipmap-mdpi-v4/icon_foreground.png
-     5149  1981-01-01 01:01   res/mipmap-xhdpi-v4/icon.png
+     3765  1981-01-01 01:01   res/mipmap-mdpi-v4/icon_foreground.png
+     1556  1981-01-01 01:01   res/mipmap-xhdpi-v4/icon.png
       140  1981-01-01 01:01   res/mipmap-xhdpi-v4/icon_background.png
-     4490  1981-01-01 01:01   res/mipmap-xhdpi-v4/icon_foreground.png
-     8117  1981-01-01 01:01   res/mipmap-xxhdpi-v4/icon.png
+     8977  1981-01-01 01:01   res/mipmap-xhdpi-v4/icon_foreground.png
+     3474  1981-01-01 01:01   res/mipmap-xxhdpi-v4/icon.png
       197  1981-01-01 01:01   res/mipmap-xxhdpi-v4/icon_background.png
-     7415  1981-01-01 01:01   res/mipmap-xxhdpi-v4/icon_foreground.png
-    11712  1981-01-01 01:01   res/mipmap-xxxhdpi-v4/icon.png
+    29454  1981-01-01 01:01   res/mipmap-xxhdpi-v4/icon_foreground.png
+     3304  1981-01-01 01:01   res/mipmap-xxxhdpi-v4/icon.png
       275  1981-01-01 01:01   res/mipmap-xxxhdpi-v4/icon_background.png
-    11325  1981-01-01 01:01   res/mipmap-xxxhdpi-v4/icon_foreground.png
-    11712  1981-01-01 01:01   res/mipmap/icon.png
+    49717  1981-01-01 01:01   res/mipmap-xxxhdpi-v4/icon_foreground.png
+     3304  1981-01-01 01:01   res/mipmap/icon.png
       106  1981-01-01 01:01   res/mipmap/icon_background.png
-     1909  1981-01-01 01:01   res/mipmap/icon_foreground.png
+    49717  1981-01-01 01:01   res/mipmap/icon_foreground.png
       668  1981-01-01 01:01   res/xml/godot_provider_paths.xml
     51496  1981-01-01 01:01   resources.arsc
 ---------                     -------
- 78594625                     109 files
+ 78687774                     112 files

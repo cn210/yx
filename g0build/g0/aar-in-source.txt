@@ -1,0 +1,2 @@
+ 95163000  2024-08-15 03:41   libs/debug/godot-lib.template_debug.aar
+ 90628169  2024-08-15 03:41   libs/release/godot-lib.template_release.aar
