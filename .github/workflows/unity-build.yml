@@ -1,0 +1,30 @@
+name: Unity Android Build (pilot)
+# 需要 Secret: UNITY_LICENSE（见 unity-activate.yml 的说明）。没有它这个 workflow 会在激活一步失败——这是预期的。
+on:
+  workflow_dispatch:
+  push:
+    paths: ['native-unity/**', '.github/workflows/unity-build.yml']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { lfs: true }
+      - uses: actions/cache@v4
+        with:
+          path: native-unity/Library
+          key: Library-unity-android
+      - name: Build pilot APK (scene generated from code)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: native-unity
+          unityVersion: 2022.3.48f1
+          targetPlatform: Android
+          buildMethod: BuildScript.BuildAndroid
+          buildsPath: build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Outpost07-pilot-apk
+          path: build/android

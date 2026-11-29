@@ -1,0 +1,18 @@
+name: Unity License Activation (manual, run me first)
+# 你只需跑这一次：Actions → 本 workflow → Run workflow
+# 跑完在 Artifacts 里下载 .alf 文件 → 到 https://license.unity3d.com/manual 上传 → 拿到 .ulf 文件
+# 把 .ulf 的【全部文本】粘贴到仓库 Secrets: UNITY_LICENSE（Settings → Secrets → Actions）
+# 许可证文件不是你的账号密码，不要发给任何人（包括我），只放 Secret 里。
+on: workflow_dispatch
+jobs:
+  activation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: game-ci/unity-activation-file-requester@v2
+        id: getManualLicenseFile
+        with:
+          unityVersion: 2022.3.48f1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Unity_v2022.3.48f1.alf
+          path: ${{ steps.getManualLicenseFile.outputs.filePath }}
