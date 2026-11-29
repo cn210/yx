@@ -56,6 +56,12 @@ android {
         // VectorDrawable，默认就走 framework 实现，不需要 support 兼容层
     }
 
+    // G0：AAPT 默认 ignoreAssetsPattern 含 ".*"，会把 Godot 项目的 .godot/ 目录整个过滤掉
+    // （引擎报 Cannot open res://.godot/exported/.../*.scn）。Godot 官方模板同款解法：去掉 .* 项。
+    aaptOptions {
+        ignoreAssetsPattern = "!.svn:!.git:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
