@@ -326,6 +326,7 @@ func _start_reload() -> void:
 	weapon_state.reload = 1.65
 
 var tour_mode := false
+var tour_saved := {}
 var tour_t := 0.0
 const TOUR_POSES := [
 	[Vector3(0, 0.4, 16), 0.0, 0.0],        # 1 出生点全景
@@ -337,6 +338,16 @@ func _process(dt: float) -> void:
 	if tour_mode:
 		tour_t += dt
 		var idx := int(tour_t / 6.0) % TOUR_POSES.size()
+		# CI 自动截图：每个机位停稳后存一帧到 user://shots/，全部拍完退出
+		var phase := tour_t - int(tour_t / 6.0) * 6.0
+		if phase > 4.0 and not tour_saved.has(idx):
+			tour_saved[idx] = true
+			await RenderingServer.frame_post_draw
+			var img := get_viewport().get_texture().get_image()
+			DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://shots"))
+			img.save_png(ProjectSettings.globalize_path("user://shots") + "/g%d.png" % (idx + 1))
+			if tour_saved.size() >= TOUR_POSES.size():
+				get_tree().quit()
 		var pose: Array = TOUR_POSES[idx]
 		player.global_position = pose[0]
 		yaw = pose[1]

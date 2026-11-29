@@ -132,6 +132,7 @@ jobs:
 
   shots:
     needs: build
+    if: false # 模拟器被 Vulkan 负载拖垮(启动器ANR)，改用 shots-desktop 无头截图
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -172,4 +173,37 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p .ci-logs && cp -r shots-godot .ci-logs/ 2>/dev/null || true
+          bash scripts/ci-publish-logs.sh || true
+
+  shots-desktop:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download Godot
+        run: |
+          mkdir -p /tmp/godot && cd /tmp/godot
+          curl -fL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+      - name: Headless tour screenshots (Xvfb + Compatibility 软件渲染)
+        working-directory: native-godot
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null 2>&1 || true
+          touch tour.txt
+          timeout 240 xvfb-run -a /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --path . --rendering-driver opengl3 --resolution 1280x720 >> /tmp/tour.log 2>&1 || true
+          rm -f tour.txt
+          tail -20 /tmp/tour.log
+          find ~/.local/share/godot -name "g*.png" 2>/dev/null
+      - name: Publish tour screenshots to ci-logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .ci-logs/shots-godot-desktop
+          find ~/.local/share/godot -path "*shots*" -name "g*.png" -exec cp {} .ci-logs/shots-godot-desktop/ \; 2>/dev/null || true
+          cp /tmp/tour.log .ci-logs/shots-godot-desktop/ 2>/dev/null || true
+          ls -la .ci-logs/shots-godot-desktop/ || true
           bash scripts/ci-publish-logs.sh || true
