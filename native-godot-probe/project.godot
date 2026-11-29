@@ -1,0 +1,22 @@
+; G0 验证探针：最简 Godot 项目，只打印初始化日志并发起一次 JS Bridge 通知。
+; 不渲染游戏画面、不跑游戏逻辑（职责边界见 docs/MAINLINE-ROLLBACK.md 后续方案）。
+
+config_version=5
+
+[application]
+
+config/name="OUTPOST 07 G0 Probe"
+run/main_scene="res://scenes/probe.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+
+[display]
+
+window/size/viewport_width=320
+window/size/viewport_height=180
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

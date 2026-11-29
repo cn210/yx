@@ -17,6 +17,11 @@ import { isTouchDevice } from './game/TouchControls.js';
 
 // ---------------------------------------------------------------- 宿主桥
 const host = window.AndroidHost ?? null;
+
+// G0 探针入口：宿主（最终来自 Godot 模块）转交的字符串原样打到 console，不影响任何玩法/画质逻辑
+window.__onGodotProbe = (msg) => {
+  console.log('[GodotProbe] ' + String(msg));
+};
 const stageEl = () => document.getElementById('load-status');
 
 /** 上报一条日志：宿主 logcat + 屏幕诊断面板都能看到 */

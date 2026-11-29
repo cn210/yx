@@ -102,4 +102,9 @@ tasks.withType<JavaCompile> {
 //       APK 体积也更小。宿主界面完全由 MainActivity 代码构建。
 // ---------------------------------------------------------------------------
 dependencies {
+    // G0 探针（第三路径：网页为主体、Godot AAR 做设备性能探测——本阶段仅验证共存+通信）：
+    // 官方 Godot Android 库。注意 Godot 4.3 没有"项目导出 AAR"功能（见 godot PR #123574），
+    // 嵌入走官方库 + 探针项目 .pck 数据包（CI 在打包时注入 app assets，无 pck 时宿主自动跳过）。
+    implementation("org.godotengine:godot:4.3.0.stable")
+    implementation("androidx.fragment:fragment:1.7.1")
 }

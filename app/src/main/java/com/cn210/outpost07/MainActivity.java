@@ -68,7 +68,7 @@ import java.util.Map;
  * {@link WindowInsetsController}（API 30+）或 {@code setSystemUiVisibility}（API 26–29）完成。
  * 原因见 docs/ANDROID.md §7。
  */
-public class MainActivity extends Activity {
+public class MainActivity extends androidx.fragment.app.FragmentActivity {
 
     private static final String TAG = "OUTPOST07";
     private static final String HOST = "appassets.androidplatform.net";
@@ -98,6 +98,52 @@ public class MainActivity extends Activity {
     private AssetManager assets;
     private FrameLayout root;
     private WebView webView;
+
+    // G0 探针：宿主实例静态引用（供 GodotProbeBridge 转交信号）；无 main.pck 资产时探针完全不启动
+    private static volatile MainActivity sInstance;
+
+    /** Godot 探针就绪信号入口（由 GodotProbeBridge 在 Godot 线程调用，切回 UI 线程转交 WebView）。 */
+    public static void onGodotProbeReady() {
+        MainActivity a = sInstance;
+        if (a != null) a.deliverGodotReady();
+    }
+
+    private void deliverGodotReady() {
+        ui.post(() -> {
+            addLog("godot", "GodotProbe: godot_ready -> WebView");
+            if (webView != null) {
+                webView.evaluateJavascript(
+                    "window.__onGodotProbe&&window.__onGodotProbe('godot_ready')", null);
+            }
+        });
+    }
+
+    /** G0：仅当 APK 内含探针数据包 main.pck 时才挂载 1x1 的 GodotFragment（置于 WebView 之下，不可见）。 */
+    private void startGodotProbeIfPresent() {
+        boolean hasPck;
+        try (java.io.InputStream in = getAssets().open("main.pck")) {
+            hasPck = true;
+        } catch (Throwable t) {
+            hasPck = false;
+        }
+        if (!hasPck) {
+            addLog("godot", "GodotProbe: 无 main.pck，跳过（主线纯 Web 模式）");
+            return;
+        }
+        try {
+            FrameLayout holder = new FrameLayout(this);
+            holder.setId(View.generateViewId());
+            root.addView(holder, 0, new FrameLayout.LayoutParams(1, 1));
+            getSupportFragmentManager().beginTransaction()
+                .add(holder.getId(), new org.godotengine.godot.GodotFragment())
+                .commitNow();
+            addLog("godot", "GodotProbe: GodotFragment 已挂载 (1x1, WebView 之下)");
+        } catch (Throwable t) {
+            // 探针失败绝不连累主线：记录后继续纯 Web 运行
+            addLog("godot", "GodotProbe: 挂载失败，继续纯 Web: " + t);
+            Log.e(TAG, "GodotProbe mount failed", t);
+        }
+    }
 
     private LinearLayout errorPanel;
     private TextView errorText;
@@ -158,7 +204,9 @@ public class MainActivity extends Activity {
         // 而它在 onCreate 里 → 进程当场崩溃 → 真机表现就是"一打开就闪退"。
         enterImmersiveMode();
 
+        sInstance = this;
         createWebView();
+        startGodotProbeIfPresent();
         buildErrorPanel();
         if (webView == null) {
             // createWebView() 已经用 showError 说明了原因（WebView 缺失/被停用），

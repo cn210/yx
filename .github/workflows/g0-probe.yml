@@ -1,0 +1,154 @@
+name: G0 Probe (Godot AAR embed validation)
+# 第三路径 G0：验证 Godot 库嵌入 WebView 宿主的最小闭环（共存 + 通信 + 体积/延迟数据）。
+# 与主线 android-build.yml 独立：本 workflow 在打包时注入探针 pck，主线包不带 pck 时探针自动跳过。
+on:
+  workflow_dispatch:
+  push:
+    paths: ['native-godot-probe/**', 'app/**', 'src/main.js', '.github/workflows/g0-probe.yml']
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: 4.3-stable
+
+jobs:
+  g0build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL || true
+
+      - name: Download Godot editor + templates
+        run: |
+          mkdir -p /tmp/godot && cd /tmp/godot
+          curl -fL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl -fL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          unzip -q godot.zip
+
+      - name: Install templates + list godot-lib AAR (步骤1证据：官方库体积)
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable /tmp/g0report
+          cd /tmp/godot && unzip -q -o templates.tpz
+          cp -r templates/* ~/.local/share/godot/export_templates/4.3.stable/
+          { echo "== templates 内的 godot-lib AAR =="; find ~/.local/share/godot/export_templates -name "*.aar" -exec ls -la {} \;
+            echo "== android_source 概览 =="; ls ~/.local/share/godot/export_templates/4.3.stable | head; } | tee /tmp/g0report/aar-listing.txt
+
+      - name: Point Godot at Android SDK
+        run: |
+          mkdir -p ~/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n\nexport/android/android_sdk_path = "%s"\n' "${ANDROID_HOME}" > ~/.config/godot/editor_settings-4.3.tres
+
+      - name: Install Android build template into probe project
+        run: |
+          cd /tmp/godot && unzip -q -o templates.tpz "templates/android_source.zip"
+          mkdir -p $GITHUB_WORKSPACE/native-godot-probe/android/build
+          unzip -q -o templates/android_source.zip -d $GITHUB_WORKSPACE/native-godot-probe/android/build
+          printf '4.3.stable' > $GITHUB_WORKSPACE/native-godot-probe/android/.build_version
+
+      - name: Export probe APK (debug) + extract pck
+        working-directory: native-godot-probe
+        run: |
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import > /tmp/probe-import.log 2>&1 || true
+          grep -E "Parse Error|SCRIPT ERROR" /tmp/probe-import.log && exit 1 || true
+          mkdir -p ../build/g0
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --export-debug "Android" ../build/g0/probe.apk > /tmp/probe-export.log 2>&1 || true
+          tail -20 /tmp/probe-export.log
+          ls -la ../build/g0/
+          { echo "== probe.apk 内的 pck/assets =="; unzip -l ../build/g0/probe.apk | grep -iE "pck|assets" | head -20; } | tee /tmp/g0report/probe-apk-listing.txt
+          PCK=$(unzip -l ../build/g0/probe.apk | grep -oE "assets/[^ ]*\.pck" | head -1)
+          echo "PCK in apk: $PCK"
+          unzip -o -q ../build/g0/probe.apk "$PCK" -d /tmp/probeapk
+          cp "/tmp/probeapk/$PCK" ../app/src/main/assets/main.pck
+          ls -la ../app/src/main/assets/main.pck
+
+      - name: Gradle build host APK with Godot lib (步骤2证据)
+        run: |
+          chmod +x gradlew
+          ./scripts/ci-gradle.sh assembleDebug || { echo "GRADLE_BUILD_FAILED"; exit 1; }
+          ./scripts/ci-gradle.sh assembleRelease || true
+
+      - name: Size report (步骤3证据A：体积对比)
+        run: |
+          { echo "== G0 APK 体积报告 (baseline release 2026-11-29 = 4275535 bytes) =="
+            ls -la app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release.apk 2>/dev/null
+            DBG=$(stat -c%s app/build/outputs/apk/debug/app-debug.apk 2>/dev/null || echo 0)
+            echo "debug_apk_bytes=$DBG"
+            echo "== APK 内 godot 相关条目 =="
+            unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -iE "godot|libgodot|\.pck" | head -30
+          } | tee /tmp/g0report/sizes.txt
+
+      - name: Upload G0 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: g0-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish G0 evidence to ci-logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .ci-logs/g0
+          cp -r /tmp/g0report/* .ci-logs/g0/ 2>/dev/null || true
+          cp /tmp/probe-export.log .ci-logs/g0/ 2>/dev/null || true
+          bash scripts/ci-publish-logs.sh || true
+
+  g0emu:
+    name: G0 emulator (API 34)
+    needs: g0build
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download G0 APK
+        uses: actions/download-artifact@v4
+        with:
+          name: g0-apk
+          path: app/build/outputs/apk/debug
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
+      - name: Run in emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          API_LEVEL: 34
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -camera-back none -camera-front none
+          script: |
+            adb wait-for-device
+            chmod +x scripts/ci-emulator-smoke.sh
+            API_LEVEL=34 ./scripts/ci-emulator-smoke.sh
+            mkdir -p .ci-logs/g0emu34
+            grep -aE "GodotModule|GodotProbe|godot_ready" .ci-logs/emulator-34/logcat.txt > .ci-logs/g0emu34/godot-evidence.txt || true
+            cp .ci-logs/emulator-34/screen.png .ci-logs/g0emu34/ 2>/dev/null || true
+            cp .ci-logs/emulator-34/result.txt .ci-logs/g0emu34/ 2>/dev/null || true
+      - name: Publish G0 emulator evidence
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUT_DIR: g0emu34
+        run: |
+          bash scripts/ci-publish-logs.sh || true
+          cat .ci-logs/g0emu34/godot-evidence.txt 2>/dev/null || true
