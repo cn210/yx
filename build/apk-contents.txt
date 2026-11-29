@@ -1,4 +1,4 @@
-Archive:  app/build/outputs/apk/debug/app-debug.apk
+Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
   Length      Date    Time    Name
 ---------  ---------- -----   ----
        56  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
@@ -6,12 +6,6 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
     38816  1981-01-01 01:01   classes2.dex
     37892  1981-01-01 01:01   classes3.dex
    112076  1981-01-01 01:01   classes4.dex
-  6933952  1981-01-01 01:01   lib/arm64-v8a/libc++_shared.so
- 60050568  1981-01-01 01:01   lib/arm64-v8a/libgodot_android.so
-  4359916  1981-01-01 01:01   lib/armeabi-v7a/libc++_shared.so
- 65004956  1981-01-01 01:01   lib/armeabi-v7a/libgodot_android.so
-  5645372  1981-01-01 01:01   lib/x86/libc++_shared.so
- 73706068  1981-01-01 01:01   lib/x86/libgodot_android.so
   6716064  1981-01-01 01:01   lib/x86_64/libc++_shared.so
  65061288  1981-01-01 01:01   lib/x86_64/libgodot_android.so
      1062  1981-01-01 01:01   assets/www/assets/audio/KENNEY-LICENSE.md
@@ -23,7 +17,7 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
      5885  1981-01-01 01:01   assets/www/assets/audio/land.ogg
     11694  1981-01-01 01:01   assets/www/assets/audio/weapon_change.ogg
   3614377  1981-01-01 01:01   assets/www/assets/hdri/puresky_evening_srgb.hdr
-   931129  1981-01-01 01:01   assets/www/assets/index-BWZ6JZaU.js
+   935715  1981-01-01 01:01   assets/www/assets/index-CfY06Wu3.js
     23876  1981-01-01 01:01   assets/www/assets/index-ei5v2NfV.css
    324096  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_2Legs_Gun.glb
    324204  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_Flying_Gun.glb
@@ -181,4 +175,4 @@ Archive:  app/build/outputs/apk/debug/app-debug.apk
      3399  1981-01-01 01:01   kotlin/ranges/ranges.kotlin_builtins
      2426  1981-01-01 01:01   kotlin/reflect/reflect.kotlin_builtins
 ---------                     -------
-302223257                     179 files
+ 86527011                     173 files

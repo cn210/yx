@@ -6,17 +6,11 @@ Daemon will be stopped at the end of the build
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
-> Task :app:mergeReleaseNativeLibs
 > Task :app:processReleaseNavigationResources
 > Task :app:parseReleaseLocalResources
-
-> Task :app:stripReleaseDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libc++_shared.so, libgodot_android.so. Run with --info option to learn more.
-
 > Task :app:generateReleaseRFile
-> Task :app:extractReleaseNativeSymbolTables
 > Task :app:javaPreCompileRelease
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mergeReleaseNativeLibs
 
 > Task :app:compileReleaseJavaWithJavac
 /home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:715: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
@@ -57,6 +51,12 @@ Unable to strip the following libraries, packaging them as they are: libc++_shar
 > Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:compileReleaseNavigationResources
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libc++_shared.so, libgodot_android.so. Run with --info option to learn more.
+
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
 > Task :app:mergeReleaseResources
@@ -72,17 +72,17 @@ Unable to strip the following libraries, packaging them as they are: libc++_shar
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
-> Task :app:mergeExtDexRelease
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseJavaResource
 > Task :app:optimizeReleaseResources
-> Task :app:mergeDexRelease
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
@@ -90,6 +90,6 @@ Unable to strip the following libraries, packaging them as they are: libc++_shar
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 23s
+BUILD SUCCESSFUL in 29s
 42 actionable tasks: 42 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html

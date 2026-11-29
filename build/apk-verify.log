@@ -1,18 +1,18 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 294529014 Nov 29 09:29 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner 293706532 Nov 29 09:30 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 78769461 Nov 29 14:44 app/build/outputs/apk/debug/app-x86_64-debug.apk
+-rw-r--r-- 1 runner runner 73165317 Nov 29 14:44 app/build/outputs/apk/release/app-arm64-v8a-release.apk
 
 == 包内容 ==
 www 文件数：58
-总条目数：179
-大小：281M
+总条目数：173
+大小：76M
 
 == web 产物语法检查 ==
 
-检查目录：/home/runner/work/yx/yx/app/src/main/assets/www（7.98 MB）
+检查目录：/home/runner/work/yx/yx/app/src/main/assets/www（7.99 MB）
 
   ✔ 内联脚本 #0 语法正确（5804 字符）
-  ✔ bundle 无 ?? / ?. 残留（908 KB）
+  ✔ bundle 无 ?? / ?. 残留（912 KB）
   ✔ 运行时 API 在 index.html 都有 polyfill 兜底
   ✔ bundle 中有启动心跳 window.__hb
   ✔ bundle 语法正确
@@ -135,12 +135,12 @@ supports-screens: 'small' 'normal' 'large' 'xlarge'
 supports-any-density: 'true'
 locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh-CN' 'zh-HK' 'zh-TW' 'zu'
 densities: '160' '240' '320' '480' '640' '65534'
-native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+native-code: 'x86_64'
 已锁横屏：uses-feature android.hardware.screen.landscape ✔
 包名 / minSdk / targetSdk / 启动 Activity / GLES3 全部符合预期 ✔
 
 == apksigner verify ==
--- app/build/outputs/apk/debug/app-debug.apk
+-- app/build/outputs/apk/debug/app-x86_64-debug.apk
 Verifies
 Verified using v1 scheme (JAR signing): false
 Verified using v2 scheme (APK Signature Scheme v2): true
@@ -150,16 +150,16 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 0876911b797464c07656627203bf05572f9de2e979111f07178ea2d8c68a9572
-Signer #1 certificate SHA-1 digest: 5bc4e95b16e99b6655999415cf0d9d192801559c
-Signer #1 certificate MD5 digest: 274d81d8afb697d84dcdc600eb45f5e1
+Signer #1 certificate SHA-256 digest: c1549cabf4809a36d57c5a39cc70c06df7a14d6b5b51083a531b01d3a76a0006
+Signer #1 certificate SHA-1 digest: 2e43823ca7e23259d6c3a710549077246acff48c
+Signer #1 certificate MD5 digest: 1f36870a504c2b1781e96eea41ebdacd
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: 6dfb7cc7d47842628ecd3db096ca108a1f12fdff9c007358c8a2057c1be906fa
-Signer #1 public key SHA-1 digest: 907521134c22579a8f7f4c2214044da7c54a930d
-Signer #1 public key MD5 digest: bf90359fb0f103863c55850d53f1a6e1
+Signer #1 public key SHA-256 digest: e90c487d9bd821229d12d041d91d7c915f04a077822252255d5c4cb245ed71c4
+Signer #1 public key SHA-1 digest: c8b00e0fedc4f77b0c357013fdfeeb5b480b963f
+Signer #1 public key MD5 digest: d16b27f229678e603b46b96e328d21de
 签名有效 ✔
--- app/build/outputs/apk/release/app-release.apk
+-- app/build/outputs/apk/release/app-arm64-v8a-release.apk
 Verifies
 Verified using v1 scheme (JAR signing): false
 Verified using v2 scheme (APK Signature Scheme v2): true
@@ -336,7 +336,7 @@ debugRuntimeClasspath - Resolved configuration for runtime for variant: debug
 
 A web-based, searchable dependency report is available by adding the --scan option.
 
-BUILD SUCCESSFUL in 8s
+BUILD SUCCESSFUL in 10s
 1 actionable task: 1 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
 依赖组：androidx.activity androidx.annotation androidx.arch.core androidx.collection androidx.concurrent androidx.core androidx.customview androidx.fragment androidx.lifecycle androidx.loader androidx.profileinstaller androidx.savedstate androidx.startup androidx.tracing androidx.versionedparcelable androidx.viewpager com.google.guava org.godotengine org.jetbrains org.jetbrains.kotlin org.jetbrains.kotlinx 
