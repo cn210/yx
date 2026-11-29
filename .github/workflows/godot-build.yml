@@ -1,0 +1,93 @@
+name: Godot Android Build (OUTPOST 07 native)
+# Godot 导出不需要任何许可证/账号：编辑器与导出模板直接从 GitHub Releases 拉。
+# 这正是 Godot 路线对"手机用户 + agent 全自动"的结构性优势。
+on:
+  workflow_dispatch:
+  push:
+    paths: ['native-godot/**', '.github/workflows/godot-build.yml']
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: 4.3-stable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL || true
+
+      - name: Download Godot editor + export templates (GitHub Releases)
+        run: |
+          mkdir -p /tmp/godot
+          cd /tmp/godot
+          curl -fL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl -fL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          unzip -q godot.zip
+          ls -la
+
+      - name: Install export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+          cd /tmp/godot && unzip -q -o templates.tpz && cp -r templates/* ~/.local/share/godot/export_templates/4.3.stable/
+          ls ~/.local/share/godot/export_templates/4.3.stable | head
+
+      - name: Point Godot at Android SDK
+        run: |
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.3.tres <<TRES
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME}"
+          TRES
+          echo "ANDROID_HOME=${ANDROID_HOME}"
+
+      - name: Import project (headless)
+        working-directory: native-godot
+        run: /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import 2>&1 | tail -20
+
+      - name: Export Android APK (release)
+        working-directory: native-godot
+        run: |
+          mkdir -p ../build/godot
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --export-release "Android" ../build/godot/Outpost07-godot.apk 2>&1 | tail -30
+          ls -la ../build/godot/
+
+      - name: Verify APK
+        run: |
+          APK=build/godot/Outpost07-godot.apk
+          test -f "$APK"
+          ls -la "$APK"
+          "${ANDROID_HOME}/build-tools/34.0.0/aapt2" dump badging "$APK" 2>/dev/null | head -5 || \
+          $(find "${ANDROID_HOME}/build-tools" -name aapt2 | sort | tail -1) dump badging "$APK" | head -5
+
+      - name: Publish APK to apk-artifacts branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .pub && cp build/godot/Outpost07-godot.apk .pub/
+          cat > .pub/GODOT-README.md <<MD
+          # OUTPOST 07 — Godot 原生版
+          - [Outpost07-godot.apk](./Outpost07-godot.apk) — Godot 4.3 导出（包名 com.cn210.outpost07g，可与 Web 版共存）
+          - 构建：${GITHUB_SHA} / run ${GITHUB_RUN_ID}
+          MD
+          cd .pub && git init -q && git config user.name ci-bot && git config user.email ci-bot@users.noreply.github.com
+          git checkout -q --orphan pub && git add -A && git commit -qm "godot apk ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:apk-godot-artifacts
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Outpost07-godot-apk
+          path: build/godot/
