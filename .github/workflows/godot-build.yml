@@ -2,9 +2,7 @@ name: Godot Android Build (OUTPOST 07 native)
 # Godot 导出不需要任何许可证/账号：编辑器与导出模板直接从 GitHub Releases 拉。
 # 这正是 Godot 路线对"手机用户 + agent 全自动"的结构性优势。
 on:
-  workflow_dispatch:
-  push:
-    paths: ['native-godot/**', '.github/workflows/godot-build.yml']
+  workflow_dispatch: # 2026-11-29 回退決議：Godot 降為輔助/實驗線，僅手動觸發，主線為 WebView
 
 permissions:
   contents: write
