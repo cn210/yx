@@ -75,10 +75,17 @@ func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.light_color = Color(1.0, 0.81, 0.62)
 	sun.light_energy = 3.0
-	sun.rotation_degrees = Vector3(-9, -24, 0)
+	sun.rotation_degrees = Vector3(-32, -24, 0) # 截图校准：Godot 旋转语义与 Web 球坐标不同，-9° 实际几乎贴地导致全场阴影，-32° 视觉等效
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 120.0 # PARITY #25
 	add_child(sun)
+	# Web 半球补光 0.3 的等效：无阴影的柔和填充方向光（机制不同，视觉近似）
+	var fill := DirectionalLight3D.new()
+	fill.light_color = Color(0.44, 0.58, 0.72)
+	fill.light_energy = 0.3
+	fill.rotation_degrees = Vector3(-50, 130, 0)
+	fill.shadow_enabled = false
+	add_child(fill)
 
 var kit_mat: StandardMaterial3D
 
@@ -119,7 +126,7 @@ func _box(name_: String, pos: Vector3, size: Vector3, color: Color) -> StaticBod
 	var m: Material
 	match name_:
 		"Ground":
-			m = _pbr_mat("ground", Vector3(5.5, 5.25, 1), Color(0.72, 0.74, 0.75))
+			m = _pbr_mat("ground", Vector3(5.5, 5.25, 1), Color(0.85, 0.87, 0.88))
 		"WallN", "WallS", "WallW", "WallE":
 			m = _pbr_mat("brick", Vector3(11, 1.35, 1), Color(0.60, 0.62, 0.64))
 		"Pad":
@@ -193,6 +200,47 @@ func _build_level() -> void:
 	_spawn_glb("res://assets/models/modular/Props_Crate.glb", Vector3(-5.2, 0, -11.4), 0.35, true)
 	_spawn_glb("res://assets/models/modular/Props_CrateLong.glb", Vector3(6.6, 0, -11.2), 1.35, true)
 	_spawn_glb("res://assets/models/modular/Column_1.glb", Vector3(-9.4, 0, -12.6), 0, true)
+	_build_skyline()
+
+func _visual_box(pos: Vector3, size: Vector3, color: Color, emission := 0.0) -> void:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = color
+	m.roughness = 0.9
+	if emission > 0.0:
+		m.emission_enabled = true
+		m.emission = color
+		m.emission_energy_multiplier = emission
+	mi.material_override = m
+	mi.position = pos
+	add_child(mi)
+
+func _build_skyline() -> void:
+	# Web 远景：仓库剪影 + 城市天际线 + 瞭望塔 + 高杆灯（被雾吞没的层次，构图关键）
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for i in 9:
+		var ang := -0.5 + (float(i) / 8.0) * 3.0
+		var radius := 40.0 + rng.randf() * 16.0
+		var hgt := 7.0 + rng.randf() * 9.0
+		var wid := 12.0 + rng.randf() * 14.0
+		_visual_box(Vector3(sin(ang) * radius, hgt / 2 - 0.4, cos(ang) * radius - 6), Vector3(wid, hgt, wid * 0.7), Color(0.10, 0.12, 0.14))
+	for i in 20:
+		var ang := (float(i) / 20.0) * TAU
+		var radius := 78.0 + rng.randf() * 42.0
+		var hgt := 10.0 + rng.randf() * 40.0
+		var wid := 6.0 + rng.randf() * 12.0
+		_visual_box(Vector3(sin(ang) * radius, hgt / 2 - 1, cos(ang) * radius), Vector3(wid, hgt, wid * 0.8), Color(0.07, 0.09, 0.11))
+	# 瞭望塔（北侧视觉焦点）
+	_visual_box(Vector3(0, 9.0, -19.5), Vector3(2.6, 1.5, 2.6), Color(0.16, 0.18, 0.20))
+	_visual_box(Vector3(0, 9.15, -19.5), Vector3(2.66, 0.55, 2.66), Color(1.0, 0.85, 0.63), 1.6)
+	for lx in [-30.0, 30.0]:
+		for lz in [-26.0, 22.0]:
+			_visual_box(Vector3(lx, 15.0, lz), Vector3(2.6, 0.3, 1.0), Color(0.12, 0.13, 0.14))
+			_visual_box(Vector3(lx, 14.8, lz), Vector3(0.55, 0.1, 0.6), Color(1.0, 0.94, 0.82), 8.0)
 
 func _build_player() -> void:
 	player = CharacterBody3D.new()
@@ -353,6 +401,7 @@ func _process(dt: float) -> void:
 			n.remove_meta("needs_scale")
 			var ga := _global_aabb(n)
 			if ga.size.y > 0.01:
+				print("[EnemyScale] globalAABB=", ga.size, " beforeScale=", n.scale)
 				n.scale *= (1.78 / ga.size.y)
 				n.position.y -= (ga.position.y * (1.78 / ga.size.y)) - 0.0
 				n.position.y = 0.0
