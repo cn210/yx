@@ -56,18 +56,25 @@ jobs:
       - name: Export probe APK (debug) + extract pck
         working-directory: native-godot-probe
         run: |
-          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import > /tmp/probe-import.log 2>&1 || true
-          grep -E "Parse Error|SCRIPT ERROR" /tmp/probe-import.log && exit 1 || true
+          set +e
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import > /tmp/probe-import.log 2>&1
+          echo "import exit=$?"
           mkdir -p ../build/g0
-          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --export-debug "Android" ../build/g0/probe.apk > /tmp/probe-export.log 2>&1 || true
-          tail -20 /tmp/probe-export.log
-          ls -la ../build/g0/
-          { echo "== probe.apk 内的 pck/assets =="; unzip -l ../build/g0/probe.apk | grep -iE "pck|assets" | head -20; } | tee /tmp/g0report/probe-apk-listing.txt
-          PCK=$(unzip -l ../build/g0/probe.apk | grep -oE "assets/[^ ]*\.pck" | head -1)
-          echo "PCK in apk: $PCK"
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --export-debug "Android" ../build/g0/probe.apk > /tmp/probe-export.log 2>&1
+          echo "export exit=$?"
+          tail -30 /tmp/probe-import.log > /tmp/g0report/probe-import-tail.txt
+          tail -40 /tmp/probe-export.log > /tmp/g0report/probe-export-tail.txt
+          ls -la ../build/g0/ | tee /tmp/g0report/probe-build-dir.txt
+          unzip -l ../build/g0/probe.apk > /tmp/g0report/probe-apk-full-listing.txt 2>&1
+          grep -iE "pck|\.so" /tmp/g0report/probe-apk-full-listing.txt | head -20
+          PCK=$(grep -oE "assets/[^ ]*\.pck" /tmp/g0report/probe-apk-full-listing.txt | head -1)
+          echo "PCK in apk: [$PCK]"
+          if [ -z "$PCK" ]; then echo "NO_PCK_FOUND"; exit 1; fi
           unzip -o -q ../build/g0/probe.apk "$PCK" -d /tmp/probeapk
           cp "/tmp/probeapk/$PCK" ../app/src/main/assets/main.pck
           ls -la ../app/src/main/assets/main.pck
+          # 官方 godot-lib AAR 在 android_source.zip 内
+          cd /tmp/godot && unzip -l templates/android_source.zip | grep -iE "\.aar" | tee /tmp/g0report/aar-in-source.txt
 
       - name: Gradle build host APK with Godot lib (步骤2证据)
         run: |
