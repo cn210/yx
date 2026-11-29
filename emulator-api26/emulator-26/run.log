@@ -12,7 +12,7 @@ Success
 Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 Status: ok
 Activity: com.cn210.outpost07/.MainActivity
-ThisTime: 4330
-TotalTime: 4330
-WaitTime: 4633
+ThisTime: 3865
+TotalTime: 3865
+WaitTime: 3914
 Complete
