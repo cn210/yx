@@ -13,44 +13,44 @@ Daemon will be stopped at the end of the build
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libc++_shared.so, libgodot_android.so. Run with --info option to learn more.
 
-> Task :app:generateReleaseRFile
 > Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateReleaseRFile
 > Task :app:javaPreCompileRelease
 > Task :app:checkReleaseAarMetadata
 
 > Task :app:compileReleaseJavaWithJavac
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:700: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:715: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
                     View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                         ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:701: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:716: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
                             | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:702: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:717: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
                             | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:703: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:718: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
                             | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:704: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:719: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
                             | View.SYSTEM_UI_FLAG_FULLSCREEN
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:705: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:720: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
                             | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:699: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:714: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
             getWindow().getDecorView().setSystemUiVisibility(
                                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:777: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:792: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                           ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:777: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:792: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                                               ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:787: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:802: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                           ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:787: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:802: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                                               ^
 11 warnings
@@ -61,8 +61,8 @@ Unable to strip the following libraries, packaging them as they are: libc++_shar
 > Task :app:extractDeepLinksRelease
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
-> Task :app:mergeReleaseResources
 > Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseResources
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
 > Task :app:processReleaseResources
@@ -74,9 +74,9 @@ Unable to strip the following libraries, packaging them as they are: libc++_shar
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseJavaResource
 > Task :app:optimizeReleaseResources
-> Task :app:mergeExtDexRelease
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
@@ -90,6 +90,6 @@ Unable to strip the following libraries, packaging them as they are: libc++_shar
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 43s
+BUILD SUCCESSFUL in 56s
 42 actionable tasks: 42 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html

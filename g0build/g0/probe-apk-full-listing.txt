@@ -17,7 +17,7 @@ Archive:  ../build/g0/probe.apk
       557  1981-01-01 01:01   assets/project.binary
        98  1981-01-01 01:01   assets/scenes/probe.tscn.remap
        40  1981-01-01 01:01   assets/scripts/probe.gd.remap
-      624  1981-01-01 01:01   assets/scripts/probe.gdc
+      260  1981-01-01 01:01   assets/scripts/probe.gdc
      1738  1981-01-01 01:01   DebugProbesKt.bin
         6  1981-01-01 01:01   META-INF/androidx.activity_activity.version
         6  1981-01-01 01:01   META-INF/androidx.annotation_annotation-experimental.version
@@ -114,4 +114,4 @@ Archive:  ../build/g0/probe.apk
       668  1981-01-01 01:01   res/xml/godot_provider_paths.xml
     51496  1981-01-01 01:01   resources.arsc
 ---------                     -------
- 78687774                     112 files
+ 78687410                     112 files
