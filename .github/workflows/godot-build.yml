@@ -65,6 +65,16 @@ jobs:
         working-directory: native-godot
         run: /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import 2>&1 | tail -20
 
+      - name: Configure signing (复用仓库正式 keystore，与 Web 版同一把签名)
+        working-directory: native-godot
+        run: |
+          # 从仓库根的 release.properties 读凭据（该文件已在仓库中，非本次新增）
+          set -a; source <(sed 's/=/=/' ../release.properties | grep -E '^(storePassword|keyAlias|keyPassword)=' ) ; set +a
+          sed -i "s|^keystore/release=.*|keystore/release=\"$GITHUB_WORKSPACE/release.keystore\"|" export_presets.cfg
+          sed -i "s|^keystore/release_user=.*|keystore/release_user=\"$keyAlias\"|" export_presets.cfg
+          sed -i "s|^keystore/release_password=.*|keystore/release_password=\"$keyPassword\"|" export_presets.cfg
+          grep -E "^keystore/release" export_presets.cfg | sed 's/password=.*/password=***/'
+
       - name: Export Android APK (release)
         working-directory: native-godot
         run: |
