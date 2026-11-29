@@ -1,25 +1,17 @@
-11-29 07:42:21.659   524  1448 I ActivityManager: Start proc 4249:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
-11-29 07:42:21.843  4096  4248 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-11-29 07:42:21.870  4249  4249 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-11-29 07:42:23.033  4096  4096 D OUTPOST07: [godot] GodotProbe: GodotFragment 已挂载 (1x1, WebView 之下)
-11-29 07:42:23.046   524   559 I ActivityManager: Start proc 4303:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
-11-29 07:42:23.191  4096  4096 D OUTPOST07: [app] 启动 · Android 14 (API 34) · Google sdk_gphone64_x86_64
-11-29 07:42:23.191  4096  4096 D OUTPOST07: [app] WebView 内核： com.google.android.webview 113.0.5672.136 (Chromium 113.0.5672.136)
-11-29 07:42:26.779  4096  4408 D OUTPOST07: heartbeat: script-start
-11-29 07:42:27.365  4303  4394 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
-11-29 07:42:27.535  4096  4408 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
-11-29 07:42:27.540  4096  4408 D OUTPOST07: heartbeat: creating-game
-11-29 07:42:27.562  4096  4096 D OUTPOST07: [info] WebGL2 OK — WebGL 2.0 (OpenGL ES 3.0 Chromium)
-11-29 07:42:27.566  4096  4408 D OUTPOST07: heartbeat: init
-11-29 07:42:29.221  4096  4096 D OUTPOST07: [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-BWZ6JZaU.js:5085
-11-29 07:42:29.223  4096  4096 D OUTPOST07: [js] [WARNING] RGBELoader has been deprecated. Please use HDRLoader instead.  @index-BWZ6JZaU.js:5085
-11-29 07:42:29.406  4096  4096 D OUTPOST07: [nav] 页面加载完成：https://appassets.androidplatform.net/assets/www/index.html
-11-29 07:42:29.489  4096  4408 D OUTPOST07: heartbeat: init 12%
-11-29 07:42:29.557  4096  4247 W OUTPOST07: asset not found: favicon.ico
-11-29 07:42:29.560  4096  4247 D OUTPOST07: [404] favicon.ico
-11-29 07:42:34.145   524  2786 W ActivityManager: Exception when unbinding service com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0
-11-29 07:42:34.146   524  2786 I ActivityManager: Killing 4249:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 900): isolated not needed
-11-29 07:42:35.536  1815  2948 W earchbox:search: Verification of void jn.<init>(java.net.URL, org.chromium.net.CronetEngine) took 200.718ms (134.52 bytecodes/s) (1936B approximate peak alloc)
-11-29 07:42:49.672   524   559 I ActivityManager: Start proc 4835:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
-11-29 07:42:50.220  4835  4835 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-11-29 07:42:50.268  4724  4842 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+11-29 07:54:10.293  3970  4061 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+11-29 07:54:10.317   528   565 I ActivityManager: Start proc 4068:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
+11-29 07:54:10.695  3970  3970 D OUTPOST07: [app] 启动 · Android 14 (API 34) · Google sdk_gphone64_x86_64
+11-29 07:54:10.695  3970  3970 D OUTPOST07: [app] WebView 内核： com.google.android.webview 113.0.5672.136 (Chromium 113.0.5672.136)
+11-29 07:54:10.842   528   565 I ActivityManager: Start proc 4123:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-29 07:54:11.089  4068  4068 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 07:54:12.811  3970  3970 D OUTPOST07: [app] 启动 · Android 14 (API 34) · Google sdk_gphone64_x86_64
+11-29 07:54:12.818  3970  3970 D OUTPOST07: [app] WebView 内核： com.google.android.webview 113.0.5672.136 (Chromium 113.0.5672.136)
+11-29 07:54:13.951  4068  4197 E chromium: [ERROR:broker_posix.cc(41)] Recvmsg error: Connection reset by peer (104)
+11-29 07:54:13.968   528  2017 I ActivityManager: Killing 4068:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+11-29 07:54:14.364  4123  4201 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+11-29 07:54:25.099   528   565 I ActivityManager: Start proc 4545:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.cn210.outpost07/org.chromium.content.app.SandboxedProcessService0:0}
+11-29 07:54:25.223  4365  4534 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+11-29 07:54:25.835  4545  4545 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 07:54:25.991  4365  4365 D OUTPOST07: [app] 启动 · Android 14 (API 34) · Google sdk_gphone64_x86_64
+11-29 07:54:25.991  4365  4365 D OUTPOST07: [app] WebView 内核： com.google.android.webview 113.0.5672.136 (Chromium 113.0.5672.136)
+11-29 07:54:29.600  4365  4666 D OUTPOST07: heartbeat: script-start
