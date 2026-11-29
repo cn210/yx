@@ -1,0 +1,92 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources
+> Task :app:javaPreCompileRelease
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources
+> Task :app:parseReleaseLocalResources
+> Task :app:mergeReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:generateReleaseRFile
+> Task :app:processReleaseMainManifest
+
+> Task :app:compileReleaseJavaWithJavac
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:651: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:652: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
+                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                                  ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:653: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
+                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                                  ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:654: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
+                            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                                  ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:655: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
+                            | View.SYSTEM_UI_FLAG_FULLSCREEN
+                                  ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:656: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
+                            | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+                                  ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:650: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
+            getWindow().getDecorView().setSystemUiVisibility(
+                                      ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:728: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+                          ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:728: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+                                              ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:738: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+                          ^
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:738: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+        getWindowManager().getDefaultDisplay().getMetrics(m);
+                                              ^
+11 warnings
+
+> Task :app:processReleaseManifest
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeExtDexRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:processReleaseResources
+> Task :app:compressReleaseAssets
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:mergeReleaseJavaResource
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:optimizeReleaseResources
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 16s
+39 actionable tasks: 39 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
