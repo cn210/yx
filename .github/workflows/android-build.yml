@@ -117,12 +117,6 @@ jobs:
 
       # 沙盒侧下载不了 Actions 的运行日志（走 blob.core.windows.net，被白名单挡），
       # 所以失败时把日志推进 ci-logs 分支，代理人可以 git fetch 下来看。
-      - name: Publish CI logs to branch
-        if: always()
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./scripts/ci-publish-logs.sh
-
       - name: Generate delta patch (bsdiff vs previous published APK)
         if: success()
         continue-on-error: true
@@ -131,12 +125,24 @@ jobs:
           curl -sfL -o /tmp/old.apk "https://github.com/${GITHUB_REPOSITORY}/raw/apk-artifacts/app-release.apk" || true
           NEW=$(find app/build/outputs/apk/release -name 'app-arm64-v8a-release.apk' | head -1)
           echo "old: $(stat -c%s /tmp/old.apk 2>/dev/null || echo none)  new: $NEW"
-          if [ -s /tmp/old.apk ] && [ -n "$NEW" ] && command -v bsdiff > /dev/null; then
-            bsdiff /tmp/old.apk "$NEW" update-delta.apk
-            ls -la update-delta.apk
-          else
-            echo "无旧包或 bsdiff 不可用，跳过增量补丁（全量包照常发布）"
-          fi
+          mkdir -p .ci-logs
+          {
+            echo "bsdiff: $(command -v bsdiff || echo MISSING)"
+            echo "old size: $(stat -c%s /tmp/old.apk 2>/dev/null || echo none)"
+            echo "new path: $NEW"
+            if [ -s /tmp/old.apk ] && [ -n "$NEW" ] && command -v bsdiff > /dev/null; then
+              bsdiff /tmp/old.apk "$NEW" update-delta.apk && ls -la update-delta.apk
+            else
+              echo "SKIPPED"
+            fi
+          } 2>&1 | tee .ci-logs/delta-gen.txt
+
+
+      - name: Publish CI logs to branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./scripts/ci-publish-logs.sh
 
       # 手机浏览器可直接下载：https://github.com/<repo>/raw/apk-artifacts/app-release.apk
       - name: Publish APK to apk-artifacts branch
