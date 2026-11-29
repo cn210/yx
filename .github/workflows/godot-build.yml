@@ -63,7 +63,10 @@ jobs:
 
       - name: Import project (headless)
         working-directory: native-godot
-        run: /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import 2>&1 | tail -20
+        run: |
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import > /tmp/import.log 2>&1 || true
+          tail -20 /tmp/import.log
+          if grep -qE "Parse Error|SCRIPT ERROR" /tmp/import.log; then echo "GDScript 解析错误，禁止出包"; exit 1; fi
 
       - name: Configure signing (复用仓库正式 keystore，与 Web 版同一把签名)
         working-directory: native-godot

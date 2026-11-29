@@ -374,7 +374,7 @@ func _update_player(dt: float) -> void:
 	dir.y = 0
 	dir = dir.normalized() if dir.length() > 0.01 else Vector3.ZERO
 	# PARITY #9：水平速度指数趋近（近似 Web accel 46 / friction 12 的手感曲线）
-	var target := Vector3(dir.x, 0, dir.z) * speed * clamp(mv.length(), 0.0, 1.0)
+	var target: Vector3 = Vector3(dir.x, 0, dir.z) * speed * clampf(mv.length(), 0.0, 1.0)
 	var hv := Vector3(player.velocity.x, 0, player.velocity.z).lerp(target, 1.0 - exp(-10.0 * dt))
 	player.velocity.x = hv.x
 	player.velocity.z = hv.z
