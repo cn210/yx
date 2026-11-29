@@ -53,6 +53,14 @@ jobs:
           TRES
           echo "ANDROID_HOME=${ANDROID_HOME}"
 
+      - name: Install Android build template into project (android/build + .build_version)
+        run: |
+          cd /tmp/godot && unzip -q -o templates.tpz "templates/android_source.zip"
+          mkdir -p $GITHUB_WORKSPACE/native-godot/android/build
+          unzip -q -o templates/android_source.zip -d $GITHUB_WORKSPACE/native-godot/android/build
+          printf '4.3.stable' > $GITHUB_WORKSPACE/native-godot/android/.build_version
+          find $GITHUB_WORKSPACE/native-godot/android -maxdepth 2 | head -30
+
       - name: Import project (headless)
         working-directory: native-godot
         run: /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import 2>&1 | tail -20
