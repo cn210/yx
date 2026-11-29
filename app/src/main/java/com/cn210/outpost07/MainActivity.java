@@ -68,7 +68,21 @@ import java.util.Map;
  * {@link WindowInsetsController}（API 30+）或 {@code setSystemUiVisibility}（API 26–29）完成。
  * 原因见 docs/ANDROID.md §7。
  */
-public class MainActivity extends androidx.fragment.app.FragmentActivity {
+public class MainActivity extends androidx.fragment.app.FragmentActivity
+        implements org.godotengine.godot.GodotHost {
+
+    private org.godotengine.godot.GodotFragment godotFragment;
+
+    // ------------------------------------------------ GodotHost（G0 探针回调）
+    @Override public android.app.Activity getActivity() { return this; }
+    @Override public org.godotengine.godot.Godot getGodot() {
+        return godotFragment != null ? godotFragment.getGodot() : null;
+    }
+    @Override public void onGodotMainLoopStarted() {
+        // Godot 引擎主循环已启动（探针主场景运行中）→ 转交 WebView
+        addLog("godot", "GodotProbe: onGodotMainLoopStarted -> godot_ready");
+        deliverGodotReady();
+    }
 
     private static final String TAG = "OUTPOST07";
     private static final String HOST = "appassets.androidplatform.net";
@@ -102,7 +116,7 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity {
     // G0 探针：宿主实例静态引用（供 GodotProbeBridge 转交信号）；无 main.pck 资产时探针完全不启动
     private static volatile MainActivity sInstance;
 
-    /** Godot 探针就绪信号入口（由 GodotProbeBridge 在 Godot 线程调用，切回 UI 线程转交 WebView）。 */
+    /** Godot 探针就绪信号入口（由 GodotHost 回调触发，切回 UI 线程转交 WebView）。 */
     public static void onGodotProbeReady() {
         MainActivity a = sInstance;
         if (a != null) a.deliverGodotReady();
@@ -134,8 +148,9 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity {
             FrameLayout holder = new FrameLayout(this);
             holder.setId(View.generateViewId());
             root.addView(holder, 0, new FrameLayout.LayoutParams(1, 1));
+            godotFragment = new org.godotengine.godot.GodotFragment();
             getSupportFragmentManager().beginTransaction()
-                .add(holder.getId(), new org.godotengine.godot.GodotFragment())
+                .add(holder.getId(), godotFragment)
                 .commitNow();
             addLog("godot", "GodotProbe: GodotFragment 已挂载 (1x1, WebView 之下)");
         } catch (Throwable t) {
