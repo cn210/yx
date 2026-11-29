@@ -67,12 +67,11 @@ jobs:
           ls -la ../build/g0/ | tee /tmp/g0report/probe-build-dir.txt
           unzip -l ../build/g0/probe.apk > /tmp/g0report/probe-apk-full-listing.txt 2>&1
           grep -iE "pck|\.so" /tmp/g0report/probe-apk-full-listing.txt | head -20
-          PCK=$(grep -oE "assets/[^ ]*\.pck" /tmp/g0report/probe-apk-full-listing.txt | head -1)
-          echo "PCK in apk: [$PCK]"
-          if [ -z "$PCK" ]; then echo "NO_PCK_FOUND"; exit 1; fi
-          unzip -o -q ../build/g0/probe.apk "$PCK" -d /tmp/probeapk
-          cp "/tmp/probeapk/$PCK" ../app/src/main/assets/main.pck
-          ls -la ../app/src/main/assets/main.pck
+          # Gradle 导出不生成 .pck：项目是散文件 (project.binary + .godot/exported/*.scn + *.gdc)
+          unzip -o -q ../build/g0/probe.apk "assets/project.binary" "assets/.godot/*" "assets/scenes/*" "assets/scripts/*" -d /tmp/probeapk
+          cp -r /tmp/probeapk/assets/. ../app/src/main/assets/
+          find ../app/src/main/assets -maxdepth 2 -newer ../build/g0/probe.apk | head
+          ls -la ../app/src/main/assets/project.binary
           # 官方 godot-lib AAR 在 android_source.zip 内
           cd /tmp/godot && unzip -l templates/android_source.zip | grep -iE "\.aar" | tee /tmp/g0report/aar-in-source.txt
 

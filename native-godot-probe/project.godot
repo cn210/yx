@@ -8,6 +8,7 @@ config_version=5
 config/name="OUTPOST 07 G0 Probe"
 run/main_scene="res://scenes/probe.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
+config/icon="res://icon.svg"
 
 [display]
 

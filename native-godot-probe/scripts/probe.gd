@@ -5,7 +5,7 @@ extends Node
 func _ready() -> void:
 	print("GodotModule initialized at " + Time.get_datetime_string_from_system())
 	if Engine.has_singleton("JavaClassWrapper"):
-		var bridge: JavaObject = JavaClassWrapper.wrap("com.cn210.outpost07.GodotProbeBridge")
+		var bridge = JavaClassWrapper.wrap("com.cn210.outpost07.GodotProbeBridge")
 		if bridge:
 			bridge.notifyGodotReady()
 			print("GodotModule bridge notifyGodotReady() called")

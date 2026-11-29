@@ -118,16 +118,16 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity {
         });
     }
 
-    /** G0：仅当 APK 内含探针数据包 main.pck 时才挂载 1x1 的 GodotFragment（置于 WebView 之下，不可见）。 */
+    /** G0：仅当 APK 内含探针项目文件 project.binary 时才挂载 1x1 的 GodotFragment（置于 WebView 之下，不可见）。 */
     private void startGodotProbeIfPresent() {
         boolean hasPck;
-        try (java.io.InputStream in = getAssets().open("main.pck")) {
+        try (java.io.InputStream in = getAssets().open("project.binary")) {
             hasPck = true;
         } catch (Throwable t) {
             hasPck = false;
         }
         if (!hasPck) {
-            addLog("godot", "GodotProbe: 无 main.pck，跳过（主线纯 Web 模式）");
+            addLog("godot", "GodotProbe: 无 project.binary，跳过（主线纯 Web 模式）");
             return;
         }
         try {
