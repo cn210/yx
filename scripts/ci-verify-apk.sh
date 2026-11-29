@@ -15,8 +15,10 @@ BUILD_TOOLS="${SDK}/build-tools/36.0.0"
 AAPT2="${BUILD_TOOLS}/aapt2"
 APKSIGNER="${BUILD_TOOLS}/apksigner"
 
-DBG=app/build/outputs/apk/debug/app-debug.apk
-REL=app/build/outputs/apk/release/app-release.apk
+DBG=$(find app/build/outputs/apk/debug -name 'app-*-debug.apk' 2>/dev/null | head -1)
+REL=$(find app/build/outputs/apk/release -name 'app-arm64-v8a-release.apk' 2>/dev/null | head -1)
+[ -n "$DBG" ] || DBG=app/build/outputs/apk/debug/app-debug.apk
+[ -n "$REL" ] || REL=app/build/outputs/apk/release/app-release.apk
 mkdir -p .ci-logs
 LOG=.ci-logs/apk-verify.log
 : > "$LOG"

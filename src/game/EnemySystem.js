@@ -422,6 +422,9 @@ export class EnemySystem {
   kill(unit) {
     if (!unit.alive) return;
     unit.alive = false;
+    // 【根因修复：死了还能攻击】EnemyAI.update 有 Dead 守卫，但此前 kill() 从未把 AI 状态切到 Dead，
+    // 尸体一直停在 Attack 状态把连发打完。这里切状态 + 取消未打完的连发。
+    if (unit.ai) { unit.ai.state = 'Dead'; unit.ai.burstLeft = 0; unit.ai.burstTimer = 0; }
     unit.health = 0;
     unit.deathTimer = CONFIG.enemies.deathDuration;
 

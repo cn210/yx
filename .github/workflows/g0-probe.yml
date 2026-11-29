@@ -184,3 +184,33 @@ jobs:
         run: |
           bash scripts/ci-publish-logs.sh || true
           cat .ci-logs/g0emu34/godot-evidence.txt 2>/dev/null || true
+
+  monster-shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download Godot
+        run: |
+          mkdir -p /tmp/godot && cd /tmp/godot
+          curl -fL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+      - name: Render procedural monster (Xvfb)
+        working-directory: native-godot-probe
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null 2>&1 || true
+          /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --headless --path . --import > /tmp/monster-import.log 2>&1 || true
+          timeout 180 xvfb-run -a /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 --path . --rendering-driver opengl3 --resolution 1280x720 res://scenes/monster.tscn >> /tmp/monster.log 2>&1 || true
+          tail -6 /tmp/monster.log
+          find ~/.local/share/godot -name "monster.png" 2>/dev/null
+      - name: Publish monster screenshot
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .ci-logs/monster
+          find ~/.local/share/godot -name "monster.png" -exec cp {} .ci-logs/monster/ \; 2>/dev/null || true
+          cp /tmp/monster.log .ci-logs/monster/ 2>/dev/null || true
+          bash scripts/ci-publish-logs.sh || true

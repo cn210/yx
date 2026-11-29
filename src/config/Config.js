@@ -23,7 +23,7 @@ export const CONFIG = {
   postfx: {
     enabled: true,
     // --- Bloom（辉光）：只让高光/发光物体溢出 ---
-    bloom: { strength: 0.5, radius: 0.6, threshold: 1.05 },
+    bloom: { strength: 0.32, radius: 0.55, threshold: 1.05 }, // 光污染治理：辉光强度下调
     // --- SSAO / GTAO（环境光遮蔽）---
     // 'GTAO' = 地平线基础 AO（质量更高），'SSAO' = 经典屏幕空间 AO
     ao: { enabled: true, type: 'GTAO', radius: 0.55, scale: 1.5, thickness: 1.0, blendIntensity: 1.0 },
@@ -47,12 +47,12 @@ export const CONFIG = {
     environmentIntensity: 0.55,
     // 补充动态点光（阶段 1 用：场景边缘的应急灯，带来明暗层次）
     practicals: [
-      { pos: [11.6, 1.0, -9.4], color: 0x64d8ff, intensity: 30, distance: 16 },
-      { pos: [-11.9, 0.9, 8.2], color: 0xff7a3c, intensity: 34, distance: 16 },
-      { pos: [0.0, 1.1, -14.6], color: 0xa9c8ff, intensity: 16, distance: 13 },
-      { pos: [0.0, 9.2, -19.5], color: 0xffd9a0, intensity: 90, distance: 34 },
-      { pos: [30.0, 15.0, 22.0], color: 0xfff0d0, intensity: 300, distance: 58 },
-      { pos: [-30.0, 15.0, 22.0], color: 0xfff0d0, intensity: 300, distance: 58 },
+      { pos: [11.6, 1.0, -9.4], color: 0x64d8ff, intensity: 17, distance: 16 },
+      { pos: [-11.9, 0.9, 8.2], color: 0xff7a3c, intensity: 19, distance: 16 },
+      { pos: [0.0, 1.1, -14.6], color: 0xa9c8ff, intensity: 10, distance: 13 },
+      { pos: [0.0, 9.2, -19.5], color: 0xffd9a0, intensity: 52, distance: 34 },
+      { pos: [30.0, 15.0, 22.0], color: 0xfff0d0, intensity: 150, distance: 58 },
+      { pos: [-30.0, 15.0, 22.0], color: 0xfff0d0, intensity: 150, distance: 58 },
     ],
   },
 
@@ -123,7 +123,7 @@ export const CONFIG = {
   fx: {
     // 【阶段 6】弹孔上限 32 → 20：移动端少 12 个透明面片的 overdraw，视觉上仍然"打过的墙有痕迹"
     // —— 基于经验阈值的下调，未经真机验证
-    decals: { max: 20, size: 0.16 },
+    decals: { max: 20, size: 0.105 }, // 用户反馈弹孔太显眼/悬浮感：直径缩小，配合贴花透明度下调
     sparks: { count: 12, speed: 3.4, size: 0.075, life: 0.4 },
     // 敌人被击中的"命中点"效果：偏红的血雾/装甲碎屑（机械敌人用火花+红闪）
     enemySparks: { count: 8, speed: 2.4, size: 0.055, life: 0.3, color: 0xff8a5a },

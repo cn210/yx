@@ -29,6 +29,7 @@ export class DecalPool {
     const material = new THREE.MeshStandardMaterial({
       map,
       transparent: true,
+      opacity: 0.78,
       depthWrite: false,
       roughness: 0.92,
       metalness: 0.0,
@@ -84,7 +85,7 @@ export class DecalPool {
     const tx = tangent.clone().multiplyScalar(cos).addScaledVector(bitangent, sin);
     const ty = bitangent.clone().multiplyScalar(cos).addScaledVector(tangent, -sin);
 
-    const p = point.clone().addScaledVector(n, 0.006);
+    const p = point.clone().addScaledVector(n, 0.003); // 偏移 6mm→3mm 减少悬浮感（仍有 polygonOffset 防 z-fighting）
     _m.makeBasis(
       tx.multiplyScalar(scale),
       ty.multiplyScalar(scale),

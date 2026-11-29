@@ -67,6 +67,17 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // G1a 分包（用户拍板：不管老机型）：只出 arm64-v8a（真机分发，单包 <100MB 可直链下载）
+    // 与 x86_64（CI 模拟器验证）。不再打 294MB 的四架构全量包。
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "x86_64")
+            isUniversalApk = false
+        }
+    }
+
     buildTypes {
         release {
             if (hasValidSigningProps) {

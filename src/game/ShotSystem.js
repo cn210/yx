@@ -179,14 +179,26 @@ export class ShotSystem {
       life: fxCfg.sparks.life,
     });
     this._flashImpact(result.point);
-    // 撞击声带世界坐标 → 走空间化（左侧墙面命中，声音在左耳）
-    this.audio?.play('impact', {
-      volume: 0.5,
-      rate: 0.9 + Math.random() * 0.2,
+    // 材质撞击声（金属/木头/混凝土程序化合成 + 原素材低速垫底）→ 空间化（左墙命中声音在左耳）
+    const matName = String(result.name ?? '').toLowerCase();
+    const material = /crate|wood|shelf/.test(matName) ? 'wood'
+      : /wall|column|metal|door|terminal|vent|base|stair/.test(matName) ? 'metal'
+      : 'concrete';
+    this.audio?.playImpact?.(material, {
+      volume: 0.55,
       pos: result.point,
       refDistance: 3,
       maxDistance: 40,
     });
+    this.audio?.play('impact', {
+      volume: 0.22,
+      rate: material === 'metal' ? 1.25 : material === 'wood' ? 0.7 : 0.95,
+      pos: result.point,
+      refDistance: 3,
+      maxDistance: 40,
+    });
+    // 可破坏物钩子（Game 注入：按刚体查可破坏登记表）
+    this.onWorldHit?.(result, cfg.damage, _dir);
     return true;
   }
 

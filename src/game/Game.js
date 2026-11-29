@@ -18,6 +18,7 @@ import { WeaponViewmodel } from './WeaponViewmodel.js';
 import { EnemySystem } from './EnemySystem.js';
 import { Weapon } from './Weapon.js';
 import { ShotSystem } from './ShotSystem.js';
+import { Destructibles } from './Destructibles.js';
 import { DecalPool } from '../fx/DecalPool.js';
 import { ParticlePool } from '../fx/ParticlePool.js';
 import { TracerPool } from '../fx/TracerPool.js';
@@ -286,6 +287,9 @@ export class Game {
       // 比纯后坐更"实在"，但幅度小到不会晕。overlay 在 setViewOffset 之外叠加，不污染 recoil 状态。
       this._camShake = 0.0018; // 感知抖动：0.0035 → 0.0018（真机反馈"开枪晃得看不清"）
     };
+    // 可破坏物：专用箱子可被打碎，碎片走 cannon-es 动态刚体
+    this.destructibles = new Destructibles(this.scene, this.physics, this.audio);
+    this.shots.onWorldHit = (result, dmg, dir) => this.destructibles.damage(result, dmg, dir);
     // 枪声传播：附近敌人听到后进入 Alert（阶段 4 听觉）
     this.shots.onNoise = (pos, loudness) => {
       for (const u of this.enemies?.units ?? []) u.ai?.hear(pos, loudness);
@@ -469,6 +473,7 @@ export class Game {
     if (this.input.consumePressed('KeyR')) this.weaponState.startReload();
     this.touchFirePressed = false;
     this.shots.update(dt);
+    this.destructibles?.update(dt);
     this.hud.syncWeapon(this.weaponState);
     this.hud.syncObjective?.(this.enemies?.alive ?? 0, this.shots.stats.kills);
     this.hud.update(dt);

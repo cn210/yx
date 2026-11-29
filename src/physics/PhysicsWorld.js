@@ -178,6 +178,21 @@ export class PhysicsWorld {
   }
 
   /** 移除刚体（敌人死亡时彻底清理，避免僵尸碰撞体残留） */
+  /** 动态盒刚体（可破坏物碎片）：真实物理滚动/弹跳，寿命由调用方管理 */
+  addDynamicBox({ halfExtents = [0.09, 0.09, 0.09], mass = 0.6, position = [0, 1, 0], velocity = [0, 0, 0], name = 'debris' } = {}) {
+    const body = new CANNON.Body({
+      mass,
+      shape: new CANNON.Box(new CANNON.Vec3(...halfExtents)),
+      material: this.levelMaterial,
+      position: new CANNON.Vec3(...position),
+      velocity: new CANNON.Vec3(...velocity),
+      angularVelocity: new CANNON.Vec3(Math.random() * 6 - 3, Math.random() * 6 - 3, Math.random() * 6 - 3),
+    });
+    body.userData = { name };
+    this.world.addBody(body);
+    return body;
+  }
+
   removeBody(body) {
     if (!body) return;
     this.world.removeBody(body);

@@ -428,6 +428,8 @@ export class LevelBuilder {
         normalScale: 0.9,
         detailStrength: 0.5,
         detailTint: new THREE.Color(0.62, 0.62, 0.62),
+        // 【设计确认 2026-11-29：墙背面半透明科幻透视感为用户明确认可并要求保留的效果，勿当 bug 修掉】
+        // 原理：薄壳墙体双面渲染 + 内侧受光弱，呈半透科技感；正面科技面板不受影响。
         // 【修复「墙背面是空的」】Quaternius 的模块化套件是薄壳低模
         // （边界边实测：Wall_1=234 条、Props_Crate=848 条），
         // 单面渲染时从内侧看过去整面消失。双面后内壁可见。

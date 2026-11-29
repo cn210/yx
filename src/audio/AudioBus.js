@@ -194,6 +194,64 @@ export class AudioBus {
     }
   }
 
+  /**
+   * 材质撞击声（程序化合成，不依赖素材文件）：
+   *   metal    高频带通噪声 + 金属泛音 ping（叮）
+   *   wood     低通闷响 + 低频 thump（笃）
+   *   concrete 中频带通 + 短促粉尘噪声（噗）
+   * 走与 play() 相同的空间化出口（pos 给了就带方位）。
+   */
+  playImpact(material = 'concrete', opts = {}) {
+    if (!this.enabled || !this.ctx || !this.unlocked) return null;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    if (!this._noiseBuf) {
+      const len = ctx.sampleRate * 0.5;
+      this._noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = this._noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const vol = opts.volume ?? 0.5;
+    const out = ctx.createGain();
+    out.gain.value = vol;
+    let dest = out;
+    if (opts.pos && ctx.createPanner) {
+      const panner = ctx.createPanner();
+      panner.panningModel = this.spatialModel;
+      panner.distanceModel = 'inverse';
+      panner.refDistance = opts.refDistance ?? 3;
+      panner.maxDistance = opts.maxDistance ?? 40;
+      panner.rolloffFactor = 1.4;
+      if (panner.positionX) { panner.positionX.value = opts.pos.x; panner.positionY.value = opts.pos.y; panner.positionZ.value = opts.pos.z; }
+      else panner.setPosition(opts.pos.x, opts.pos.y, opts.pos.z);
+      out.connect(panner); panner.connect(this.master);
+    } else out.connect(this.master);
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = this._noiseBuf;
+    noise.playbackRate.value = 0.9 + Math.random() * 0.25;
+    const filter = ctx.createBiquadFilter();
+    const ng = ctx.createGain();
+    let dur = 0.12;
+    if (material === 'metal') { filter.type = 'bandpass'; filter.frequency.value = 2600 + Math.random() * 600; filter.Q.value = 7; dur = 0.16; }
+    else if (material === 'wood') { filter.type = 'lowpass'; filter.frequency.value = 480; dur = 0.11; }
+    else { filter.type = 'bandpass'; filter.frequency.value = 850; filter.Q.value = 1.1; dur = 0.13; }
+    ng.gain.setValueAtTime(0.9, t);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    noise.connect(filter); filter.connect(ng); ng.connect(dest);
+    noise.start(t); noise.stop(t + dur + 0.02);
+
+    // 谐波成分：金属是高频 ping，木头是低频 thump，混凝土弱一点的中频敲击
+    const osc = ctx.createOscillator();
+    const og = ctx.createGain();
+    if (material === 'metal') { osc.type = 'sine'; osc.frequency.value = 4200 + Math.random() * 900; og.gain.setValueAtTime(0.22, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.22); }
+    else if (material === 'wood') { osc.type = 'sine'; osc.frequency.value = 135 + Math.random() * 25; og.gain.setValueAtTime(0.5, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.13); }
+    else { osc.type = 'triangle'; osc.frequency.value = 300 + Math.random() * 60; og.gain.setValueAtTime(0.18, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.09); }
+    osc.connect(og); og.connect(dest);
+    osc.start(t); osc.stop(t + 0.26);
+    return noise;
+  }
+
   setVolume(v) {
     this.volume = v;
     if (this.master) this.master.gain.value = v;

@@ -5,8 +5,11 @@
 # 每个 commit 覆盖式推送（orphan + force），分支里永远只有最新一次的产物。
 set -uo pipefail
 
-DBG=app/build/outputs/apk/debug/app-debug.apk
-REL=app/build/outputs/apk/release/app-release.apk
+# G1a 分包后产物名带 ABI：分发用 arm64-v8a 的 release 包（改回通用名发布）
+DBG=$(find app/build/outputs/apk/debug -name 'app-*-debug.apk' | head -1)
+REL=$(find app/build/outputs/apk/release -name 'app-arm64-v8a-release.apk' | head -1)
+[ -n "$DBG" ] || DBG=app/build/outputs/apk/debug/app-debug.apk
+[ -n "$REL" ] || REL=app/build/outputs/apk/release/app-release.apk
 [ -f "$DBG" ] && [ -f "$REL" ] || { echo "没有 APK，跳过"; exit 0; }
 [ -n "${GITHUB_TOKEN:-}" ] || { echo "缺少 GITHUB_TOKEN，跳过"; exit 0; }
 
