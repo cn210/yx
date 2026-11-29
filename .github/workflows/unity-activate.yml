@@ -25,19 +25,17 @@ jobs:
           docker images unityci/editor
       - name: Generate .alf (named container, hard kill on timeout)
         run: |
+          mkdir -p .ci-logs
           cleanup() { docker rm -f alfgen >/dev/null 2>&1 || true; }
           trap cleanup EXIT
           timeout --signal=KILL 420 docker run --name alfgen -v "$PWD:/work" -w /work \
             unityci/editor:ubuntu-2022.3.48f1-base-3.2.1 \
-            xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' \
-            unity-editor -batchmode -nographics -quit \
-            -createManualActivationFile -logFile /work/unity-alf.log || true
-          ls -la *.alf unity-alf.log 2>/dev/null || true
-          tail -30 unity-alf.log 2>/dev/null || true
-          # 沙盒网络读不到 Actions 日志，把关键输出经 git 带出（沿用 ci-logs 机制）
-          mkdir -p .ci-logs
-          { echo "== ls =="; ls -la; echo "== unity-alf.log =="; cat unity-alf.log 2>/dev/null || echo "(no log file)"; } > .ci-logs/alf-diag.txt
+            bash -c "which unity-editor; ls /opt/unity/Editor/ 2>/dev/null | head; xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' unity-editor -batchmode -nographics -quit -createManualActivationFile -logFile /work/unity-alf.log; echo EXIT=\$?; ls -la /work" \
+            > .ci-logs/generate-output.txt 2>&1 || true
+          ls -la *.alf 2>/dev/null || true
           cp *.alf .ci-logs/ 2>/dev/null || true
+          cp unity-alf.log .ci-logs/ 2>/dev/null || true
+          cat .ci-logs/generate-output.txt
       - name: Publish diag (.alf + editor log) to ci-logs branch
         if: always()
         env:
