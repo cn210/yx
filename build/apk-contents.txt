@@ -14,10 +14,15 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
      8989  1981-01-01 01:01   assets/www/assets/audio/enemy_attack.ogg
     17737  1981-01-01 01:01   assets/www/assets/audio/enemy_destroy.ogg
      6135  1981-01-01 01:01   assets/www/assets/audio/enemy_hurt.ogg
+     8864  1981-01-01 01:01   assets/www/assets/audio/impact_concrete.wav
+    12392  1981-01-01 01:01   assets/www/assets/audio/impact_metal.wav
+     9746  1981-01-01 01:01   assets/www/assets/audio/impact_wood.wav
      5885  1981-01-01 01:01   assets/www/assets/audio/land.ogg
+    35324  1981-01-01 01:01   assets/www/assets/audio/monster_growl.wav
     11694  1981-01-01 01:01   assets/www/assets/audio/weapon_change.ogg
+    24298  1981-01-01 01:01   assets/www/assets/audio/wood_break.wav
   3614377  1981-01-01 01:01   assets/www/assets/hdri/puresky_evening_srgb.hdr
-   935715  1981-01-01 01:01   assets/www/assets/index-CfY06Wu3.js
+   940426  1981-01-01 01:01   assets/www/assets/index-dn06U3vj.js
     23876  1981-01-01 01:01   assets/www/assets/index-ei5v2NfV.css
    324096  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_2Legs_Gun.glb
    324204  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_Flying_Gun.glb
@@ -175,4 +180,4 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
      3399  1981-01-01 01:01   kotlin/ranges/ranges.kotlin_builtins
      2426  1981-01-01 01:01   kotlin/reflect/reflect.kotlin_builtins
 ---------                     -------
- 86527011                     173 files
+ 86622346                     178 files
