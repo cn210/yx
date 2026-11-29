@@ -101,6 +101,11 @@ jobs:
             unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -iE "godot|libgodot|\.pck" | head -30
           } | tee /tmp/g0report/sizes.txt
 
+      - name: Publish split APK parts (分卷下载分支, 每卷45MB)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/ci-publish-apk-parts.sh app/build/outputs/apk/release/app-release.apk apk-g0-parts Outpost07-g0
+
       - name: Upload G0 APK
         uses: actions/upload-artifact@v4
         with:
