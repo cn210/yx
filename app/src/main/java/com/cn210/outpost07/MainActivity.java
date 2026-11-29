@@ -206,7 +206,6 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity {
 
         sInstance = this;
         createWebView();
-        startGodotProbeIfPresent();
         buildErrorPanel();
         if (webView == null) {
             // createWebView() 已经用 showError 说明了原因（WebView 缺失/被停用），
@@ -328,6 +327,8 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 pageLoaded = true;
+                // G0 探针延后到网页首屏之后启动：不抢首屏资源（启动时序是 G0 要测的数据点之一）
+                ui.postDelayed(MainActivity.this::startGodotProbeIfPresent, 3_000L);
                 addLog("nav", "页面加载完成：" + url);
                 // 页面刚加载完时立刻探测一次，把 UA / WebGL2 结果记下来
                 ui.postDelayed(MainActivity.this::probe, 2_500L);
