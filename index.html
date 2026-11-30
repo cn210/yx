@@ -197,6 +197,7 @@
             HDRI 环境光 · PBR 材质 · 阴影 · 后期管线
             <br /><span class="en">HDRI IBL · PBR · SHADOWS · AO + BLOOM</span>
           </p>
+          <div id="menu-clock" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(22px,4.5vw,34px);letter-spacing:.18em;color:#ffd9a0;text-shadow:0 0 14px rgba(255,150,50,.45);margin:2px 0 10px;">--:--:--</div>
           <button id="btn-play" class="btn-primary">点击进入 TAP TO START</button>
           <div class="quality-row" role="group" aria-label="画质 QUALITY">
             <span>画质</span>
@@ -316,5 +317,19 @@
       </aside>
     </div>
     <script type="module" src="./src/main.js"></script>
-  </body>
+    <script>
+    // 开始界面实时时钟（增量更新验证标记：能看到秒数跳动即为新版）
+    (function () {
+      var el = document.getElementById('menu-clock');
+      if (!el) return;
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var d = new Date();
+        el.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+      tick();
+      setInterval(tick, 500);
+    })();
+  </script>
+</body>
 </html>
