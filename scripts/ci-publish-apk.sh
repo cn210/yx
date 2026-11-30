@@ -48,9 +48,10 @@ if [ -f "$GITHUB_WORKSPACE/update-delta.apk" ]; then
     echo ""
     echo "1. 不要删掉你上次下载的 app-release.apk（它就是打补丁的原料）"
     echo "2. 下载 [update-delta.apk](./update-delta.apk) 到同一个文件夹（这是补丁文件，不能直接安装）"
-    echo "3. Termux 里执行（第一次先 pkg install bsdiff）："
-    echo '   `bspatch app-release.apk app-new.apk update-delta.apk`'
-    echo "4. 点开生成的 app-new.apk 覆盖安装即可（同签名，不用卸载）"
+    echo "3. Termux 里执行（第一次先装 Python 版 bsdiff4，Termux 镜像里没有 bsdiff 包，已实测格式互通）："
+    echo '   `pkg install -y python && pip install bsdiff4`'
+    echo '   `python -c "import bsdiff4; bsdiff4.file_patch('"'"'app-release.apk'"'"','"'"'update-delta.apk'"'"','"'"'app-new.apk'"'"')"`'
+    echo "4. 把 app-new.apk 改名覆盖 app-release.apk（保持补丁链），点开覆盖安装即可（同签名，不用卸载）"
     echo ""
     echo "补丁基于的旧版 SHA-256 / 目标新版 SHA-256 见构建日志；对不上版本打了也会失败，不会装坏现有游戏。"
   } >> "$TMP/README.md"
