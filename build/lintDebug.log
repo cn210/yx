@@ -275,5 +275,5 @@ Stack: `RuntimeException:LintDriver$Companion.handleDetectorError(LintDriver.kt:
 	... 2 more
 
 
-BUILD FAILED in 23s
+BUILD FAILED in 24s
 25 actionable tasks: 8 executed, 17 up-to-date
