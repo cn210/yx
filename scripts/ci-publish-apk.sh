@@ -20,6 +20,8 @@ REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.g
 cp "$DBG" "$TMP/app-debug.apk"
 cp "$REL" "$TMP/app-release.apk"
 [ -f "$GITHUB_WORKSPACE/update-delta.apk" ] && cp "$GITHUB_WORKSPACE/update-delta.apk" "$TMP/update-delta.apk"
+# 一键更新脚本（Termux）：用户下载到与 base.apk 同目录后，每次只需 bash update.sh
+cp "$GITHUB_WORKSPACE/scripts/update-onekey.sh" "$TMP/update.sh" 2>/dev/null || true
 
 
 cat > "$TMP/README.md" <<INFO
