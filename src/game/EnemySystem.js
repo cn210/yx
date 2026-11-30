@@ -272,6 +272,7 @@ export class EnemySystem {
     const monsterSpots = [
       { pos: [-11.5, 0, -15.5], rotY: 0.7 },
       { pos: [12.5, 0, -3.5], rotY: -1.9 },
+      { pos: [-3.5, 0, 16.5], rotY: 2.8 }, // 演示增量更新用的第 3 只（南侧）
     ];
     for (let mi = 0; mi < monsterSpots.length; mi++) {
       const spot = monsterSpots[mi];
