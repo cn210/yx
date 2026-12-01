@@ -1,37 +1,99 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# OUTPOST 07 一键增量更新（Termux）
-# 用法：把 update-delta.apk 下载到本脚本所在文件夹，执行 bash update.sh
-# 做的事：补齐 Python/bsdiff4 环境 → 给 base.apk 打补丁 → 新包存回 base.apk（保持补丁链）
-#         → 删除补丁文件 → 调起系统安装器。全程成功才往下走，失败会停在出错那一步。
-set -e
+# OUTPOST 07 一键增量更新 v2（Termux）
+# 用法：把补丁下载到本脚本所在文件夹，执行 bash update.sh，其余全自动。
+# v2 改进（真机反馈）：
+#   ① 打完补丁先验包（ZIP 完整性+CRC+关键文件），验过才覆盖 base.apk，坏包不毁原料
+#   ② 兼容浏览器自动改名：base(1).apk / update-delta(1).apk 这类都认
+#   ③ 文件夹有多个补丁时弹编号菜单：输数字打单个，输 A 按时间顺序全部依次打
+set -u
 cd "$(dirname "$0")"
-echo "== OUTPOST 07 一键更新 =="
+echo "== OUTPOST 07 一键更新 v2 =="
 echo "目录: $(pwd)"
 
-if [ ! -f base.apk ]; then
-  echo "!! 找不到 base.apk（原料包）。请先把全量 app-release.apk 下载到本文件夹并改名为 base.apk"
-  exit 1
+fail() { echo "!! $1"; echo "（base.apk 未被覆盖，现有游戏不受影响）"; exit 1; }
+
+# ---------- 原料：优先 base.apk，兼容 base(1).apk 等浏览器改名 ----------
+BASE=""
+for f in base.apk "base(1).apk" "base (1).apk" base*.apk; do
+  [ -f "$f" ] && { BASE="$f"; break; }
+done
+[ -n "$BASE" ] || fail "找不到 base.apk（原料包）。先把全量 app-release.apk 下载到本文件夹改名为 base.apk"
+echo "原料: $BASE"
+
+# ---------- 补丁候选：update-delta*.apk / *delta*.apk（兼容 (1) 改名），按时间升序 ----------
+PATCHES=()
+while IFS= read -r f; do PATCHES+=("$f"); done < <(
+  for f in update-delta*.apk *delta*.apk; do [ -f "$f" ] && echo "$f"; done | sort -u
+)
+# sort -u 后按修改时间排序（补丁链必须按先后顺序打）
+if [ "${#PATCHES[@]}" -gt 0 ]; then
+  PATCHES=($(ls -tr "${PATCHES[@]}" 2>/dev/null))
 fi
-if [ ! -f update-delta.apk ]; then
-  echo "!! 找不到 update-delta.apk（补丁）。请先把补丁下载到本文件夹"
-  exit 1
+[ "${#PATCHES[@]}" -gt 0 ] || fail "找不到补丁文件（应叫 update-delta.apk，浏览器改成 update-delta(1).apk 也行）。先把补丁下载到本文件夹"
+
+SELECTED=()
+if [ "${#PATCHES[@]}" -eq 1 ]; then
+  SELECTED=("${PATCHES[0]}")
+else
+  echo ""
+  echo "检测到 ${#PATCHES[@]} 个补丁文件："
+  i=1
+  for f in "${PATCHES[@]}"; do
+    echo "  $i) $f  ($(stat -c%s "$f" 2>/dev/null || echo '?') 字节)"
+    i=$((i + 1))
+  done
+  echo "  A) 全部依次执行（按时间从旧到新，补丁链连打选这个）"
+  printf "输入数字或 A: "
+  read -r CHOICE < /dev/tty || CHOICE=""
+  if [ "$CHOICE" = "A" ] || [ "$CHOICE" = "a" ]; then
+    SELECTED=("${PATCHES[@]}")
+  elif [[ "$CHOICE" =~ ^[0-9]+$ ]] && [ "$CHOICE" -ge 1 ] && [ "$CHOICE" -le "${#PATCHES[@]}" ]; then
+    SELECTED=("${PATCHES[$((CHOICE - 1))]}")
+  else
+    fail "输入无效，已退出（什么都没改）"
+  fi
 fi
 
-# 环境（已装好就秒过）
-command -v python > /dev/null 2>&1 || { echo "安装 Python..."; pkg install -y python; }
-python -c "import bsdiff4" > /dev/null 2>&1 || { echo "安装 bsdiff4..."; pip install bsdiff4; }
+# ---------- 环境（已装好就秒过） ----------
+command -v python > /dev/null 2>&1 || { echo "安装 Python..."; pkg install -y python || fail "Python 安装失败"; }
+python -c "import bsdiff4" > /dev/null 2>&1 || { echo "安装 bsdiff4..."; pip install bsdiff4 || fail "bsdiff4 安装失败"; }
 
-echo "打补丁中（73MB 左右的包需要几十秒）..."
-python -c "import bsdiff4; bsdiff4.file_patch('base.apk','new.apk','update-delta.apk')"
+# ---------- 验包函数：ZIP 结构+CRC+关键文件，防打错原料生成坏包 ----------
+verify_apk() {
+  python - "$1" <<'PYEOF'
+import sys, zipfile
+try:
+    z = zipfile.ZipFile(sys.argv[1])
+    bad = z.testzip()
+    names = z.namelist()
+    ok = bad is None and 'AndroidManifest.xml' in names and any(n.startswith('classes') and n.endswith('.dex') for n in names) and 'resources.arsc' in names
+    print("验包通过" if ok else f"验包失败 bad={bad}")
+    sys.exit(0 if ok else 1)
+except Exception as e:
+    print(f"验包失败 {e}")
+    sys.exit(1)
+PYEOF
+}
 
-if [ ! -s new.apk ]; then
-  echo "!! 补丁失败：没有生成新包。base.apk 和补丁都原样保留，把上面的报错发给开发者"
-  exit 1
-fi
-ls -la new.apk
+# ---------- 依次打补丁：每步验包，全部成功才动 base ----------
+WORK="$BASE"
+STEP=0
+for PATCH in "${SELECTED[@]}"; do
+  STEP=$((STEP + 1))
+  OUT="new$STEP.apk"
+  echo ""
+  echo "[$STEP/${#SELECTED[@]}] 打补丁: $PATCH"
+  python -c "import bsdiff4; bsdiff4.file_patch('$WORK','$OUT','$PATCH')" || fail "打补丁失败在 $PATCH（多半是原料版本不对口）"
+  ls -la "$OUT"
+  verify_apk "$OUT" || { rm -f "$OUT"; fail "生成的包不完整（多半是原料版本不对口）。请重下全量 app-release.apk 改名为 base.apk 后再试"; }
+  # 中间产物清理（除最后一步外）
+  [ "$WORK" != "$BASE" ] && rm -f "$WORK"
+  WORK="$OUT"
+done
 
-# 新包存回原料名（下次补丁接着打），删补丁，调安装
-mv -f new.apk base.apk
-rm -f update-delta.apk
-echo "更新完成，调起安装器..."
+# ---------- 收尾：存回 base.apk，删已用补丁，调安装 ----------
+mv -f "$WORK" base.apk
+for PATCH in "${SELECTED[@]}"; do rm -f "$PATCH"; done
+echo ""
+echo "更新完成: base.apk 已是最新版，补丁已清理。调起安装器..."
 termux-open base.apk
