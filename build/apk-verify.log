@@ -1,0 +1,138 @@
+== 文件 ==
+-rw-r--r-- 1 runner runner 73828361 Dec  1 23:13 app/build/outputs/apk/debug/app-x86_64-debug.apk
+-rw-r--r-- 1 runner runner 67981580 Dec  1 23:15 app/build/outputs/apk/release/app-arm64-v8a-release.apk
+
+== 包内容 ==
+www 文件数：63
+总条目数：179
+大小：71M
+
+== web 产物语法检查 ==
+
+检查目录：/home/runner/work/yx/yx/app/src/main/assets/www（8.08 MB）
+
+  ✔ 内联脚本 #0 语法正确（5804 字符）
+  ✔ bundle 无 ?? / ?. 残留（919 KB）
+  ✔ 运行时 API 在 index.html 都有 polyfill 兜底
+  ✔ bundle 中有启动心跳 window.__hb
+  ✔ bundle 语法正确
+  ✔ index.html 引用的 2 个静态文件都存在
+  ✔ CSS 无 inset 简写 / 危险的 dvh（1 个文件，@supports 特性检测 1 处）
+  ✔ 关键资源 5 项齐全
+
+web 产物检查通过。
+
+== aapt2 badging ==
+package: name='com.cn210.outpost07' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'26'
+targetSdkVersion:'36'
+application-label:'OUTPOST 07'
+application-label-af:'OUTPOST 07'
+application-label-am:'OUTPOST 07'
+application-label-ar:'OUTPOST 07'
+application-label-as:'OUTPOST 07'
+application-label-az:'OUTPOST 07'
+application-label-be:'OUTPOST 07'
+application-label-bg:'OUTPOST 07'
+application-label-bn:'OUTPOST 07'
+application-label-bs:'OUTPOST 07'
+application-label-ca:'OUTPOST 07'
+application-label-cs:'OUTPOST 07'
+application-label-da:'OUTPOST 07'
+application-label-de:'OUTPOST 07'
+application-label-el:'OUTPOST 07'
+application-label-en-AU:'OUTPOST 07'
+application-label-en-CA:'OUTPOST 07'
+application-label-en-GB:'OUTPOST 07'
+application-label-en-IN:'OUTPOST 07'
+application-label-en-XC:'OUTPOST 07'
+application-label-es:'OUTPOST 07'
+application-label-es-US:'OUTPOST 07'
+application-label-et:'OUTPOST 07'
+application-label-eu:'OUTPOST 07'
+application-label-fa:'OUTPOST 07'
+application-label-fi:'OUTPOST 07'
+application-label-fr:'OUTPOST 07'
+application-label-fr-CA:'OUTPOST 07'
+application-label-gl:'OUTPOST 07'
+application-label-gu:'OUTPOST 07'
+application-label-hi:'OUTPOST 07'
+application-label-hr:'OUTPOST 07'
+application-label-hu:'OUTPOST 07'
+application-label-hy:'OUTPOST 07'
+application-label-in:'OUTPOST 07'
+application-label-is:'OUTPOST 07'
+application-label-it:'OUTPOST 07'
+application-label-iw:'OUTPOST 07'
+application-label-ja:'OUTPOST 07'
+application-label-ka:'OUTPOST 07'
+application-label-kk:'OUTPOST 07'
+application-label-km:'OUTPOST 07'
+application-label-kn:'OUTPOST 07'
+application-label-ko:'OUTPOST 07'
+application-label-ky:'OUTPOST 07'
+application-label-lo:'OUTPOST 07'
+application-label-lt:'OUTPOST 07'
+application-label-lv:'OUTPOST 07'
+application-label-mk:'OUTPOST 07'
+application-label-ml:'OUTPOST 07'
+application-label-mn:'OUTPOST 07'
+application-label-mr:'OUTPOST 07'
+application-label-ms:'OUTPOST 07'
+application-label-my:'OUTPOST 07'
+application-label-nb:'OUTPOST 07'
+application-label-ne:'OUTPOST 07'
+application-label-nl:'OUTPOST 07'
+application-label-or:'OUTPOST 07'
+application-label-pa:'OUTPOST 07'
+application-label-pl:'OUTPOST 07'
+application-label-pt:'OUTPOST 07'
+application-label-pt-BR:'OUTPOST 07'
+application-label-pt-PT:'OUTPOST 07'
+application-label-ro:'OUTPOST 07'
+application-label-ru:'OUTPOST 07'
+application-label-si:'OUTPOST 07'
+application-label-sk:'OUTPOST 07'
+application-label-sl:'OUTPOST 07'
+application-label-sq:'OUTPOST 07'
+application-label-sr:'OUTPOST 07'
+application-label-sr-Latn:'OUTPOST 07'
+application-label-sv:'OUTPOST 07'
+application-label-sw:'OUTPOST 07'
+application-label-ta:'OUTPOST 07'
+application-label-te:'OUTPOST 07'
+application-label-th:'OUTPOST 07'
+application-label-tl:'OUTPOST 07'
+application-label-tr:'OUTPOST 07'
+application-label-uk:'OUTPOST 07'
+application-label-ur:'OUTPOST 07'
+application-label-uz:'OUTPOST 07'
+application-label-vi:'OUTPOST 07'
+application-label-zh-CN:'OUTPOST 07'
+application-label-zh-HK:'OUTPOST 07'
+application-label-zh-TW:'OUTPOST 07'
+application-label-zu:'OUTPOST 07'
+application-icon-160:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-240:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-320:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-480:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-640:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-65534:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application: label='OUTPOST 07' icon='res/mipmap-anydpi-v26/ic_launcher.xml'
+application-debuggable
+launchable-activity: name='com.cn210.outpost07.NativeGameActivity'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.landscape'
+  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'
+main
+other-activities
+other-receivers
+other-services
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh-CN' 'zh-HK' 'zh-TW' 'zu'
+densities: '160' '240' '320' '480' '640' '65534'
+native-code: 'x86_64'
