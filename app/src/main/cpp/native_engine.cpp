@@ -817,7 +817,7 @@ static void renderLoop() {
     assetsLoaded = true;
   };
 
-  auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+  auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb, bool wantDepth) {
     glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
@@ -826,7 +826,7 @@ static void renderLoop() {
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, w, h, 0, GL_RGBA, GL_HALF_FLOAT, nullptr);
     glGenFramebuffers(1, &fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
-    if (depthRb) {
+    if (wantDepth) {
       glGenRenderbuffers(1, &depthRb);
       glBindRenderbuffer(GL_RENDERBUFFER, depthRb);
       glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, w, h);
