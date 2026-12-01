@@ -271,6 +271,11 @@ export class EnemyAI {
       return;
     }
     if (this.attackCooldown <= 0) {
+      // 【防隔墙攻击】开新一轮点射前强制刷新一次感知：canSeePlayer 是 senseInterval 分帧
+      // 轮询的缓存值（远档敌人更久才刷新），玩家刚躲进墙后时它可能还是 true，
+      // 拿旧视线开火就会隔墙命中。这里在扣扳机前用最新遮挡射线复核，没视线不开火。
+      this.sense();
+      if (!this.canSeePlayer) return;
       this.burstLeft = cfg.burstCount;
       this.burstTimer = 0;
       this.attackCooldown = cfg.attackInterval * (0.85 + Math.random() * 0.4);
@@ -282,15 +287,32 @@ export class EnemyAI {
     const u = this.unit;
     const pPos = this.player.position;
 
-    // 枪口位置：胶囊上方偏前
+    // 枪口位置：胶囊上方偏前。前伸量从 0.45 收到 0.32 —— 内墙只有约 0.28m 厚，
+    // 敌人贴墙时 0.45 的枪口会探到墙另一侧，后面的遮挡检查从墙那边起算就全绕过了。
     const origin = new THREE.Vector3(
-      u.root.position.x + Math.sin(this.facing) * 0.45,
+      u.root.position.x + Math.sin(this.facing) * 0.32,
       u.root.position.y + cfg.muzzleHeight,
-      u.root.position.z + Math.cos(this.facing) * 0.45,
+      u.root.position.z + Math.cos(this.facing) * 0.32,
     );
     const aim = new THREE.Vector3(pPos.x, pPos.y + 1.15, pPos.z).sub(origin);
     const len = aim.length();
     aim.divideScalar(len || 1);
+
+    // ---------- ⓪ 胸口视线复核（防隔墙攻击的根本防线） ----------
+    // 不从枪口、而从敌人胸口向玩家胸口拉一条线：枪口就算被动画/贴墙探出去，
+    // 这条线只要穿墙就判定被挡，本发不开（只算 blocked，不扣血）。
+    const chest = new THREE.Vector3(u.root.position.x, u.root.position.y + cfg.eyeHeight * 0.85, u.root.position.z);
+    const pChest = new THREE.Vector3(pPos.x, pPos.y + cfg.hitCenterY, pPos.z);
+    const losDir = pChest.clone().sub(chest);
+    const losLen = losDir.length();
+    losDir.divideScalar(losLen || 1);
+    const los = this.physics.raycast(chest, losDir, Math.max(losLen - 0.3, 0));
+    if (los.hit) {
+      this.fx.impact?.(los.point, los.normal, new THREE.Color(1, 0.45, 0.25));
+      this.stats.blocked += 1;
+      this.stats.shots += 1;
+      return { hit: false, reason: 'blocked-los' };
+    }
 
     // ---------- ① 掩体遮挡：先用【理想弹道】判断中间有没有东西挡着 ----------
     // 这一步在散布之前做，语义才干净：躲在掩体后面 = 100% 打不中，

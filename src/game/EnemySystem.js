@@ -197,8 +197,10 @@ export class EnemySystem {
       proxy.group.updateMatrixWorld(true);
 
       // ---- 阶段 4：kinematic 刚体（不是每帧改 position，撞墙由 cannon 处理）----
+      // 【防建模穿墙】碰撞半径不能只按躯干代理算（约 0.36m）：士兵持枪前伸、摆臂的
+      // 实际包络比躯干宽得多，半径太小就会贴墙站、枪和手臂插进墙里。保底 0.44m。
       const body = this.physics?.addCharacterBody?.({
-        radius: proxy.radius * 1.05,
+        radius: Math.max(proxy.radius * 1.05, 0.44),
         height: proxy.height * 0.82,
         mass: 72,
         position: [root.position.x, root.position.y + proxy.height * 0.45, root.position.z],
@@ -290,7 +292,10 @@ export class EnemySystem {
       const proxy = this._buildProxy(root, mbox, root.scale.x);
       proxy.group.position.copy(root.position);
       const body = this.physics?.addCharacterBody?.({
-        radius: proxy.radius * 1.05,
+        // 【防建模穿墙】撕裂者双臂展开 ±0.53m、锥尾拖到身后约 1.7m，而按包围盒算的
+        // 代理半径只有约 0.41m —— 贴墙转身时尾巴/爪子必然扫进墙里。碰撞半径保底 0.62m，
+        // 让躯干在离墙 0.62m 处就停住（尾巴极端角度仍可能轻微擦墙，但不再整段穿墙）。
+        radius: Math.max(proxy.radius * 1.05, 0.62),
         height: proxy.height * 0.82,
         mass: 110,
         position: [root.position.x, root.position.y + proxy.height * 0.45, root.position.z],
