@@ -76,9 +76,8 @@ android {
         }
     }
     defaultConfig {
-        ndk {
-            abiFilters += listOf("arm64-v8a", "x86_64")
-        }
+        // 注意：不要在这里加 ndk.abiFilters —— 与上面的 splits.abi 冲突会配置期报错。
+        // 原生库的架构由 splits（arm64-v8a 真机 + x86_64 模拟器）决定，CMake 每个 split 各编一份。
         externalNativeBuild {
             cmake {
                 arguments += listOf("-DANDROID_STL=c++_shared")
