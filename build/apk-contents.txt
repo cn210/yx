@@ -4,7 +4,7 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
        56  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
   5922300  1981-01-01 01:01   classes.dex
     38816  1981-01-01 01:01   classes2.dex
-    37892  1981-01-01 01:01   classes3.dex
+    38584  1981-01-01 01:01   classes3.dex
    112076  1981-01-01 01:01   classes4.dex
   6716064  1981-01-01 01:01   lib/x86_64/libc++_shared.so
  65061288  1981-01-01 01:01   lib/x86_64/libgodot_android.so
@@ -22,8 +22,8 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
     11694  1981-01-01 01:01   assets/www/assets/audio/weapon_change.ogg
     24298  1981-01-01 01:01   assets/www/assets/audio/wood_break.wav
   3614377  1981-01-01 01:01   assets/www/assets/hdri/puresky_evening_srgb.hdr
-   940455  1981-01-01 01:01   assets/www/assets/index-Bozj9aIw.js
     23876  1981-01-01 01:01   assets/www/assets/index-ei5v2NfV.css
+   941748  1981-01-01 01:01   assets/www/assets/index-nhuFWBpX.js
    324096  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_2Legs_Gun.glb
    324204  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_Flying_Gun.glb
    711592  1981-01-01 01:01   assets/www/assets/models/enemies/Enemy_Large_Gun.glb
@@ -180,4 +180,4 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
      3399  1981-01-01 01:01   kotlin/ranges/ranges.kotlin_builtins
      2426  1981-01-01 01:01   kotlin/reflect/reflect.kotlin_builtins
 ---------                     -------
- 86622375                     178 files
+ 86624360                     178 files

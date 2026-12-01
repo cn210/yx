@@ -22,8 +22,8 @@ Daemon will be stopped at the end of the build
 > Task :app:preDebugAndroidTestBuild SKIPPED
 > Task :app:extractProguardFiles
 > Task :app:bundleDebugClassesToCompileJar
-> Task :app:generateDebugLintReportModel
 > Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugLintReportModel
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:generateDebugUnitTestLintModel
 > Task :app:lintAnalyzeDebugAndroidTest

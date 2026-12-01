@@ -1,6 +1,6 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 78862628 Dec  1 15:19 app/build/outputs/apk/debug/app-x86_64-debug.apk
--rw-r--r-- 1 runner runner 73258240 Dec  1 15:19 app/build/outputs/apk/release/app-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner 78863132 Dec  1 15:41 app/build/outputs/apk/debug/app-x86_64-debug.apk
+-rw-r--r-- 1 runner runner 73258704 Dec  1 15:42 app/build/outputs/apk/release/app-arm64-v8a-release.apk
 
 == 包内容 ==
 www 文件数：63
@@ -12,7 +12,7 @@ www 文件数：63
 检查目录：/home/runner/work/yx/yx/app/src/main/assets/www（8.08 MB）
 
   ✔ 内联脚本 #0 语法正确（5804 字符）
-  ✔ bundle 无 ?? / ?. 残留（917 KB）
+  ✔ bundle 无 ?? / ?. 残留（918 KB）
   ✔ 运行时 API 在 index.html 都有 polyfill 兜底
   ✔ bundle 中有启动心跳 window.__hb
   ✔ bundle 语法正确
@@ -150,14 +150,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 9954222ad6f7ed93eddc2e7d60923dd8890bf52c7838b5555cba621a77e1ad81
-Signer #1 certificate SHA-1 digest: ebfd423ea3e320ad9039eaa0ea7b90944a0f7a8d
-Signer #1 certificate MD5 digest: b0f7a82e986b44b2361df831b4de3c3b
+Signer #1 certificate SHA-256 digest: c6f2480fb7e576645598928ad7a8887b8d17ac44ca55c4b01138247fe0d19f13
+Signer #1 certificate SHA-1 digest: c8ac90ad4a2d604c89c30751d0e30fb7a283d3af
+Signer #1 certificate MD5 digest: 23524bb473492b0a2dfa19695865db71
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: 7eff750680bfa0c725d0d337aaa60a2a66217d73d64ea83b17026b8d61b6e2a6
-Signer #1 public key SHA-1 digest: 3f8949509af3e2b1faa1e812a572a05f64229e89
-Signer #1 public key MD5 digest: e41b9ddf879227d8833907cb14ed9304
+Signer #1 public key SHA-256 digest: 8e76aa561b649e25dd6c0b1a6d74374df546c69788c06d2e452294d6855f5a7d
+Signer #1 public key SHA-1 digest: 58547ada9c199a609cea52f29e25e53989e98a17
+Signer #1 public key MD5 digest: 2a96bfaf9564d6adc25f1cd68efd56a5
 签名有效 ✔
 -- app/build/outputs/apk/release/app-arm64-v8a-release.apk
 Verifies
@@ -336,7 +336,7 @@ debugRuntimeClasspath - Resolved configuration for runtime for variant: debug
 
 A web-based, searchable dependency report is available by adding the --scan option.
 
-BUILD SUCCESSFUL in 11s
+BUILD SUCCESSFUL in 10s
 1 actionable task: 1 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
 依赖组：androidx.activity androidx.annotation androidx.arch.core androidx.collection androidx.concurrent androidx.core androidx.customview androidx.fragment androidx.lifecycle androidx.loader androidx.profileinstaller androidx.savedstate androidx.startup androidx.tracing androidx.versionedparcelable androidx.viewpager com.google.guava org.godotengine org.jetbrains org.jetbrains.kotlin org.jetbrains.kotlinx 
