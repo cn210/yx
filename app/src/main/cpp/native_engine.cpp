@@ -1340,7 +1340,7 @@ static void renderLoop() {
           Mat4 model = mul(translate(e.pos.x, e.pos.y, e.pos.z), mul(rotY(e.yaw), scaleM(e.scale, e.scale, e.scale)));
           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uMVP"), 1, GL_FALSE, lightVP.m);
           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uModel"), 1, GL_FALSE, model.m);
-          glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+          glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), GL_FALSE, jointMats);
           glBindVertexArray(soldierModel.vao);
           for (auto& sub : soldierModel.subs)
             glDrawElements(GL_TRIANGLES, sub.indexCount, GL_UNSIGNED_INT, (void*)(uintptr_t)(sub.firstIndex * 4));
@@ -1455,7 +1455,7 @@ static void renderLoop() {
         Mat4 model = mul(base, scaleM(e.scale, e.scale, e.scale));
         glUniformMatrix4fv(uMVP, 1, GL_FALSE, vp.m);
         glUniformMatrix4fv(uModel, 1, GL_FALSE, model.m);
-        glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+        glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), GL_FALSE, jointMats);
         glUniform3f(uEmis, e.flash * 0.7f, e.flash * 0.15f, e.flash * 0.1f);
         glUniform1f(uMetal, 0.3f); glUniform1f(uRough, 0.6f); glUniform1f(uTexW, 0.f);
         setMaps(nullptr);
