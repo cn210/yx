@@ -1,11 +1,11 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 74081674 Nov 30 17:09 app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
--rw-r--r-- 1 runner runner 73258596 Nov 30 17:09 app/build/outputs/apk/release/app-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner 78863012 Dec  1 14:38 app/build/outputs/apk/debug/app-x86_64-debug.apk
+-rw-r--r-- 1 runner runner 73258596 Dec  1 14:38 app/build/outputs/apk/release/app-arm64-v8a-release.apk
 
 == 包内容 ==
 www 文件数：63
 总条目数：178
-大小：71M
+大小：76M
 
 == web 产物语法检查 ==
 
@@ -136,12 +136,12 @@ supports-screens: 'small' 'normal' 'large' 'xlarge'
 supports-any-density: 'true'
 locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh-CN' 'zh-HK' 'zh-TW' 'zu'
 densities: '160' '240' '320' '480' '640' '65534'
-native-code: 'arm64-v8a'
+native-code: 'x86_64'
 已锁横屏：uses-feature android.hardware.screen.landscape ✔
 包名 / minSdk / targetSdk / 启动 Activity / GLES3 全部符合预期 ✔
 
 == apksigner verify ==
--- app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
+-- app/build/outputs/apk/debug/app-x86_64-debug.apk
 Verifies
 Verified using v1 scheme (JAR signing): false
 Verified using v2 scheme (APK Signature Scheme v2): true
@@ -151,14 +151,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 8c5324f358ae015405a990bdc71567009f6982de25e896558f666ad28544a494
-Signer #1 certificate SHA-1 digest: 6750bec1abb3d57755fce87e629f99e80f4068ae
-Signer #1 certificate MD5 digest: 3b869a45fc792b1c959abd8c539d6c64
+Signer #1 certificate SHA-256 digest: f432dc98c8b7a5cacf6c7273592851bce27d0c61f0ac34c157121d1035a365d2
+Signer #1 certificate SHA-1 digest: e8c28a5cb64b1460cc8c93dc7e9d0894922b1cd7
+Signer #1 certificate MD5 digest: 25387d638fedb21a1746889b54c1aba4
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: a95a4b8b092afad65160a4bb7342e4d1dc5a6c2362a81ef8a0828f6b31d0522d
-Signer #1 public key SHA-1 digest: 0289a7c0d0e10408a40a9784812073e43830738b
-Signer #1 public key MD5 digest: 1ad82a17350905df4d9b557b77dbf9eb
+Signer #1 public key SHA-256 digest: ebcb046eba136969012baadd66035f49dfaaebf70ff148886776408c9ac0dc14
+Signer #1 public key SHA-1 digest: baaf09e4f980f92cb6e884b9cc9c997451cdfc33
+Signer #1 public key MD5 digest: f565315fdd65197862840bbab202e25e
 签名有效 ✔
 -- app/build/outputs/apk/release/app-arm64-v8a-release.apk
 Verifies
@@ -337,7 +337,7 @@ debugRuntimeClasspath - Resolved configuration for runtime for variant: debug
 
 A web-based, searchable dependency report is available by adding the --scan option.
 
-BUILD SUCCESSFUL in 8s
+BUILD SUCCESSFUL in 12s
 1 actionable task: 1 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
 依赖组：androidx.activity androidx.annotation androidx.arch.core androidx.collection androidx.concurrent androidx.core androidx.customview androidx.fragment androidx.lifecycle androidx.loader androidx.profileinstaller androidx.savedstate androidx.startup androidx.tracing androidx.versionedparcelable androidx.viewpager com.google.guava org.godotengine org.jetbrains org.jetbrains.kotlin org.jetbrains.kotlinx 
