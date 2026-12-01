@@ -28,6 +28,8 @@ jobs:
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
           [ -d "$SDK/platforms/android-36" ] || sdkmanager --install "platforms;android-36"
           [ -d "$SDK/build-tools/36.0.0" ] || sdkmanager --install "build-tools;36.0.0"
+          [ -d "$SDK/ndk/27.2.12479018" ] || sdkmanager --install "ndk;27.2.12479018"
+          [ -d "$SDK/cmake/3.22.1" ] || sdkmanager --install "cmake;3.22.1"
       - name: Gradle caches
         uses: actions/cache@v4
         with:

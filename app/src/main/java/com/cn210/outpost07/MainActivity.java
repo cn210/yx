@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.AssetManager;
 import android.graphics.Color;
 import android.net.Uri;
@@ -225,6 +226,7 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity
         sInstance = this;
         createWebView();
         buildErrorPanel();
+        buildNativeEntryButton();
         if (webView == null) {
             // createWebView() 已经用 showError 说明了原因（WebView 缺失/被停用），
             // 这里不要再往下走，否则 loadUrl 会 NPE 把那条说明盖掉
@@ -606,6 +608,26 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity
     }
 
     // ------------------------------------------------------------------ 错误面板
+
+    /** 原生 C++ 模式入口（N1a）：右上角小按钮，进入应用内原生渲染，不经 WebView 显示。 */
+    private void buildNativeEntryButton() {
+        Button b = new Button(this);
+        b.setText("原生 NATIVE");
+        b.setTextSize(11);
+        b.setAlpha(0.75f);
+        b.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(this, NativeGameActivity.class));
+            } catch (Throwable t) {
+                showError("原生模式启动失败", stackOf(t));
+            }
+        });
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        lp.gravity = Gravity.TOP | Gravity.RIGHT;
+        lp.setMargins(0, 10, 12, 0);
+        root.addView(b, lp);
+    }
 
     private void buildErrorPanel() {
         errorPanel = new LinearLayout(this);
