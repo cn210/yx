@@ -113,6 +113,8 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity
     private AssetManager assets;
     private FrameLayout root;
     private WebView webView;
+    /** 上次渲染进程被回收的时间（自动重建防循环用，见 onRenderProcessGone）。 */
+    private long lastRenderProcessGoneAt = 0L;
 
     // G0 探针：宿主实例静态引用（供 GodotProbeBridge 转交信号）；无 main.pck 资产时探针完全不启动
     private static volatile MainActivity sInstance;
