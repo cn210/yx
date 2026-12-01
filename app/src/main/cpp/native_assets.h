@@ -4,6 +4,7 @@
 #include <android/asset_manager.h>
 #include <android/log.h>
 #include <GLES3/gl3.h>
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -82,6 +83,8 @@ struct Model {
   GLuint vao = 0, vbo = 0, ebo = 0;
   std::vector<SubMesh> subs;
   bool ok = false;
+  float bmin[3] = {0, 0, 0};
+  float bmax[3] = {0, 0, 0};
 };
 
 // 交错顶点 pos(3) + normal(3) + uv(2)
@@ -108,6 +111,15 @@ inline Model loadGlb(AAssetManager* mgr, const char* path) {
   }
   cgltf_free(data);
   if (verts.empty() || indices.empty()) return model;
+  {
+    float mn[3] = {1e9f, 1e9f, 1e9f}, mx[3] = {-1e9f, -1e9f, -1e9f};
+    for (auto& v : verts) {
+      const float p[3] = {v.px, v.py, v.pz};
+      for (int k = 0; k < 3; k++) { mn[k] = std::min(mn[k], p[k]); mx[k] = std::max(mx[k], p[k]); }
+    }
+    memcpy(model.bmin, mn, sizeof(mn));
+    memcpy(model.bmax, mx, sizeof(mx));
+  }
 
   glGenVertexArrays(1, &model.vao);
   glGenBuffers(1, &model.vbo);
