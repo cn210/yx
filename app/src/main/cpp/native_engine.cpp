@@ -28,8 +28,10 @@
 #include <string>
 #include <thread>
 #include <vector>
-#include "native_assets.h"
+// 注意顺序：native_skin.h 先包含 cgltf 声明，native_assets.h 再定义
+// CGLTF_IMPLEMENTATION 引入实现；反过来会让实现段被重复包含而编译失败。
 #include "native_skin.h"
+#include "native_assets.h"
 
 #define LOG_TAG "OutpostNative"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
@@ -944,9 +946,8 @@ static void renderLoop() {
     if (w <= 0 || h <= 0) { std::this_thread::sleep_for(std::chrono::milliseconds(30)); continue; }
     if (w != fbW || h != fbH) {
       fbW = w; fbH = h;
-      GLuint dummy = 0;
-      makeRT(w, h, sceneFbo, sceneTex, sceneDepth);
-      for (int i = 0; i < 2; i++) { GLuint d2 = 0; makeRT(std::max(w / 2, 1), std::max(h / 2, 1), bloomFbo[i], bloomTex[i], d2); }
+      makeRT(w, h, sceneFbo, sceneTex, sceneDepth, true);
+      for (int i = 0; i < 2; i++) { GLuint d2 = 0; makeRT(std::max(w / 2, 1), std::max(h / 2, 1), bloomFbo[i], bloomTex[i], d2, false); }
       LOGI("framebuffers %dx%d", w, h);
     }
 
