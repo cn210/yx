@@ -29,7 +29,7 @@ public class NativeGameActivity extends Activity implements SurfaceHolder.Callba
         System.loadLibrary("outpost_native");
     }
 
-    private native void nativeStart(Surface surface);
+    private native void nativeStart(Surface surface, android.content.res.AssetManager assetManager);
     private native void nativeSetSurface(Surface surface);
     private native void nativeStop();
     private native void nativeTouch(int action, int pointerId, float x, float y, int surfaceW);
@@ -109,7 +109,7 @@ public class NativeGameActivity extends Activity implements SurfaceHolder.Callba
     public void surfaceCreated(SurfaceHolder holder) {
         if (!started) {
             started = true;
-            nativeStart(holder.getSurface());
+            nativeStart(holder.getSurface(), getAssets());
         } else {
             nativeSetSurface(holder.getSurface());
         }
