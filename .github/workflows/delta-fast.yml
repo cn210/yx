@@ -4,7 +4,9 @@ name: Delta Fast Lane (quick patch build)
 # 且发布脚本有同 commit 去重，两个通道不会互相覆盖打乱补丁链。
 # 触发方式：手动 workflow_dispatch（agent 改完代码后调用），push 不自动跑。
 on:
-  workflow_dispatch:
+  workflow_dispatch: # 需工作流进入默认分支后才可用
+  push:
+    paths: ['.fastlane'] # 功能分支上用标记文件触发（改 .fastlane 即跑快速通道）
 
 permissions:
   contents: write
