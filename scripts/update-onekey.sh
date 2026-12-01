@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# OUTPOST 07 一键增量更新 v3（Termux）
+# OUTPOST 07 一键增量更新 v4（Termux）
 # 用法：把补丁下载到本脚本所在文件夹，执行 bash update.sh，其余全自动。
 # v2 改进（真机反馈）：
 #   ① 打完补丁先验包（ZIP 完整性+CRC+关键文件），验过才覆盖 base.apk，坏包不毁原料
@@ -7,18 +7,28 @@
 #   ③ 文件夹有多个补丁时弹编号菜单：输数字打单个，输 A 按时间顺序全部依次打
 set -u
 cd "$(dirname "$0")"
-echo "== OUTPOST 07 一键更新 v3 =="
+echo "== OUTPOST 07 一键更新 v4 =="
 echo "目录: $(pwd)"
 
 fail() { echo "!! $1"; echo "（base.apk 未被覆盖，现有游戏不受影响）"; exit 1; }
 
 # ---------- 原料：优先 base.apk，兼容 base(1).apk 等浏览器改名 ----------
+# v4：部分手机系统会在安装后自动清理 .apk 安装包，导致 base.apk 消失、下次没原料。
+# 对策：另存一份 base.bin（同内容、非 .apk 后缀，清理器一般不碰）。base.apk 不在时从它恢复；
+# base.apk 在而 base.bin 不在时先补一份备份（只需多占一份空间，换永不丢原料）。
+if [ ! -f base.apk ] && [ -f base.bin ]; then
+  echo "base.apk 不在了（多半被系统安装后自动清理），从 base.bin 备份恢复..."
+  cp base.bin base.apk
+fi
 BASE=""
 for f in base.apk "base(1).apk" "base (1).apk" base*.apk; do
   [ -f "$f" ] && { BASE="$f"; break; }
 done
 [ -n "$BASE" ] || fail "找不到 base.apk（原料包）。先把全量 app-release.apk 下载到本文件夹改名为 base.apk"
 echo "原料: $BASE"
+if [ "$BASE" = "base.apk" ] && [ ! -f base.bin ]; then
+  cp base.apk base.bin && echo "已备份原料到 base.bin（防系统清理安装包）"
+fi
 
 # ---------- 补丁候选：update-delta*.apk / *delta*.apk（兼容 (1) 改名），按时间升序 ----------
 PATCHES=()
@@ -124,8 +134,10 @@ for PATCH in "${SELECTED[@]}"; do
   [ -n "$S" ] && echo "$S" >> "$APPLIED_LOG"
   rm -f "$PATCH"
 done
+cp -f base.apk base.bin
 echo ""
 echo "更新完成: base.apk 已是最新版，补丁已清理。调起安装器..."
-echo "（说明：不会生成新文件，base.apk 这个文件本身已被替换成最新版，所以文件名还是 base.apk）"
-ls -la base.apk
+echo "（说明：不会生成新文件，base.apk 这个文件本身已被替换成最新版，所以文件名还是 base.apk；"
+echo " 另已存一份 base.bin 备份，就算 base.apk 被系统当安装包清掉，下次运行脚本会自动恢复）"
+ls -la base.apk base.bin
 termux-open base.apk
