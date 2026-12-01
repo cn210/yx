@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# OUTPOST 07 一键增量更新 v5（Termux）
+# OUTPOST 07 一键增量更新 v6（Termux）
 # 用法：把补丁下载到本脚本所在文件夹，执行 bash update.sh，其余全自动。
 # v2 改进（真机反馈）：
 #   ① 打完补丁先验包（ZIP 完整性+CRC+关键文件），验过才覆盖 base.apk，坏包不毁原料
@@ -7,10 +7,14 @@
 #   ③ 文件夹有多个补丁时弹编号菜单：输数字打单个，输 A 按时间顺序全部依次打
 set -u
 cd "$(dirname "$0")"
-echo "== OUTPOST 07 一键更新 v5 =="
+echo "== OUTPOST 07 一键更新 v6 =="
 echo "目录: $(pwd)"
 
 fail() { echo "!! $1"; echo "（base.apk 未被覆盖，现有游戏不受影响）"; exit 1; }
+
+# 失败/中途退出时清掉打补丁的中间产物 new*.apk，别在文件夹里留几十 MB 垃圾
+# （成功路径在收尾已把成果 mv 成 base.apk，不受影响）
+trap 'rm -f new*.apk' EXIT
 
 # ---------- 原料：优先 base.apk，兼容 base(1).apk 等浏览器改名 ----------
 # v5（用户定稿语义）：base.bin 不是原包备份，它存的是【已打好补丁的最新包】，
@@ -37,9 +41,16 @@ PATCHES=()
 while IFS= read -r f; do PATCHES+=("$f"); done < <(
   for f in update-delta*.apk *delta*.apk; do [ -f "$f" ] && echo "$f"; done | sort -u
 )
-# sort -u 后按修改时间排序（补丁链必须按先后顺序打）
-if [ "${#PATCHES[@]}" -gt 0 ]; then
-  PATCHES=($(ls -tr "${PATCHES[@]}" 2>/dev/null))
+# 【v6 修复·空格文件名】旧写法 PATCHES=($(ls -tr ...)) 未加引号的命令替换会做 word splitting：
+# 补丁名带空格（浏览器存的 "update-delta (1).apk" 正好被 glob 匹配到）会被拆成两个元素，
+# 后面打补丁直接找不到文件。改成 mtime 打头 + tab 分隔 + cut -f2-，全程不拆词；
+# mtime 相同时退回文件名次序保证确定性（浏览器批量下载几个补丁可能同一秒落地）。
+if [ "${#PATCHES[@]}" -gt 1 ]; then
+  mapfile -t PATCHES < <(
+    for f in "${PATCHES[@]}"; do
+      printf '%s\t%s\n' "$(stat -c %Y "$f" 2>/dev/null || echo 0)" "$f"
+    done | sort -t "$(printf '\t')" -s -k1,1n -k2,2 | cut -f2-
+  )
 fi
 [ "${#PATCHES[@]}" -gt 0 ] || fail "找不到补丁文件（应叫 update-delta.apk，浏览器改成 update-delta(1).apk 也行）。先把补丁下载到本文件夹"
 
@@ -56,7 +67,9 @@ else
   done
   echo "  A) 全部依次执行（按时间从旧到新，补丁链连打选这个）"
   printf "输入数字或 A: "
-  read -r CHOICE < /dev/tty || CHOICE=""
+  if ! read -r CHOICE < /dev/tty; then
+    fail "无法读取输入（当前不是交互式终端）。请直接在 Termux 里运行本脚本，不要用管道/重定向方式调用"
+  fi
   if [ "$CHOICE" = "A" ] || [ "$CHOICE" = "a" ]; then
     SELECTED=("${PATCHES[@]}")
   elif [[ "$CHOICE" =~ ^[0-9]+$ ]] && [ "$CHOICE" -ge 1 ] && [ "$CHOICE" -le "${#PATCHES[@]}" ]; then
@@ -88,7 +101,7 @@ if [ -f "$APPLIED_LOG" ]; then
     echo ""
     echo "这个补丁之前已经打过了，base.apk 已是最新版，不用重复打。直接打开游戏玩就行。"
     # 已是最新版时也确保 base.bin 同步为这份最新包（防 base.apk 日后被系统清理后无原料）
-    [ -f base.apk ] && cp -f base.apk base.bin
+    [ -f base.apk ] && cp -pf base.apk base.bin
     ls -la base.apk
     exit 0
   fi
@@ -96,7 +109,7 @@ fi
 
 # ---------- 环境（已装好就秒过） ----------
 command -v python > /dev/null 2>&1 || { echo "安装 Python..."; pkg install -y python || fail "Python 安装失败"; }
-python -c "import bsdiff4" > /dev/null 2>&1 || { echo "安装 bsdiff4..."; pip install bsdiff4 || fail "bsdiff4 安装失败"; }
+python -c "import bsdiff4" > /dev/null 2>&1 || { echo "安装 bsdiff4..."; python -m pip install bsdiff4 || fail "bsdiff4 安装失败"; }
 
 # ---------- 验包函数：ZIP 结构+CRC+关键文件，防打错原料生成坏包 ----------
 verify_apk() {
@@ -133,6 +146,8 @@ done
 
 # ---------- 收尾：存回 base.apk，删已用补丁，调安装 ----------
 mv -f "$WORK" base.apk
+# 原料若是浏览器改名文件（base(1).apk 之类），成果已存为 base.apk，把旧原料清掉防留几百 MB 僵尸包
+[ "$BASE" != "base.apk" ] && [ "$BASE" != "base.bin" ] && rm -f "$BASE"
 for PATCH in "${SELECTED[@]}"; do
   S="$(patch_sha "$PATCH")"
   [ -n "$S" ] && echo "$S" >> "$APPLIED_LOG"
@@ -140,7 +155,7 @@ for PATCH in "${SELECTED[@]}"; do
 done
 # 把刚打好补丁的最新包同步存一份 base.bin（内容与 base.apk 完全相同，只改后缀防系统清理）。
 # 下次 base.apk 若被清掉，脚本开头会自动把 base.bin 转回 base.apk 接着打新补丁，不用用户改名。
-cp -f base.apk base.bin
+cp -pf base.apk base.bin
 echo ""
 echo "更新完成: base.apk 已是最新版，补丁已清理。调起安装器..."
 echo "（说明：base.apk 本身已被替换成最新版，文件名不变；同一份最新包另存为 base.bin，"
