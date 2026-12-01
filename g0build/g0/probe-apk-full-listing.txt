@@ -13,7 +13,7 @@ Archive:  ../build/g0/probe.apk
       402  1981-01-01 01:01   assets/.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex
       102  1981-01-01 01:01   assets/.godot/uid_cache.bin
        44  1981-01-01 01:01   assets/_cl_
-      192  1981-01-01 01:01   assets/icon.svg.import
+      193  1981-01-01 01:01   assets/icon.svg.import
       208  1981-01-01 01:01   assets/icon.svg
       557  1981-01-01 01:01   assets/project.binary
       100  1981-01-01 01:01   assets/scenes/monster.tscn.remap
@@ -118,4 +118,4 @@ Archive:  ../build/g0/probe.apk
       668  1981-01-01 01:01   res/xml/godot_provider_paths.xml
     51496  1981-01-01 01:01   resources.arsc
 ---------                     -------
- 78692311                     116 files
+ 78692312                     116 files
