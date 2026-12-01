@@ -11,6 +11,7 @@ REL=$(find app/build/outputs/apk/release -name 'app-arm64-v8a-release.apk' | hea
 [ -n "$DBG" ] || DBG=app/build/outputs/apk/debug/app-debug.apk
 [ -n "$REL" ] || REL=app/build/outputs/apk/release/app-release.apk
 [ -f "$REL" ] || { echo "没有 release APK，跳过"; exit 0; }
+BRANCH="apk-artifacts"
 # 同一 commit 已发布过（快速通道先发、全量 CI 后到）就跳过，保证补丁链只有一个发布者顺序
 if git clone -q --depth 1 --branch "$BRANCH" "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/already 2>/dev/null; then
   if grep -q "${GITHUB_SHA:0:7}" /tmp/already/README.md 2>/dev/null; then
@@ -20,7 +21,6 @@ if git clone -q --depth 1 --branch "$BRANCH" "https://x-access-token:${GITHUB_TO
 fi
 [ -n "${GITHUB_TOKEN:-}" ] || { echo "缺少 GITHUB_TOKEN，跳过"; exit 0; }
 
-BRANCH="apk-artifacts"
 TMP=$(mktemp -d)
 REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
