@@ -36,10 +36,14 @@ export class Environment {
     this.envMap = envRT.texture; // 武器视图模型场景也要用同一张 PMREM
     this.scene.environment = envRT.texture;
     this.scene.environmentIntensity = CONFIG.lighting.environmentIntensity;
-    // 背景直接使用 HDRI（避免纯色天空，并让画面与反射一致）
-    this.scene.background = tex;
+    // 背景直接使用 PMREM 结果（cubeUV 贴图可直接作 background，画面与反射一致）。
+    // 不再让原始 2048×1024 等距 HDR 贴图常驻显存：解码后约 16MB 起（含 mipmap 链更多），
+    // 与 PMREM 结果双份持有是移动端显存压力（WebGL 上下文丢失）的已知来源，PMREM 完即释放。
+    this.scene.background = envRT.texture;
     this.scene.backgroundIntensity = 0.5;
     this.scene.backgroundBlurriness = 0.02;
+    this.hdriTexture = null;
+    tex.dispose();
 
     this.pmrem.dispose();
     this.flags.hdri = true;

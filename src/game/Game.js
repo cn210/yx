@@ -65,16 +65,47 @@ export class Game {
     // ---------- 渲染器 ----------
     this.loading.setProgress(3, '创建 WebGL 渲染器…');
     this.rendererOwner = new Renderer(this.canvas, this.qualityName);
-    // 【修复：后台切回全屏变白】WebView 切后台后 GPU 上下文可能被系统回收（context lost），
-    // 画布变成空白且不会自己恢复。监听丢失/恢复：恢复后直接整页重载（资源都在本地 APK 里，重载可靠）；
-    // 只丢不恢复的机型则在回到前台时由 visibilitychange 兜底检测并重载。
+    // 【稳定性修复】WebGL 上下文丢失（webglcontextlost）——真机游玩中触发的主因是 GPU 显存
+    // 压力/驱动复位（KHR_robustness），Chromium 官方 issue 40249037 亦确认 WebView 无独立 GPU
+    // 进程、丢上下文后很难原地恢复。旧逻辑的坑：①丢了还每帧继续 render 抛错；②500ms 就
+    // forceContextRestore，驱动刚复位时原地恢复基本失败；③等不到 restored 就永远卡在
+    // 「画面恢复中」。新逻辑：丢上下文立刻停渲染 → 给驱动 2.5s 自行 restored → 没恢复就整页
+    // 重载拿全新上下文（资源都在本地 APK，重载可靠）→ 60s 内重载已 ≥2 次则停在恢复页等用户
+    // 点按手动重试，防死循环。每次丢失都记账（次数/显存占用）写 localStorage 供事后定位。
+    const recoverOverlay = document.getElementById('recover-overlay');
+    recoverOverlay?.addEventListener('click', () => location.reload());
     this.canvas.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
-      console.error('[Game] WebGL context lost — 等待恢复后重载');
+      if (this._contextLost) return;
       this._contextLost = true;
-      document.getElementById('recover-overlay')?.classList.remove('hidden');
-      // 先尝试主动恢复（部分机型能原地救回），500ms 没恢复就等 restored 事件/回前台重载
-      setTimeout(() => { try { this.renderer?.forceContextRestore?.(); } catch { /* ignore */ } }, 500);
+      let diag = `textures=${this.renderer?.info?.memory?.textures ?? '?'} geometries=${this.renderer?.info?.memory?.geometries ?? '?'} programs=${this.renderer?.info?.programs?.length ?? '?'}`;
+      try {
+        const rec = JSON.parse(localStorage.getItem('outpost-ctxlost') || '{"count":0}');
+        rec.count += 1; rec.lastAt = Date.now(); rec.diag = diag;
+        localStorage.setItem('outpost-ctxlost', JSON.stringify(rec));
+        diag += ` totalLost=${rec.count}`;
+      } catch { /* localStorage 不可用不影响恢复 */ }
+      console.error(`[Game] WebGL context lost — 停渲染，等待恢复/重载 (${diag})`);
+      try { window.AndroidHost?.log?.('error', `[ctxlost] ${diag}`); } catch { /* ignore */ }
+      recoverOverlay?.classList.remove('hidden');
+      // 2.5 秒内驱动没能 restored → 整页重载（带防循环计数）
+      setTimeout(() => {
+        if (!this._contextLost) return;
+        let reloads = [];
+        try {
+          reloads = JSON.parse(sessionStorage.getItem('outpost-ctx-reloads') || '[]')
+            .filter((t) => Date.now() - t < 60000);
+        } catch { /* ignore */ }
+        if (reloads.length >= 2) {
+          console.error('[Game] 60s 内已重载 2 次仍丢上下文，停在恢复页等用户点按重试');
+          const inner = recoverOverlay?.querySelector('.recover-inner');
+          if (inner) inner.innerHTML = '画面恢复失败，点屏幕重试<span>TAP TO RETRY</span>';
+          return;
+        }
+        reloads.push(Date.now());
+        try { sessionStorage.setItem('outpost-ctx-reloads', JSON.stringify(reloads)); } catch { /* ignore */ }
+        location.reload();
+      }, 2500);
     });
     this.canvas.addEventListener('webglcontextrestored', () => location.reload());
     document.addEventListener('visibilitychange', () => {

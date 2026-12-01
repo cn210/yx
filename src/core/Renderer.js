@@ -21,7 +21,10 @@ export class Renderer {
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true, // 后期管线的 RT 另开 MSAA samples（见 PostFX），这里保持开启兜底直渲路径
+      // 后期开启时场景渲染进 EffectComposer 的 MSAA 渲染目标（samples 由画质档决定），最终
+      // 画到默认帧缓冲的只是一个全屏四边形——默认帧缓冲再开 antialias 纯属白占显存/带宽，
+      // 是移动端显存压力（上下文丢失）的一个来源。仅后期关闭的直渲兜底路径才需要它。
+      antialias: !CONFIG.postfx.enabled,
       powerPreference: 'high-performance',
       stencil: false,
     });

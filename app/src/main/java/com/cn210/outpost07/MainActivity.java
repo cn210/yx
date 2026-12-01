@@ -12,6 +12,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -361,12 +362,22 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity
 
             @Override
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-                // 渲染进程被系统杀掉（最常见的是显存不足 / 驱动崩溃）
-                showError("WebView 渲染进程崩溃",
-                        "detail.crashed=" + detail.didCrash()
-                                + "\n系统回收了 WebView 的渲染进程，通常是显存不足或显卡驱动崩溃。\n"
-                                + "可以点「重新加载」再试；如果反复出现，请把这段信息发出来。");
+                // 渲染进程被系统杀掉（最常见的是显存不足 / 驱动崩溃）。
+                // 60 秒内第一次：自动重建 WebView 继续游戏，不把用户直接卡在错误页；
+                // 短时间内反复崩才停下报错，防无限重建循环。
+                long now = SystemClock.uptimeMillis();
                 destroyWebView();
+                if (now - lastRenderProcessGoneAt < 60_000L) {
+                    showError("WebView 渲染进程崩溃",
+                            "detail.crashed=" + detail.didCrash()
+                                    + "\n系统回收了 WebView 的渲染进程，通常是显存不足或显卡驱动崩溃。\n"
+                                    + "已自动恢复过一次仍崩溃。可以点「重新加载」再试；如果反复出现，请把这段信息发出来。");
+                } else {
+                    lastRenderProcessGoneAt = now;
+                    addLog("app", "渲染进程被回收 (crashed=" + detail.didCrash() + ")，自动重建 WebView");
+                    createWebView();
+                    if (webView != null) webView.loadUrl(INDEX_URL);
+                }
                 return true;
             }
         });
