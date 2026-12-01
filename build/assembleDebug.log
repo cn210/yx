@@ -94,214 +94,34 @@ Daemon will be stopped at the end of the build
 > Task :app:buildCMakeDebug[arm64-v8a] FAILED
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
 C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Doutpost_native_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -O2 -Wall -Wextra -MD -MT CMakeFiles/outpost_native.dir/native_engine.cpp.o -MF CMakeFiles/outpost_native.dir/native_engine.cpp.o.d -o CMakeFiles/outpost_native.dir/native_engine.cpp.o -c /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: error: redefinition of enumerator 'JSMN_UNDEFINED'
-C/C++:   951 |         JSMN_UNDEFINED = 0,
-C/C++:       |         ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    15 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    14 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: note: unguarded header; consider using #ifdef guards or #pragma once
-C/C++:   951 |         JSMN_UNDEFINED = 0,
-C/C++:       |         ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: error: redefinition of enumerator 'JSMN_OBJECT'
-C/C++:   952 |         JSMN_OBJECT = 1,
-C/C++:       |         ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    15 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    14 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: note: unguarded header; consider using #ifdef guards or #pragma once
-C/C++:   952 |         JSMN_OBJECT = 1,
-C/C++:       |         ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: error: redefinition of enumerator 'JSMN_ARRAY'
-C/C++:   953 |         JSMN_ARRAY = 2,
-C/C++:       |         ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    15 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    14 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: note: unguarded header; consider using #ifdef guards or #pragma once
-C/C++:   953 |         JSMN_ARRAY = 2,
-C/C++:       |         ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: error: redefinition of enumerator 'JSMN_STRING'
-C/C++:   954 |         JSMN_STRING = 3,
-C/C++:       |         ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    15 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    14 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: note: unguarded header; consider using #ifdef guards or #pragma once
-C/C++:   954 |         JSMN_STRING = 3,
-C/C++:       |         ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: error: redefinition of enumerator 'JSMN_PRIMITIVE'
-C/C++:   955 |         JSMN_PRIMITIVE = 4
-C/C++:       |         ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    15 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    14 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: note: unguarded header; consider using #ifdef guards or #pragma once
-C/C++:   955 |         JSMN_PRIMITIVE = 4
-C/C++:       |         ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: error: typedef redefinition with different types ('enum jsmntype_t' vs 'enum jsmntype_t')
-C/C++:   956 | } jsmntype_t;
-C/C++:       |   ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    15 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    14 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: note: unguarded header; consider using #ifdef guards or #pragma once
-C/C++:   956 | } jsmntype_t;
-C/C++:       |   ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: error: redefinition of 'jsmnerr'
-C/C++:   957 | enum jsmnerr {
-C/C++:       |      ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    15 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    14 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: note: unguarded header; consider using #ifdef guards or #pragma once
-C/C++:   957 | enum jsmnerr {
-C/C++:       |      ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: error: typedef redefinition with different types ('struct jsmntok_t' vs 'struct jsmntok_t')
-C/C++:   973 | } jsmntok_t;
-C/C++:       |   ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    15 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    14 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: note: unguarded header; consider using #ifdef guards or #pragma once
-C/C++:   973 | } jsmntok_t;
-C/C++:       |   ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: error: typedef redefinition with different types ('struct jsmn_parser' vs 'struct jsmn_parser')
-C/C++:   978 | } jsmn_parser;
-C/C++:       |   ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    15 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-C/C++:    14 | #include "vendor/cgltf.h"
-C/C++:       |          ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: note: unguarded header; consider using #ifdef guards or #pragma once
-C/C++:   978 | } jsmn_parser;
-C/C++:       |   ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: error: redefinition of 'cgltf_default_alloc'
-C/C++:  1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-C/C++:       |              ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: note: previous definition is here
-C/C++:  1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-C/C++:       |              ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: error: redefinition of 'cgltf_default_free'
-C/C++:  1021 | static void cgltf_default_free(void* user, void* ptr)
-C/C++:       |             ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: note: previous definition is here
-C/C++:  1021 | static void cgltf_default_free(void* user, void* ptr)
-C/C++:       |             ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: error: redefinition of 'cgltf_calloc'
-C/C++:  1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-C/C++:       |              ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: note: previous definition is here
-C/C++:  1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-C/C++:       |              ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: error: redefinition of 'cgltf_default_file_read'
-C/C++:  1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-C/C++:       |                     ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: note: previous definition is here
-C/C++:  1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-C/C++:       |                     ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: error: redefinition of 'cgltf_default_file_release'
-C/C++:  1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-C/C++:       |             ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: note: previous definition is here
-C/C++:  1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-C/C++:       |             ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: error: redefinition of 'cgltf_parse'
-C/C++:  1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-C/C++:       |              ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: note: previous definition is here
-C/C++:  1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-C/C++:       |              ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: error: redefinition of 'cgltf_parse_file'
-C/C++:  1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-C/C++:       |              ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: note: previous definition is here
-C/C++:  1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-C/C++:       |              ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: error: redefinition of 'cgltf_combine_paths'
-C/C++:  1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-C/C++:       |             ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: note: previous definition is here
-C/C++:  1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-C/C++:       |             ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: error: redefinition of 'cgltf_load_buffer_file'
-C/C++:  1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-C/C++:       |                     ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: note: previous definition is here
-C/C++:  1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-C/C++:       |                     ^
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-C/C++: In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: error: redefinition of 'cgltf_load_buffer_base64'
-C/C++:  1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-C/C++:       |              ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: note: previous definition is here
-C/C++:  1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-C/C++:       |              ^
-C/C++: fatal error: too many errors emitted, stopping now [-ferror-limit=]
-C/C++: 20 errors generated.
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:949:7: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+C/C++:   949 |       makeRT(w, h, sceneFbo, sceneTex, sceneDepth, true);
+C/C++:       |       ^~~~~~
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+C/C++:   820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+C/C++:       |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:950:52: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+C/C++:   950 |       for (int i = 0; i < 2; i++) { GLuint d2 = 0; makeRT(std::max(w / 2, 1), std::max(h / 2, 1), bloomFbo[i], bloomTex[i], d2, false); }
+C/C++:       |                                                    ^~~~~~
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+C/C++:   820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+C/C++:       |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
+C/C++:  1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+C/C++:       |                                ^
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
+C/C++:  1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+C/C++:       |           ^~~~~~~~~~~~~~~~~~
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+C/C++:   655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+C/C++:       |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
+C/C++:  1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+C/C++:       |         ^~~~~~~~~~~~~~~~~~
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+C/C++:   655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+C/C++:       |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: 1 warning and 4 errors generated.
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
@@ -313,214 +133,34 @@ Execution failed for task ':app:buildCMakeDebug[arm64-v8a]' (registered by plugi
   [1/2] Building CXX object CMakeFiles/outpost_native.dir/native_engine.cpp.o
   FAILED: CMakeFiles/outpost_native.dir/native_engine.cpp.o 
   /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Doutpost_native_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -O2 -Wall -Wextra -MD -MT CMakeFiles/outpost_native.dir/native_engine.cpp.o -MF CMakeFiles/outpost_native.dir/native_engine.cpp.o.d -o CMakeFiles/outpost_native.dir/native_engine.cpp.o -c /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: error: redefinition of enumerator 'JSMN_UNDEFINED'
-    951 |         JSMN_UNDEFINED = 0,
-        |         ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     15 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     14 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: note: unguarded header; consider using #ifdef guards or #pragma once
-    951 |         JSMN_UNDEFINED = 0,
-        |         ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: error: redefinition of enumerator 'JSMN_OBJECT'
-    952 |         JSMN_OBJECT = 1,
-        |         ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     15 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     14 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: note: unguarded header; consider using #ifdef guards or #pragma once
-    952 |         JSMN_OBJECT = 1,
-        |         ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: error: redefinition of enumerator 'JSMN_ARRAY'
-    953 |         JSMN_ARRAY = 2,
-        |         ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     15 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     14 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: note: unguarded header; consider using #ifdef guards or #pragma once
-    953 |         JSMN_ARRAY = 2,
-        |         ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: error: redefinition of enumerator 'JSMN_STRING'
-    954 |         JSMN_STRING = 3,
-        |         ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     15 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     14 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: note: unguarded header; consider using #ifdef guards or #pragma once
-    954 |         JSMN_STRING = 3,
-        |         ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: error: redefinition of enumerator 'JSMN_PRIMITIVE'
-    955 |         JSMN_PRIMITIVE = 4
-        |         ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     15 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     14 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: note: unguarded header; consider using #ifdef guards or #pragma once
-    955 |         JSMN_PRIMITIVE = 4
-        |         ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: error: typedef redefinition with different types ('enum jsmntype_t' vs 'enum jsmntype_t')
-    956 | } jsmntype_t;
-        |   ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     15 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     14 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: note: unguarded header; consider using #ifdef guards or #pragma once
-    956 | } jsmntype_t;
-        |   ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: error: redefinition of 'jsmnerr'
-    957 | enum jsmnerr {
-        |      ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     15 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     14 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: note: unguarded header; consider using #ifdef guards or #pragma once
-    957 | enum jsmnerr {
-        |      ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: error: typedef redefinition with different types ('struct jsmntok_t' vs 'struct jsmntok_t')
-    973 | } jsmntok_t;
-        |   ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     15 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     14 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: note: unguarded header; consider using #ifdef guards or #pragma once
-    973 | } jsmntok_t;
-        |   ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: error: typedef redefinition with different types ('struct jsmn_parser' vs 'struct jsmn_parser')
-    978 | } jsmn_parser;
-        |   ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     15 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-     14 | #include "vendor/cgltf.h"
-        |          ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: note: unguarded header; consider using #ifdef guards or #pragma once
-    978 | } jsmn_parser;
-        |   ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: error: redefinition of 'cgltf_default_alloc'
-   1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-        |              ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: note: previous definition is here
-   1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-        |              ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: error: redefinition of 'cgltf_default_free'
-   1021 | static void cgltf_default_free(void* user, void* ptr)
-        |             ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: note: previous definition is here
-   1021 | static void cgltf_default_free(void* user, void* ptr)
-        |             ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: error: redefinition of 'cgltf_calloc'
-   1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-        |              ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: note: previous definition is here
-   1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-        |              ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: error: redefinition of 'cgltf_default_file_read'
-   1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-        |                     ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: note: previous definition is here
-   1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-        |                     ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: error: redefinition of 'cgltf_default_file_release'
-   1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-        |             ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: note: previous definition is here
-   1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-        |             ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: error: redefinition of 'cgltf_parse'
-   1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-        |              ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: note: previous definition is here
-   1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-        |              ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: error: redefinition of 'cgltf_parse_file'
-   1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-        |              ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: note: previous definition is here
-   1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-        |              ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: error: redefinition of 'cgltf_combine_paths'
-   1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-        |             ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: note: previous definition is here
-   1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-        |             ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: error: redefinition of 'cgltf_load_buffer_file'
-   1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-        |                     ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: note: previous definition is here
-   1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-        |                     ^
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-  In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: error: redefinition of 'cgltf_load_buffer_base64'
-   1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-        |              ^
-  /home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: note: previous definition is here
-   1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-        |              ^
-  fatal error: too many errors emitted, stopping now [-ferror-limit=]
-  20 errors generated.
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:949:7: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+    949 |       makeRT(w, h, sceneFbo, sceneTex, sceneDepth, true);
+        |       ^~~~~~
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+    820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+        |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:950:52: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+    950 |       for (int i = 0; i < 2; i++) { GLuint d2 = 0; makeRT(std::max(w / 2, 1), std::max(h / 2, 1), bloomFbo[i], bloomTex[i], d2, false); }
+        |                                                    ^~~~~~
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+    820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+        |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
+   1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+        |                                ^
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
+   1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+        |           ^~~~~~~~~~~~~~~~~~
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+    655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+        |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
+   1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+        |         ^~~~~~~~~~~~~~~~~~
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+    655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+        |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1 warning and 4 errors generated.
   ninja: build stopped: subcommand failed.
   
   C++ build system [build] failed while executing:
@@ -605,214 +245,34 @@ Caused by: org.gradle.internal.UncheckedException: com.android.ide.common.proces
 [1/2] Building CXX object CMakeFiles/outpost_native.dir/native_engine.cpp.o
 FAILED: CMakeFiles/outpost_native.dir/native_engine.cpp.o 
 /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Doutpost_native_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -O2 -Wall -Wextra -MD -MT CMakeFiles/outpost_native.dir/native_engine.cpp.o -MF CMakeFiles/outpost_native.dir/native_engine.cpp.o.d -o CMakeFiles/outpost_native.dir/native_engine.cpp.o -c /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: error: redefinition of enumerator 'JSMN_UNDEFINED'
-  951 |         JSMN_UNDEFINED = 0,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  951 |         JSMN_UNDEFINED = 0,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: error: redefinition of enumerator 'JSMN_OBJECT'
-  952 |         JSMN_OBJECT = 1,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  952 |         JSMN_OBJECT = 1,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: error: redefinition of enumerator 'JSMN_ARRAY'
-  953 |         JSMN_ARRAY = 2,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  953 |         JSMN_ARRAY = 2,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: error: redefinition of enumerator 'JSMN_STRING'
-  954 |         JSMN_STRING = 3,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  954 |         JSMN_STRING = 3,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: error: redefinition of enumerator 'JSMN_PRIMITIVE'
-  955 |         JSMN_PRIMITIVE = 4
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  955 |         JSMN_PRIMITIVE = 4
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: error: typedef redefinition with different types ('enum jsmntype_t' vs 'enum jsmntype_t')
-  956 | } jsmntype_t;
-      |   ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: note: unguarded header; consider using #ifdef guards or #pragma once
-  956 | } jsmntype_t;
-      |   ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: error: redefinition of 'jsmnerr'
-  957 | enum jsmnerr {
-      |      ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: note: unguarded header; consider using #ifdef guards or #pragma once
-  957 | enum jsmnerr {
-      |      ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: error: typedef redefinition with different types ('struct jsmntok_t' vs 'struct jsmntok_t')
-  973 | } jsmntok_t;
-      |   ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: note: unguarded header; consider using #ifdef guards or #pragma once
-  973 | } jsmntok_t;
-      |   ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: error: typedef redefinition with different types ('struct jsmn_parser' vs 'struct jsmn_parser')
-  978 | } jsmn_parser;
-      |   ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: note: unguarded header; consider using #ifdef guards or #pragma once
-  978 | } jsmn_parser;
-      |   ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: error: redefinition of 'cgltf_default_alloc'
- 1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: note: previous definition is here
- 1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: error: redefinition of 'cgltf_default_free'
- 1021 | static void cgltf_default_free(void* user, void* ptr)
-      |             ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: note: previous definition is here
- 1021 | static void cgltf_default_free(void* user, void* ptr)
-      |             ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: error: redefinition of 'cgltf_calloc'
- 1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: note: previous definition is here
- 1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: error: redefinition of 'cgltf_default_file_read'
- 1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-      |                     ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: note: previous definition is here
- 1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-      |                     ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: error: redefinition of 'cgltf_default_file_release'
- 1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-      |             ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: note: previous definition is here
- 1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-      |             ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: error: redefinition of 'cgltf_parse'
- 1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: note: previous definition is here
- 1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: error: redefinition of 'cgltf_parse_file'
- 1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: note: previous definition is here
- 1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: error: redefinition of 'cgltf_combine_paths'
- 1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-      |             ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: note: previous definition is here
- 1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-      |             ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: error: redefinition of 'cgltf_load_buffer_file'
- 1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-      |                     ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: note: previous definition is here
- 1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-      |                     ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: error: redefinition of 'cgltf_load_buffer_base64'
- 1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: note: previous definition is here
- 1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-      |              ^
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:949:7: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+  949 |       makeRT(w, h, sceneFbo, sceneTex, sceneDepth, true);
+      |       ^~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+  820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+      |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:950:52: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+  950 |       for (int i = 0; i < 2; i++) { GLuint d2 = 0; makeRT(std::max(w / 2, 1), std::max(h / 2, 1), bloomFbo[i], bloomTex[i], d2, false); }
+      |                                                    ^~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+  820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+      |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
+ 1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+      |                                ^
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
+ 1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+      |           ^~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
+ 1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+      |         ^~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 4 errors generated.
 ninja: build stopped: subcommand failed.
 
 C++ build system [build] failed while executing:
@@ -928,214 +388,34 @@ Caused by: com.android.ide.common.process.ProcessException: ninja: Entering dire
 [1/2] Building CXX object CMakeFiles/outpost_native.dir/native_engine.cpp.o
 FAILED: CMakeFiles/outpost_native.dir/native_engine.cpp.o 
 /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Doutpost_native_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -O2 -Wall -Wextra -MD -MT CMakeFiles/outpost_native.dir/native_engine.cpp.o -MF CMakeFiles/outpost_native.dir/native_engine.cpp.o.d -o CMakeFiles/outpost_native.dir/native_engine.cpp.o -c /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: error: redefinition of enumerator 'JSMN_UNDEFINED'
-  951 |         JSMN_UNDEFINED = 0,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  951 |         JSMN_UNDEFINED = 0,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: error: redefinition of enumerator 'JSMN_OBJECT'
-  952 |         JSMN_OBJECT = 1,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  952 |         JSMN_OBJECT = 1,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: error: redefinition of enumerator 'JSMN_ARRAY'
-  953 |         JSMN_ARRAY = 2,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  953 |         JSMN_ARRAY = 2,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: error: redefinition of enumerator 'JSMN_STRING'
-  954 |         JSMN_STRING = 3,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  954 |         JSMN_STRING = 3,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: error: redefinition of enumerator 'JSMN_PRIMITIVE'
-  955 |         JSMN_PRIMITIVE = 4
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  955 |         JSMN_PRIMITIVE = 4
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: error: typedef redefinition with different types ('enum jsmntype_t' vs 'enum jsmntype_t')
-  956 | } jsmntype_t;
-      |   ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: note: unguarded header; consider using #ifdef guards or #pragma once
-  956 | } jsmntype_t;
-      |   ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: error: redefinition of 'jsmnerr'
-  957 | enum jsmnerr {
-      |      ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: note: unguarded header; consider using #ifdef guards or #pragma once
-  957 | enum jsmnerr {
-      |      ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: error: typedef redefinition with different types ('struct jsmntok_t' vs 'struct jsmntok_t')
-  973 | } jsmntok_t;
-      |   ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: note: unguarded header; consider using #ifdef guards or #pragma once
-  973 | } jsmntok_t;
-      |   ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: error: typedef redefinition with different types ('struct jsmn_parser' vs 'struct jsmn_parser')
-  978 | } jsmn_parser;
-      |   ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: note: unguarded header; consider using #ifdef guards or #pragma once
-  978 | } jsmn_parser;
-      |   ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: error: redefinition of 'cgltf_default_alloc'
- 1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: note: previous definition is here
- 1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: error: redefinition of 'cgltf_default_free'
- 1021 | static void cgltf_default_free(void* user, void* ptr)
-      |             ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: note: previous definition is here
- 1021 | static void cgltf_default_free(void* user, void* ptr)
-      |             ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: error: redefinition of 'cgltf_calloc'
- 1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: note: previous definition is here
- 1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: error: redefinition of 'cgltf_default_file_read'
- 1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-      |                     ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: note: previous definition is here
- 1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-      |                     ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: error: redefinition of 'cgltf_default_file_release'
- 1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-      |             ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: note: previous definition is here
- 1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-      |             ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: error: redefinition of 'cgltf_parse'
- 1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: note: previous definition is here
- 1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: error: redefinition of 'cgltf_parse_file'
- 1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: note: previous definition is here
- 1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: error: redefinition of 'cgltf_combine_paths'
- 1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-      |             ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: note: previous definition is here
- 1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-      |             ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: error: redefinition of 'cgltf_load_buffer_file'
- 1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-      |                     ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: note: previous definition is here
- 1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-      |                     ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: error: redefinition of 'cgltf_load_buffer_base64'
- 1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: note: previous definition is here
- 1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-      |              ^
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:949:7: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+  949 |       makeRT(w, h, sceneFbo, sceneTex, sceneDepth, true);
+      |       ^~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+  820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+      |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:950:52: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+  950 |       for (int i = 0; i < 2; i++) { GLuint d2 = 0; makeRT(std::max(w / 2, 1), std::max(h / 2, 1), bloomFbo[i], bloomTex[i], d2, false); }
+      |                                                    ^~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+  820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+      |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
+ 1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+      |                                ^
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
+ 1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+      |           ^~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
+ 1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+      |         ^~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 4 errors generated.
 ninja: build stopped: subcommand failed.
 
 C++ build system [build] failed while executing:
@@ -1162,214 +442,34 @@ Caused by: com.android.ide.common.process.ProcessException: ninja: Entering dire
 [1/2] Building CXX object CMakeFiles/outpost_native.dir/native_engine.cpp.o
 FAILED: CMakeFiles/outpost_native.dir/native_engine.cpp.o 
 /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Doutpost_native_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -O2 -Wall -Wextra -MD -MT CMakeFiles/outpost_native.dir/native_engine.cpp.o -MF CMakeFiles/outpost_native.dir/native_engine.cpp.o.d -o CMakeFiles/outpost_native.dir/native_engine.cpp.o -c /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: error: redefinition of enumerator 'JSMN_UNDEFINED'
-  951 |         JSMN_UNDEFINED = 0,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:951:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  951 |         JSMN_UNDEFINED = 0,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: error: redefinition of enumerator 'JSMN_OBJECT'
-  952 |         JSMN_OBJECT = 1,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:952:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  952 |         JSMN_OBJECT = 1,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: error: redefinition of enumerator 'JSMN_ARRAY'
-  953 |         JSMN_ARRAY = 2,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:953:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  953 |         JSMN_ARRAY = 2,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: error: redefinition of enumerator 'JSMN_STRING'
-  954 |         JSMN_STRING = 3,
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:954:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  954 |         JSMN_STRING = 3,
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: error: redefinition of enumerator 'JSMN_PRIMITIVE'
-  955 |         JSMN_PRIMITIVE = 4
-      |         ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:955:2: note: unguarded header; consider using #ifdef guards or #pragma once
-  955 |         JSMN_PRIMITIVE = 4
-      |         ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: error: typedef redefinition with different types ('enum jsmntype_t' vs 'enum jsmntype_t')
-  956 | } jsmntype_t;
-      |   ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:956:3: note: unguarded header; consider using #ifdef guards or #pragma once
-  956 | } jsmntype_t;
-      |   ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: error: redefinition of 'jsmnerr'
-  957 | enum jsmnerr {
-      |      ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:957:6: note: unguarded header; consider using #ifdef guards or #pragma once
-  957 | enum jsmnerr {
-      |      ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: error: typedef redefinition with different types ('struct jsmntok_t' vs 'struct jsmntok_t')
-  973 | } jsmntok_t;
-      |   ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:973:3: note: unguarded header; consider using #ifdef guards or #pragma once
-  973 | } jsmntok_t;
-      |   ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: error: typedef redefinition with different types ('struct jsmn_parser' vs 'struct jsmn_parser')
-  978 | } jsmn_parser;
-      |   ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:15:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   15 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:10: note: '/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h' included multiple times, additional include site here
-   14 | #include "vendor/cgltf.h"
-      |          ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:978:3: note: unguarded header; consider using #ifdef guards or #pragma once
-  978 | } jsmn_parser;
-      |   ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: error: redefinition of 'cgltf_default_alloc'
- 1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1015:14: note: previous definition is here
- 1015 | static void* cgltf_default_alloc(void* user, cgltf_size size)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: error: redefinition of 'cgltf_default_free'
- 1021 | static void cgltf_default_free(void* user, void* ptr)
-      |             ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1021:13: note: previous definition is here
- 1021 | static void cgltf_default_free(void* user, void* ptr)
-      |             ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: error: redefinition of 'cgltf_calloc'
- 1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1027:14: note: previous definition is here
- 1027 | static void* cgltf_calloc(cgltf_options* options, size_t element_size, cgltf_size count)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: error: redefinition of 'cgltf_default_file_read'
- 1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-      |                     ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1042:21: note: previous definition is here
- 1042 | static cgltf_result cgltf_default_file_read(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, const char* path, cgltf_size* size, void** data)
-      |                     ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: error: redefinition of 'cgltf_default_file_release'
- 1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-      |             ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1105:13: note: previous definition is here
- 1105 | static void cgltf_default_file_release(const struct cgltf_memory_options* memory_options, const struct cgltf_file_options* file_options, void* data, cgltf_size size)
-      |             ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: error: redefinition of 'cgltf_parse'
- 1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1115:14: note: previous definition is here
- 1115 | cgltf_result cgltf_parse(const cgltf_options* options, const void* data, cgltf_size size, cgltf_data** out_data)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: error: redefinition of 'cgltf_parse_file'
- 1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1247:14: note: previous definition is here
- 1247 | cgltf_result cgltf_parse_file(const cgltf_options* options, const char* path, cgltf_data** out_data)
-      |              ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: error: redefinition of 'cgltf_combine_paths'
- 1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-      |             ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1279:13: note: previous definition is here
- 1279 | static void cgltf_combine_paths(char* path, const char* base, const char* uri)
-      |             ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: error: redefinition of 'cgltf_load_buffer_file'
- 1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-      |                     ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1298:21: note: previous definition is here
- 1298 | static cgltf_result cgltf_load_buffer_file(const cgltf_options* options, cgltf_size size, const char* uri, const char* gltf_path, void** out_data)
-      |                     ^
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:32:
-In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_skin.h:14:
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: error: redefinition of 'cgltf_load_buffer_base64'
- 1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-      |              ^
-/home/runner/work/yx/yx/app/src/main/cpp/vendor/cgltf.h:1325:14: note: previous definition is here
- 1325 | cgltf_result cgltf_load_buffer_base64(const cgltf_options* options, cgltf_size size, const char* base64, void** out_data)
-      |              ^
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:949:7: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+  949 |       makeRT(w, h, sceneFbo, sceneTex, sceneDepth, true);
+      |       ^~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+  820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+      |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:950:52: error: no matching function for call to object of type '(lambda at /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17)'
+  950 |       for (int i = 0; i < 2; i++) { GLuint d2 = 0; makeRT(std::max(w / 2, 1), std::max(h / 2, 1), bloomFbo[i], bloomTex[i], d2, false); }
+      |                                                    ^~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:820:17: note: candidate function not viable: requires 5 arguments, but 6 were provided
+  820 |   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb) {
+      |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
+ 1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+      |                                ^
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
+ 1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+      |           ^~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
+ 1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
+      |         ^~~~~~~~~~~~~~~~~~
+/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
+  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 4 errors generated.
 ninja: build stopped: subcommand failed.
 
 C++ build system [build] failed while executing:
@@ -1382,5 +482,5 @@ C++ build system [build] failed while executing:
 	... 172 more
 
 
-BUILD FAILED in 34s
+BUILD FAILED in 33s
 29 actionable tasks: 29 executed
