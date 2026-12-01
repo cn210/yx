@@ -85,11 +85,11 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 > Task :app:processDebugManifestForPackage
-> Task :app:mergeExtDexDebug
 > Task :app:processDebugResources
-> Task :app:configureCMakeDebug[arm64-v8a]
+> Task :app:mergeExtDexDebug
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
+> Task :app:configureCMakeDebug[arm64-v8a]
 
 > Task :app:buildCMakeDebug[arm64-v8a] FAILED
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
@@ -109,19 +109,7 @@ C/C++:       |                 ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
 C/C++:  1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
-C/C++:  1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-C/C++:       |           ^~~~~~~~~~~~~~~~~~
-C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-C/C++:   655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-C/C++:       |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
-C/C++:  1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-C/C++:       |         ^~~~~~~~~~~~~~~~~~
-C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-C/C++:   655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-C/C++:       |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: 1 warning and 4 errors generated.
+C/C++: 1 warning and 2 errors generated.
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
@@ -148,19 +136,7 @@ Execution failed for task ':app:buildCMakeDebug[arm64-v8a]' (registered by plugi
   /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
    1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
         |                                ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
-   1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-        |           ^~~~~~~~~~~~~~~~~~
-  /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-    655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-        |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
-   1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-        |         ^~~~~~~~~~~~~~~~~~
-  /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-    655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-        |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  1 warning and 4 errors generated.
+  1 warning and 2 errors generated.
   ninja: build stopped: subcommand failed.
   
   C++ build system [build] failed while executing:
@@ -260,19 +236,7 @@ FAILED: CMakeFiles/outpost_native.dir/native_engine.cpp.o
 /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
  1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
       |                                ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
- 1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-      |           ^~~~~~~~~~~~~~~~~~
-/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
- 1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-      |         ^~~~~~~~~~~~~~~~~~
-/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 warning and 4 errors generated.
+1 warning and 2 errors generated.
 ninja: build stopped: subcommand failed.
 
 C++ build system [build] failed while executing:
@@ -403,19 +367,7 @@ FAILED: CMakeFiles/outpost_native.dir/native_engine.cpp.o
 /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
  1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
       |                                ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
- 1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-      |           ^~~~~~~~~~~~~~~~~~
-/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
- 1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-      |         ^~~~~~~~~~~~~~~~~~
-/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 warning and 4 errors generated.
+1 warning and 2 errors generated.
 ninja: build stopped: subcommand failed.
 
 C++ build system [build] failed while executing:
@@ -457,19 +409,7 @@ FAILED: CMakeFiles/outpost_native.dir/native_engine.cpp.o
 /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
  1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
       |                                ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1343:11: error: no matching function for call to 'glUniformMatrix4fv'
- 1343 |           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-      |           ^~~~~~~~~~~~~~~~~~
-/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1458:9: error: no matching function for call to 'glUniformMatrix4fv'
- 1458 |         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), 1, GL_FALSE, jointMats);
-      |         ^~~~~~~~~~~~~~~~~~
-/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/GLES3/gl3.h:655:29: note: candidate function not viable: requires 4 arguments, but 5 were provided
-  655 | GL_APICALL void GL_APIENTRY glUniformMatrix4fv (GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
-      |                             ^                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 warning and 4 errors generated.
+1 warning and 2 errors generated.
 ninja: build stopped: subcommand failed.
 
 C++ build system [build] failed while executing:
@@ -482,5 +422,5 @@ C++ build system [build] failed while executing:
 	... 172 more
 
 
-BUILD FAILED in 33s
+BUILD FAILED in 30s
 29 actionable tasks: 29 executed
