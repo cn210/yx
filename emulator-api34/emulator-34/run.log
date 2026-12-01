@@ -13,51 +13,24 @@ Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.MainActivity
-TotalTime: 11130
-WaitTime: 11186
+TotalTime: 8837
+WaitTime: 9047
 Complete
-第 105 秒检测到 heartbeat: ready
-存活采样：105/300 秒 · ready=1
-ready 后 3 秒进程仍存活 ✔
+!! 第 31 秒时进程消失（闪退）
+存活采样：30/300 秒 · ready=0
 display:     mBaseDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 2340, largest app 1080 x 2340, smallest app 1080 x 2340, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 1080 x 2340, density 440 (440.0 x 440.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
-    mOverrideDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 2340 x 1080, largest app 2204 x 2138, smallest app 1080 x 948, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 1, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 2204 x 1014, density 440 (440.0 x 440.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 60.000004, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
-当前焦点窗口：  mCurrentFocus=Window{5f7bf8c u0 com.cn210.outpost07/com.cn210.outpost07.MainActivity}
-  * Task{4aeadaa #8 type=standard A=10192:com.cn210.outpost07 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
-    topResumedActivity=ActivityRecord{aa73895 u0 com.cn210.outpost07/.MainActivity t8}
-    * Hist  #0: ActivityRecord{aa73895 u0 com.cn210.outpost07/.MainActivity t8}
+    mOverrideDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 2340, largest app 2204 x 2138, smallest app 1080 x 948, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 1080 x 2138, density 440 (440.0 x 440.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 60.000004, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
+当前焦点窗口：  mCurrentFocus=Window{322172f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+!! App 不在前台，先重新拉起一次再截图
+  * Task{e8e2426 #9 type=standard A=10192:com.cn210.outpost07 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{a855644 u0 com.cn210.outpost07/.MainActivity t9}
+    * Hist  #0: ActivityRecord{a855644 u0 com.cn210.outpost07/.MainActivity t9}
       packageName=com.cn210.outpost07 processName=com.cn210.outpost07
-      app=ProcessRecord{ee44388 2870:com.cn210.outpost07/u0a192}
+      app=ProcessRecord{d34573f 5147:com.cn210.outpost07/u0a192}
 截图判定：unknown
-App 正常运行 ✔
-12-01 15:07:37.200  2870  2870 D OUTPOST07: [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0 color:#ff8a2b  @index-Bozj9aIw.js:5153
-12-01 15:07:37.202  2870  2870 D OUTPOST07: [js] [LOG] %c[Weapon] AR_4.glb 原始 1.792×0.648×0.146 m → 缩放 ×0.37 → 最终 0.660 m(长) ×0.054 m(宽) ×0.238 m(高) | 网格 5 | 贴图 无(纯色 PBR) | 动画 0 color:#ff8a2b  @index-Bozj9aIw.js:5153
-12-01 15:07:37.202  2870  2870 D OUTPOST07: [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-Bozj9aIw.js:5153
-12-01 15:07:37.203  2870  2870 D OUTPOST07: [js] [WARNING] [Weapon] 模型没有 baseColor/normal 贴图，仅靠 glTF 内嵌的 baseColorFactor 纯色 PBR。这是 Quaternius 低多边形资产的正常形态，不是"默认灰色材质兜底"。  @index-Bozj9aIw.js:5153
-12-01 15:07:37.329  3348  4092 W .gms.persistent: Verification of void org.chromium.net.NetworkChangeNotifier.<init>() took 191.389ms (120.17 bytecodes/s) (1688B approximate peak alloc)
-12-01 15:07:37.908  2870  2870 D OUTPOST07: [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk color:#ff8a2b  @index-Bozj9aIw.js:5153
-12-01 15:07:37.911  2870  2870 D OUTPOST07: [js] [LOG] %c[Enemy] Enemy_2Legs_Gun.glb 蒙皮实测身高 0.910 m → 缩放 ×1.96 → 1.780 m | 动画 7 个：CharacterArmature|Attack, CharacterArmature|Death, CharacterArmature|Idle, CharacterArmature|Jump, CharacterArmature|Run, CharacterArmature|Shoot, CharacterArmature|Walk color:#ff8a2b  @index-Bozj9aIw.js:5153
-12-01 15:07:37.922  2870  2870 D OUTPOST07: [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-Bozj9aIw.js:5153
-12-01 15:07:37.924  2870  2870 D OUTPOST07: [js] [LOG] %c[Perf] 敌人模型材质级合并：7 → 2 个 mesh（2 组） color:#5de3ff  @index-Bozj9aIw.js:5153
-12-01 15:07:38.713  2870  3365 D OUTPOST07: heartbeat: init 87%
-12-01 15:07:38.797  3348  4104 W .gms.persistent: Verification of void org.chromium.base.ApplicationStatus.registerThreadSafeNativeApplicationStateListener() took 382.502ms (60.13 bytecodes/s) (1712B approximate peak alloc)
-12-01 15:07:43.948  3348  4098 W .gms.persistent: Verification of void org.chromium.net.AndroidCertVerifyResult.<init>(int) took 198.538ms (75.55 bytecodes/s) (1528B approximate peak alloc)
-12-01 15:07:47.267  3348  4104 W .gms.persistent: Verification of void hz.<init>(org.chromium.net.impl.CronetUploadDataStream) took 291.660ms (20.57 bytecodes/s) (1384B approximate peak alloc)
-12-01 15:07:48.406   527  4350 E ActivityManager:   4.4% 3092/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 3.3% user + 1.1% kernel / faults: 40909 minor 401 major
-12-01 15:07:50.965  4268  4521 W android.youtube: Long monitor contention with owner ThreadPoolForeg (4509) at void org.chromium.net.X509Util.ensureInitialized()(PG:7) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 274ms
-12-01 15:07:55.103  1931  2430 W earchbox:search: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 374.187ms (2699.18 bytecodes/s) (27720B approximate peak alloc)
-12-01 15:08:38.087  4801  5416 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@197c64e
-12-01 15:09:54.878  2870  3365 D OUTPOST07: heartbeat: init 100%
-12-01 15:09:55.013  2870  3365 D OUTPOST07: heartbeat: ready
-12-01 15:09:55.019  2870  3365 D OUTPOST07: [info] OUTPOST 07 — ready
-12-01 15:09:55.255  2870  2870 D OUTPOST07: [LOG] [Game] 初始化完成，用时 154.77s  @index-Bozj9aIw.js:5181
-12-01 15:09:55.256  2870  2870 D OUTPOST07: [js] [LOG] [Game] 初始化完成，用时 154.77s  @index-Bozj9aIw.js:5181
-12-01 15:09:55.256  2870  2870 D OUTPOST07: [LOG] %c OUTPOST 07 — ready color:#5de3ff;font-weight:bold  @index-Bozj9aIw.js:5181
-12-01 15:09:55.256  2870  2870 D OUTPOST07: [js] [LOG] %c OUTPOST 07 — ready color:#5de3ff;font-weight:bold  @index-Bozj9aIw.js:5181
-12-01 15:09:55.258  2870  2870 D OUTPOST07: [info] OUTPOST 07 — ready
-12-01 15:09:56.524  2870  3365 D OUTPOST07: heartbeat: ready 100%
-12-01 15:09:59.554  2870  2870 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1403,\"cvH\":687,\"chain\":\"viewport:802x393 \u003C app:802x393 \u003C BODY:802x393 \u003C HTML:802x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
-12-01 15:10:02.620  2870  2870 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1403,\"cvH\":687,\"chain\":\"viewport:802x393 \u003C app:802x393 \u003C BODY:802x393 \u003C HTML:802x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
-12-01 15:10:02.703  2870  2870 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1403,\"cvH\":687,\"chain\":\"viewport:802x393 \u003C app:802x393 \u003C BODY:802x393 \u003C HTML:802x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
-12-01 15:10:03.783  2870  2870 D OUTPOST07: [probe] "{\"hb\":true,\"stage\":\"ready\",\"webgl2\":true,\"webgl1\":false,\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"innerW\":802,\"innerH\":393,\"outerW\":802,\"outerH\":393,\"dpr\":2.75,\"visW\":802.1818237304688,\"visH\":393.0909118652344,\"docW\":802,\"docH\":393,\"screenW\":851,\"screenH\":393,\"orient\":\"landscape-primary\",\"wvW\":2204,\"wvH\":1080,\"wvScreenW\":2340,\"wvScreenH\":1080,\"cvW\":1403,\"cvH\":687,\"chain\":\"viewport:802x393 \u003C app:802x393 \u003C BODY:802x393 \u003C HTML:802x393\",\"bodyClass\":\"touch-ui\",\"cvCssW\":802,\"cvCssH\":393,\"menuW\":802,\"menuH\":393}"
+!! 进程被系统连带杀掉（GMS FontsProvider 所在的进程死亡），属于模拟器环境问题
+12-01 15:25:09.346   524  3975 E ActivityManager: ANR in com.google.android.gms.persistent
+12-01 15:25:51.042   524  5013 E ActivityManager: ANR in com.google.android.gms.persistent
+12-01 15:25:51.544   524  1437 I ActivityManager: Killing 3589:com.cn210.outpost07/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
 
 == 结果 ==
