@@ -10,14 +10,21 @@ DBG=$(find app/build/outputs/apk/debug -name 'app-*-debug.apk' | head -1)
 REL=$(find app/build/outputs/apk/release -name 'app-arm64-v8a-release.apk' | head -1)
 [ -n "$DBG" ] || DBG=app/build/outputs/apk/debug/app-debug.apk
 [ -n "$REL" ] || REL=app/build/outputs/apk/release/app-release.apk
-[ -f "$DBG" ] && [ -f "$REL" ] || { echo "没有 APK，跳过"; exit 0; }
+[ -f "$REL" ] || { echo "没有 release APK，跳过"; exit 0; }
+# 同一 commit 已发布过（快速通道先发、全量 CI 后到）就跳过，保证补丁链只有一个发布者顺序
+if git clone -q --depth 1 --branch "$BRANCH" "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/already 2>/dev/null; then
+  if grep -q "${GITHUB_SHA:0:7}" /tmp/already/README.md 2>/dev/null; then
+    echo "commit ${GITHUB_SHA:0:7} 已发布过，跳过重复发布"
+    exit 0
+  fi
+fi
 [ -n "${GITHUB_TOKEN:-}" ] || { echo "缺少 GITHUB_TOKEN，跳过"; exit 0; }
 
 BRANCH="apk-artifacts"
 TMP=$(mktemp -d)
 REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
-cp "$DBG" "$TMP/app-debug.apk"
+[ -f "$DBG" ] && cp "$DBG" "$TMP/app-debug.apk" || true
 cp "$REL" "$TMP/app-release.apk"
 [ -f "$GITHUB_WORKSPACE/update-delta.apk" ] && cp "$GITHUB_WORKSPACE/update-delta.apk" "$TMP/update-delta.apk"
 # 一键更新脚本（Termux）：用户下载到与 base.apk 同目录后，每次只需 bash update.sh
