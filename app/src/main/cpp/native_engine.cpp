@@ -298,10 +298,10 @@ static void buildInstances(const std::vector<nassets::Model>& models,
     for (size_t i = 0; i < names.size(); i++) if (names[i] == n) return models[i].ok ? &models[i] : nullptr;
     return nullptr;
   };
-  auto add = [&](const char* n, float x, float y, float z, float rotY, float scale, float metal, float rough) {
+  auto add = [&](const char* n, float x, float y, float z, float ry, float scale, float metal, float rough) {
     const nassets::Model* m = find(n);
     if (!m) return;
-    Mat4 mat = mul(translate(x, y, z), mul(rotY(rotY), scaleM(scale, scale, scale)));
+    Mat4 mat = mul(translate(x, y, z), mul(rotY(ry), scaleM(scale, scale, scale)));
     out.push_back({m, mat, metal, rough});
   };
   const float PLAT_Y = 0.22f, PLAT_Z = -5.f;
@@ -478,7 +478,7 @@ static void renderLoop() {
     glGenFramebuffers(1, &shadowFbo);
     glBindFramebuffer(GL_FRAMEBUFFER, shadowFbo);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, shadowTex, 0);
-    glDrawBuffers(GL_NONE); glReadBuffer(GL_NONE);
+    { GLenum none = GL_NONE; glDrawBuffers(1, &none); } glReadBuffer(GL_NONE);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
     glEnable(GL_DEPTH_TEST);
