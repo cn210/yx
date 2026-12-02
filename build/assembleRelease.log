@@ -149,9 +149,9 @@ Inputs:
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeReleaseNativeDebugMetadata
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
-> Task :app:mergeReleaseNativeDebugMetadata
 > Task :app:assembleRelease
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
