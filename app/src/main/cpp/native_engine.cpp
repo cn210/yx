@@ -1629,7 +1629,7 @@ static void renderLoop() {
       vm = mul(vm, rotY(flip));
       glUseProgram(litProg);
       bindLitUniforms(litProg);
-      glUniformMatrix4fv(uMVP, 1, GL_FALSE, vproj.m);
+      glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vproj, vm).m);
       glUniformMatrix4fv(uModel, 1, GL_FALSE, vm.m);
       glUniform3f(uEmis, muzzleLife > 0 ? 0.9f : 0.f, muzzleLife > 0 ? 0.55f : 0.f, muzzleLife > 0 ? 0.2f : 0.f);
       glUniform1f(uMetal, 0.55f); glUniform1f(uRough, 0.45f); glUniform1f(uTexW, 0.f);
