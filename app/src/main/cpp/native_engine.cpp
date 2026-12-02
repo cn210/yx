@@ -1530,6 +1530,11 @@ static void renderLoop() {
       }
     }
 
+    if (diagFrameProbe) {
+      uint8_t sp[4] = {0, 0, 0, 0};
+      glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, sp);
+      LOGI("diag after-enemies px = %d %d %d %d err=0x%x", sp[0], sp[1], sp[2], sp[3], glGetError());
+    }
     // 弹孔
     if (holeTex) {
       glUseProgram(quadProg);
