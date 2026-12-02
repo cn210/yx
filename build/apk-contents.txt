@@ -8,7 +8,7 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
    112076  1981-01-01 01:01   classes4.dex
   1252080  1981-01-01 01:01   lib/x86_64/libc++_shared.so
  65061280  1981-01-01 01:01   lib/x86_64/libgodot_android.so
-   406864  1981-01-01 01:01   lib/x86_64/liboutpost_native.so
+   407280  1981-01-01 01:01   lib/x86_64/liboutpost_native.so
      1062  1981-01-01 01:01   assets/www/assets/audio/KENNEY-LICENSE.md
     14032  1981-01-01 01:01   assets/www/assets/audio/blaster.ogg
     13024  1981-01-01 01:01   assets/www/assets/audio/blaster_repeater.ogg
@@ -181,4 +181,4 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
      3399  1981-01-01 01:01   kotlin/ranges/ranges.kotlin_builtins
      2426  1981-01-01 01:01   kotlin/reflect/reflect.kotlin_builtins
 ---------                     -------
- 81581117                     179 files
+ 81581533                     179 files
