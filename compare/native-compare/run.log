@@ -1,31 +1,30 @@
-apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73831537
+apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73855041
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 2749
-WaitTime: 2849
+TotalTime: 4053
+WaitTime: 4353
 Complete
 native-for-web ready at 1s
-web ready at 69s
-web.png bytes=1197617
+web.png bytes=576588
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 2271
-WaitTime: 2284
+TotalTime: 1818
+WaitTime: 1822
 Complete
 native ready at 1s
-native.png bytes=670366
-total 7368
--rw-r--r-- 1 runner runner 1432095 Dec  2 18:18 logcat-native.txt
--rw-r--r-- 1 runner runner 3361039 Dec  2 18:17 logcat-web.txt
--rw-r--r-- 1 runner runner    3536 Dec  2 18:18 native-tag.txt
--rw-r--r-- 1 runner runner  670366 Dec  2 18:18 native.png
--rw-r--r-- 1 runner runner  863408 Dec  2 18:18 native2.png
--rw-r--r-- 1 runner runner      50 Dec  2 18:17 result.txt
--rw-r--r-- 1 runner runner     580 Dec  2 18:18 run.log
--rw-r--r-- 1 runner runner 1197617 Dec  2 18:17 web.png
+native.png bytes=935588
+total 8892
+-rw-r--r-- 1 runner runner  182020 Dec  2 19:47 logcat-native.txt
+-rw-r--r-- 1 runner runner 6618276 Dec  2 19:46 logcat-web.txt
+-rw-r--r-- 1 runner runner    3535 Dec  2 19:47 native-tag.txt
+-rw-r--r-- 1 runner runner  935588 Dec  2 19:47 native.png
+-rw-r--r-- 1 runner runner  772051 Dec  2 19:47 native2.png
+-rw-r--r-- 1 runner runner      50 Dec  2 19:46 result.txt
+-rw-r--r-- 1 runner runner     562 Dec  2 19:47 run.log
+-rw-r--r-- 1 runner runner  576588 Dec  2 19:46 web.png
