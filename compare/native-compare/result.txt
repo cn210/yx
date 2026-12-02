@@ -1,3 +1,2 @@
-native-for-web ready=1
-web ready=0
+web ready=1
 native ready=1
