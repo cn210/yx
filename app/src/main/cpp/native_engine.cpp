@@ -1373,6 +1373,8 @@ static void renderLoop() {
     };
     (void)drawEnemiesDepth;
 
+    static int frameNo = 0; frameNo++;
+    bool diagFrameProbe = (frameNo == 6);
     // ===== 阴影 pass =====
     glBindFramebuffer(GL_FRAMEBUFFER, shadowFbo);
     glViewport(0, 0, 2048, 2048);
@@ -1411,6 +1413,11 @@ static void renderLoop() {
       glBindVertexArray(skyVao);
       glDrawArrays(GL_TRIANGLES, 0, 3);
       glEnable(GL_DEPTH_TEST);
+      if (diagFrameProbe) {
+        uint8_t sp[4] = {0, 0, 0, 0};
+        glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, sp);
+        LOGI("diag after-sky px = %d %d %d %d err=0x%x skyProg=%u", sp[0], sp[1], sp[2], sp[3], glGetError(), skyProg);
+      }
     }
     glClear(GL_DEPTH_BUFFER_BIT | (hdrTex ? 0 : GL_COLOR_BUFFER_BIT));
 
@@ -1652,7 +1659,7 @@ static void renderLoop() {
       }
     }
     // 一次性诊断（第 6 帧）：回读场景离屏图中心像素（此刻武器已画完、仍是场景内容）
-    static int diagFrame = 0; if (++diagFrame == 6) {
+    if (diagFrameProbe) {
       glBindFramebuffer(GL_FRAMEBUFFER, sceneFbo);
       uint8_t px[4] = {0, 0, 0, 0};
       glReadPixels(w / 2, h / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
@@ -1703,7 +1710,7 @@ static void renderLoop() {
     glEnable(GL_DEPTH_TEST);
 
     // 一次性诊断（第 6 帧）：回读最终画面中心像素，区分场景暗 vs 合成暗
-    if (diagFrame == 7) {
+    if (frameNo == 7) {
       uint8_t px[4] = {0, 0, 0, 0};
       glReadPixels(w / 2, h / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
       LOGI("diag composite center px = %d %d %d %d (err 0x%x)", px[0], px[1], px[2], px[3], glGetError());
