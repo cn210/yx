@@ -1,447 +1,1028 @@
 --------- beginning of main
-12-01 23:25:26.611  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:26.633  1666  1742 I InputReader: Reconfiguring input devices.  changes=0x00000010
-12-01 23:25:26.644  4453  4453 W EasBundling: in EasBundling.init, isBundlingEnabled=true
-12-01 23:25:26.659  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.google.android.videos
-12-01 23:25:26.665  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:26.669  1666  1742 I InputReader: Reconfiguring input devices.  changes=0x00000010
-12-01 23:25:26.673  1666  1742 I chatty  : uid=1000(system) InputReader identical 1 line
-12-01 23:25:26.681  1666  1742 I InputReader: Reconfiguring input devices.  changes=0x00000010
-12-01 23:25:26.699  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:26.756  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:26.757  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.maps
-12-01 23:25:26.792  1666  1676 I zygote64: Background concurrent copying GC freed 38569(2MB) AllocSpace objects, 10(200KB) LOS objects, 39% free, 9MB/15MB, paused 6.116ms total 275.957ms
-12-01 23:25:26.810  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:26.810  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.android.vending
-12-01 23:25:26.862  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:26.873  1666  1695 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=1 in int com.android.server.am.ActivityManagerService.broadcastIntent(android.app.IApplicationThread, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 242ms
-12-01 23:25:26.873  2196  3225 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
-12-01 23:25:26.875  1666  1666 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=3 in android.content.pm.UserInfo com.android.server.am.UserController.getCurrentUser() for 238ms
-12-01 23:25:26.877  1666  2641 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=5 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, int) for 241ms
-12-01 23:25:26.878  1666  4451 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=6 in android.app.ContentProviderHolder com.android.server.am.ActivityManagerService.getContentProviderImpl(android.app.IApplicationThread, java.lang.String, android.os.IBinder, boolean, int) for 238ms
-12-01 23:25:26.879  1666  3978 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=9 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, int) for 232ms
-12-01 23:25:26.879  1666  1680 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=10 in int com.android.server.am.ActivityManagerService.broadcastIntent(android.app.IApplicationThread, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 104ms
-12-01 23:25:26.897  1666  1742 I InputReader: Reconfiguring input devices.  changes=0x00000010
-12-01 23:25:26.904  1666  1742 I chatty  : uid=1000(system) InputReader identical 2 lines
-12-01 23:25:26.907  1666  1742 I InputReader: Reconfiguring input devices.  changes=0x00000010
-12-01 23:25:26.950  4481  4481 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
-12-01 23:25:26.959  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:26.959  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.google.android.youtube
-12-01 23:25:26.960  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.google.android.googlequicksearchbox
-12-01 23:25:26.966  1782  4368 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gm flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:26.992  2196  3216 I Icing   : updateResources: need to parse acek{com.google.android.gm}
-12-01 23:25:27.074  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:27.074  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.android.camera2
-12-01 23:25:27.078  1782  4368 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.videos flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:27.084  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gm
-12-01 23:25:27.109  1782  1782 W SystemServiceRegistry: No service published for: persistent_data_block
-12-01 23:25:27.120  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:27.140  1782  4428 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:27.160  4453  4501 I irr     : Beginning new tracing period at 94024.68191.
-12-01 23:25:27.160  4453  4501 W irr     : START TRACE Inbox first results loaded <3dd1e30198993ae0000001a233ed6af7>@94024.68191
-12-01 23:25:27.193  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:27.198  2196  4425 I MS_Utils: version of com.google.android.apps.maps = 956702030
-12-01 23:25:27.251  4453  4453 W GAV2    : Thread[main,5,main]: Need to call initialize() and be in fallback mode to start dispatch.
-12-01 23:25:27.280  1666  1666 I FusedLocation: engine stopped (com.android.location.fused)
-12-01 23:25:27.299  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:27.307  1782  1782 D Backup  : [D2dTransport] Moved from state 0 to 0
-12-01 23:25:27.308  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0200ea
-12-01 23:25:27.308  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02b0
-12-01 23:25:27.308  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02ad
-12-01 23:25:27.308  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0200eb
-12-01 23:25:27.308  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02b1
-12-01 23:25:27.308  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02ae
-12-01 23:25:27.309  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0200ec
-12-01 23:25:27.309  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02b2
-12-01 23:25:27.309  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02af
-12-01 23:25:27.322  1782  4428 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:27.336  1666  1666 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
-12-01 23:25:27.336  1666  1666 W Binder  : java.lang.Throwable
-12-01 23:25:27.336  1666  1666 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at com.android.internal.backup.IBackupTransport$Stub$Proxy.name(IBackupTransport.java:369)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at com.android.server.backup.TransportManager$TransportConnection.onServiceConnected(TransportManager.java:339)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:1634)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:1663)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at android.os.Handler.handleCallback(Handler.java:789)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at android.os.Handler.dispatchMessage(Handler.java:98)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at android.os.Looper.loop(Looper.java:164)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at com.android.server.SystemServer.run(SystemServer.java:421)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at com.android.server.SystemServer.main(SystemServer.java:260)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at java.lang.reflect.Method.invoke(Native Method)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
-12-01 23:25:27.336  1666  1666 W Binder  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
-12-01 23:25:27.369  1927  1927 D CarrierSvcBindHelper: No carrier app for: 0
-12-01 23:25:27.385  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
-12-01 23:25:27.386  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gsf
-12-01 23:25:27.386  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.google.android.calendar
-12-01 23:25:27.386  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.android.settings
-12-01 23:25:27.389  1782  4428 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.videos flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:27.391  1927  1927 D ImsResolver: maybeAddedImsService, packageName: com.cn210.outpost07
-12-01 23:25:27.393  1927  1927 D CarrierConfigLoader: mHandler: 9 phoneId: 0
-12-01 23:25:27.407  2196  3225 W zygote64: Long monitor contention with owner lowpool[4] (3216) at void acem.e()(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1) waiters=0 in long acwx.p(java.lang.String) for 192ms
-12-01 23:25:27.407  2196  3374 W zygote64: Long monitor contention with owner lowpool[4] (3216) at void acem.e()(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1) waiters=1 in long acwx.p(java.lang.String) for 193ms
-12-01 23:25:27.419  2196  4449 I MS_Utils: version of com.google.android.apps.maps = 956702030
-12-01 23:25:27.439  1782  4428 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.apps.maps flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:27.476  2196  3216 I Icing   : updateResources: need to parse acek{com.google.android.videos}
-12-01 23:25:27.530  1782  4428 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:27.534  1782  4368 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.apps.maps flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:27.567  1782  4368 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:27.569  1782  4428 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.vending flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:27.640  4453  4500 W zygote64: Long monitor contention with owner AsyncTask #2 (4480) at android.database.sqlite.SQLiteConnection$PreparedStatement android.database.sqlite.SQLiteConnection.acquirePreparedStatement(java.lang.String)(SQLiteConnection.java:-1) waiters=0 in void com.android.email.provider.EmailProvider.i() for 457ms
-12-01 23:25:27.723  1782  4368 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:27.729  1782  4263 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.vending flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:27.760  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f02034e
-12-01 23:25:27.760  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f1104dc
-12-01 23:25:27.760  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0203e7
-12-01 23:25:27.760  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f110d3d
-12-01 23:25:27.774  1782  1793 I zygote64: Background concurrent copying GC freed 96263(5MB) AllocSpace objects, 37(972KB) LOS objects, 42% free, 8MB/14MB, paused 726us total 266.494ms
-12-01 23:25:27.805  1782  4428 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:27.810  1782  4368 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.youtube flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:27.881  1782  4368 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:27.882  1782  4263 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.youtube flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:27.915  1782  4263 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:27.928  1782  1787 I zygote64: Do full code cache collection, code=1017KB, data=667KB
-12-01 23:25:27.928  1782  1787 I zygote64: After code cache collection, code=948KB, data=584KB
-12-01 23:25:27.955  2602  2602 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
-12-01 23:25:27.955  2602  2602 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
-12-01 23:25:27.955  2602  2602 I AudioController: Using mInputStreamFactoryBuilder
-12-01 23:25:27.957  2602  2602 I MicroDetectionWorker: onReady
-12-01 23:25:27.957  2602  2959 I MicroRecognitionRunner: Starting detection.
-12-01 23:25:27.959  2602  2748 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@7c8743b
-12-01 23:25:27.968  2602  2748 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@7c8743b
-12-01 23:25:27.975  1782  4263 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:27.976  2602  2602 I MicroDetectionWorker: onReady
-12-01 23:25:27.981  2602  2959 I MicroRecognitionRunner: Detection finished
-12-01 23:25:27.981  2602  2959 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
-12-01 23:25:27.980  2602  2748 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@7c8743b
-12-01 23:25:27.987  1512  4523 I AudioFlinger: AudioFlinger's thread 0xec9838c0 tid=4523 ready to run
-12-01 23:25:27.996  1666  1676 I zygote64: ThreadFlipBegin blocked for 13.984ms
-12-01 23:25:28.001  2602  3073 I MicroRecognitionRunner: Stopping hotword detection.
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: onFatalError, processing error from engine(4)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
-12-01 23:25:28.003  2602  2959 W ErrorProcessor: 	... 9 more
-12-01 23:25:28.003  2602  2959 I AudioController: internalShutdown
-12-01 23:25:28.051  2602  2602 I MicroDetector: Keeping mic open: false
-12-01 23:25:28.051  2602  2602 I MicroDetectionWorker: #onError(false)
-12-01 23:25:28.053  2602  2744 I DeviceStateChecker: DeviceStateChecker cancelled
-12-01 23:25:28.097  1782  4263 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.googlequicksearchbox flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:28.114  1782  4368 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:28.135  1782  4263 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.camera2 flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:28.156  1782  4428 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:28.156  1782  4368 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gm flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:28.235  1782  4371 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:28.372  1782  4371 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gms flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:28.437  1782  4371 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:28.446  2196  2201 I zygote64: Compiler allocated 4MB to compile void acgu.a()
-12-01 23:25:28.450  1666  1676 I zygote64: Background concurrent copying GC freed 75836(4MB) AllocSpace objects, 10(220KB) LOS objects, 39% free, 9MB/15MB, paused 3.891ms total 454.423ms
-12-01 23:25:28.456  1782  4368 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gsf flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:28.479  2196  3216 W Icing   : No valid account for uploading user actions
-12-01 23:25:28.510  2556  2556 I zygote64: Deoptimizing void com.android.launcher3.BubbleTextView.applyIconAndLabel(android.graphics.Bitmap, com.android.launcher3.ItemInfo) due to JIT inline cache
-12-01 23:25:28.530  1782  4368 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:28.548  1782  4371 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.calendar flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:28.555  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0203f6
-12-01 23:25:28.555  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f13080c
-12-01 23:25:28.555  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0203f8
-12-01 23:25:28.555  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f13086b
-12-01 23:25:28.555  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f0203fa
-12-01 23:25:28.555  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f1308b0
-12-01 23:25:28.621  1782  4371 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:28.644  1782  4368 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.settings flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-01 23:25:28.664  3418  3432 W zygote64: Suspending all threads took: 31.583ms
-12-01 23:25:28.797  1782  4371 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.cn210.outpost07 flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
-12-01 23:25:28.800  1782  4394 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-01 23:25:28.802  1782  4368 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.cn210.outpost07 flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
-12-01 23:25:28.850  2556  2561 I zygote64: Do partial code cache collection, code=124KB, data=85KB
-12-01 23:25:28.850  2556  2561 I zygote64: After code cache collection, code=122KB, data=84KB
-12-01 23:25:28.850  2556  2561 I zygote64: Increasing code cache capacity to 512KB
-12-01 23:25:28.851  2196  3071 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
-12-01 23:25:28.907  2196  4396 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
-12-01 23:25:28.923  2196  3216 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
-12-01 23:25:28.972  2196  4396 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
-12-01 23:25:28.978  2196  4396 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.cn210.outpost07 flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
-12-01 23:25:29.038  3694  4537 I ConfigUpdater: Update started
-12-01 23:25:29.121  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f020078
-12-01 23:25:29.122  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f100262
-12-01 23:25:29.132  2196  2207 I zygote64: Background concurrent copying GC freed 93886(5MB) AllocSpace objects, 20(400KB) LOS objects, 41% free, 8MB/14MB, paused 8.359ms total 267.902ms
-12-01 23:25:29.135  2196  2205 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.google.android.gms/databases/lighter_registration.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
-12-01 23:25:29.142  2196  4396 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://IGBRSlBFWL1y6pePqaiWaKi-bwIje9fxS9pGeLijtFLKbr6jG9Lq_TAvgF8KS0_Ag78V7KDupYA87qTFFO8XDw==@com.cn210.outpost07/ was not found. Marking affiliation data as stale...
-12-01 23:25:29.160  2196  4541 I LT_StubFactory: tachyonHostName = instantmessaging-pa.googleapis.com and tachyonPortNumber = 443
-12-01 23:25:29.161  2196  4541 D LT_OkHttpChannelBuilder: Using Spatula header keyless authentication.
-12-01 23:25:29.336  1782  3258 W GLSUser : [DeviceKeyStore] Cannot load key: Device key file not found.
-12-01 23:25:29.336  1782  3258 W GLSUser : [DeviceKeyStore] Cannot load key: Device key file not found.
-12-01 23:25:29.401  2196  3216 I Icing   : Not indexing corpus from package com.google.android.videos as it has never connected
-12-01 23:25:29.401  2196  3216 E Icing   : Aborting indexing of corpus movies
-12-01 23:25:29.401  2196  3216 I Icing   : Not indexing corpus from package com.google.android.videos as it has never connected
-12-01 23:25:29.401  2196  3216 E Icing   : Aborting indexing of corpus shows
-12-01 23:25:29.415  2196  2196 D LT_ClntIntrcptrFctryV12: Spatula header: CjYKFmNvbS5nb29nbGUuYW5kcm9pZC5nbXMaHFdPSEVFejkwUWV3OUxDY0NjS0ZJQXRwSHVnND0Yq8X73LbjpKk/
-12-01 23:25:29.417  2556  2572 I zygote64: NativeAllocBackground concurrent copying GC freed 15838(964KB) AllocSpace objects, 12(992KB) LOS objects, 49% free, 3MB/6MB, paused 36.873ms total 150.430ms
-12-01 23:25:29.431  2196  4541 D LT_Lighter: finalizing
-12-01 23:25:29.431  2196  4541 D LT_LiMsgController: No accounts with open bind channel
-12-01 23:25:29.432  2196  4543 I LT_PhenotypeApiImplV12: Retrieve experiment configurations for: 
-12-01 23:25:29.499  2196  2196 I LT_PhenotypeApiImplV12: Phenotype registration succeeded
-12-01 23:25:29.516  2556  2693 I zygote64: Deoptimizing int android.support.v4.a.k.aqf(java.lang.Object) due to JIT inline cache
-12-01 23:25:29.571  3694  4532 I ConfigUpdater: Update started
-12-01 23:25:29.588  2694  4544 D DownloadManager: [2] Starting
-12-01 23:25:29.662  2694  4544 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-01 23:25:29.701  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f02014c
-12-01 23:25:29.701  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f110426
-12-01 23:25:29.701  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f110427
-12-01 23:25:29.701  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f02014d
-12-01 23:25:29.701  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f110428
-12-01 23:25:29.701  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f110429
-12-01 23:25:29.707  2196  3216 I Icing   : updateResources: need to parse acek{com.google.android.gms}
-12-01 23:25:29.750  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f080128
-12-01 23:25:29.750  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f120dcc
-12-01 23:25:29.750  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f080127
-12-01 23:25:29.750  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f1203c5
-12-01 23:25:29.750  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f080126
-12-01 23:25:29.750  1666  1680 W ResourceType: No known package when getting value for resource number 0x7f12084e
-12-01 23:25:29.948  2694  4547 D DownloadManager: [3] Starting
-12-01 23:25:29.967  3694  3694 I zygote64: IncrementDisableThreadFlip blocked for 19.362ms
-12-01 23:25:30.006  3694  4537 I ConfigUpdater: Update started
-12-01 23:25:30.080  2196  2201 I zygote64: Do full code cache collection, code=1008KB, data=682KB
-12-01 23:25:30.080  2196  2201 I zygote64: After code cache collection, code=821KB, data=513KB
-12-01 23:25:30.110  2694  4547 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-01 23:25:30.245  2694  4544 D DownloadManager: [2] Finished with status SUCCESS
-12-01 23:25:30.259  1666  1680 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
-12-01 23:25:30.259  1666  1680 W Binder  : java.lang.Throwable
-12-01 23:25:30.259  1666  1680 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
-12-01 23:25:30.259  1666  1680 W Binder  : 	at com.android.internal.location.ILocationProvider$Stub$Proxy.getProperties(ILocationProvider.java:232)
-12-01 23:25:30.259  1666  1680 W Binder  : 	at com.android.server.location.LocationProviderProxy$1.run(LocationProviderProxy.java:119)
-12-01 23:25:30.259  1666  1680 W Binder  : 	at android.os.Handler.handleCallback(Handler.java:789)
-12-01 23:25:30.259  1666  1680 W Binder  : 	at android.os.Handler.dispatchMessage(Handler.java:98)
-12-01 23:25:30.259  1666  1680 W Binder  : 	at android.os.Looper.loop(Looper.java:164)
-12-01 23:25:30.259  1666  1680 W Binder  : 	at android.os.HandlerThread.run(HandlerThread.java:65)
-12-01 23:25:30.321  1666  1680 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
-12-01 23:25:30.321  1666  1680 W Binder  : java.lang.Throwable
-12-01 23:25:30.321  1666  1680 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
-12-01 23:25:30.321  1666  1680 W Binder  : 	at com.android.internal.location.ILocationProvider$Stub$Proxy.getProperties(ILocationProvider.java:232)
-12-01 23:25:30.321  1666  1680 W Binder  : 	at com.android.server.location.LocationProviderProxy$1.run(LocationProviderProxy.java:119)
-12-01 23:25:30.321  1666  1680 W Binder  : 	at android.os.Handler.handleCallback(Handler.java:789)
-12-01 23:25:30.321  1666  1680 W Binder  : 	at android.os.Handler.dispatchMessage(Handler.java:98)
-12-01 23:25:30.321  1666  1680 W Binder  : 	at android.os.Looper.loop(Looper.java:164)
-12-01 23:25:30.321  1666  1680 W Binder  : 	at android.os.HandlerThread.run(HandlerThread.java:65)
-12-01 23:25:30.375  1666  1680 E memtrack: Couldn't load memtrack module
-12-01 23:25:30.375  1666  1680 W android.os.Debug: failed to get memory consumption info: -1
-12-01 23:25:30.423  2196  3216 W Icing   : No valid account for uploading user actions
-12-01 23:25:30.460  2196  3216 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
-12-01 23:25:30.563  2694  4553 D DownloadManager: [4] Starting
-12-01 23:25:30.564  2196  3216 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:30.585  2694  4547 D DownloadManager: [3] Finished with status SUCCESS
-12-01 23:25:30.616  1666  1680 E memtrack: Couldn't load memtrack module
-12-01 23:25:30.616  1666  1680 W android.os.Debug: failed to get memory consumption info: -1
-12-01 23:25:30.623  2694  4553 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-01 23:25:30.685  1666  1680 E memtrack: Couldn't load memtrack module
-12-01 23:25:30.685  1666  1680 W android.os.Debug: failed to get memory consumption info: -1
-12-01 23:25:30.754  2694  4555 D DownloadManager: [5] Starting
-12-01 23:25:30.808  2694  4555 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-01 23:25:30.866  1666  1680 E memtrack: Couldn't load memtrack module
-12-01 23:25:30.867  1666  1680 W android.os.Debug: failed to get memory consumption info: -1
-12-01 23:25:30.894  2694  4553 D DownloadManager: [4] Finished with status SUCCESS
-12-01 23:25:30.958  1666  1676 I zygote64: Background concurrent copying GC freed 77134(3MB) AllocSpace objects, 10(256KB) LOS objects, 39% free, 9MB/15MB, paused 850us total 165.460ms
-12-01 23:25:31.072  2694  4561 D DownloadManager: [6] Starting
-12-01 23:25:31.122  2694  4561 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-01 23:25:31.186  2694  2699 I zygote64: Do partial code cache collection, code=62KB, data=48KB
-12-01 23:25:31.187  2694  2699 I zygote64: After code cache collection, code=62KB, data=48KB
-12-01 23:25:31.187  2694  2699 I zygote64: Increasing code cache capacity to 256KB
-12-01 23:25:31.194  2694  4555 D DownloadManager: [5] Finished with status SUCCESS
-12-01 23:25:31.258  3694  4537 I ConfigUpdater: Update downloaded, starting installation
-12-01 23:25:31.265  1666  4557 I BackgroundDexOptService: Pinning optimized code {}
-12-01 23:25:31.266  2196  3216 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:31.266  2196  3216 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
-12-01 23:25:31.293  2694  4563 D DownloadManager: [7] Starting
-12-01 23:25:31.317  2694  4563 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-01 23:25:31.365  3694  4537 I ConfigUpdater: doneInstall
-12-01 23:25:31.369  2694  2937 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/08202014-metadata.txt via provider delete
-12-01 23:25:31.374  1782  2356 I zygote64: Deoptimizing aabe com.google.android.gms.framework.tracing.AbstractGmsTracer.a(java.lang.String, boyf, android.content.Intent, java.lang.ClassLoader) due to JIT inline cache
-12-01 23:25:31.385  2694  2937 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/08202014-pins.txt via provider delete
-12-01 23:25:31.386  2694  4561 D DownloadManager: [6] Finished with status SUCCESS
-12-01 23:25:31.444  2196  3216 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
-12-01 23:25:31.445  2196  3216 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:31.481  2196  4396 I Vision  : Requesting optional module download of ocr.
-12-01 23:25:31.482  2196  4396 I Vision  : Checking for download completion for 108906 -- ocr
-12-01 23:25:31.533  1666  4566 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
-12-01 23:25:31.533  1666  4566 W Binder  : java.lang.Throwable
-12-01 23:25:31.533  1666  4566 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
-12-01 23:25:31.533  1666  4566 W Binder  : 	at android.content.ContentProviderProxy.openTypedAssetFile(ContentProviderNative.java:696)
-12-01 23:25:31.533  1666  4566 W Binder  : 	at android.content.ContentResolver.openTypedAssetFileDescriptor(ContentResolver.java:1410)
-12-01 23:25:31.533  1666  4566 W Binder  : 	at android.content.ContentResolver.openAssetFileDescriptor(ContentResolver.java:1247)
-12-01 23:25:31.533  1666  4566 W Binder  : 	at android.content.ContentResolver.openInputStream(ContentResolver.java:967)
-12-01 23:25:31.533  1666  4566 W Binder  : 	at com.android.server.updates.ConfigUpdateInstallReceiver.getAltContent(ConfigUpdateInstallReceiver.java:135)
-12-01 23:25:31.533  1666  4566 W Binder  : 	at com.android.server.updates.ConfigUpdateInstallReceiver.-wrap1(Unknown Source:0)
-12-01 23:25:31.533  1666  4566 W Binder  : 	at com.android.server.updates.ConfigUpdateInstallReceiver$1.run(ConfigUpdateInstallReceiver.java:65)
+12-02 14:08:36.530  4418  4418 W EasBundling: in EasBundling.init, isBundlingEnabled=true
+12-02 14:08:36.534  1664  1734 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-02 14:08:36.560  1664  1734 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-02 14:08:36.567  1776  1781 I zygote64: Compiler allocated 10MB to compile void aoqb.a(java.util.Set, java.util.List, java.lang.String, int, java.lang.String, boolean, caau, aoqa, java.util.LinkedHashMap, boolean)
+12-02 14:08:36.598  1664  1734 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-02 14:08:36.624  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:36.625  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.maps
+12-02 14:08:36.676  1776  3189 W zygote64: Long monitor contention with owner netscheduler-queue-handler (3147) at int aqtk.a(aqte, aauy)(:com.google.android.gms@202414023@20.24.14 (040800-319035315):88) waiters=0 in void aqtk.a(aqqo, int) for 413ms
+12-02 14:08:36.700  1776  3189 I zygote64: IncrementDisableThreadFlip blocked for 19.428ms
+12-02 14:08:36.753  2579  2579 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-02 14:08:36.753  2579  2579 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-02 14:08:36.753  2579  2579 I AudioController: Using mInputStreamFactoryBuilder
+12-02 14:08:36.767  1664  1674 I zygote64: Background concurrent copying GC freed 40291(2MB) AllocSpace objects, 8(160KB) LOS objects, 38% free, 9MB/15MB, paused 1.571ms total 394.487ms
+12-02 14:08:36.799  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:36.861  1941  1941 I chatty  : uid=1001(radio) com.android.phone identical 2 lines
+12-02 14:08:36.891  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:36.898  1776  1793 I zygote64: Background concurrent copying GC freed 96182(5MB) AllocSpace objects, 9(336KB) LOS objects, 43% free, 7MB/13MB, paused 18.681ms total 217.969ms
+12-02 14:08:36.912  1664  1734 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-02 14:08:36.914  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:36.936  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:36.936  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.android.vending
+12-02 14:08:36.939  1664  2641 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=1 in boolean com.android.server.am.ActivityManagerService.refContentProvider(android.os.IBinder, int, int) for 341ms
+12-02 14:08:36.939  1664  1693 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=1 in int com.android.server.am.ActivityManagerService.broadcastIntent(android.app.IApplicationThread, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 343ms
+12-02 14:08:36.939  1664  2046 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=2 in boolean com.android.server.am.ActivityManagerService.stopServiceToken(android.content.ComponentName, android.os.IBinder, int) for 339ms
+12-02 14:08:36.941  1664  1989 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=3 in boolean com.android.server.am.ActivityManagerService.isUserAMonkey() for 320ms
+12-02 14:08:36.941  1664  3006 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=4 in void com.android.server.am.ActivityManagerService.serviceDoneExecuting(android.os.IBinder, int, int, int) for 276ms
+12-02 14:08:36.942  1664  1664 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=6 in android.content.pm.UserInfo com.android.server.am.UserController.getCurrentUser() for 274ms
+12-02 14:08:36.947  2579  2579 I MicroDetectionWorker: onReady
+12-02 14:08:36.949  1664  1807 W zygote64: Long monitor contention with owner ActivityManager (1681) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:821) waiters=7 in java.lang.String com.android.server.am.ActivityManagerService.getTagForIntentSender(android.content.IIntentSender, java.lang.String) for 272ms
+12-02 14:08:36.962  2579  2671 I MicroRecognitionRunner: Starting detection.
+12-02 14:08:36.963  2579  2746 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@4268bf8
+12-02 14:08:36.965  1514  4449 I AudioFlinger: AudioFlinger's thread 0xe7a03040 tid=4449 ready to run
+12-02 14:08:36.967  2579  2746 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@4268bf8
+12-02 14:08:36.970  2579  2746 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@4268bf8
+12-02 14:08:36.976  2579  2579 I MicroDetectionWorker: onReady
+12-02 14:08:36.987  4450  4450 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 14:08:36.994  1664  1734 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-02 14:08:36.999  1664  1734 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-02 14:08:37.009  2579  2671 I MicroRecognitionRunner: Detection finished
+12-02 14:08:37.009  2579  2671 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-02 14:08:37.009  2579  2861 I MicroRecognitionRunner: Stopping hotword detection.
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-02 14:08:37.009  2579  2671 W ErrorProcessor: 	... 9 more
+12-02 14:08:37.009  2579  2671 I AudioController: internalShutdown
+12-02 14:08:37.015  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:37.016  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.google.android.youtube
+12-02 14:08:37.016  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.google.android.googlequicksearchbox
+12-02 14:08:37.016  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.messaging
+12-02 14:08:37.016  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.android.camera2
+12-02 14:08:37.016  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gm
+12-02 14:08:37.018  1664  1734 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-02 14:08:37.029  1664  1734 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-02 14:08:37.059  2579  2579 I MicroDetector: Keeping mic open: false
+12-02 14:08:37.059  2579  2579 I MicroDetectionWorker: #onError(false)
+12-02 14:08:37.061  2579  2731 I DeviceStateChecker: DeviceStateChecker cancelled
+12-02 14:08:37.064  2197  3093 I Icing   : updateResources: need to parse acek{com.google.android.videos}
+12-02 14:08:37.081  1776  4214 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.videos flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:37.081  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:37.081  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-02 14:08:37.112  4418  4466 I irr     : Beginning new tracing period at 86882.7787.
+12-02 14:08:37.123  4418  4418 W GAV2    : Thread[main,5,main]: Need to call initialize() and be in fallback mode to start dispatch.
+12-02 14:08:37.123  4418  4466 W irr     : START TRACE Inbox first results loaded <c728828b83bd34b0000001a23715faf6>@86882.7787
+12-02 14:08:37.213  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:37.280  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:37.280  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gsf
+12-02 14:08:37.285  1776  1776 W SystemServiceRegistry: No service published for: persistent_data_block
+12-02 14:08:37.347  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:37.351  1664  1664 I FusedLocation: engine stopped (com.android.location.fused)
+12-02 14:08:37.395  1941  1941 D CarrierSvcBindHelper: No carrier app for: 0
+12-02 14:08:37.409  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.google.android.partnersetup
+12-02 14:08:37.410  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.google.android.calendar
+12-02 14:08:37.411  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.android.settings
+12-02 14:08:37.411  1941  1941 D ImsResolver: maybeAddedImsService, packageName: com.cn210.outpost07
+12-02 14:08:37.412  1941  1941 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-02 14:08:37.435  1776  4214 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:37.440  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0200ea
+12-02 14:08:37.440  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02b0
+12-02 14:08:37.440  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02ad
+12-02 14:08:37.440  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0200eb
+12-02 14:08:37.440  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02b1
+12-02 14:08:37.440  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02ae
+12-02 14:08:37.440  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0200ec
+12-02 14:08:37.440  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02b2
+12-02 14:08:37.440  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0c02af
+12-02 14:08:37.449  1776  2796 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.apps.maps flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:37.526  1776  1776 D Backup  : [D2dTransport] Moved from state 0 to 0
+12-02 14:08:37.558  1776  4214 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gm flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:37.582  1664  1664 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-02 14:08:37.582  1664  1664 W Binder  : java.lang.Throwable
+12-02 14:08:37.582  1664  1664 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at com.android.internal.backup.IBackupTransport$Stub$Proxy.name(IBackupTransport.java:369)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at com.android.server.backup.TransportManager$TransportConnection.onServiceConnected(TransportManager.java:339)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:1634)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:1663)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at android.os.Handler.handleCallback(Handler.java:789)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at android.os.Looper.loop(Looper.java:164)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at com.android.server.SystemServer.run(SystemServer.java:421)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at com.android.server.SystemServer.main(SystemServer.java:260)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-02 14:08:37.582  1664  1664 W Binder  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-02 14:08:37.590  4418  4465 W zygote64: Long monitor contention with owner AsyncTask #2 (4443) at int android.database.sqlite.SQLiteConnection.nativeExecuteForChangedRowCount(long, long)(SQLiteConnection.java:-2) waiters=0 in void com.android.email.provider.EmailProvider.i() for 484ms
+12-02 14:08:37.611  4418  4442 W zygote64: Long monitor contention with owner AsyncTask #2 (4443) at int android.database.sqlite.SQLiteConnection.nativeExecuteForChangedRowCount(long, long)(SQLiteConnection.java:-2) waiters=1 in void com.android.email.provider.EmailProvider.i() for 198ms
+12-02 14:08:37.714  1776  2796 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:37.734  1776  2796 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.vending flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:37.805  2525  2525 I zygote64: Deoptimizing void com.android.launcher3.BubbleTextView.applyIconAndLabel(android.graphics.Bitmap, com.android.launcher3.ItemInfo) due to JIT inline cache
+12-02 14:08:37.896  1776  2796 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:37.896  1776  4214 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.videos flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:37.952  3030  3577 V MediaProvider: pruneThumbnails 
+12-02 14:08:37.964  3030  3577 V MediaProvider: /pruneDeadThumbnailFiles... 
+12-02 14:08:38.082  1776  4214 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:38.109  1776  2796 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.youtube flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:38.110  1776  4214 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:38.116  1776  4344 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.apps.maps flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:38.127  2197  2203 I zygote64: Compiler allocated 4MB to compile void acgu.a()
+12-02 14:08:38.266  1664  1674 I zygote64: Background concurrent copying GC freed 85872(5MB) AllocSpace objects, 15(504KB) LOS objects, 41% free, 8MB/14MB, paused 616us total 109.237ms
+12-02 14:08:38.337  1776  2322 I zygote64: Deoptimizing aabe com.google.android.gms.framework.tracing.AbstractGmsTracer.a(java.lang.String, boyf, android.content.Intent, java.lang.ClassLoader) due to JIT inline cache
+12-02 14:08:38.364  1776  4344 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:38.385  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f02034e
+12-02 14:08:38.385  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f1104dc
+12-02 14:08:38.385  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0203e7
+12-02 14:08:38.385  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f110d3d
+12-02 14:08:38.422  1776  4344 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:38.462  1776  2796 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.vending flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:38.515  1776  4344 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.youtube flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:38.518  1776  4214 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:38.566  2525  2530 I zygote64: Do full code cache collection, code=125KB, data=90KB
+12-02 14:08:38.566  2525  2530 I zygote64: After code cache collection, code=118KB, data=72KB
+12-02 14:08:38.589  2197  3093 I Icing   : updateResources: need to parse acek{com.google.android.gm}
+12-02 14:08:38.707  2197  2209 W zygote64: Suspending all threads took: 22.669ms
+12-02 14:08:38.766  1776  4390 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:38.766  1776  4214 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.googlequicksearchbox flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:38.805  2525  2643 I zygote64: Deoptimizing int android.support.v4.a.k.aqf(java.lang.Object) due to JIT inline cache
+12-02 14:08:38.871  1776  4494 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:38.877  2197  3093 I Icing   : Not indexing corpus from package com.google.android.videos as it has never connected
+12-02 14:08:38.878  2197  3093 E Icing   : Aborting indexing of corpus movies
+12-02 14:08:38.916  1776  4494 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.apps.messaging flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:38.922  2197  3093 I Icing   : Not indexing corpus from package com.google.android.videos as it has never connected
+12-02 14:08:38.936  2197  3093 E Icing   : Aborting indexing of corpus shows
+12-02 14:08:38.964  1776  4494 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.camera2 flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:38.972  1776  4494 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:39.009  1776  3189 W zygote64: Long monitor contention with owner netscheduler-queue-handler (3147) at int aqtk.a(aqte, aauy)(:com.google.android.gms@202414023@20.24.14 (040800-319035315):88) waiters=0 in void aqtk.a(aqqo, int) for 567ms
+12-02 14:08:39.104  1776  4494 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:39.109  1776  4214 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gm flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:39.144  2197  3093 I Icing   : updateResources: need to parse acek{com.google.android.googlequicksearchbox}
+12-02 14:08:39.173  1776  4389 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:39.173  1776  4494 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gms flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:39.234  1776  3147 I NetworkScheduler: ignoring stale queue check message
+12-02 14:08:39.309  1776  4494 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:39.318  1776  4214 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gsf flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:39.352  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0203f6
+12-02 14:08:39.394  1776  4214 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:39.409  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f13080c
+12-02 14:08:39.409  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0203f8
+12-02 14:08:39.409  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f13086b
+12-02 14:08:39.409  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f0203fa
+12-02 14:08:39.409  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f1308b0
+12-02 14:08:39.423  1776  4494 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.partnersetup flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:39.467  1776  4494 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:39.476  1776  4494 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.calendar flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:39.523  1776  2796 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:39.524  1776  4389 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.settings flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-02 14:08:39.551  1776  4389 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-02 14:08:39.554  1776  4494 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.cn210.outpost07 flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-02 14:08:39.555  1776  4390 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.cn210.outpost07 flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-02 14:08:39.604  2197  3494 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
 --------- beginning of system
-12-01 23:25:31.543  1666  4566 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
-12-01 23:25:31.543  1666  4566 I ConfigUpdateInstallReceiver: Failed to read current content, assuming first update!
-12-01 23:25:31.543  1666  4566 I ConfigUpdateInstallReceiver: Found new update, installing...
-12-01 23:25:31.556  1666  4566 I ConfigUpdateInstallReceiver: Installation successful
-12-01 23:25:31.579  3694  4532 I ConfigUpdater: Update downloaded, starting installation
-12-01 23:25:31.594  3694  4532 I ConfigUpdater: doneInstall
-12-01 23:25:31.635  2694  2937 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt via provider delete
-12-01 23:25:31.643  2694  2937 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt via provider delete
-12-01 23:25:31.704  2196  3216 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:31.704  2196  3216 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
-12-01 23:25:31.706  2196  3216 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
-12-01 23:25:31.709  1666  4568 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
-12-01 23:25:31.709  1666  4568 I ConfigUpdateInstallReceiver: Failed to read current content, assuming first update!
-12-01 23:25:31.709  1666  4568 I ConfigUpdateInstallReceiver: Found new update, installing...
-12-01 23:25:31.723  1666  4568 I ConfigUpdateInstallReceiver: Installation successful
-12-01 23:25:31.959  2694  4563 D DownloadManager: [7] Finished with status SUCCESS
-12-01 23:25:32.074  3694  4537 I ConfigUpdater: Update downloaded, starting installation
-12-01 23:25:32.126  3694  4537 I ConfigUpdater: doneInstall
-12-01 23:25:32.131  2694  2937 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.image.metadata via provider delete
-12-01 23:25:32.132  2694  2937 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.image via provider delete
-12-01 23:25:32.169  2196  3216 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:32.185  1666  4569 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
-12-01 23:25:32.185  1666  4569 I ConfigUpdateInstallReceiver: Failed to read current content, assuming first update!
-12-01 23:25:32.185  1666  4569 I ConfigUpdateInstallReceiver: Found new update, installing...
-12-01 23:25:32.211  1666  4569 I ConfigUpdateInstallReceiver: Installation successful
-12-01 23:25:32.323  1666  1681 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
-12-01 23:25:32.323  1666  1681 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
-12-01 23:25:32.462  2196  3216 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:32.463  2196  3216 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
-12-01 23:25:32.500  2196  3216 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
-12-01 23:25:32.685  2196  3156 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:32.750  2196  3156 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:32.787  2196  3156 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:32.805  2196  3156 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:32.823  1666  2010 I ActivityManager: START u0 {flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity} from uid 2000
-12-01 23:25:32.823  1666  2010 W ActivityManager: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=4591, uid=2000) not exported from uid 10077
-12-01 23:25:32.847  2196  3156 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:32.848  2196  3156 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:32.951  2196  3156 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:32.953  2196  3156 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:32.967  2196  3156 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:32.969  2196  3156 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:33.055  2602  2602 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
-12-01 23:25:33.055  2602  2602 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
-12-01 23:25:33.056  2602  2602 I AudioController: Using mInputStreamFactoryBuilder
-12-01 23:25:33.057  2602  2602 I MicroDetectionWorker: onReady
-12-01 23:25:33.057  2602  2959 I MicroRecognitionRunner: Starting detection.
-12-01 23:25:33.058  2602  2748 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@53ca446
-12-01 23:25:33.062  2602  2748 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@53ca446
-12-01 23:25:33.063  2602  2748 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
-12-01 23:25:33.066  2602  2748 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@53ca446
-12-01 23:25:33.067  2602  2959 I MicroRecognitionRunner: Detection finished
-12-01 23:25:33.067  2602  2959 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
-12-01 23:25:33.067  2602  3073 I MicroRecognitionRunner: Stopping hotword detection.
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: onFatalError, processing error from engine(4)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
-12-01 23:25:33.068  2602  2959 W ErrorProcessor: 	... 9 more
-12-01 23:25:33.068  2602  2959 I AudioController: internalShutdown
-12-01 23:25:33.068  1512  4596 I AudioFlinger: AudioFlinger's thread 0xec803cc0 tid=4596 ready to run
-12-01 23:25:33.071  2196  3216 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:33.072  2196  3216 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:33.077  2602  2602 I MicroDetectionWorker: onReady
-12-01 23:25:33.077  2602  2602 I MicroDetector: Keeping mic open: false
-12-01 23:25:33.078  2602  2602 I MicroDetectionWorker: #onError(false)
-12-01 23:25:33.078  2602  2767 I DeviceStateChecker: DeviceStateChecker cancelled
-12-01 23:25:33.080  2196  3216 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:33.081  2196  3216 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:33.086  2196  3216 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:33.087  2196  3216 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:33.138  2196  3216 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:33.139  2196  3216 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:33.463  2196  3216 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:33.464  2196  3216 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:33.518  2196  3216 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-01 23:25:33.519  2196  3216 I Icing   : Indexing done com.google.android.gms-apps
-12-01 23:25:33.788  1666  1680 E memtrack: Couldn't load memtrack module
-12-01 23:25:33.788  1666  1680 W android.os.Debug: failed to get memory consumption info: -1
-12-01 23:25:34.132  4600  4600 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-01 23:25:34.173  4600  4600 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-01 23:25:34.189  4600  4600 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-01 23:25:34.191  4600  4600 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=861.0, y[0]=675.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=101615, downTime=101615, deviceId=0, source=0x1002 }
-12-01 23:25:34.196  4600  4600 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=861.0, y[0]=675.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=101615, downTime=101615, deviceId=0, source=0x1002 }
-12-01 23:25:34.197  4600  4600 D AndroidRuntime: Shutting down VM
-12-01 23:25:34.227  1666  2037 I ActivityManager: Killing 3763:com.android.chrome/u0a54 (adj 906): empty #17
-12-01 23:25:34.259  1666  2010 D WificondControl: Scan result ready event
-12-01 23:25:34.411  2556  2701 W OpenGLRenderer: Incorrectly called buildLayer on View: SuperGContainerView, destroying layer...
-12-01 23:25:34.411  2556  2701 W OpenGLRenderer: Incorrectly called buildLayer on View: Hotseat, destroying layer...
-12-01 23:25:34.411  2556  2701 W OpenGLRenderer: Incorrectly called buildLayer on View: PageIndicatorLineCaret, destroying layer...
-12-01 23:25:34.971  1666  1680 E memtrack: Couldn't load memtrack module
-12-01 23:25:34.971  1666  1680 W android.os.Debug: failed to get memory consumption info: -1
-12-01 23:25:35.449  1666  2037 I ActivityManager: START u0 {flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity} from uid 2000
-12-01 23:25:35.449  1666  2037 W ActivityManager: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=4621, uid=2000) not exported from uid 10077
-12-01 23:25:38.079  2602  2602 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
-12-01 23:25:38.080  2602  2602 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
-12-01 23:25:38.080  2602  2602 I AudioController: Using mInputStreamFactoryBuilder
-12-01 23:25:38.082  2602  2602 I MicroDetectionWorker: onReady
-12-01 23:25:38.084  2602  2744 I MicroRecognitionRunner: Starting detection.
-12-01 23:25:38.085  2602  2748 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@647b1b8
-12-01 23:25:38.087  2602  2748 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@647b1b8
-12-01 23:25:38.087  2602  2748 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
-12-01 23:25:38.090  2602  2748 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@647b1b8
-12-01 23:25:38.091  2602  2744 I MicroRecognitionRunner: Detection finished
-12-01 23:25:38.091  2602  2744 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
-12-01 23:25:38.092  2602  3073 I MicroRecognitionRunner: Stopping hotword detection.
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: onFatalError, processing error from engine(4)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
-12-01 23:25:38.092  2602  2744 W ErrorProcessor: 	... 9 more
-12-01 23:25:38.092  2602  2744 I AudioController: internalShutdown
-12-01 23:25:38.092  2602  2602 I MicroDetectionWorker: onReady
-12-01 23:25:38.094  1512  4627 I AudioFlinger: AudioFlinger's thread 0xec683440 tid=4627 ready to run
-12-01 23:25:38.117  2602  2602 I MicroDetector: Keeping mic open: false
-12-01 23:25:38.117  2602  2602 I MicroDetectionWorker: #onError(false)
-12-01 23:25:38.117  2602  2959 I DeviceStateChecker: DeviceStateChecker cancelled
-12-01 23:25:38.713  3418  3521 I Dialer  : SpamDatabaseHelper.bulkInsertNumbersToServerTable - inserted 150076 numbers into the server spam list.
-12-01 23:25:38.750  3418  3521 I Dialer  : SpamAsyncTaskUtil.onNext - updated spam list with complete list to blacklist version: 1796163140722
-12-01 23:25:38.750  3418  3521 I Dialer  : SpamAsyncTaskUtil.onCompleted - gRPC blocked list fetching completed.
-12-01 23:25:39.244  1666  1681 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
-12-01 23:25:39.245  1666  1681 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
-12-01 23:25:40.155  1398  1398 I boot-pipe: done populating /dev/random
-12-01 23:25:40.483  1400  1997 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-01 23:25:40.484  1400  1997 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=2000 => granted (283 us)
-12-01 23:25:40.496  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
-12-01 23:25:40.497  4634  4634 D         : HostConnection::get() New Host Connection established 0x7feecbe2f780, tid 4634
+12-02 14:08:39.618  1664  2035 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-02 14:08:39.624  2197  4208 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.cn210.outpost07 flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:39.631  2197  3494 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
+12-02 14:08:39.645  1664  2524 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@5c8ac18
+12-02 14:08:39.647  2197  2723 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-02 14:08:39.810  2197  4208 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://wrrGbQuLIcaV7TnSMCatt4P1pRxwR196eNXeZdPU3joTojmAA9GUGJHsOrWizbk_Rb6UJ1aI8gYgWzmmZo_Xsg==@com.cn210.outpost07/ was not found. Marking affiliation data as stale...
+12-02 14:08:39.824  1776  3147 I zygote64: IncrementDisableThreadFlip blocked for 81.568ms
+12-02 14:08:39.827  1776  2817 I zygote64: IncrementDisableThreadFlip blocked for 85.085ms
+12-02 14:08:39.931  1664  2641 I ActivityManager: Start proc 4508:com.google.android.youtube/u0a76 for service com.google.android.youtube/com.google.android.libraries.youtube.common.gcore.gcoreclient.gcm.impl.GcmTaskServiceDelegator
+12-02 14:08:39.942  4508  4508 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 14:08:39.981  1776  1793 I zygote64: Background concurrent copying GC freed 94023(5MB) AllocSpace objects, 0(0B) LOS objects, 42% free, 7MB/13MB, paused 81.024ms total 258.201ms
+12-02 14:08:40.061  2197  3093 I Icing   : updateResources: need to parse acek{com.google.android.gms}
+12-02 14:08:40.165  4508  4535 W YouTube : Fetching the Gservices key 'disable_binder_callback_flush' before the end of the bulk initialization
+12-02 14:08:40.173  4508  4527 W YouTube : Fetching the Gservices key 'failsafe_clear_cache_release_13_02' before the end of the bulk initialization
+12-02 14:08:40.227  4508  4532 W YouTube : Fetching the Gservices key 'disable_native_cronet' before the end of the bulk initialization
+12-02 14:08:40.354  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f02011d
+12-02 14:08:40.354  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f12032d
+12-02 14:08:40.354  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f12032d
+12-02 14:08:40.354  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f12032c
+12-02 14:08:40.361  4508  4527 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-02 14:08:40.381  2197  2203 I zygote64: Do full code cache collection, code=1001KB, data=688KB
+12-02 14:08:40.393  2197  2203 I zygote64: After code cache collection, code=860KB, data=547KB
+12-02 14:08:40.393  2197  2203 I zygote64: Compiler allocated 5MB to compile aceg acej.a(java.lang.String)
+12-02 14:08:40.450  2525  2530 I zygote64: Do partial code cache collection, code=122KB, data=80KB
+12-02 14:08:40.450  2525  2530 I zygote64: After code cache collection, code=122KB, data=80KB
+12-02 14:08:40.450  2525  2530 I zygote64: Increasing code cache capacity to 512KB
+12-02 14:08:40.580  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f020078
+12-02 14:08:40.580  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f100262
+12-02 14:08:40.657  2197  3093 I Icing   : Not indexing corpus from package com.google.android.googlequicksearchbox as it has never connected
+12-02 14:08:40.657  2197  3093 E Icing   : Aborting indexing of corpus suggest_query
+12-02 14:08:40.666  2525  2525 I zygote64: Deoptimizing void com.android.launcher3.BubbleTextView.applyIconAndLabel(android.graphics.Bitmap, com.android.launcher3.ItemInfo) due to JIT inline cache
+12-02 14:08:40.853  2197  3093 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-02 14:08:40.855  1664  1664 I ActivityManager: Start proc 4578:com.google.android.configupdater/u0a4 for service com.google.android.configupdater/.MainJobService
+12-02 14:08:40.882  4578  4578 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 14:08:41.099  4508  4528 W zygote64: Long monitor contention with owner initCrit2-1 (4529) at boolean android.os.BinderProxy.transactNative(int, android.os.Parcel, android.os.Parcel, int)(Binder.java:-2) waiters=0 in java.lang.ClassLoader android.app.LoadedApk.getClassLoader() for 594ms
+12-02 14:08:41.100  4508  4538 W zygote64: Long monitor contention with owner yt-background1-4 (4532) at java.lang.String bcaw.b()(SourceFile:12) waiters=0 in java.lang.Object bagb.get() for 776ms
+12-02 14:08:41.229  4578  4608 I ConfigUpdater: Update started
+12-02 14:08:41.252  4508  4513 I zygote64: Do partial code cache collection, code=4KB, data=3KB
+12-02 14:08:41.266  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f02014c
+12-02 14:08:41.266  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f110426
+12-02 14:08:41.266  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f110427
+12-02 14:08:41.270  4508  4528 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-02 14:08:41.271  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f02014d
+12-02 14:08:41.271  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f110428
+12-02 14:08:41.271  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f110429
+12-02 14:08:41.332  1664  1674 I zygote64: Background concurrent copying GC freed 74813(4MB) AllocSpace objects, 4(80KB) LOS objects, 38% free, 9MB/15MB, paused 2.850ms total 286.082ms
+12-02 14:08:41.333  4508  4513 I zygote64: After code cache collection, code=3KB, data=3KB
+12-02 14:08:41.333  4508  4513 I zygote64: Increasing code cache capacity to 128KB
+12-02 14:08:41.370  4508  4567 E FirebaseInstanceId: Token retrieval failed: INVALID_SENDER
+12-02 14:08:41.402  4508  4616 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-02 14:08:41.476  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f080128
+12-02 14:08:41.480  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f120dcc
+12-02 14:08:41.480  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f080127
+12-02 14:08:41.480  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f1203c5
+12-02 14:08:41.480  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f080126
+12-02 14:08:41.480  1664  1680 W ResourceType: No known package when getting value for resource number 0x7f12084e
+12-02 14:08:41.497  3030  4630 D DownloadManager: [2] Starting
+12-02 14:08:41.538  4508  4528 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-02 14:08:41.542  4508  4529 W zygote64: Skipping duplicate class check due to unrecognized classloader
+12-02 14:08:41.550  4578  4597 I ConfigUpdater: Update started
+12-02 14:08:41.557  4508  4529 I DynamiteModule: Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:21400
+12-02 14:08:41.558  4508  4529 I DynamiteModule: Selected remote version of com.google.android.gms.ads.dynamite, version >= 21400
+12-02 14:08:41.606  3030  4630 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-02 14:08:41.736  4508  4529 I DynamiteLoaderV2: [71] AdsFdrDynamite.integ
+12-02 14:08:41.740  4508  4529 W zygote64: Skipping duplicate class check due to unrecognized classloader
+12-02 14:08:41.866  4508  4529 D DynamitePackage: Instantiated singleton DynamitePackage.
+12-02 14:08:41.866  4508  4529 D DynamitePackage: Instantiating com.google.android.gms.ads.adshield.ChimeraAdShieldCreatorImpl
+12-02 14:08:41.918  1664  1680 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-02 14:08:41.918  1664  1680 W Binder  : java.lang.Throwable
+12-02 14:08:41.918  1664  1680 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-02 14:08:41.918  1664  1680 W Binder  : 	at com.android.internal.location.ILocationProvider$Stub$Proxy.getProperties(ILocationProvider.java:232)
+12-02 14:08:41.918  1664  1680 W Binder  : 	at com.android.server.location.LocationProviderProxy$1.run(LocationProviderProxy.java:119)
+12-02 14:08:41.918  1664  1680 W Binder  : 	at android.os.Handler.handleCallback(Handler.java:789)
+12-02 14:08:41.918  1664  1680 W Binder  : 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-02 14:08:41.918  1664  1680 W Binder  : 	at android.os.Looper.loop(Looper.java:164)
+12-02 14:08:41.918  1664  1680 W Binder  : 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-02 14:08:41.938  1664  1680 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-02 14:08:41.938  1664  1680 W Binder  : java.lang.Throwable
+12-02 14:08:41.938  1664  1680 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-02 14:08:41.938  1664  1680 W Binder  : 	at com.android.internal.location.ILocationProvider$Stub$Proxy.getProperties(ILocationProvider.java:232)
+12-02 14:08:41.938  1664  1680 W Binder  : 	at com.android.server.location.LocationProviderProxy$1.run(LocationProviderProxy.java:119)
+12-02 14:08:41.938  1664  1680 W Binder  : 	at android.os.Handler.handleCallback(Handler.java:789)
+12-02 14:08:41.938  1664  1680 W Binder  : 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-02 14:08:41.938  1664  1680 W Binder  : 	at android.os.Looper.loop(Looper.java:164)
+12-02 14:08:41.938  1664  1680 W Binder  : 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-02 14:08:41.991  4508  4529 W zygote64: Skipping duplicate class check due to unrecognized classloader
+12-02 14:08:42.012  4578  4608 I ConfigUpdater: Update started
+12-02 14:08:42.069  2579  2579 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-02 14:08:42.069  2579  2579 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-02 14:08:42.071  2579  2579 I AudioController: Using mInputStreamFactoryBuilder
+12-02 14:08:42.077  2579  2579 I MicroDetectionWorker: onReady
+12-02 14:08:42.114  2579  2731 I MicroRecognitionRunner: Starting detection.
+12-02 14:08:42.114  2579  2746 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@2971841
+12-02 14:08:42.123  2579  2746 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@2971841
+12-02 14:08:42.124  2579  2746 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-02 14:08:42.124  2579  2579 I MicroDetectionWorker: onReady
+12-02 14:08:42.126  2579  2746 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@2971841
+12-02 14:08:42.132  1514  4658 I AudioFlinger: AudioFlinger's thread 0xe7883680 tid=4658 ready to run
+12-02 14:08:42.138  2579  2731 I MicroRecognitionRunner: Detection finished
+12-02 14:08:42.138  2579  2731 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-02 14:08:42.139  2579  2861 I MicroRecognitionRunner: Stopping hotword detection.
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-02 14:08:42.139  2579  2731 W ErrorProcessor: 	... 9 more
+12-02 14:08:42.139  2579  2731 I AudioController: internalShutdown
+12-02 14:08:42.140  2197  3093 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-02 14:08:42.187  4508  4546 W zygote64: Long monitor contention with owner initCrit2-1 (4529) at boolean android.os.BinderProxy.transactNative(int, android.os.Parcel, android.os.Parcel, int)(Binder.java:-2) waiters=0 in java.lang.Object xok.get() for 670ms
+12-02 14:08:42.198  2579  2579 I MicroDetector: Keeping mic open: false
+12-02 14:08:42.198  2579  2579 I MicroDetectionWorker: #onError(false)
+12-02 14:08:42.202  2579  2833 I DeviceStateChecker: DeviceStateChecker cancelled
+12-02 14:08:42.232  3030  4630 D DownloadManager: [2] Finished with status SUCCESS
+12-02 14:08:42.254  2579  2592 I zygote  : Background concurrent copying GC freed 11633(738KB) AllocSpace objects, 8(2MB) LOS objects, 50% free, 4MB/8MB, paused 744us total 138.166ms
+12-02 14:08:42.433  3030  4689 D DownloadManager: [3] Starting
+12-02 14:08:42.526  2197  3093 I Icing   : Indexing done com.google.android.gms-apps
+12-02 14:08:42.528  4508  4623 E YouTube : Failed to fetch offline library browse
+12-02 14:08:42.528  4508  4623 E YouTube : aahl: java.lang.InterruptedException
+12-02 14:08:42.528  4508  4623 E YouTube : 	at aajf.a(SourceFile:25)
+12-02 14:08:42.528  4508  4623 E YouTube : 	at dys.a(SourceFile:11)
+12-02 14:08:42.528  4508  4623 E YouTube : 	at wsr.a(SourceFile:7)
+12-02 14:08:42.528  4508  4623 E YouTube : 	at com.google.android.libraries.youtube.common.gcm.YouTubeGcmTaskService.a(SourceFile:18)
+12-02 14:08:42.528  4508  4623 E YouTube : 	at com.google.android.libraries.youtube.common.gcore.gcoreclient.gcm.impl.GcmTaskServiceDelegator.a(SourceFile:11)
+12-02 14:08:42.528  4508  4623 E YouTube : 	at qbk.run(SourceFile:18)
+12-02 14:08:42.528  4508  4623 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-02 14:08:42.528  4508  4623 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-02 14:08:42.528  4508  4623 E YouTube : 	at java.lang.Thread.run(Thread.java:764)
+12-02 14:08:42.528  4508  4623 E YouTube : Caused by: java.lang.InterruptedException
+12-02 14:08:42.528  4508  4623 E YouTube : 	at anki.get(SourceFile:89)
+12-02 14:08:42.528  4508  4623 E YouTube : 	at aajf.a(SourceFile:24)
+12-02 14:08:42.528  4508  4623 E YouTube : 	... 8 more
+12-02 14:08:42.532  3030  4689 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-02 14:08:42.615  2197  3093 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-02 14:08:42.619  1776  3189 W NetworkScheduler: Immediate task was not started com.google.android.youtube/com.google.android.libraries.youtube.common.gcore.gcoreclient.gcm.impl.GcmTaskServiceDelegator{u=0 tag="offline_library_browse_fetch" trigger=window{start=0s,end=1s,earliest=0s,latest=0s} requirements=[NET_CONNECTED] attributes=[PERSISTED] scheduled=0s last_run=N/A jid=N/A status=PENDING retries=0 client_lib=MANCHEGO_GCM-13280000}. Rescheduling immediate tasks can cause excessive battery drain.
+12-02 14:08:42.674  1664  2046 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-02 14:08:42.675  1664  2046 I ActivityManager: Killing 2341:com.google.android.deskclock/u0a66 (adj 906): empty #17
+12-02 14:08:42.678  1664  1681 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-02 14:08:42.757  1664  4417 I ActivityManager: START u0 {flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity} from uid 2000
+12-02 14:08:42.760  1664  4417 W ActivityManager: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=4703, uid=2000) not exported from uid 10077
+12-02 14:08:42.864  3030  4689 D DownloadManager: [3] Finished with status SUCCESS
+12-02 14:08:42.902  4508  4546 W zygote64: Long monitor contention with owner initCrit2-1 (4529) at void java.lang.Object.wait(long, int)(Object.java:-2) waiters=0 in java.lang.String vhv.c() for 647ms
+12-02 14:08:42.992  3030  4706 D DownloadManager: [4] Starting
+12-02 14:08:43.032  3030  4706 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-02 14:08:43.100  2197  3093 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-02 14:08:43.123  2197  3093 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-02 14:08:43.345  3030  4706 D DownloadManager: [4] Finished with status SUCCESS
+12-02 14:08:43.487  3030  4708 D DownloadManager: [5] Starting
+12-02 14:08:43.502  2197  3093 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-02 14:08:43.541  3030  4708 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-02 14:08:43.546  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:43.550  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:43.570  1664  1674 I zygote64: Background concurrent copying GC freed 48130(2MB) AllocSpace objects, 21(568KB) LOS objects, 41% free, 8MB/14MB, paused 815us total 113.965ms
+12-02 14:08:43.572  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:43.605  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 2 lines
+12-02 14:08:43.618  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:43.638  3030  3036 I zygote64: Do partial code cache collection, code=62KB, data=48KB
+12-02 14:08:43.642  3030  3036 I zygote64: After code cache collection, code=62KB, data=48KB
+12-02 14:08:43.642  3030  3036 I zygote64: Increasing code cache capacity to 256KB
+12-02 14:08:43.663  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:43.682  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:43.701  3030  4710 D DownloadManager: [6] Starting
+12-02 14:08:43.711  2525  2525 D PhenotypeFlagCommitter: Committed to new configuration from Phenotype
+12-02 14:08:43.737  1776  4344 I zygote64: Deoptimizing int cacw.a(java.lang.Object) due to JIT inline cache
+12-02 14:08:43.755  1776  4347 I zygote64: Deoptimizing int czc.a(bttm, cyu, java.lang.Comparable) due to JIT inline cache
+12-02 14:08:43.757  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:43.769  1776  4214 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:43.769  1776  4214 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:43.770  1776  4214 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:43.781  3030  4710 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-02 14:08:43.788  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:43.883  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:43.900  1776  1781 I zygote64: Do full code cache collection, code=1002KB, data=654KB
+12-02 14:08:43.900  1776  1781 I zygote64: After code cache collection, code=933KB, data=577KB
+12-02 14:08:43.938  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.080  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 5 lines
+12-02 14:08:44.118  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.127  2525  2525 I PhenotypeFlagCommitter: Experiment Configs successfully retrieved for com.google.android.apps.nexuslauncher
+12-02 14:08:44.127  2525  2525 D PhenotypeFlagCommitter: Commit finished, result:true
+12-02 14:08:44.147  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.225  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 3 lines
+12-02 14:08:44.243  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.257  4141  4148 I zygote64: Do partial code cache collection, code=24KB, data=21KB
+12-02 14:08:44.257  4141  4148 I zygote64: After code cache collection, code=24KB, data=21KB
+12-02 14:08:44.257  4141  4148 I zygote64: Increasing code cache capacity to 128KB
+12-02 14:08:44.277  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.288  3030  4710 D DownloadManager: [6] Finished with status SUCCESS
+12-02 14:08:44.295  3030  4708 D DownloadManager: [5] Finished with status SUCCESS
+12-02 14:08:44.333  1664  2046 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-02 14:08:44.333  1664  4147 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@c808340
+12-02 14:08:44.333  2197  2723 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-02 14:08:44.335  1776  4214 I PTCommittedOperation: Receive new configuration for com.google.android.gms.people
+12-02 14:08:44.343  1664  1681 I ActivityManager: Killing 3808:com.google.android.onetimeinitializer/u0a14 (adj 906): empty #17
+12-02 14:08:44.346  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.360  2197  2710 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:44.383  2197  4208 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:44.385  2197  4491 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:44.390  4720  4720 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 14:08:44.424  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.460  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.486  3030  4725 D DownloadManager: [7] Starting
+12-02 14:08:44.509  1776  1793 I zygote64: ThreadFlipBegin blocked for 38.922ms
+12-02 14:08:44.512  1776  3147 I zygote64: IncrementDisableThreadFlip blocked for 40.409ms
+12-02 14:08:44.512  1776  2817 I zygote64: IncrementDisableThreadFlip blocked for 22.052ms
+12-02 14:08:44.517  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.554  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.557  4578  4608 I ConfigUpdater: Update downloaded, starting installation
+12-02 14:08:44.562  3030  4725 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-02 14:08:44.599  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.599  4720  4720 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-02 14:08:44.605  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.631  4578  4608 I ConfigUpdater: doneInstall
+12-02 14:08:44.635  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.654  4720  4720 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-02 14:08:44.657  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.664  4720  4720 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=861.0, y[0]=675.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=95063, downTime=95063, deviceId=0, source=0x1002 }
+12-02 14:08:44.670  4720  4720 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=861.0, y[0]=675.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=95063, downTime=95063, deviceId=0, source=0x1002 }
+12-02 14:08:44.670  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.672  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.672  4720  4720 D AndroidRuntime: Shutting down VM
+12-02 14:08:44.681  1776  4502 I aorp    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-02 14:08:44.701  3030  3050 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/09252026-sms-denylist-metadata.txt via provider delete
+12-02 14:08:44.737  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.746  3030  3050 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/09252026-sms-denylist.txt via provider delete
+12-02 14:08:44.763  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.839  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:44.851  2525  2648 W OpenGLRenderer: Incorrectly called buildLayer on View: SuperGContainerView, destroying layer...
+12-02 14:08:44.851  2525  2648 W OpenGLRenderer: Incorrectly called buildLayer on View: Hotseat, destroying layer...
+12-02 14:08:44.851  2525  2648 W OpenGLRenderer: Incorrectly called buildLayer on View: PageIndicatorLineCaret, destroying layer...
+12-02 14:08:44.862  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:44.862  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:44.862  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:44.864  1776  4344 W zygote64: Long monitor contention with owner [com.google.android.gms.chimera.PersistentIntentOperationService$ChimeraService-Executor] processing qlx for action com.google.android.gms.phenotype.UPDATE (4502) at void java.lang.Object.wait(long, int)(Object.java:-2) waiters=0 in void cuo.run() for 515ms
+12-02 14:08:44.914  2197  3093 I Icing   : Indexing done com.google.android.gms-apps
+12-02 14:08:44.950  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:45.014  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:45.027  1776  4389 I aorp    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-02 14:08:45.032  4508  4522 I zygote64: Waiting for a blocking GC ProfileSaver
+12-02 14:08:45.052  1776  4344 W zygote64: Long monitor contention with owner [com.google.android.gms.chimera.PersistentIntentOperationService$ChimeraService-Executor] processing qlx for action com.google.android.gms.phenotype.UPDATE (4389) at void cuo.run()(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3) waiters=0 in void cuo.run() for 188ms
+12-02 14:08:45.102  4508  4522 I zygote64: WaitForGcToComplete blocked for 70.274ms for cause ProfileSaver
+12-02 14:08:45.118  1776  1793 I zygote64: Background concurrent copying GC freed 91023(5MB) AllocSpace objects, 0(0B) LOS objects, 38% free, 9MB/15MB, paused 2.376ms total 648.015ms
+12-02 14:08:45.176  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:45.176  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:45.177  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:45.178  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:45.321  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 2 lines
+12-02 14:08:45.401  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:45.481  4578  4597 I ConfigUpdater: Update downloaded, starting installation
+12-02 14:08:45.504  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:45.548  4578  4597 I ConfigUpdater: doneInstall
+12-02 14:08:45.550  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:45.550  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:45.550  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:45.595  1664  1684 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-02 14:08:45.617  3030  3050 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/08202014-metadata.txt via provider delete
+12-02 14:08:45.629  3030  3050 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/08202014-pins.txt via provider delete
+12-02 14:08:45.646  2197  2778 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-02 14:08:45.754  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:45.760  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:45.850  1664  1680 E memtrack: Couldn't load memtrack module
+12-02 14:08:45.850  1664  1680 W android.os.Debug: failed to get memory consumption info: -1
+12-02 14:08:45.904  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:45.978  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 1 line
+12-02 14:08:45.985  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.002  4578  4593 I zygote64: Waiting for a blocking GC ProfileSaver
+12-02 14:08:46.008  4578  4593 I zygote64: WaitForGcToComplete blocked for 5.582ms for cause ProfileSaver
+12-02 14:08:46.055  1664  1680 E memtrack: Couldn't load memtrack module
+12-02 14:08:46.055  1664  1680 W android.os.Debug: failed to get memory consumption info: -1
+12-02 14:08:46.061  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.070  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:46.070  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:46.070  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:46.106  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.129  2197  2778 I Icing   : Indexing done com.google.android.gms-apps
+12-02 14:08:46.134  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.138  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.146  1664  3507 I ActivityManager: START u0 {flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity} from uid 2000
+12-02 14:08:46.146  1664  3507 W ActivityManager: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=4756, uid=2000) not exported from uid 10077
+12-02 14:08:46.216  1664  4760 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-02 14:08:46.216  1664  4760 W Binder  : java.lang.Throwable
+12-02 14:08:46.216  1664  4760 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-02 14:08:46.216  1664  4760 W Binder  : 	at android.content.ContentProviderProxy.openTypedAssetFile(ContentProviderNative.java:696)
+12-02 14:08:46.216  1664  4760 W Binder  : 	at android.content.ContentResolver.openTypedAssetFileDescriptor(ContentResolver.java:1410)
+12-02 14:08:46.216  1664  4760 W Binder  : 	at android.content.ContentResolver.openAssetFileDescriptor(ContentResolver.java:1247)
+12-02 14:08:46.216  1664  4760 W Binder  : 	at android.content.ContentResolver.openInputStream(ContentResolver.java:967)
+12-02 14:08:46.216  1664  4760 W Binder  : 	at com.android.server.updates.ConfigUpdateInstallReceiver.getAltContent(ConfigUpdateInstallReceiver.java:135)
+12-02 14:08:46.216  1664  4760 W Binder  : 	at com.android.server.updates.ConfigUpdateInstallReceiver.-wrap1(Unknown Source:0)
+12-02 14:08:46.216  1664  4760 W Binder  : 	at com.android.server.updates.ConfigUpdateInstallReceiver$1.run(ConfigUpdateInstallReceiver.java:65)
+12-02 14:08:46.224  1664  4760 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-02 14:08:46.224  1664  4760 I ConfigUpdateInstallReceiver: Failed to read current content, assuming first update!
+12-02 14:08:46.224  1664  4760 I ConfigUpdateInstallReceiver: Found new update, installing...
+12-02 14:08:46.235  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.240  1664  4760 I ConfigUpdateInstallReceiver: Installation successful
+12-02 14:08:46.246  2197  2795 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-02 14:08:46.279  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.302  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.317  2197  2795 I Icing   : Indexing done com.google.android.gms-apps
+12-02 14:08:46.320  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:46.320  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:46.320  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:46.332  2197  4208 I Vision  : Requesting optional module download of ocr.
+12-02 14:08:46.332  2197  4208 I Vision  : Checking for download completion for 106741 -- ocr
+12-02 14:08:46.361  1664  1680 W zygote64: Long monitor contention with owner Binder:1664_1C (4753) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, int)(ActivityManagerService.java:18149) waiters=5 in void com.android.server.am.ActivityManagerService$2.handleMessage(android.os.Message) for 147ms
+12-02 14:08:46.367  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.374  1664  1680 E memtrack: Couldn't load memtrack module
+12-02 14:08:46.374  1664  1680 W android.os.Debug: failed to get memory consumption info: -1
+12-02 14:08:46.383  1664  1674 I zygote64: Background concurrent copying GC freed 33205(2MB) AllocSpace objects, 6(136KB) LOS objects, 39% free, 9MB/15MB, paused 731us total 304.260ms
+12-02 14:08:46.420  2197  2795 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-02 14:08:46.478  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.541  2407  2418 I zygote64: Background concurrent copying GC freed 4153(211KB) AllocSpace objects, 0(0B) LOS objects, 66% free, 761KB/2MB, paused 12.529ms total 68.912ms
+12-02 14:08:46.555  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.564  1776  4502 I PTCommittedOperation: Receive new configuration for com.google.android.gms.auth_api_phone
+12-02 14:08:46.584  2197  4723 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:46.585  1664  3967 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-02 14:08:46.586  1664  2920 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@99184e1
+12-02 14:08:46.587  2197  2723 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-02 14:08:46.587  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.593  2197  4396 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:46.594  1664  4763 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-02 14:08:46.594  1664  4763 I ConfigUpdateInstallReceiver: Failed to read current content, assuming first update!
+12-02 14:08:46.594  1664  4763 I ConfigUpdateInstallReceiver: Found new update, installing...
+12-02 14:08:46.596  2197  4471 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:46.603  1664  4763 I ConfigUpdateInstallReceiver: Installation successful
+12-02 14:08:46.689  1776  3185 W zygote64: Long monitor contention with owner netscheduler-queue-handler (3147) at int aqtk.a(aqte, aauy)(:com.google.android.gms@202414023@20.24.14 (040800-319035315):88) waiters=0 in int aqtk.c(aqqo) for 301ms
+12-02 14:08:46.705  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.706  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.721  1664  4743 I BackgroundDexOptService: Pinning optimized code {}
+12-02 14:08:46.742  2197  2795 I Icing   : Indexing done com.google.android.gms-apps
+12-02 14:08:46.758  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.778  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:46.778  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:46.779  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:46.796  2197  4768 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:46.799  2197  4396 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:46.799  2197  4765 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:46.804  1776  4344 I PTCommittedOperation: Receive new configuration for com.google.android.gms.auth_api_proxy
+12-02 14:08:46.820  3030  3049 W zygote64: Suspending all threads took: 19.124ms
+12-02 14:08:46.857  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.923  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 3 lines
+12-02 14:08:46.923  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:46.941  2197  4764 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:46.942  2197  4764 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:46.943  2197  4768 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:46.944  1776  4344 I PTCommittedOperation: Receive new configuration for com.google.android.gms.reminders
+12-02 14:08:47.022  3030  4725 D DownloadManager: [7] Finished with status SUCCESS
+12-02 14:08:47.024  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.030  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:47.031  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:47.032  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:47.051  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.087  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 3 lines
+12-02 14:08:47.115  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.120  2197  4773 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:47.120  2197  4764 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:47.121  2197  4778 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:47.129  2197  3093 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-02 14:08:47.140  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.142  1776  4390 I PTCommittedOperation: Receive new configuration for com.google.android.client_error_logging
+12-02 14:08:47.159  4141  4148 I zygote64: Do partial code cache collection, code=61KB, data=40KB
+12-02 14:08:47.159  4141  4148 I zygote64: After code cache collection, code=61KB, data=40KB
+12-02 14:08:47.159  4141  4148 I zygote64: Increasing code cache capacity to 256KB
+12-02 14:08:47.203  2579  2579 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-02 14:08:47.203  2579  2579 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-02 14:08:47.203  2579  2579 I AudioController: Using mInputStreamFactoryBuilder
+12-02 14:08:47.205  2579  2579 I MicroDetectionWorker: onReady
+12-02 14:08:47.205  2579  2671 I MicroRecognitionRunner: Starting detection.
+12-02 14:08:47.208  2579  2746 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@9b60096
+12-02 14:08:47.211  2579  2746 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@9b60096
+12-02 14:08:47.213  1514  4784 I AudioFlinger: AudioFlinger's thread 0xe7703400 tid=4784 ready to run
+12-02 14:08:47.218  2579  2746 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-02 14:08:47.224  2579  2746 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@9b60096
+12-02 14:08:47.230  2579  2671 I MicroRecognitionRunner: Detection finished
+12-02 14:08:47.230  2579  2671 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-02 14:08:47.233  2579  2579 I MicroDetectionWorker: onReady
+12-02 14:08:47.262  2579  2861 I MicroRecognitionRunner: Stopping hotword detection.
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-02 14:08:47.262  2579  2671 W ErrorProcessor: 	... 9 more
+12-02 14:08:47.262  2579  2671 I AudioController: internalShutdown
+12-02 14:08:47.283  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.284  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 1 line
+12-02 14:08:47.289  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.293  2579  2579 I MicroDetector: Keeping mic open: false
+12-02 14:08:47.293  2579  2579 I MicroDetectionWorker: #onError(false)
+12-02 14:08:47.293  2579  2833 I DeviceStateChecker: DeviceStateChecker cancelled
+12-02 14:08:47.294  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.329  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:47.329  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:47.331  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:47.336  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.345  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 1 line
+12-02 14:08:47.352  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.391  2197  3494 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:47.391  2197  3494 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:47.392  2197  4208 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:47.396  1776  4503 I PTCommittedOperation: Receive new configuration for com.google.android.gms.romanesco
+12-02 14:08:47.428  2197  3093 I Icing   : Indexing done com.google.android.gms-apps
+12-02 14:08:47.487  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.495  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 2 lines
+12-02 14:08:47.511  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.518  2197  2795 I GCM-GMS : Registering GMS 745476177629
+12-02 14:08:47.536  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.538  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 1 line
+12-02 14:08:47.559  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.589  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:47.589  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:47.589  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:47.602  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.608  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.618  4578  4608 I ConfigUpdater: Update downloaded, starting installation
+12-02 14:08:47.623  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.650  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 5 lines
+12-02 14:08:47.658  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.667  1776  1793 I zygote64: Background concurrent copying GC freed 135241(7MB) AllocSpace objects, 3(60KB) LOS objects, 40% free, 8MB/14MB, paused 1.163ms total 228.958ms
+12-02 14:08:47.673  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.678  1776  3189 I zygote64: Deoptimizing void bnjg.a(bniu, android.util.SparseArray) due to JIT inline cache
+12-02 14:08:47.680  4578  4608 I ConfigUpdater: doneInstall
+12-02 14:08:47.684  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.691  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 1 line
+12-02 14:08:47.705  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.705  3030  4762 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.image.metadata via provider delete
+12-02 14:08:47.706  2197  3093 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-02 14:08:47.708  2197  3093 I Icing   : Indexing done com.google.android.gms-apps
+12-02 14:08:47.711  3030  4762 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.image via provider delete
+12-02 14:08:47.715  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.723  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 1 line
+12-02 14:08:47.729  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.735  1776  2322 I zygote64: Deoptimizing bnhx bnjb.a(bnhy) due to JIT inline cache
+12-02 14:08:47.742  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:47.742  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:47.742  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:47.753  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.768  1776  1781 I zygote64: Do partial code cache collection, code=972KB, data=601KB
+12-02 14:08:47.774  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.796  1776  1776 I chatty  : uid=10015(u0_a15) com.google.android.gms.persistent identical 2 lines
+12-02 14:08:47.837  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.855  2197  4773 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:47.855  2197  4773 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:47.913  4141  4148 I zygote64: Do full code cache collection, code=78KB, data=51KB
+12-02 14:08:47.913  4141  4148 I zygote64: After code cache collection, code=68KB, data=35KB
+12-02 14:08:47.917  2197  3093 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-02 14:08:47.918  2197  3093 I Icing   : Indexing done com.google.android.gms-apps
+12-02 14:08:47.924  1776  4785 I PTCommittedOperation: Receive new configuration for com.google.android.gms.platformconfigurator
+12-02 14:08:47.956  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.957  1776  1776 E BluetoothAdapter: Bluetooth binder is null
+12-02 14:08:47.978  1776  1781 I zygote64: After code cache collection, code=957KB, data=595KB
+12-02 14:08:47.978  1776  1781 I zygote64: Increasing code cache capacity to 3MB
+12-02 14:08:48.005  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:48.006  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:48.006  1776  4389 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:48.067  1776  2817 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(13, com.google.android.gms) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-02 14:08:48.073  2197  4764 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:48.074  2197  4764 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:48.084  2197  4788 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:48.095  1664  1680 E memtrack: Couldn't load memtrack module
+12-02 14:08:48.095  1664  1680 W android.os.Debug: failed to get memory consumption info: -1
+12-02 14:08:48.162  1776  2796 I PTCommittedOperation: Receive new configuration for com.google.android.gms.accountsettings
+12-02 14:08:48.193  1664  4790 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-02 14:08:48.193  1664  4790 I ConfigUpdateInstallReceiver: Failed to read current content, assuming first update!
+12-02 14:08:48.193  1664  4790 I ConfigUpdateInstallReceiver: Found new update, installing...
+12-02 14:08:48.201  2197  2795 I GCM-GMS : Got GMS registration
+12-02 14:08:48.212  1664  4790 I ConfigUpdateInstallReceiver: Installation successful
+12-02 14:08:48.286  1776  4214 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:48.286  1776  4214 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:48.287  1776  4214 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:48.398  2197  4471 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:48.399  2197  4471 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:48.399  2197  4773 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:48.401  1776  4214 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:48.401  1776  4214 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:48.401  1776  4214 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:48.434  1776  4389 I PTCommittedOperation: Receive new configuration for com.google.android.gms.backup
+12-02 14:08:48.605  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:48.605  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:48.606  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:48.693  4227  4227 I BuglePhenotypeBroadcastReceiver: onReceive
+12-02 14:08:48.697  4227  4247 V Bugle   : Committing bugle phenotype.
+12-02 14:08:48.704  3459  3459 D PhenotypeJobService: Job scheduled successfully
+12-02 14:08:48.713  2197  4789 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:48.714  2197  4789 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:48.715  2197  4766 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:48.736  1776  4389 I PTCommittedOperation: Receive new configuration for com.google.android.gms.beacon
+12-02 14:08:48.768  2197  4795 I Authzen : [AuthZenEventHandler] Handling event: com.google.android.gms.gcm.REGISTERED
+12-02 14:08:48.843  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:48.843  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:48.843  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:48.900  1776  1776 I GCoreUlr: GCM registration ID changed: Intent { act=com.google.android.gms.gcm.REGISTERED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/com.google.android.location.reporting.service.GcmRegistrationReceiver }
+12-02 14:08:48.917  2197  4471 E MDM     : [281] agll.a: No Google accounts; deferring server state update.
+12-02 14:08:49.005  3459  3743 I PhenotypeFlagCommitter: Experiment Configs successfully retrieved for com.google.android.calendar
+12-02 14:08:49.088  2197  4471 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:49.098  2197  4774 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:49.102  2197  4775 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:49.137  1776  4771 I PTCommittedOperation: Receive new configuration for com.google.android.gms.auth_account
+12-02 14:08:49.141  1776  1793 I zygote64: Background concurrent copying GC freed 115478(6MB) AllocSpace objects, 1(20KB) LOS objects, 35% free, 10MB/16MB, paused 2.206ms total 292.989ms
+12-02 14:08:49.150  2197  4774 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:49.158  2197  4788 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:49.162  2197  4774 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:49.214  1776  4799 I GCoreUlr: DispatchingService ignoring Intent { act=android.net.wifi.WIFI_STATE_CHANGED flg=0x4000010 (has extras) } because ULR inactive
+12-02 14:08:49.248  1776  4389 I PTCommittedOperation: Receive new configuration for com.google.android.gms.family
+12-02 14:08:49.260  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:49.260  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:49.260  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:49.265  1776  1776 I GCoreUlr: Unbound from all signal providers.
+12-02 14:08:49.265  1776  1776 I GCoreUlr: Stopping handler for UlrDispSvcFast
+12-02 14:08:49.268  2197  4208 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:49.271  2197  4774 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:49.271  2197  4777 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:49.353  1664  1674 I zygote64: Background concurrent copying GC freed 52570(2MB) AllocSpace objects, 18(1812KB) LOS objects, 40% free, 8MB/14MB, paused 934us total 142.655ms
+12-02 14:08:49.407  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:49.407  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:49.407  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:49.413  1776  4344 I PTCommittedOperation: Receive new configuration for com.google.android.gms.smart_profile
+12-02 14:08:49.417  2197  2710 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:49.423  2197  4471 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:49.428  2197  4471 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:49.441  1776  3234 I zygote64: Deoptimizing com.google.android.gms.phenotype.Configurations aool.a(java.util.Set, java.util.Set, java.lang.String, aook, boolean) due to JIT inline cache
+12-02 14:08:49.466  1776  4803 I PTCommittedOperation: Receive new configuration for com.google.android.location
+12-02 14:08:49.482  2197  4723 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:49.483  2197  4723 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:49.490  2197  4208 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:49.496  2197  4768 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:49.498  2197  4767 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:49.499  2197  4764 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:49.533  1664  3095 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-02 14:08:49.534  1664  1681 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-02 14:08:49.743  1776  4390 I PTCommittedOperation: Receive new configuration for com.google.android.gms.growth
+12-02 14:08:49.753  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:49.753  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:49.753  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:49.764  1776  4803 I PTCommittedOperation: Receive new configuration for com.google.android.gms.notifications
+12-02 14:08:49.772  2197  4723 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:49.775  2197  3494 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:49.777  2197  4789 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:49.782  1664  1680 E memtrack: Couldn't load memtrack module
+12-02 14:08:49.782  1664  1680 W android.os.Debug: failed to get memory consumption info: -1
+12-02 14:08:49.791  2197  3494 I ExposureNotification: Phenotype config updated, isEnabled: true [CONTEXT service_id=236 ]
+12-02 14:08:49.793  1664  3967 D PackageManager: Ephemeral installer not found with new action; try old one
+12-02 14:08:49.793  1664  3967 D PackageManager: Clear ephemeral installer activity
+12-02 14:08:49.797  1664  1948 D PackageManager: Ephemeral installer not found with new action; try old one
+12-02 14:08:49.797  1664  1948 D PackageManager: Clear ephemeral installer activity
+12-02 14:08:49.805  2197  4766 I NearbySharing: Runtime state initialization complete. Sharing is disabled. [CONTEXT service_id=194 ]
+12-02 14:08:49.820  1776  2817 W GLSUser : [AppCertManager] Failed to get security token.
+12-02 14:08:49.820  1776  2817 W GLSUser : java.io.IOException: Invalid scope
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 14:08:49.820  1776  2817 W GLSUser : 	at java.lang.Thread.run(Thread.java:764)
+12-02 14:08:49.908  1776  4785 I PTCommittedOperation: Receive new configuration for com.google.android.gms.nearby
+12-02 14:08:49.914  1776  4791 I NetRec  : [298] alod.a: onConfigChanged()
+12-02 14:08:49.915  1776  4779 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:49.915  1776  4779 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:49.917  1776  4779 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:49.922  1776  1776 I ExposureNotification: ExposureNotificationInternalService.onCreate, com.google.android.gms.nearby.exposurenotification.service.ExposureNotificationInternalChimeraService@35e8e29 [CONTEXT service_id=236 ]
+12-02 14:08:49.923  1776  1776 I ExposureNotification: ExposureServiceInternalService.onStartCommand, Intent { act=com.google.android.gms.nearby.exposurenotification.service.ACTION_CLIENT_CHANGE cmp=com.google.android.gms/.nearby.exposurenotification.service.ExposureNotificationInternalService } [CONTEXT service_id=236 ]
+12-02 14:08:49.925  1776  1776 I ExposureNotification: Utils#isSupported enabled=true, isDeviceSupported=true, isBluetoothSupported=false, BluetoothAdapter.isMultipleAdvertisementSupported=false [CONTEXT service_id=236 ]
+12-02 14:08:49.925  1776  1776 I ExposureNotification: Exposure notifications disabled. [CONTEXT service_id=236 ]
+12-02 14:08:49.925  1776  1776 I ExposureNotification: ExposureServiceInternalService.stopTracing [CONTEXT service_id=236 ]
+12-02 14:08:49.930  1776  1776 I ExposureNotification: AlarmManagerImpl.opportunisticSchedule called, delay=1800000ms [CONTEXT service_id=236 ]
+12-02 14:08:49.931  1776  4791 I NetRec  : [298] alod.a: Cancelling all NetRec GCM tasks
+12-02 14:08:49.936  1776  1776 I ExposureNotification: User turn off scanning. [CONTEXT service_id=236 ]
+12-02 14:08:49.936  1776  1776 I ExposureNotification: Not scanning! [CONTEXT service_id=236 ]
+12-02 14:08:49.936  1776  1776 W ExposureNotification: stopTracing called but Scanner failed to stop! [CONTEXT service_id=236 ]
+12-02 14:08:49.943  1776  2817 I Auth    : [ReflectiveChannelBinder] Successfully bound channel!
+12-02 14:08:49.948  1776  1776 I ExposureNotification: ThreadSafeLevelDbWrapper: do open LevelDb contact-tracing-self-tracing-key-db [CONTEXT service_id=236 ]
+12-02 14:08:49.948  1776  1776 I ExposureNotification: ThreadSafeLevelDbWrapper:contact-tracing-self-tracing-key-db instance ajdk@e6aab12 created [CONTEXT service_id=236 ]
+12-02 14:08:49.950  1776  1776 I ExposureNotification: ThreadSafeLevelDbWrapper:contact-tracing-self-tracing-key-db instance ajdk@e6aab12 closed [CONTEXT service_id=236 ]
+12-02 14:08:49.950  1776  1776 I ExposureNotification: ThreadSafeLevelDbWrapper: do close LevelDb contact-tracing-self-tracing-key-db [CONTEXT service_id=236 ]
+12-02 14:08:49.955  1776  1776 I NearbySharing: ReceiveSurfaceService created [CONTEXT service_id=194 ]
+12-02 14:08:49.956  1776  1776 I NearbySharing: ReceiveSurfaceService started [CONTEXT service_id=194 ]
+12-02 14:08:49.968  2197  3494 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:49.968  2197  3494 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:49.971  2197  4792 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:49.987  1776  2817 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 14:08:49.987  1776  2817 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-02 14:08:49.987  1776  2817 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 14:08:49.999  1776  4779 I NetRec  : [295] ClearDatabaseService.onHandleIntent: Clearing score cache
+12-02 14:08:50.004  1776  1776 I ExposureNotification: ExposureServiceInternalService.onDestroy, com.google.android.gms.nearby.exposurenotification.service.ExposureNotificationInternalChimeraService@35e8e29 [CONTEXT service_id=236 ]
+12-02 14:08:50.009  1776  1776 I NearbySharing: ReceiveSurfaceService destroyed [CONTEXT service_id=194 ]
+12-02 14:08:50.019  1776  2817 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-02 14:08:50.019  1776  2817 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-02 14:08:50.019  1776  2817 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 14:08:50.092  1776  4785 I PTCommittedOperation: Receive new configuration for com.google.android.gms.netrec
+12-02 14:08:50.093  1776  4503 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:50.093  1776  4503 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:50.093  1776  4503 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:50.123  1776  2817 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-02 14:08:50.123  1776  2817 W GLSUser : java.io.IOException: Invalid device key response.
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-02 14:08:50.123  1776  2817 W GLSUser : 	at java.lang.Thread.run(Thread.java:764)
+12-02 14:08:50.149  2197  4777 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:50.150  2197  4792 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:50.152  2197  4777 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:50.161  1776  1793 I zygote64: Background concurrent copying GC freed 123532(7MB) AllocSpace objects, 14(500KB) LOS objects, 38% free, 9MB/15MB, paused 724us total 138.245ms
+12-02 14:08:50.168  1776  4779 I PTCommittedOperation: Receive new configuration for com.google.android.gms.tapandpay
+12-02 14:08:50.254  1776  4344 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:50.254  1776  4344 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:50.254  1776  4344 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:50.272  2197  4766 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:50.278  2197  4766 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:50.281  2197  4792 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:50.283  1776  4390 I PTCommittedOperation: Receive new configuration for com.google.android.gms.photos
+12-02 14:08:50.396  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:50.396  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:50.399  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:50.404  2197  4766 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:50.408  1776  2796 I PTCommittedOperation: Receive new configuration for com.google.android.gms.places
+12-02 14:08:50.410  2197  4777 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:50.411  2197  4774 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:50.510  4508  4809 E YouTube : Failed to fetch offline library browse
+12-02 14:08:50.510  4508  4809 E YouTube : aahl: java.util.concurrent.ExecutionException: xpy: Precondition check failed.
+12-02 14:08:50.510  4508  4809 E YouTube : 	at aajf.a(SourceFile:25)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at dys.a(SourceFile:11)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at wsr.a(SourceFile:7)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at com.google.android.libraries.youtube.common.gcm.YouTubeGcmTaskService.a(SourceFile:18)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at com.google.android.libraries.youtube.common.gcore.gcoreclient.gcm.impl.GcmTaskServiceDelegator.a(SourceFile:11)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at qbk.run(SourceFile:18)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at java.lang.Thread.run(Thread.java:764)
+12-02 14:08:50.510  4508  4809 E YouTube : Caused by: java.util.concurrent.ExecutionException: xpy: Precondition check failed.
+12-02 14:08:50.510  4508  4809 E YouTube : 	at anki.b(SourceFile:105)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at anki.get(SourceFile:92)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at aajf.a(SourceFile:24)
+12-02 14:08:50.510  4508  4809 E YouTube : 	... 8 more
+12-02 14:08:50.510  4508  4809 E YouTube : Caused by: xpy: Precondition check failed.
+12-02 14:08:50.510  4508  4809 E YouTube : 	at aagf.a(SourceFile:7)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at xft.a(SourceFile:136)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at xft.a(SourceFile:169)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at xew.run(Unknown Source:1)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-02 14:08:50.510  4508  4809 E YouTube : 	at wvf.run(SourceFile:12)
+12-02 14:08:50.510  4508  4809 E YouTube : 	... 1 more
+12-02 14:08:50.510  4508  4809 E YouTube : Caused by: boa
+12-02 14:08:50.510  4508  4809 E YouTube : 	at xft.a(SourceFile:166)
+12-02 14:08:50.510  4508  4809 E YouTube : 	... 5 more
+12-02 14:08:50.534  2197  4777 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:50.535  2197  4777 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:50.536  2197  4722 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:50.537  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:50.537  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:50.537  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:50.539  1776  2796 I PTCommittedOperation: Receive new configuration for com.google.android.gms.signin
+12-02 14:08:50.553  2197  4777 I zygote64: IncrementDisableThreadFlip blocked for 12.338ms
+12-02 14:08:50.791  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:50.791  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:50.792  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:50.792  2197  4764 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:50.793  1664  1948 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-02 14:08:50.797  1664  1948 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@7ccfc0d
+12-02 14:08:50.797  2197  4491 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:50.797  2197  2723 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-02 14:08:50.798  2197  4777 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:50.802  1776  4502 I PTCommittedOperation: Receive new configuration for com.google.android.gms.auth.proximity
+12-02 14:08:50.920  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:50.920  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:50.920  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:50.925  2197  2795 I GCM-GMS : Registering GMS for direct boot.
+12-02 14:08:50.960  2197  4774 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:50.963  2197  4789 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:50.964  2197  4768 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:50.964  2197  4788 I SystemUpdate: [Installation,ReceiverIntentOperation] Received intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:50.982  2197  4774 I SystemUpdate: [Execution,InstallationEventIntentOperation] Handling event of type 2.
+12-02 14:08:50.988  1776  4390 I PTCommittedOperation: Receive new configuration for com.google.android.gms.update
+12-02 14:08:50.998  2197  4768 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-02 14:08:51.022  2197  4768 I SystemUpdate: [Execution,ExecutionManager] Action finished-execution executed for 0.00 seconds.
+12-02 14:08:51.116  2197  4774 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:51.121  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:51.121  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:51.122  2197  4768 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:51.124  2197  4208 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:51.124  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:51.175  1776  4390 I PTCommittedOperation: Receive new configuration for com.google.android.gms.auth_authzen
+12-02 14:08:51.287  1399  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-02 14:08:51.288  1399  1427 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=2000 => granted (140 us)
+12-02 14:08:51.309  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:51.309  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:51.311  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:51.319  2197  4777 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:51.322  2197  4789 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:51.323  2197  4764 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:51.342  2197  2795 I GCM-GMS : Got GMS direct boot token.
+12-02 14:08:51.351  1776  4390 I PTCommittedOperation: Receive new configuration for com.google.android.gms.vision
+12-02 14:08:51.369  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-02 14:08:51.370  1776  1793 I zygote64: Background concurrent copying GC freed 142148(7MB) AllocSpace objects, 1(20KB) LOS objects, 37% free, 9MB/15MB, paused 786us total 290.690ms
+12-02 14:08:51.375  4813  4813 D         : HostConnection::get() New Host Connection established 0x77a72222f780, tid 4813
+12-02 14:08:51.549  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:51.549  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:51.549  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:51.557  2197  4788 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:51.557  2197  4788 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:51.558  2197  4208 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:51.594  1776  4771 I PTCommittedOperation: Receive new configuration for com.google.android.gms.wallet
+12-02 14:08:51.718  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:51.718  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:51.720  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:51.798  2197  4788 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:51.798  2197  4788 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:51.799  2197  4491 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:51.811  1776  4771 I PTCommittedOperation: Receive new configuration for com.google.android.gms.tron.metrics
+12-02 14:08:51.835  1397  1397 I boot-pipe: done populating /dev/random
+12-02 14:08:51.950  2197  4208 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:51.951  2197  4208 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:51.952  2197  4778 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:51.958  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:51.958  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:51.958  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:51.963  1776  4771 I PTCommittedOperation: Receive new configuration for com.google.android.gms.wearable
+12-02 14:08:52.155  2197  4792 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:52.156  2197  2854 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:52.156  2197  4792 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:52.164  1776  4771 I PTCommittedOperation: Receive new configuration for com.google.android.gms.walletp2p.v2
+12-02 14:08:52.175  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:52.175  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:52.176  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:52.300  2579  2579 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-02 14:08:52.300  2579  2579 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-02 14:08:52.301  2579  2579 I AudioController: Using mInputStreamFactoryBuilder
+12-02 14:08:52.302  2579  2579 I MicroDetectionWorker: onReady
+12-02 14:08:52.303  2579  2731 I MicroRecognitionRunner: Starting detection.
+12-02 14:08:52.305  2579  2746 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@1dd1588
+12-02 14:08:52.311  2579  2746 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@1dd1588
+12-02 14:08:52.312  2579  2746 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-02 14:08:52.316  2579  2746 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@1dd1588
+12-02 14:08:52.328  1514  4822 I AudioFlinger: AudioFlinger's thread 0xe7583500 tid=4822 ready to run
+12-02 14:08:52.332  2579  2579 I MicroDetectionWorker: onReady
+12-02 14:08:52.333  2579  2731 I MicroRecognitionRunner: Detection finished
+12-02 14:08:52.333  2579  2731 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-02 14:08:52.340  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:52.341  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:52.341  1776  4494 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:52.355  2579  2861 I MicroRecognitionRunner: Stopping hotword detection.
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-02 14:08:52.355  2579  2731 W ErrorProcessor: 	... 9 more
+12-02 14:08:52.355  2579  2731 I AudioController: internalShutdown
+12-02 14:08:52.364  2197  2854 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:52.364  2197  4722 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:52.365  2197  2854 I PhoneskyRecoveryLogs: Experiments updated. Start recovery checks. [CONTEXT service_id=242 ]
+12-02 14:08:52.369  2197  4471 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:52.407  2579  2579 I MicroDetector: Keeping mic open: false
+12-02 14:08:52.407  2579  2579 I MicroDetectionWorker: #onError(false)
+12-02 14:08:52.408  2579  2833 I DeviceStateChecker: DeviceStateChecker cancelled
+12-02 14:08:52.413  1776  4344 I PTCommittedOperation: Receive new configuration for com.google.android.gms.phonesky_recovery
+12-02 14:08:52.547  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:52.547  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:52.548  1776  4502 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:52.572  1664  2620 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-02 14:08:52.572  2197  4789 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:52.573  2197  4722 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:52.580  2197  4789 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:52.583  1664  2620 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@f7d84ed
+12-02 14:08:52.584  2197  2723 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-02 14:08:52.587  1776  4344 I PTCommittedOperation: Receive new configuration for com.google.android.gms.icing.mdd
+12-02 14:08:52.733  2197  2854 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:52.735  2197  4722 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:52.735  1776  4771 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:52.735  1776  4771 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:52.737  1776  4771 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:52.737  2197  4491 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:52.745  1776  4344 I PTCommittedOperation: Receive new configuration for com.google.android.gms.icing.mdh
+12-02 14:08:52.751  2197  4778 I MobileDataHub: Scheduling periodic tasks
+12-02 14:08:52.752  2197  4778 W MobileDataHub: [Service] appsupload-periodic periodic task disabled
+12-02 14:08:52.840  1776  1793 I zygote64: Background concurrent copying GC freed 129792(7MB) AllocSpace objects, 0(0B) LOS objects, 37% free, 10MB/16MB, paused 1.367ms total 310.338ms
+12-02 14:08:52.963  2197  4471 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-02 14:08:52.964  2197  4471 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-02 14:08:52.965  1776  4771 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-02 14:08:52.966  1776  4771 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-02 14:08:52.966  1776  4771 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-02 14:08:52.966  2197  4723 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-02 14:08:52.973  1776  4502 I PTCommittedOperation: Receive new configuration for com.google.android.gms.herrevad
+12-02 14:08:53.003  1776  4390 I Herrevad: [254] absm.a: updateListenState
