@@ -64,7 +64,8 @@ inline GLuint loadHdrTex(AAssetManager* mgr, const char* path) {
   auto bytes = readAsset(mgr, path);
   if (bytes.empty()) return 0;
   int w, h, ch;
-  stbi_set_flip_vertically_on_load(0);
+  // 与 three.js flipY=true 对齐：v=1 采样到图像顶部（天顶），否则天空会采到地平线亮带而发白
+  stbi_set_flip_vertically_on_load(1);
   float* px = stbi_loadf_from_memory(bytes.data(), (int)bytes.size(), &w, &h, &ch, 3);
   if (!px) { __android_log_print(ANDROID_LOG_ERROR, "OutpostNative", "hdr decode FAILED: %s", path); return 0; }
   {

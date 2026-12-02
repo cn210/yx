@@ -197,7 +197,7 @@ void main(){
     vec3 hemiVm = mix(vec3(0.024, 0.012, 0.005), vec3(0.345, 0.578, 1.0), n.y * 0.5 + 0.5) * 1.15;
     float d1 = max(dot(n, normalize(vec3(-1.2, 1.6, 0.9) - vWorld)), 0.0);
     float d2 = max(dot(n, normalize(vec3(1.4, -0.5, -0.8) - vWorld)), 0.0);
-    vec3 col = albedo * (hemiVm + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) + uEmissive;
+    vec3 col = albedo * (hemiVm + vec3(0.30, 0.38, 0.50) * 0.85 + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) + uEmissive;
     fragColor = vec4(col, 1.0);
     return;
   }

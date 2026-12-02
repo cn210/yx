@@ -40,11 +40,8 @@ dismiss_anr() {
 # ---------------- 1) 网页版（经原生界面的 WEB 版按钮进入） ----------------
 adb shell am force-stop "$PKG" 2>/dev/null || true
 adb logcat -c
-adb shell am start -W -n "$PKG/.NativeGameActivity" 2>&1 | tee -a "$OUT/run.log"
+adb shell am start -W -n "$PKG/.NativeGameActivity" --ez ci_open_web true 2>&1 | tee -a "$OUT/run.log"
 wait_log "EGL + full game ready" 150 native-for-web
-sleep 8
-dismiss_anr
-adb shell input tap 1425 128 2>/dev/null || true   # 「WEB 版」按钮（右上角）
 wait_log "heartbeat: ready" 600 web
 sleep 5
 adb shell input tap 780 530 2>/dev/null || true   # 「点击进入 TAP TO START」
@@ -69,6 +66,11 @@ adb exec-out screencap -p > "$OUT/native.png" 2>/dev/null || true
 sleep 10
 dismiss_anr
 adb exec-out screencap -p > "$OUT/native2.png" 2>/dev/null || true
+# 转向最近的士兵出生点方向（0,16 → 6,12.5，偏航约 -60°）拍近景验骨骼姿态
+adb shell input swipe 1000 360 1248 360 600 2>/dev/null || true
+sleep 6
+dismiss_anr
+adb exec-out screencap -p > "$OUT/native3.png" 2>/dev/null || true
 log "native.png bytes=$(stat -c%s "$OUT/native.png" 2>/dev/null || echo 0)"
 adb logcat -d -s OutpostNative > "$OUT/native-tag.txt" 2>/dev/null || true
 adb logcat -d -v brief > "$OUT/logcat-native.txt" 2>/dev/null || true
