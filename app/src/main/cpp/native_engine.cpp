@@ -1651,6 +1651,17 @@ static void renderLoop() {
         glDisable(GL_BLEND);
       }
     }
+    // 一次性诊断（第 6 帧）：回读场景离屏图中心像素（此刻武器已画完、仍是场景内容）
+    if (frames == 5) {
+      glBindFramebuffer(GL_FRAMEBUFFER, sceneFbo);
+      uint8_t px[4] = {0, 0, 0, 0};
+      glReadPixels(w / 2, h / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
+      LOGI("diag scene center px = %d %d %d %d (err 0x%x)", px[0], px[1], px[2], px[3], glGetError());
+      uint8_t px2[4] = {0, 0, 0, 0};
+      glReadPixels(w / 2, h / 4, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px2);
+      LOGI("diag scene lower px = %d %d %d %d", px2[0], px2[1], px2[2], px2[3]);
+      glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    }
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
     // ===== 后期：Bloom + 合成 =====
@@ -1683,6 +1694,13 @@ static void renderLoop() {
     glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, bloomTex[0]);
     glDrawArrays(GL_TRIANGLES, 0, 3);
     glEnable(GL_DEPTH_TEST);
+
+    // 一次性诊断（第 6 帧）：回读最终画面中心像素，区分场景暗 vs 合成暗
+    if (frames == 6) {
+      uint8_t px[4] = {0, 0, 0, 0};
+      glReadPixels(w / 2, h / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
+      LOGI("diag composite center px = %d %d %d %d (err 0x%x)", px[0], px[1], px[2], px[3], glGetError());
+    }
 
     if (!eglSwapBuffers(display, surface)) {
       EGLint err = eglGetError();
