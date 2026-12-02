@@ -102,10 +102,10 @@ Installing NDK (Side by side) 27.2.12479018 in /usr/local/lib/android/sdk/ndk/27
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
-> Task :app:mergeDebugResources
+> Task :app:mergeExtDexDebug
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
-> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 
@@ -131,19 +131,16 @@ C/C++:       |                                                                 ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:195:21: error: use of undeclared identifier 'dimKit'
 C/C++:   195 |         float dim = dimKit ? 0.62f : 1.0f;
 C/C++:       |                     ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:29: error: expected expression
-C/C++:   906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-C/C++:       |                             ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:30: error: use of undeclared identifier 'zu'
-C/C++:   906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-C/C++:       |                              ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:79: warning: missing terminating '"' character [-Winvalid-pp-token]
-C/C++:   906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-C/C++:       |                                                                               ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1219:32: warning: unused parameter 'e' [-Wunused-parameter]
-C/C++:  1219 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1220:32: warning: unused parameter 'e' [-Wunused-parameter]
+C/C++:  1220 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
-C/C++: 3 warnings and 3 errors generated.
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:701:10: warning: unused variable 'decalCursor' [-Wunused-variable]
+C/C++:   701 |   size_t decalCursor = 0;
+C/C++:       |          ^~~~~~~~~~~
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:706:65: warning: unused variable 'hurtCd' [-Wunused-variable]
+C/C++:   706 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
+C/C++:       |                                                                 ^~~~~~
+C/C++: 4 warnings and 1 error generated.
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
@@ -162,19 +159,16 @@ Execution failed for task ':app:buildCMakeDebug[arm64-v8a]' (registered by plugi
   /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:195:21: error: use of undeclared identifier 'dimKit'
     195 |         float dim = dimKit ? 0.62f : 1.0f;
         |                     ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:29: error: expected expression
-    906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-        |                             ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:30: error: use of undeclared identifier 'zu'
-    906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-        |                              ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:79: warning: missing terminating '"' character [-Winvalid-pp-token]
-    906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-        |                                                                               ^
-  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1219:32: warning: unused parameter 'e' [-Wunused-parameter]
-   1219 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1220:32: warning: unused parameter 'e' [-Wunused-parameter]
+   1220 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
         |                                ^
-  3 warnings and 3 errors generated.
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:701:10: warning: unused variable 'decalCursor' [-Wunused-variable]
+    701 |   size_t decalCursor = 0;
+        |          ^~~~~~~~~~~
+  /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:706:65: warning: unused variable 'hurtCd' [-Wunused-variable]
+    706 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
+        |                                                                 ^~~~~~
+  4 warnings and 1 error generated.
   ninja: build stopped: subcommand failed.
   
   C++ build system [build] failed while executing:
@@ -222,6 +216,37 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:bui
 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:146)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:131)
+	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$11(DefaultBuildLifecycleController.java:323)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:304)
+	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$9(StateTransitionController.java:215)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
+	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:215)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:314)
+	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:298)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:294)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:286)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:130)
+	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:182)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:199)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:199)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
 Caused by: org.gradle.internal.UncheckedException: com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
@@ -235,19 +260,16 @@ In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp
 /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:195:21: error: use of undeclared identifier 'dimKit'
   195 |         float dim = dimKit ? 0.62f : 1.0f;
       |                     ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:29: error: expected expression
-  906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-      |                             ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:30: error: use of undeclared identifier 'zu'
-  906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-      |                              ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:79: warning: missing terminating '"' character [-Winvalid-pp-token]
-  906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-      |                                                                               ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1219:32: warning: unused parameter 'e' [-Wunused-parameter]
- 1219 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1220:32: warning: unused parameter 'e' [-Wunused-parameter]
+ 1220 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
       |                                ^
-3 warnings and 3 errors generated.
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:701:10: warning: unused variable 'decalCursor' [-Wunused-variable]
+  701 |   size_t decalCursor = 0;
+      |          ^~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:706:65: warning: unused variable 'hurtCd' [-Wunused-variable]
+  706 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
+      |                                                                 ^~~~~~
+4 warnings and 1 error generated.
 ninja: build stopped: subcommand failed.
 
 C++ build system [build] failed while executing:
@@ -358,7 +380,7 @@ C++ build system [build] failed while executing:
 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
-	... 30 more
+	... 61 more
 Caused by: com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
 [1/2] Building CXX object CMakeFiles/outpost_native.dir/native_engine.cpp.o
 FAILED: CMakeFiles/outpost_native.dir/native_engine.cpp.o 
@@ -370,19 +392,16 @@ In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp
 /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:195:21: error: use of undeclared identifier 'dimKit'
   195 |         float dim = dimKit ? 0.62f : 1.0f;
       |                     ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:29: error: expected expression
-  906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-      |                             ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:30: error: use of undeclared identifier 'zu'
-  906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-      |                              ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:79: warning: missing terminating '"' character [-Winvalid-pp-token]
-  906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-      |                                                                               ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1219:32: warning: unused parameter 'e' [-Wunused-parameter]
- 1219 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1220:32: warning: unused parameter 'e' [-Wunused-parameter]
+ 1220 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
       |                                ^
-3 warnings and 3 errors generated.
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:701:10: warning: unused variable 'decalCursor' [-Wunused-variable]
+  701 |   size_t decalCursor = 0;
+      |          ^~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:706:65: warning: unused variable 'hurtCd' [-Wunused-variable]
+  706 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
+      |                                                                 ^~~~~~
+4 warnings and 1 error generated.
 ninja: build stopped: subcommand failed.
 
 C++ build system [build] failed while executing:
@@ -404,7 +423,7 @@ C++ build system [build] failed while executing:
 	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
 	at com.android.build.gradle.internal.tasks.UnsafeOutputsTask.taskAction(UnsafeOutputsTask.kt:72)
 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
-	... 129 more
+	... 160 more
 Caused by: com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
 [1/2] Building CXX object CMakeFiles/outpost_native.dir/native_engine.cpp.o
 FAILED: CMakeFiles/outpost_native.dir/native_engine.cpp.o 
@@ -416,19 +435,16 @@ In file included from /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp
 /home/runner/work/yx/yx/app/src/main/cpp/native_assets.h:195:21: error: use of undeclared identifier 'dimKit'
   195 |         float dim = dimKit ? 0.62f : 1.0f;
       |                     ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:29: error: expected expression
-  906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-      |                             ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:30: error: use of undeclared identifier 'zu'
-  906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-      |                              ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:906:79: warning: missing terminating '"' character [-Winvalid-pp-token]
-  906 |     spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
-      |                                                                               ^
-/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1219:32: warning: unused parameter 'e' [-Wunused-parameter]
- 1219 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1220:32: warning: unused parameter 'e' [-Wunused-parameter]
+ 1220 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
       |                                ^
-3 warnings and 3 errors generated.
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:701:10: warning: unused variable 'decalCursor' [-Wunused-variable]
+  701 |   size_t decalCursor = 0;
+      |          ^~~~~~~~~~~
+/home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:706:65: warning: unused variable 'hurtCd' [-Wunused-variable]
+  706 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
+      |                                                                 ^~~~~~
+4 warnings and 1 error generated.
 ninja: build stopped: subcommand failed.
 
 C++ build system [build] failed while executing:
@@ -438,8 +454,8 @@ C++ build system [build] failed while executing:
       outpost_native
   from /home/runner/work/yx/yx/app
 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.execute(ExecuteProcess.kt:241)
-	... 141 more
+	... 172 more
 
 
-BUILD FAILED in 2m 53s
+BUILD FAILED in 2m 41s
 27 actionable tasks: 27 executed
