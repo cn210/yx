@@ -1660,6 +1660,13 @@ static void renderLoop() {
       uint8_t px2[4] = {0, 0, 0, 0};
       glReadPixels(w / 2, h / 4, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px2);
       LOGI("diag scene lower px = %d %d %d %d", px2[0], px2[1], px2[2], px2[3]);
+      uint8_t px3[4] = {0, 0, 0, 0};
+      glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px3);
+      LOGI("diag scene sky px = %d %d %d %d", px3[0], px3[1], px3[2], px3[3]);
+      uint8_t px4[4] = {0, 0, 0, 0};
+      glReadPixels(12, 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px4);
+      LOGI("diag scene corner px = %d %d %d %d texIds ground=%u hdr=%u white=%u", px4[0], px4[1], px4[2], px4[3],
+           texGround.color, hdrTex, whiteTex);
       glBindFramebuffer(GL_FRAMEBUFFER, 0);
     }
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
