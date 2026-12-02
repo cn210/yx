@@ -1,2 +1,3 @@
-.NativeGameActivity ready=1
-.MainActivity ready=0
+native-for-web ready=1
+web ready=0
+native ready=1

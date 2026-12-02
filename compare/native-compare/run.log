@@ -1,41 +1,29 @@
-apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73828361
+apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73827953
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 5045
-WaitTime: 5457
+TotalTime: 5551
+WaitTime: 5604
 Complete
-.NativeGameActivity ready at 1s
-.ci-logs/native-compare/native.png bytes=73943
-Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
-
-Exception occurred while executing 'start':
-java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=3858, uid=2000) not exported from uid 10192
-	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1136)
-	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1069)
-	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:742)
-	at com.android.server.wm.ActivityTaskManagerService.startActivityAndWait(ActivityTaskManagerService.java:1548)
-	at com.android.server.am.ActivityManagerService.startActivityAndWait(ActivityManagerService.java:3257)
-	at com.android.server.am.ActivityManagerShellCommand.runStartActivity(ActivityManagerShellCommand.java:719)
-	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:233)
-	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
-	at android.os.ShellCommand.exec(ShellCommand.java:38)
-	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:9697)
-	at android.os.Binder.shellCommand(Binder.java:1068)
-	at android.os.Binder.onTransact(Binder.java:888)
-	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5267)
-	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
-	at android.os.Binder.execTransactInternal(Binder.java:1344)
-	at android.os.Binder.execTransact(Binder.java:1275)
-.MainActivity process died at 1s
-.ci-logs/native-compare/web.png bytes=14268
-total 1208
--rw-r--r-- 1 runner runner 603464 Dec  2 15:12 logcat-native.txt
--rw-r--r-- 1 runner runner 526399 Dec  2 15:12 logcat-web.txt
--rw-r--r-- 1 runner runner  73943 Dec  2 15:12 native.png
--rw-r--r-- 1 runner runner     50 Dec  2 15:12 result.txt
--rw-r--r-- 1 runner runner   2064 Dec  2 15:12 run.log
--rw-r--r-- 1 runner runner  14268 Dec  2 15:12 web.png
+native-for-web ready at 1s
+web.png bytes=58263
+Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.cn210.outpost07/.NativeGameActivity
+TotalTime: 1690
+WaitTime: 1792
+Complete
+native ready at 1s
+native.png bytes=57790
+total 5544
+-rw-r--r-- 1 runner runner  387391 Dec  2 15:30 logcat-native.txt
+-rw-r--r-- 1 runner runner 5096660 Dec  2 15:29 logcat-web.txt
+-rw-r--r-- 1 runner runner   57790 Dec  2 15:30 native.png
+-rw-r--r-- 1 runner runner   57306 Dec  2 15:30 native2.png
+-rw-r--r-- 1 runner runner      50 Dec  2 15:29 result.txt
+-rw-r--r-- 1 runner runner     560 Dec  2 15:30 run.log
+-rw-r--r-- 1 runner runner   58263 Dec  2 15:29 web.png
