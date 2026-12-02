@@ -47,7 +47,7 @@ dismiss_anr
 adb shell input tap 1425 128 2>/dev/null || true   # 「WEB 版」按钮（右上角）
 wait_log "heartbeat: ready" 600 web
 sleep 5
-adb shell input tap 780 400 2>/dev/null || true   # 「点击进入 TAP TO START」
+adb shell input tap 780 530 2>/dev/null || true   # 「点击进入 TAP TO START」
 sleep 8
 dismiss_anr
 adb exec-out screencap -p > "$OUT/web.png" 2>/dev/null || true

@@ -1136,7 +1136,7 @@ static void renderLoop() {
         p.pos = at;
         p.vel = {n.x * spd * randf(0.3f, 1) + randf(-1, 1), n.y * spd * randf(0.3f, 1) + randf(0, 1.4f), n.z * spd * randf(0.3f, 1) + randf(-1, 1)};
         p.maxLife = p.life = randf(0.25f, 0.6f);
-        p.size = randf(14, 30); p.r = r; p.g = gg; p.b = b; p.a = 1;
+        p.size = randf(0.02f, 0.05f); p.r = r; p.g = gg; p.b = b; p.a = 1;
         particles.push_back(p);
       }
     };
@@ -1709,13 +1709,13 @@ static void renderLoop() {
       GLint fVP = glGetUniformLocation(fxProg, "uVP");
       GLint fPS = glGetUniformLocation(fxProg, "uPointScale");
       glUniformMatrix4fv(fVP, 1, GL_FALSE, vp.m);
-      glUniform1f(fPS, (float)h * 0.9f);
+      glUniform1f(fPS, (float)h * 0.664f);
       std::vector<float> fv;
       for (auto& p : particles) fv.insert(fv.end(), {p.pos.x, p.pos.y, p.pos.z, p.r, p.g, p.b, p.a, p.size});
       for (auto& t : tracers) {
         for (int i = 0; i <= 6; i++) {
           V3 pp = t.a + (t.b - t.a) * (i / 6.f);
-          fv.insert(fv.end(), {pp.x, pp.y, pp.z, 1.f, t.enemy ? 0.45f : 0.8f, t.enemy ? 0.2f : 0.45f, std::min(1.f, t.life / 0.07f), 7.f});
+          fv.insert(fv.end(), {pp.x, pp.y, pp.z, 1.f, t.enemy ? 0.45f : 0.8f, t.enemy ? 0.2f : 0.45f, std::min(1.f, t.life / 0.07f), 0.035f});
         }
       }
       if (!fv.empty()) {
