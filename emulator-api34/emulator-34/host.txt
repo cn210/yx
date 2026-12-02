@@ -1,1 +1,2 @@
-12-02 23:22:45.784   521   553 I ActivityManager: Start proc 2919:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-02 23:54:50.991   527   563 I ActivityManager: Start proc 2704:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-02 23:55:00.940  1721  3038 W earchbox:search: Long monitor contention with owner ThreadPoolForeg (3048) at void org.chromium.net.X509Util.ensureInitialized()(PG:3) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 338ms
