@@ -1,8 +1,0 @@
-12-02 14:26:40.516   527   563 I ActivityManager: Start proc 2802:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
-12-02 14:26:40.556  1860  2689 W android.youtube: Long monitor contention with owner ThreadPoolForeg (2646) at void org.chromium.net.X509Util.ensureInitialized()(PG:7) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 815ms
-12-02 14:26:47.652   527   563 I ActivityManager: Start proc 3092:com.google.android.webview:webview_service/u0a136 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
-12-02 14:26:49.142   527  2399 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService in 148076ms for connection
-12-02 14:26:56.616  2412  3022 W org.webrtc.Logging: ConferenceCrashRecorder: Uncaught exception in thread Blocking Thread #1
-12-02 14:26:56.631  2412  3022 W kch     : [Conf] ConferenceCrashRecorder: Uncaught exception in thread Blocking Thread #1
-12-02 14:26:58.499  3366  3393 W id.gms.unstable: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 331.326ms (3048.35 bytecodes/s) (27720B approximate peak alloc)
-12-02 14:26:58.884  3366  3393 W id.gms.unstable: Verification of void org.chromium.net.impl.CronetUrlRequest.d() took 140.007ms (2671.29 bytecodes/s) (11504B approximate peak alloc)
