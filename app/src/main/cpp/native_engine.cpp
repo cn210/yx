@@ -817,13 +817,15 @@ static void renderLoop() {
     assetsLoaded = true;
   };
 
+  bool rtHalfFloat = true;  // setupGL 里按渲染器决定（软渲染退回 RGBA8）
   auto makeRT = [&](int w, int h, GLuint& fbo, GLuint& tex, GLuint& depthRb, bool wantDepth) {
     glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, w, h, 0, GL_RGBA, GL_HALF_FLOAT, nullptr);
+    if (rtHalfFloat) glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, w, h, 0, GL_RGBA, GL_HALF_FLOAT, nullptr);
+    else glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
     glGenFramebuffers(1, &fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
     // 部分驱动/软渲染不支持 RGBA16F 渲染目标：不完整就退回 RGBA8，避免整屏黑
@@ -856,6 +858,20 @@ static void renderLoop() {
     surface = eglCreateWindowSurface(display, cfg, win, nullptr);
     if (surface == EGL_NO_SURFACE) return false;
     if (!eglMakeCurrent(display, surface, surface, context)) return false;
+
+    {
+      const char* vendor = (const char*)glGetString(GL_VENDOR);
+      const char* renderer = (const char*)glGetString(GL_RENDERER);
+      LOGI("GL vendor=%s renderer=%s", vendor ? vendor : "?", renderer ? renderer : "?");
+      std::string r = renderer ? renderer : "";
+      // 模拟器软渲染（SwiftShader/ANGLE）对 RGBA16F 离屏采样不可靠（会全黑），退回 RGBA8；
+      // 真机 GPU 保持 HalfFloat HDR 管线不变。
+      if (r.find("SwiftShader") != std::string::npos || r.find("ANGLE") != std::string::npos
+          || r.find("Google") != std::string::npos) {
+        rtHalfFloat = false;
+        LOGI("software renderer — RT fallback to RGBA8");
+      }
+    }
 
     litProg = linkProg(kLitVert, kLitFrag);
     skinProg = linkProg(kSkinVert, kLitFrag);

@@ -44,8 +44,8 @@ adb shell am start -W -n "$PKG/.NativeGameActivity" 2>&1 | tee -a "$OUT/run.log"
 wait_log "EGL + full game ready" 150 native-for-web
 sleep 8
 dismiss_anr
-adb shell input tap 1460 55 2>/dev/null || true   # 「WEB 版」按钮（右上角）
-wait_log "heartbeat: ready" 240 web
+adb shell input tap 1425 128 2>/dev/null || true   # 「WEB 版」按钮（右上角）
+wait_log "heartbeat: ready" 600 web
 sleep 5
 adb shell input tap 780 400 2>/dev/null || true   # 「点击进入 TAP TO START」
 sleep 8
