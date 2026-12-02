@@ -903,7 +903,8 @@ static void renderLoop() {
         addSky(m, 0.02f, 0.02f, 0.02f, 0.13f, 0.88f, 1.15f);
       }
     }
-    spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
+    spawnWorld();
+    LOGI("N1 full assets: instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
          instances.size(), enemies.size(), colliders.size(), (int)soldierModel.ok, (int)weaponModel.ok);
     assetsLoaded = true;
   };
