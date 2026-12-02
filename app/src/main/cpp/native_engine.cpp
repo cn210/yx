@@ -167,6 +167,7 @@ uniform vec3 uCamPos;
 uniform float uTexWorld;
 uniform vec4 uPtPos[6];
 uniform vec3 uPtCol[6];
+uniform float uVm;
 out vec4 fragColor;
 
 vec3 perturbNormal(vec3 n, vec3 wp, vec2 uv) {
@@ -190,6 +191,16 @@ float shadowFactor(vec4 lp) {
   return sum / 9.0;
 }
 void main(){
+  if (uVm > 0.5) {
+    vec3 n = normalize(vNormal);
+    vec3 albedo = texture(uColorMap, vUv).rgb * uBaseColor.rgb;
+    vec3 hemiVm = mix(vec3(0.024, 0.012, 0.005), vec3(0.345, 0.578, 1.0), n.y * 0.5 + 0.5) * 1.15;
+    float d1 = max(dot(n, normalize(vec3(-1.2, 1.6, 0.9) - vWorld)), 0.0);
+    float d2 = max(dot(n, normalize(vec3(1.4, -0.5, -0.8) - vWorld)), 0.0);
+    vec3 col = albedo * (hemiVm + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) + uEmissive;
+    fragColor = vec4(col, 1.0);
+    return;
+  }
   vec3 n0 = normalize(vNormal);
   vec2 uv;
   if (uTexWorld > 0.0) {
@@ -1419,6 +1430,7 @@ static void renderLoop() {
       uCam = glGetUniformLocation(p, "uCamPos");
       glUniformMatrix4fv(uLightVP, 1, GL_FALSE, lightVP.m);
       glUniform3f(uCam, camPos.x, camPos.y, camPos.z);
+      glUniform1f(glGetUniformLocation(p, "uVm"), 0.f);
       {
         static const float ptPos[6][4] = {
           {11.6f, 1.0f, -9.4f, 16}, {-11.9f, 0.9f, 8.2f, 16}, {0.f, 1.1f, -14.6f, 13},
@@ -1437,18 +1449,18 @@ static void renderLoop() {
       glActiveTexture(GL_TEXTURE2); glBindTexture(GL_TEXTURE_2D, ts && ts->rough ? ts->rough : whiteTex);
     };
 
-    struct TB { Mat4 model; const TexSet* ts; float texWorld, metal, rough; };
+    struct TB { Mat4 model; const TexSet* ts; float texWorld, metal, rough; float tint[3] = {1, 1, 1}; };
     std::vector<TB> texBoxes;
     {
       auto box = [&](float cx, float cy, float cz, float sx, float sy, float sz, const TexSet* ts, float tw, float metal, float rough) {
         texBoxes.push_back({mul(translate(cx, cy, cz), scaleM(sx, sy, sz)), ts, tw, metal, rough});
       };
-      box(0, -0.05f, -3, 44, 0.1f, 42, &texGround, 7.f, 0.0f, 0.95f);
+      texBoxes.push_back({mul(translate(0, -0.05f, -3), scaleM(44, 0.1f, 42)), &texGround, 8.f, 0.03f, 1.0f, {0.484f, 0.510f, 0.523f}});
       box(0, 1.8f, -24, 44, 3.6f, 0.5f, &texBrick, 5.f, 0.02f, 0.96f);
       box(0, 1.8f, 18, 44, 3.6f, 0.5f, &texBrick, 5.f, 0.02f, 0.96f);
       box(-22, 1.8f, -3, 0.5f, 3.6f, 42, &texBrick, 5.f, 0.02f, 0.96f);
       box(22, 1.8f, -3, 0.5f, 3.6f, 42, &texBrick, 5.f, 0.02f, 0.96f);
-      box(0, 0.11f, -5, 16, 0.22f, 16, &texConcrete, 5.f, 0.05f, 0.9f);
+      texBoxes.push_back({mul(translate(0, 0.11f, -5), scaleM(16, 0.22f, 16)), &texConcrete, 4.f, 0.02f, 0.94f, {0.398f, 0.413f, 0.428f}});
       Mat4 ramp = mul(mul(translate(0, 0.11f, 3.75f), rotX(-std::atan2(0.22f, 3.6f))), scaleM(4.2f, 0.16f, 3.6f));
       texBoxes.push_back({ramp, &texConcrete, 5.f, 0.05f, 0.9f});
     }
@@ -1528,7 +1540,7 @@ static void renderLoop() {
     for (auto& b : texBoxes) {
       glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vp, b.model).m);
       glUniformMatrix4fv(uModel, 1, GL_FALSE, b.model.m);
-      glUniform4f(uBase, 1, 1, 1, 1);
+      glUniform4f(uBase, b.tint[0], b.tint[1], b.tint[2], 1);
       glUniform3f(uEmis, 0, 0, 0);
       glUniform1f(uMetal, b.metal); glUniform1f(uRough, b.rough); glUniform1f(uTexW, b.texWorld);
       setMaps(b.ts);
@@ -1748,6 +1760,7 @@ static void renderLoop() {
       vm = mul(vm, rotY(flip));
       glUseProgram(litProg);
       bindLitUniforms(litProg);
+      glUniform1f(glGetUniformLocation(litProg, "uVm"), 1.f);
       glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vproj, vm).m);
       glUniformMatrix4fv(uModel, 1, GL_FALSE, vm.m);
       glUniform3f(uEmis, muzzleLife > 0 ? 0.9f : 0.f, muzzleLife > 0 ? 0.55f : 0.f, muzzleLife > 0 ? 0.2f : 0.f);
