@@ -1,0 +1,2 @@
+.NativeGameActivity ready=1
+.MainActivity ready=0
