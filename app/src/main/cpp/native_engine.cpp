@@ -129,7 +129,7 @@ layout(location=4) in uvec4 aJoints;
 uniform mat4 uMVP;
 uniform mat4 uModel;
 uniform mat4 uLightVP;
-uniform mat4 uJoints[80];
+uniform mat4 uJoints[32];
 out vec3 vNormal;
 out vec3 vWorld;
 out vec2 vUv;
@@ -256,7 +256,7 @@ layout(location=3) in vec4 aJointsW;
 layout(location=4) in uvec4 aJoints;
 uniform mat4 uMVP;
 uniform mat4 uModel;
-uniform mat4 uJoints[80];
+uniform mat4 uJoints[32];
 void main(){
   mat4 skin = aJointsW.x * uJoints[aJoints.x] + aJointsW.y * uJoints[aJoints.y]
             + aJointsW.z * uJoints[aJoints.z] + aJointsW.w * uJoints[aJoints.w];
@@ -826,6 +826,14 @@ static void renderLoop() {
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, w, h, 0, GL_RGBA, GL_HALF_FLOAT, nullptr);
     glGenFramebuffers(1, &fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
+    // 部分驱动/软渲染不支持 RGBA16F 渲染目标：不完整就退回 RGBA8，避免整屏黑
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+      LOGI("RT RGBA16F incomplete (%dx%d) — fallback RGBA8", w, h);
+      glBindTexture(GL_TEXTURE_2D, tex);
+      glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+      if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+        LOGE("RT still incomplete (%dx%d)", w, h);
+    }
     if (wantDepth) {
       glGenRenderbuffers(1, &depthRb);
       glBindRenderbuffer(GL_RENDERBUFFER, depthRb);
@@ -1328,7 +1336,7 @@ static void renderLoop() {
     }
 
     // 敌人关节矩阵缓存
-    static float jointMats[80 * 16];
+    static float jointMats[32 * 16];
 
     auto drawEnemiesDepth = [&]() {
       for (auto& e : enemies) {
@@ -1340,7 +1348,7 @@ static void renderLoop() {
           Mat4 model = mul(translate(e.pos.x, e.pos.y, e.pos.z), mul(rotY(e.yaw), scaleM(e.scale, e.scale, e.scale)));
           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uMVP"), 1, GL_FALSE, lightVP.m);
           glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uModel"), 1, GL_FALSE, model.m);
-          glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), GL_FALSE, jointMats);
+          glUniformMatrix4fv(glGetUniformLocation(depthSkinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 32), GL_FALSE, jointMats);
           glBindVertexArray(soldierModel.vao);
           for (auto& sub : soldierModel.subs)
             glDrawElements(GL_TRIANGLES, sub.indexCount, GL_UNSIGNED_INT, (void*)(uintptr_t)(sub.firstIndex * 4));
@@ -1455,7 +1463,7 @@ static void renderLoop() {
         Mat4 model = mul(base, scaleM(e.scale, e.scale, e.scale));
         glUniformMatrix4fv(uMVP, 1, GL_FALSE, vp.m);
         glUniformMatrix4fv(uModel, 1, GL_FALSE, model.m);
-        glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 80), GL_FALSE, jointMats);
+        glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 32), GL_FALSE, jointMats);
         glUniform3f(uEmis, e.flash * 0.7f, e.flash * 0.15f, e.flash * 0.1f);
         glUniform1f(uMetal, 0.3f); glUniform1f(uRough, 0.6f); glUniform1f(uTexW, 0.f);
         setMaps(nullptr);
