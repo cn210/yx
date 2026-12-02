@@ -1,2 +1,0 @@
-12-02 22:53:00.747  2218  2631 W org.webrtc.Logging: ConferenceCrashRecorder: Uncaught exception in thread Blocking Thread #1
-12-02 22:53:00.748  2218  2631 W kch     : [Conf] ConferenceCrashRecorder: Uncaught exception in thread Blocking Thread #1
