@@ -5,28 +5,28 @@ Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 7121
-WaitTime: 7139
+TotalTime: 4482
+WaitTime: 4612
 Complete
-native-for-web ready at 2s
-web process died at 16s
+native-for-web ready at 1s
+web process died at 28s
 web.png bytes=295144
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 3327
-WaitTime: 3402
+TotalTime: 3093
+WaitTime: 3150
 Complete
 native ready at 2s
-native.png bytes=842004
-total 5796
--rw-r--r-- 1 runner runner 1341715 Dec  2 22:52 logcat-native.txt
--rw-r--r-- 1 runner runner 1683287 Dec  2 22:51 logcat-web.txt
--rw-r--r-- 1 runner runner    3537 Dec  2 22:52 native-tag.txt
--rw-r--r-- 1 runner runner  842004 Dec  2 22:52 native.png
--rw-r--r-- 1 runner runner  842056 Dec  2 22:52 native2.png
--rw-r--r-- 1 runner runner  908433 Dec  2 22:52 native3.png
--rw-r--r-- 1 runner runner      50 Dec  2 22:51 result.txt
--rw-r--r-- 1 runner runner     599 Dec  2 22:52 run.log
--rw-r--r-- 1 runner runner  295144 Dec  2 22:51 web.png
+native.png bytes=842138
+total 6004
+-rw-r--r-- 1 runner runner  902645 Dec  2 23:02 logcat-native.txt
+-rw-r--r-- 1 runner runner 2332686 Dec  2 23:01 logcat-web.txt
+-rw-r--r-- 1 runner runner    3537 Dec  2 23:02 native-tag.txt
+-rw-r--r-- 1 runner runner  842138 Dec  2 23:02 native.png
+-rw-r--r-- 1 runner runner  842414 Dec  2 23:02 native2.png
+-rw-r--r-- 1 runner runner  906156 Dec  2 23:02 native3.png
+-rw-r--r-- 1 runner runner      50 Dec  2 23:01 result.txt
+-rw-r--r-- 1 runner runner     599 Dec  2 23:02 run.log
+-rw-r--r-- 1 runner runner  295144 Dec  2 23:01 web.png
