@@ -1,30 +1,32 @@
-apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73858785
+apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73858817
 Performing Streamed Install
 Success
+Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.cn210.outpost07/.NativeGameActivity
+TotalTime: 7121
+WaitTime: 7139
+Complete
+native-for-web ready at 2s
+web process died at 16s
+web.png bytes=295144
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 6221
-WaitTime: 6276
+TotalTime: 3327
+WaitTime: 3402
 Complete
-native-for-web ready at 1s
-web.png bytes=821249
-Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
-Status: ok
-LaunchState: COLD
-Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 1185
-WaitTime: 1211
-Complete
-native ready at 1s
-native.png bytes=823104
-total 7720
--rw-r--r-- 1 runner runner  102948 Dec  2 20:49 logcat-native.txt
--rw-r--r-- 1 runner runner 5312910 Dec  2 20:48 logcat-web.txt
--rw-r--r-- 1 runner runner    3532 Dec  2 20:49 native-tag.txt
--rw-r--r-- 1 runner runner  823104 Dec  2 20:48 native.png
--rw-r--r-- 1 runner runner  822429 Dec  2 20:49 native2.png
--rw-r--r-- 1 runner runner      50 Dec  2 20:48 result.txt
--rw-r--r-- 1 runner runner     562 Dec  2 20:49 run.log
--rw-r--r-- 1 runner runner  821249 Dec  2 20:48 web.png
+native ready at 2s
+native.png bytes=842004
+total 5796
+-rw-r--r-- 1 runner runner 1341715 Dec  2 22:52 logcat-native.txt
+-rw-r--r-- 1 runner runner 1683287 Dec  2 22:51 logcat-web.txt
+-rw-r--r-- 1 runner runner    3537 Dec  2 22:52 native-tag.txt
+-rw-r--r-- 1 runner runner  842004 Dec  2 22:52 native.png
+-rw-r--r-- 1 runner runner  842056 Dec  2 22:52 native2.png
+-rw-r--r-- 1 runner runner  908433 Dec  2 22:52 native3.png
+-rw-r--r-- 1 runner runner      50 Dec  2 22:51 result.txt
+-rw-r--r-- 1 runner runner     599 Dec  2 22:52 run.log
+-rw-r--r-- 1 runner runner  295144 Dec  2 22:51 web.png
