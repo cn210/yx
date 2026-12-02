@@ -100,7 +100,7 @@ struct Model {
 // 交错顶点 pos(3) + normal(3) + uv(2)
 struct Vertex { float px, py, pz, nx, ny, nz, u, v; };
 
-inline void appendNode(const cgltf_data* data, const cgltf_node* node, const float* parent, std::vector<Vertex>& verts, std::vector<uint32_t>& idx, Model& model);
+inline void appendNode(const cgltf_data* data, const cgltf_node* node, const float* parent, std::vector<Vertex>& verts, std::vector<uint32_t>& idx, Model& model, bool dimKit);
 
 inline Model loadGlb(AAssetManager* mgr, const char* path, bool dimKit = true) {
   Model model;
@@ -117,7 +117,7 @@ inline Model loadGlb(AAssetManager* mgr, const char* path, bool dimKit = true) {
   const cgltf_scene* scene = data->scene;
   if (scene) {
     for (size_t i = 0; i < scene->nodes_count; i++)
-      appendNode(data, scene->nodes[i], identity, verts, indices, model);
+      appendNode(data, scene->nodes[i], identity, verts, indices, model, dimKit);
   }
   cgltf_free(data);
   if (verts.empty() || indices.empty()) return model;
@@ -170,7 +170,7 @@ inline void xformNormal(const float* m, float x, float y, float z, float* out) {
 }
 
 inline void appendNode(const cgltf_data* data, const cgltf_node* node, const float* parent,
-                       std::vector<Vertex>& verts, std::vector<uint32_t>& indices, Model& model) {
+                       std::vector<Vertex>& verts, std::vector<uint32_t>& indices, Model& model, bool dimKit) {
   float local[16];
   cgltf_node_transform_local(node, local);
   float world[16];
@@ -217,7 +217,7 @@ inline void appendNode(const cgltf_data* data, const cgltf_node* node, const flo
   }
   (void)data;
   for (size_t i = 0; i < node->children_count; i++)
-    appendNode(data, node->children[i], world, verts, indices, model);
+    appendNode(data, node->children[i], world, verts, indices, model, dimKit);
 }
 
 }  // namespace nassets
