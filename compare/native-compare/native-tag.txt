@@ -1,12 +1,14 @@
 --------- beginning of main
-12-02 16:35:14.841 10625 10625 I OutpostNative: native engine started (full game)
-12-02 16:35:14.966 10625 10654 I OutpostNative: GL vendor=Google (Google Inc.) renderer=Android Emulator OpenGL ES Translator (Google SwiftShader)
-12-02 16:35:14.966 10625 10654 I OutpostNative: software renderer — RT fallback to RGBA8
-12-02 16:35:16.334 10625 10654 I OutpostNative: HDRI loaded 2048x1024
-12-02 16:35:16.429 10625 10654 I OutpostNative: skinned model ok: joints=15 clips=14 height=0.95
-12-02 16:35:16.429 10625 10654 I OutpostNative: N1 full assets: instances=54 enemies=11 colliders=31 soldier=1 weapon=1
-12-02 16:35:16.429 10625 10654 I OutpostNative: EGL + full game ready
-12-02 16:35:16.433 10625 10654 I OutpostNative: framebuffers 1560x678
-12-02 16:35:23.995 10625 10654 I OutpostNative: diag scene center px = 1 1 1 255 (err 0x0)
-12-02 16:35:23.996 10625 10654 I OutpostNative: diag scene lower px = 1 1 1 255
-12-02 16:35:24.795 10625 10654 I OutpostNative: diag composite center px = 12 12 12 255 (err 0x0)
+12-02 16:47:56.178  5496  5496 I OutpostNative: native engine started (full game)
+12-02 16:47:56.285  5496  5530 I OutpostNative: GL vendor=Google (Google Inc.) renderer=Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-02 16:47:56.288  5496  5530 I OutpostNative: software renderer — RT fallback to RGBA8
+12-02 16:47:58.077  5496  5530 I OutpostNative: HDRI loaded 2048x1024
+12-02 16:47:58.267  5496  5530 I OutpostNative: skinned model ok: joints=15 clips=14 height=0.95
+12-02 16:47:58.270  5496  5530 I OutpostNative: N1 full assets: instances=54 enemies=11 colliders=31 soldier=1 weapon=1
+12-02 16:47:58.270  5496  5530 I OutpostNative: EGL + full game ready
+12-02 16:47:58.276  5496  5530 I OutpostNative: framebuffers 1560x678
+12-02 16:48:07.727  5496  5530 I OutpostNative: diag scene center px = 1 1 1 255 (err 0x0)
+12-02 16:48:07.729  5496  5530 I OutpostNative: diag scene lower px = 1 1 1 255
+12-02 16:48:07.731  5496  5530 I OutpostNative: diag scene sky px = 1 1 1 255
+12-02 16:48:07.731  5496  5530 I OutpostNative: diag scene corner px = 1 1 1 255 texIds ground=4 hdr=16 white=1
+12-02 16:48:09.020  5496  5530 I OutpostNative: diag composite center px = 12 12 12 255 (err 0x0)
