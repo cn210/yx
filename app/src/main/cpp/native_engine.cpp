@@ -260,7 +260,7 @@ void main(){
   d = vec3(cy * d.x + sy * d.z, d.y, -sy * d.x + cy * d.z);
   float u = atan(d.z, d.x) / 6.2831853 + 0.5;
   float v = asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5;
-  fragColor = vec4(texture(uHdr, vec2(u, v)).rgb * 0.50, 1.0);
+  fragColor = vec4(texture(uHdr, vec2(u, v)).rgb * 0.42, 1.0);
 }
 )GLSL";
 

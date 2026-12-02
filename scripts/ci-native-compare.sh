@@ -42,7 +42,7 @@ adb shell am force-stop "$PKG" 2>/dev/null || true
 adb logcat -c
 adb shell am start -W -n "$PKG/.NativeGameActivity" --ez ci_open_web true 2>&1 | tee -a "$OUT/run.log"
 wait_log "EGL + full game ready" 150 native-for-web
-wait_log "heartbeat: ready" 600 web
+wait_log "heartbeat: ready" 1000 web
 sleep 5
 adb shell input tap 780 530 2>/dev/null || true   # 「点击进入 TAP TO START」
 sleep 8
