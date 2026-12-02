@@ -12,7 +12,7 @@ Success
 Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
 
 Exception occurred while executing 'start':
-java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=2494, uid=2000) not exported from uid 10192
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=3386, uid=2000) not exported from uid 10192
 	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1136)
 	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1069)
 	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:742)
@@ -33,13 +33,9 @@ java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000
 存活采样：0/300 秒 · ready=0
 display:     mBaseDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 2340, largest app 1080 x 2340, smallest app 1080 x 2340, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 1080 x 2340, density 440 (440.0 x 440.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
     mOverrideDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 2340, largest app 2204 x 2138, smallest app 1080 x 948, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 1080 x 2138, density 440 (440.0 x 440.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 60.000004, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
-当前焦点窗口：  mCurrentFocus=Window{c002de3 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+当前焦点窗口：  mCurrentFocus=Window{d53acfa u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
 !! App 不在前台，先重新拉起一次再截图
 截图判定：unknown
 !! 进程提前退出但没有 FATAL
-12-02 17:59:48.861  2609  2609 I UserRestrictionsPolicyHandler: Build type DEBUG = true
-12-02 17:59:54.841   527  2846 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_5052240861321353998.txt
-12-02 17:59:58.600   527  2847 E ActivityManager: ANR in com.google.android.gms.persistent
-12-02 17:59:58.862   527  2847 D ActivityManager: Completed ANR of com.google.android.gms.persistent in 5233ms, latency 520ms
 
 == 结果 ==
