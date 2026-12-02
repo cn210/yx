@@ -1,4 +1,5 @@
 # 原生 vs 网页版截图对比：同一模拟器、同一机位各拍一张，推到 ci-logs 分支供逐项比对。
+# 拆成 build / compare 两个 job：模拟器必须在干净 runner 上启动（和构建同机时冷启动超时）。
 name: Native vs Web Screenshot Compare
 
 on:
@@ -16,10 +17,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  compare:
-    name: Screenshot compare (API 34)
+  build:
+    name: Build debug APK
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -35,10 +36,31 @@ jobs:
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" \
             "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null 2>&1 || true
-          ls "$SDK/ndk" || true
 
       - name: Build debug APK
         run: ./scripts/ci-gradle.sh :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: compare-apk
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 3
+
+  compare:
+    name: Screenshot compare (API 34)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: compare-apk
+          path: app/build/outputs/apk
 
       - name: Locate APK
         run: |
@@ -64,7 +86,7 @@ jobs:
           arch: x86_64
           profile: pixel_5
           disable-animations: true
-          emulator-boot-timeout: 1200
+          emulator-boot-timeout: 900
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -camera-back none -camera-front none
           script: |
             adb wait-for-device
