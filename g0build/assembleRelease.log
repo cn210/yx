@@ -6,14 +6,14 @@ Daemon will be stopped at the end of the build
 
 > Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/RelWithDebInfo/3e3r476l/arm64-v8a'
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1231:32: warning: unused parameter 'e' [-Wunused-parameter]
-C/C++:  1231 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1239:32: warning: unused parameter 'e' [-Wunused-parameter]
+C/C++:  1239 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:712:10: warning: unused variable 'decalCursor' [-Wunused-variable]
-C/C++:   712 |   size_t decalCursor = 0;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:720:10: warning: unused variable 'decalCursor' [-Wunused-variable]
+C/C++:   720 |   size_t decalCursor = 0;
 C/C++:       |          ^~~~~~~~~~~
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:717:65: warning: unused variable 'hurtCd' [-Wunused-variable]
-C/C++:   717 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:725:65: warning: unused variable 'hurtCd' [-Wunused-variable]
+C/C++:   725 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
 C/C++:       |                                                                 ^~~~~~
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
 C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
@@ -24,14 +24,14 @@ C/C++: 4 warnings generated.
 
 > Task :app:buildCMakeRelWithDebInfo[x86_64]
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/RelWithDebInfo/3e3r476l/x86_64'
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1231:32: warning: unused parameter 'e' [-Wunused-parameter]
-C/C++:  1231 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1239:32: warning: unused parameter 'e' [-Wunused-parameter]
+C/C++:  1239 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:712:10: warning: unused variable 'decalCursor' [-Wunused-variable]
-C/C++:   712 |   size_t decalCursor = 0;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:720:10: warning: unused variable 'decalCursor' [-Wunused-variable]
+C/C++:   720 |   size_t decalCursor = 0;
 C/C++:       |          ^~~~~~~~~~~
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:717:65: warning: unused variable 'hurtCd' [-Wunused-variable]
-C/C++:   717 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:725:65: warning: unused variable 'hurtCd' [-Wunused-variable]
+C/C++:   725 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
 C/C++:       |                                                                 ^~~~~~
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
 C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
@@ -116,17 +116,17 @@ Inputs:
                                               ^
 18 warnings
 
-> Task :app:stripReleaseDebugSymbols
 > Task :app:checkReleaseAarMetadata
+> Task :app:stripReleaseDebugSymbols
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:compileReleaseNavigationResources
+> Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
 > Task :app:processReleaseManifestForPackage
-> Task :app:extractReleaseNativeSymbolTables
 > Task :app:processReleaseResources
 > Task :app:dexBuilderRelease
 > Task :app:desugarReleaseFileDependencies
@@ -136,11 +136,11 @@ Inputs:
 > Task :app:mergeReleaseGlobalSynthetics
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
+> Task :app:mergeExtDexRelease
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:mergeReleaseJavaResource
-> Task :app:mergeExtDexRelease
 > Task :app:optimizeReleaseResources
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
@@ -155,6 +155,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 51s
+BUILD SUCCESSFUL in 1m 25s
 47 actionable tasks: 47 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
