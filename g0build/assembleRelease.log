@@ -60,25 +60,25 @@ Inputs:
 
 
 > Task :app:compileReleaseJavaWithJavac
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:166: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:173: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
         d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                                     ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:167: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:174: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
                 | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:167: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:174: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
                 | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                                                        ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:168: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:175: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:168: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:175: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                                                               ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:169: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:176: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
                 | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:166: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:173: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
         d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
          ^
 /home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:750: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
@@ -116,17 +116,17 @@ Inputs:
                                               ^
 18 warnings
 
-> Task :app:stripReleaseDebugSymbols
 > Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:compileReleaseNavigationResources
-> Task :app:extractReleaseNativeSymbolTables
+> Task :app:stripReleaseDebugSymbols
 > Task :app:mergeReleaseResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
 > Task :app:processReleaseManifestForPackage
+> Task :app:extractReleaseNativeSymbolTables
 > Task :app:processReleaseResources
 > Task :app:dexBuilderRelease
 > Task :app:desugarReleaseFileDependencies
@@ -139,9 +139,9 @@ Inputs:
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseJavaResource
 > Task :app:optimizeReleaseResources
+> Task :app:mergeExtDexRelease
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
@@ -155,6 +155,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 1m 16s
+BUILD SUCCESSFUL in 57s
 47 actionable tasks: 47 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
