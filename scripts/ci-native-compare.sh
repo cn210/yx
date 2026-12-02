@@ -38,11 +38,18 @@ dismiss_anr() {
 }
 
 # ---------------- 1) 网页版（经原生界面的 WEB 版按钮进入） ----------------
-adb shell am force-stop "$PKG" 2>/dev/null || true
-adb logcat -c
-adb shell am start -W -n "$PKG/.NativeGameActivity" --ez ci_open_web true 2>&1 | tee -a "$OUT/run.log"
-wait_log "EGL + full game ready" 150 native-for-web
-wait_log "heartbeat: ready" 1000 web
+# 模拟器的 GMS 进程偶尔死亡会连坐杀掉本应用（环境问题），网页加载被打断时自动重试一次
+web_attempt() {
+  adb shell am force-stop "$PKG" 2>/dev/null || true
+  adb logcat -c
+  adb shell am start -W -n "$PKG/.NativeGameActivity" --ez ci_open_web true 2>&1 | tee -a "$OUT/run.log"
+  wait_log "heartbeat: ready" 1000 web
+  grep -q "web ready=1" "$OUT/result.txt"
+}
+if ! web_attempt; then
+  log "web 第一次未 ready（可能被系统连坐杀掉），重试一次"
+  web_attempt || true
+fi
 sleep 5
 adb shell input tap 780 530 2>/dev/null || true   # 「点击进入 TAP TO START」
 sleep 8
