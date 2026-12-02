@@ -1446,6 +1446,11 @@ static void renderLoop() {
         glDrawElements(GL_TRIANGLES, sub.indexCount, GL_UNSIGNED_INT, (void*)(uintptr_t)(sub.firstIndex * 4));
       }
     }
+    if (diagFrameProbe) {
+      uint8_t sp[4] = {0, 0, 0, 0};
+      glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, sp);
+      LOGI("diag after-instances px = %d %d %d %d err=0x%x", sp[0], sp[1], sp[2], sp[3], glGetError());
+    }
     // 可碎木箱 + 补给箱
     for (auto& c : crates) {
       if (!c.alive) continue;
@@ -1657,6 +1662,13 @@ static void renderLoop() {
         glDepthMask(GL_TRUE);
         glDisable(GL_BLEND);
       }
+    }
+    if (diagFrameProbe) {
+      uint8_t sp[4] = {0, 0, 0, 0};
+      glBindFramebuffer(GL_FRAMEBUFFER, sceneFbo);
+      glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, sp);
+      LOGI("diag after-weapon px = %d %d %d %d err=0x%x", sp[0], sp[1], sp[2], sp[3], glGetError());
+      glBindFramebuffer(GL_FRAMEBUFFER, 0);
     }
     // 一次性诊断（第 6 帧）：回读场景离屏图中心像素（此刻武器已画完、仍是场景内容）
     if (diagFrameProbe) {
