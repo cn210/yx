@@ -117,10 +117,9 @@ Inputs:
 18 warnings
 
 > Task :app:checkReleaseAarMetadata
-> Task :app:stripReleaseDebugSymbols
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:compileReleaseNavigationResources
-> Task :app:extractReleaseNativeSymbolTables
+> Task :app:stripReleaseDebugSymbols
 > Task :app:mergeReleaseResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
@@ -129,6 +128,7 @@ Inputs:
 > Task :app:processReleaseManifestForPackage
 > Task :app:processReleaseResources
 > Task :app:dexBuilderRelease
+> Task :app:extractReleaseNativeSymbolTables
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease
@@ -141,20 +141,20 @@ Inputs:
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:mergeReleaseJavaResource
+> Task :app:mergeReleaseNativeDebugMetadata
 > Task :app:optimizeReleaseResources
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeReleaseJavaResource
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
-> Task :app:mergeReleaseNativeDebugMetadata
 > Task :app:assembleRelease
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 1m 1s
+BUILD SUCCESSFUL in 1m 48s
 47 actionable tasks: 47 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html

@@ -1,6 +1,6 @@
 == 文件 ==
--rw-r--r-- 1 runner runner 73828209 Dec  2 15:34 app/build/outputs/apk/debug/app-x86_64-debug.apk
--rw-r--r-- 1 runner runner 67982692 Dec  2 15:36 app/build/outputs/apk/release/app-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner 73829121 Dec  2 15:50 app/build/outputs/apk/debug/app-x86_64-debug.apk
+-rw-r--r-- 1 runner runner 67983300 Dec  2 15:51 app/build/outputs/apk/release/app-arm64-v8a-release.apk
 
 == 包内容 ==
 www 文件数：63
@@ -150,14 +150,14 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 4733c8106d323853ec3cf4e5779a47de15b68db9421175d8e0ef884c54264f49
-Signer #1 certificate SHA-1 digest: 5f9a82fddd1675c9784b1a5707c51e13809a4792
-Signer #1 certificate MD5 digest: 753f312aca4a7ede05d3ebe84022c02e
+Signer #1 certificate SHA-256 digest: dc37ef923292e978341714041fc7cfb53be320307732059e78d96ee6ee64df2c
+Signer #1 certificate SHA-1 digest: 5746aac0a34ba3fd440985e9a361c38a5aae6170
+Signer #1 certificate MD5 digest: eae1e2c053aa73393e3ff50e33b753bb
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: 1db0bb3fc8560ea5dcf24ccb37e9b089759396a9d5e36f24b6d2ae27ea46d180
-Signer #1 public key SHA-1 digest: b20e64255e5d9ba1848e5d752fbe000674896181
-Signer #1 public key MD5 digest: e6b4be66279487e2f6db8da075aca6e1
+Signer #1 public key SHA-256 digest: a7c9a16b5a79b06adf5d45a020beb07349d9bb2116f7b4e14b1f9650b8821428
+Signer #1 public key SHA-1 digest: d9b4c4535f8b5ac52bbc312dd62e08aff301f8e9
+Signer #1 public key MD5 digest: 952f3b00c7eb4903f23c43cb103c02f1
 签名有效 ✔
 -- app/build/outputs/apk/release/app-arm64-v8a-release.apk
 Verifies
@@ -336,7 +336,7 @@ debugRuntimeClasspath - Resolved configuration for runtime for variant: debug
 
 A web-based, searchable dependency report is available by adding the --scan option.
 
-BUILD SUCCESSFUL in 11s
+BUILD SUCCESSFUL in 8s
 1 actionable task: 1 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
 依赖组：androidx.activity androidx.annotation androidx.arch.core androidx.collection androidx.concurrent androidx.core androidx.customview androidx.fragment androidx.lifecycle androidx.loader androidx.profileinstaller androidx.savedstate androidx.startup androidx.tracing androidx.versionedparcelable androidx.viewpager com.google.guava org.godotengine org.jetbrains org.jetbrains.kotlin org.jetbrains.kotlinx 
