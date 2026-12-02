@@ -168,6 +168,7 @@ uniform float uTexWorld;
 uniform vec4 uPtPos[6];
 uniform vec3 uPtCol[6];
 uniform float uVm;
+uniform float uEnvInt;
 out vec4 fragColor;
 
 vec3 perturbNormal(vec3 n, vec3 wp, vec2 uv) {
@@ -228,6 +229,13 @@ void main(){
   vec3 hv = normalize(sun + viewDir);
   float spec = pow(max(dot(n, hv), 0.0), mix(220.0, 18.0, rough)) * mix(0.06, 1.0, uMetalness) * shadow * ndl;
   col += uSunColor * spec + uEmissive;
+  {
+    vec3 rdir = reflect(-viewDir, n);
+    vec3 envCol = mix(vec3(0.10, 0.085, 0.07), vec3(0.35, 0.48, 0.65), rdir.y * 0.5 + 0.5);
+    float fres = pow(1.0 - max(dot(n, viewDir), 0.0), 5.0);
+    vec3 f0 = mix(vec3(0.04), albedo, uMetalness);
+    col += envCol * mix(f0, vec3(1.0), fres) * (1.0 - rough * 0.85) * uEnvInt;
+  }
   float dist = length(vWorld - uCamPos);
   float fogF = smoothstep(26.0, 118.0, dist);
   col = mix(col, vec3(0.047, 0.069, 0.100), fogF);
@@ -260,7 +268,7 @@ void main(){
   d = vec3(cy * d.x + sy * d.z, d.y, -sy * d.x + cy * d.z);
   float u = atan(d.z, d.x) / 6.2831853 + 0.5;
   float v = asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5;
-  fragColor = vec4(texture(uHdr, vec2(u, v)).rgb * 0.42, 1.0);
+  fragColor = vec4(texture(uHdr, vec2(u, v)).rgb * 0.36, 1.0);
 }
 )GLSL";
 
@@ -383,7 +391,7 @@ void main(){
   c = mix(vec3(luma), c, 1.1);
   c = clamp((c - 0.5) * 1.06 + 0.5, 0.0, 1.0);
   float d = distance(vUv, vec2(0.5));
-  c *= mix(0.72, 1.0, smoothstep(0.95, 0.35, d));
+  c *= mix(0.55, 1.0, smoothstep(0.95, 0.35, d));
   fragColor = vec4(c, 1.0);
 }
 )GLSL";
@@ -1431,6 +1439,7 @@ static void renderLoop() {
       glUniformMatrix4fv(uLightVP, 1, GL_FALSE, lightVP.m);
       glUniform3f(uCam, camPos.x, camPos.y, camPos.z);
       glUniform1f(glGetUniformLocation(p, "uVm"), 0.f);
+      glUniform1f(glGetUniformLocation(p, "uEnvInt"), 0.55f);
       {
         static const float ptPos[6][4] = {
           {11.6f, 1.0f, -9.4f, 16}, {-11.9f, 0.9f, 8.2f, 16}, {0.f, 1.1f, -14.6f, 13},
@@ -1552,11 +1561,13 @@ static void renderLoop() {
       glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vp, inst.mat).m);
       glUniformMatrix4fv(uModel, 1, GL_FALSE, inst.mat.m);
       glUniform3f(uEmis, 0, 0, 0);
-      glUniform1f(uMetal, inst.metal); glUniform1f(uRough, inst.rough); glUniform1f(uTexW, 0.f);
+      glUniform1f(uTexW, 0.f);
       setMaps(nullptr);
       glBindVertexArray(inst.model->vao);
       for (auto& sub : inst.model->subs) {
         glUniform4f(uBase, sub.color[0], sub.color[1], sub.color[2], sub.color[3]);
+        glUniform1f(uMetal, sub.metal >= 0 ? sub.metal : inst.metal);
+        glUniform1f(uRough, sub.rough >= 0 ? sub.rough : inst.rough);
         glDrawElements(GL_TRIANGLES, sub.indexCount, GL_UNSIGNED_INT, (void*)(uintptr_t)(sub.firstIndex * 4));
       }
     }
@@ -1623,12 +1634,14 @@ static void renderLoop() {
         glUniformMatrix4fv(uMVP, 1, GL_FALSE, vp.m);
         glUniformMatrix4fv(uModel, 1, GL_FALSE, model.m);
         glUniformMatrix4fv(glGetUniformLocation(skinProg, "uJoints[0]"), (GLsizei)std::min<size_t>(soldierModel.joints.size(), 32), GL_FALSE, jointMats);
-        glUniform3f(uEmis, e.flash * 0.7f, e.flash * 0.15f, e.flash * 0.1f);
-        glUniform1f(uMetal, 0.3f); glUniform1f(uRough, 0.6f); glUniform1f(uTexW, 0.f);
+        glUniform1f(glGetUniformLocation(skinProg, "uEnvInt"), 0.8f);
+        glUniform1f(uTexW, 0.f);
         setMaps(nullptr);
         glBindVertexArray(soldierModel.vao);
         for (auto& sub : soldierModel.subs) {
           glUniform4f(uBase, sub.color[0], sub.color[1], sub.color[2], sub.color[3]);
+          glUniform3f(uEmis, sub.emissive[0] + e.flash * 0.7f, sub.emissive[1] + e.flash * 0.15f, sub.emissive[2] + e.flash * 0.1f);
+          glUniform1f(uMetal, sub.metal); glUniform1f(uRough, sub.rough);
           glDrawElements(GL_TRIANGLES, sub.indexCount, GL_UNSIGNED_INT, (void*)(uintptr_t)(sub.firstIndex * 4));
         }
         glUseProgram(litProg);

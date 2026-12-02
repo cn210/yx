@@ -89,6 +89,8 @@ struct SubMesh {
   uint32_t firstIndex = 0;
   uint32_t indexCount = 0;
   float color[4] = {1, 1, 1, 1};
+  float metal = -1.f;  // <0 表示用调用方的实例参数
+  float rough = -1.f;
 };
 struct Model {
   GLuint vao = 0, vbo = 0, ebo = 0;
@@ -195,6 +197,8 @@ inline void appendNode(const cgltf_data* data, const cgltf_node* node, const flo
         // 武器视图模型不压暗（WeaponViewmodel 保持 glTF 原色），故由调用方区分。
         float dim = dimKit ? 0.62f : 1.0f;
         sub.color[0] = c[0] * dim; sub.color[1] = c[1] * dim; sub.color[2] = c[2] * dim; sub.color[3] = c[3];
+        sub.metal = prim->material->pbr_metallic_roughness.metallic_factor;
+        sub.rough = prim->material->pbr_metallic_roughness.roughness_factor;
       }
       uint32_t base = (uint32_t)verts.size();
       for (size_t vi = 0; vi < posA->count; vi++) {

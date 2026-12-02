@@ -20,7 +20,12 @@ struct SkinVertex {
   float jw[4];
   uint16_t joints[4];
 };
-struct SkinSub { uint32_t firstIndex = 0, indexCount = 0; float color[4] = {1,1,1,1}; };
+struct SkinSub {
+  uint32_t firstIndex = 0, indexCount = 0;
+  float color[4] = {1,1,1,1};
+  float metal = 0.3f, rough = 0.6f;
+  float emissive[3] = {0,0,0};
+};
 
 struct Channel {
   int node = -1;
@@ -216,6 +221,12 @@ inline SkinnedModel load(AssetReader& reader, const char* path) {
       if (prim->material && prim->material->has_pbr_metallic_roughness) {
         const float* c = prim->material->pbr_metallic_roughness.base_color_factor;
         sub.color[0]=c[0]; sub.color[1]=c[1]; sub.color[2]=c[2]; sub.color[3]=c[3];
+        sub.metal = prim->material->pbr_metallic_roughness.metallic_factor;
+        sub.rough = prim->material->pbr_metallic_roughness.roughness_factor;
+        // 网页版：Eye 材质改自发光红（0xff2a10 × 2.2）
+        if (prim->material->name && std::strcmp(prim->material->name, "Eye") == 0) {
+          sub.emissive[0] = 2.2f; sub.emissive[1] = 0.36f; sub.emissive[2] = 0.14f;
+        }
       }
       uint32_t base = (uint32_t)verts.size();
       for (size_t vi = 0; vi < posA->count; vi++) {
