@@ -70,6 +70,7 @@ sleep 10
 dismiss_anr
 adb exec-out screencap -p > "$OUT/native2.png" 2>/dev/null || true
 log "native.png bytes=$(stat -c%s "$OUT/native.png" 2>/dev/null || echo 0)"
+adb logcat -d -s OutpostNative > "$OUT/native-tag.txt" 2>/dev/null || true
 adb logcat -d -v brief > "$OUT/logcat-native.txt" 2>/dev/null || true
 
 ls -l "$OUT" | tee -a "$OUT/run.log"
