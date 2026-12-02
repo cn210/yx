@@ -686,7 +686,7 @@ static void renderLoop() {
   std::vector<Tracer> tracers;
   std::vector<Decal> decals;
   size_t decalCursor = 0;
-  V3 playerPos = {0, 0, 14};
+  V3 playerPos = {0, 0, 16};
   float playerY = 0, playerVy = 0, playerHp = 100;
   bool grounded = true;
   int ammo = 30, reserve = 120;
@@ -777,7 +777,7 @@ static void renderLoop() {
     pickups.push_back({{5.5f, 0.3f, -5.0f}, true, 0});
     pickups.push_back({{-5.5f, 0.3f, 5.0f}, true, 0});
     particles.clear(); tracers.clear(); decals.clear();
-    playerPos = {0, 0, 14}; playerY = 0; playerVy = 0; playerHp = 100;
+    playerPos = {0, 0, 16}; playerY = 0; playerVy = 0; playerHp = 100;
     ammo = 30; reserve = 120; kills = 0; fireTimer = reloadTimer = 0;
   };
 
@@ -983,7 +983,7 @@ static void renderLoop() {
       camPos = {playerPos.x, playerY + 1.72f + std::sin(bobPhase * 2) * 0.016f * std::min(1.f, std::fabs(in.moveX) + std::fabs(in.moveY)), playerPos.z};
       if (playerHp <= 0) {
         respawnTimer -= dt;
-        if (respawnTimer <= 0) { playerHp = 100; playerPos = {0, 0, 14}; playerY = 0; callHud(); }
+        if (respawnTimer <= 0) { playerHp = 100; playerPos = {0, 0, 16}; playerY = 0; callHud(); }
       }
     }
 
