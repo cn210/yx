@@ -85,16 +85,16 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 > Task :app:processDebugManifestForPackage
-> Task :app:processDebugResources
 > Task :app:mergeExtDexDebug
+> Task :app:processDebugResources
+> Task :app:configureCMakeDebug[arm64-v8a]
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
-> Task :app:configureCMakeDebug[arm64-v8a]
 
 > Task :app:buildCMakeDebug[arm64-v8a]
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
-C/C++:  1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1112:32: warning: unused parameter 'e' [-Wunused-parameter]
+C/C++:  1112 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:688:10: warning: unused variable 'decalCursor' [-Wunused-variable]
 C/C++:   688 |   size_t decalCursor = 0;
@@ -111,8 +111,8 @@ C/C++: 4 warnings generated.
 
 > Task :app:buildCMakeDebug[x86_64]
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/x86_64'
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1104:32: warning: unused parameter 'e' [-Wunused-parameter]
-C/C++:  1104 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1112:32: warning: unused parameter 'e' [-Wunused-parameter]
+C/C++:  1112 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:688:10: warning: unused variable 'decalCursor' [-Wunused-variable]
 C/C++:   688 |   size_t decalCursor = 0;
@@ -149,6 +149,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 53s
+BUILD SUCCESSFUL in 59s
 39 actionable tasks: 39 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
