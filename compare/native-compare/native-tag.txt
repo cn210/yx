@@ -1,0 +1,9 @@
+--------- beginning of main
+12-02 16:08:46.282  5310  5310 I OutpostNative: native engine started (full game)
+12-02 16:08:46.579  5310  5358 I OutpostNative: GL vendor=Google (Google Inc.) renderer=Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-02 16:08:46.579  5310  5358 I OutpostNative: software renderer — RT fallback to RGBA8
+12-02 16:08:48.996  5310  5358 I OutpostNative: HDRI loaded 2048x1024
+12-02 16:08:49.157  5310  5358 I OutpostNative: skinned model ok: joints=15 clips=14 height=0.95
+12-02 16:08:49.157  5310  5358 I OutpostNative: N1 full assets: instances=54 enemies=11 colliders=31 soldier=1 weapon=1
+12-02 16:08:49.157  5310  5358 I OutpostNative: EGL + full game ready
+12-02 16:08:49.171  5310  5358 I OutpostNative: framebuffers 1560x678
