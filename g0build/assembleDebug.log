@@ -103,9 +103,9 @@ Installing NDK (Side by side) 27.2.12479018 in /usr/local/lib/android/sdk/ndk/27
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
 > Task :app:mergeDebugResources
+> Task :app:mergeExtDexDebug
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
-> Task :app:mergeExtDexDebug
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 
@@ -117,9 +117,6 @@ Preparing "Install CMake 3.22.1 v.3.22.1".
 Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 "Install CMake 3.22.1 v.3.22.1" complete.
 "Install CMake 3.22.1 v.3.22.1" finished.
-
-> Task :app:processDebugManifestForPackage
-> Task :app:processDebugResources
 
 > Task :app:buildCMakeDebug[arm64-v8a]
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
@@ -137,9 +134,9 @@ C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=st
 C/C++:       |             ^~~~
 C/C++: 4 warnings generated.
 
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
 > Task :app:configureCMakeDebug[x86_64]
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
 
 > Task :app:buildCMakeDebug[x86_64]
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/x86_64'
@@ -157,7 +154,9 @@ C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=st
 C/C++:       |             ^~~~
 C/C++: 4 warnings generated.
 
+> Task :app:dexBuilderDebug
 > Task :app:mergeDebugJniLibFolders
+> Task :app:mergeProjectDexDebug
 
 > Task :app:mergeDebugNativeLibs
 2 files found for path 'lib/arm64-v8a/libc++_shared.so'. This version of the Android Gradle Plugin chooses the file from the app or dynamic-feature module, but this can cause unexpected behavior or errors at runtime. Future versions of the Android Gradle Plugin may throw an error in this case.
@@ -181,6 +180,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 2m 26s
+BUILD SUCCESSFUL in 2m 21s
 39 actionable tasks: 39 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
