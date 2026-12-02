@@ -1,2 +1,2 @@
-12-02 20:24:48.406   523   558 I ActivityManager: Start proc 2694:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
-12-02 20:24:55.045   523   558 I ActivityManager: Start proc 3058:com.google.android.webview:webview_service/u0a136 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-02 22:53:00.747  2218  2631 W org.webrtc.Logging: ConferenceCrashRecorder: Uncaught exception in thread Blocking Thread #1
+12-02 22:53:00.748  2218  2631 W kch     : [Conf] ConferenceCrashRecorder: Uncaught exception in thread Blocking Thread #1
