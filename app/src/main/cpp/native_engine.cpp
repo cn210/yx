@@ -93,7 +93,7 @@ static V3 xformP(const Mat4& m, V3 p) {
           m.m[2]*p.x + m.m[6]*p.y + m.m[10]*p.z + m.m[14]};
 }
 
-static const V3 kSunDir = norm({-0.398f, 0.156f, 0.902f});
+static const V3 kSunDir = norm({-0.4017f, 0.1564f, -0.9023f});
 static const V3 kSunColor = {1.0f, 0.812f, 0.620f};
 static std::mt19937 gRng{std::random_device{}()};
 static float randf(float a, float b) { std::uniform_real_distribution<float> d(a, b); return d(gRng); }
@@ -165,6 +165,8 @@ uniform vec3 uSunDir;
 uniform vec3 uSunColor;
 uniform vec3 uCamPos;
 uniform float uTexWorld;
+uniform vec4 uPtPos[6];
+uniform vec3 uPtCol[6];
 out vec4 fragColor;
 
 vec3 perturbNormal(vec3 n, vec3 wp, vec2 uv) {
@@ -203,15 +205,21 @@ void main(){
   vec3 sun = normalize(uSunDir);
   float ndl = max(dot(n, sun), 0.0);
   float shadow = shadowFactor(vLightPos);
-  vec3 hemi = mix(vec3(0.14, 0.12, 0.09), vec3(0.44, 0.58, 0.72), n.y * 0.5 + 0.5) * 0.55;
-  vec3 ambSky = vec3(0.30, 0.36, 0.44) * 0.35;
+  vec3 hemi = mix(vec3(0.017, 0.011, 0.007), vec3(0.163, 0.294, 0.482), n.y * 0.5 + 0.5) * 0.30;
+  vec3 ambSky = vec3(0.10, 0.13, 0.17) * 0.55;
   vec3 col = albedo * (hemi + ambSky + uSunColor * 3.0 * ndl * shadow * (1.0 - uMetalness * 0.85));
+  for (int i = 0; i < 6; i++) {
+    vec3 lv = uPtPos[i].xyz - vWorld;
+    float dl = length(lv);
+    float att = pow(clamp(1.0 - pow(dl / uPtPos[i].w, 4.0), 0.0, 1.0), 2.0) / max(dl * dl, 0.05);
+    col += albedo * uPtCol[i] * att * max(dot(n, lv / max(dl, 0.001)), 0.0) * shadow;
+  }
   vec3 hv = normalize(sun + viewDir);
   float spec = pow(max(dot(n, hv), 0.0), mix(220.0, 18.0, rough)) * mix(0.06, 1.0, uMetalness) * shadow * ndl;
   col += uSunColor * spec + uEmissive;
   float dist = length(vWorld - uCamPos);
   float fogF = smoothstep(26.0, 118.0, dist);
-  col = mix(col, vec3(0.14, 0.17, 0.21), fogF);
+  col = mix(col, vec3(0.047, 0.069, 0.100), fogF);
   fragColor = vec4(col, 1.0);
 }
 )GLSL";
@@ -241,7 +249,7 @@ void main(){
   d = vec3(cy * d.x + sy * d.z, d.y, -sy * d.x + cy * d.z);
   float u = atan(d.z, d.x) / 6.2831853 + 0.5;
   float v = asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5;
-  fragColor = vec4(texture(uHdr, vec2(u, v)).rgb * 0.62, 1.0);
+  fragColor = vec4(texture(uHdr, vec2(u, v)).rgb * 0.50, 1.0);
 }
 )GLSL";
 
@@ -329,7 +337,7 @@ out vec4 fragColor;
 void main(){
   vec3 c = texture(uTex, vUv).rgb;
   float l = max(max(c.r, c.g), c.b);
-  fragColor = vec4(c * smoothstep(1.0, 1.6, l), 1.0);
+  fragColor = vec4(c * smoothstep(1.05, 1.7, l), 1.0);
 }
 )GLSL";
 static const char* kBlurFrag = R"GLSL(#version 300 es
@@ -357,9 +365,12 @@ uniform sampler2D uBloom;
 out vec4 fragColor;
 vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 void main(){
-  vec3 c = texture(uScene, vUv).rgb + texture(uBloom, vUv).rgb * 0.55;
-  c = aces(c * 1.05);
+  vec3 c = texture(uScene, vUv).rgb + texture(uBloom, vUv).rgb * 0.32;
+  c = aces(c * 1.0);
   c = pow(c, vec3(1.0 / 2.2));
+  float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  c = mix(vec3(luma), c, 1.1);
+  c = clamp((c - 0.5) * 1.06 + 0.5, 0.0, 1.0);
   float d = distance(vUv, vec2(0.5));
   c *= mix(0.72, 1.0, smoothstep(0.95, 0.35, d));
   fragColor = vec4(c, 1.0);
@@ -676,6 +687,8 @@ static void renderLoop() {
   nassets::Model weaponModel;
   nskin::SkinnedModel soldierModel;
   bool assetsLoaded = false;
+  struct SkyBox { Mat4 mat; float col[3]; float emis[3]; };
+  std::vector<SkyBox> skyBoxes;
 
   // 游戏状态（每上下文重置）
   std::vector<AABB> colliders;
@@ -774,8 +787,10 @@ static void renderLoop() {
     for (auto& c : cspots) { Crate cr; cr.pos = {c[0], 0.31f, c[1]}; cr.yaw = randf(0, 3.f); crates.push_back(cr); }
     pickups.clear();
     // 弹药补给点（网页版 ammoSpots 的代表位置）
-    pickups.push_back({{5.5f, 0.3f, -5.0f}, true, 0});
-    pickups.push_back({{-5.5f, 0.3f, 5.0f}, true, 0});
+    pickups.push_back({{-3.6f, 0.4f, -3.0f}, true, 0});
+    pickups.push_back({{3.4f, 0.4f, -7.4f}, true, 0});
+    pickups.push_back({{13.5f, 0.18f, 4.5f}, true, 0});
+    pickups.push_back({{-13.0f, 0.18f, 11.0f}, true, 0});
     particles.clear(); tracers.clear(); decals.clear();
     playerPos = {0, 0, 16}; playerY = 0; playerVy = 0; playerHp = 100;
     ammo = 30; reserve = 120; kills = 0; fireTimer = reloadTimer = 0;
@@ -808,11 +823,87 @@ static void renderLoop() {
       nameList.emplace_back(n);
     }
     buildInstances(models, nameList, instances);
-    weaponModel = loadGlb(g.assets, "www/assets/models/weapons/AR_4.glb");
+    weaponModel = loadGlb(g.assets, "www/assets/models/weapons/AR_4.glb", false);
     AssetReaderImpl reader;
     soldierModel = nskin::load(reader, "www/assets/models/enemies/Enemy_2Legs_Gun.glb");
-    spawnWorld();
-    LOGI("N1 full assets: instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
+    // ---- 远景天际线（复刻 LevelBuilder._buildSkyline，种子 11 的 LCG 保证布局一致）----
+    {
+      uint32_t seed = 11;
+      auto rng = [&]() { seed = seed * 1664525u + 1013904223u; return (float)(seed / 4294967296.0); };
+      auto addSky = [&](Mat4 m, float r, float g, float b, float er, float eg, float eb) {
+        SkyBox sb; sb.mat = m; sb.col[0]=r; sb.col[1]=g; sb.col[2]=b; sb.emis[0]=er; sb.emis[1]=eg; sb.emis[2]=eb;
+        skyBoxes.push_back(sb);
+      };
+      auto boxAt = [&](float x, float y, float z, float ry, float sx, float sy, float sz) {
+        return mul(translate(x, y, z), mul(rotY(ry), scaleM(sx, sy, sz)));
+      };
+      // 围墙外仓库（北侧环带）+ 女儿墙 + 亮窗
+      for (int i = 0; i < 9; i++) {
+        float angle = -0.5f + (i / 8.f) * 3.0f;
+        float radius = 40 + rng() * 16, hgt = 7 + rng() * 9, wid = 12 + rng() * 14;
+        float bx = std::sin(angle) * radius, bz = std::cos(angle) * radius - 6;
+        addSky(boxAt(bx, hgt / 2 - 0.4f, bz, angle, wid, hgt, wid * 0.7f), 0.024f, 0.033f, 0.042f, 0, 0, 0);
+        const float par[4][4] = {{0, -wid*0.35f, wid*1.04f, 0.3f}, {0, wid*0.35f, wid*1.04f, 0.3f},
+                                 {-wid*0.52f, 0, 0.3f, wid*0.74f}, {wid*0.52f, 0, 0.3f, wid*0.74f}};
+        for (auto& q : par)
+          addSky(mul(translate(bx, hgt - 0.1f, bz), mul(rotY(angle), mul(translate(q[0], 0, q[1]), scaleM(q[2], 0.9f, q[3])))),
+                 0.024f, 0.033f, 0.042f, 0, 0, 0);
+        int winCount = 2 + (int)(rng() * 4);
+        for (int k = 0; k < winCount; k++) {
+          float wx = bx + std::cos(angle) * (wid * 0.36f) - std::sin(angle) * (k - winCount / 2.f) * 2.2f;
+          float wz = bz - std::sin(angle) * (wid * 0.36f) - std::cos(angle) * (k - winCount / 2.f) * 2.2f;
+          float wy = hgt * 0.32f - 0.4f + k * 0.9f;
+          addSky(boxAt(wx, wy, wz, angle, 1.3f, 0.8f, 0.06f), 0.02f, 0.02f, 0.02f, 1.4f, 0.76f, 0.29f);
+        }
+      }
+      // 远景城市剪影
+      for (int i = 0; i < 34; i++) {
+        float angle = (i / 34.f) * 6.28318f;
+        float radius = 78 + rng() * 42, hgt = 10 + rng() * 40, wid = 6 + rng() * 12;
+        float depth = wid * (0.7f + rng() * 0.7f);
+        float ry = rng() * 3.14159f;
+        addSky(boxAt(std::sin(angle) * radius, hgt / 2 - 1, std::cos(angle) * radius, ry, wid, hgt, depth),
+               0.012f, 0.018f, 0.024f, 0, 0, 0);
+      }
+      // 瞭望塔 (0,0,-19.5)
+      {
+        float tx = 0, tz = -19.5f;
+        for (float ox : {-1.1f, 1.1f}) for (float oz : {-1.1f, 1.1f})
+          addSky(boxAt(tx + ox, 4.2f, tz + oz, 0, 0.22f, 8.4f, 0.22f), 0.043f, 0.055f, 0.066f, 0, 0, 0);
+        for (float y = 1.4f; y < 8; y += 1.6f) {
+          addSky(boxAt(tx, y, tz - 1.1f, 0, 2.5f, 0.1f, 0.1f), 0.043f, 0.055f, 0.066f, 0, 0, 0);
+          addSky(boxAt(tx, y, tz + 1.1f, 0, 2.5f, 0.1f, 0.1f), 0.043f, 0.055f, 0.066f, 0, 0, 0);
+          addSky(boxAt(tx - 1.1f, y, tz, 0, 0.1f, 0.1f, 2.5f), 0.043f, 0.055f, 0.066f, 0, 0, 0);
+          addSky(boxAt(tx + 1.1f, y, tz, 0, 0.1f, 0.1f, 2.5f), 0.043f, 0.055f, 0.066f, 0, 0, 0);
+        }
+        addSky(boxAt(tx, 9.0f, tz, 0, 2.6f, 1.5f, 2.6f), 0.043f, 0.055f, 0.066f, 0, 0, 0);
+        addSky(boxAt(tx, 9.15f, tz, 0, 2.66f, 0.55f, 2.66f), 0.02f, 0.02f, 0.02f, 1.6f, 1.12f, 0.57f);
+        addSky(boxAt(tx, 10.1f, tz, 0, 0.36f, 0.36f, 0.36f), 0.05f, 0.01f, 0.01f, 6.f, 0.35f, 0.28f);
+        addSky(boxAt(tx, 11.4f, tz, 0, 0.1f, 3.2f, 0.1f), 0.043f, 0.055f, 0.066f, 0, 0, 0);
+      }
+      // 场外高杆灯
+      for (auto& lp : {std::pair<float,float>{-30,-26}, {30,-26}, {-30,22}, {30,22}}) {
+        addSky(boxAt(lp.first, 7.5f, lp.second, 0, 0.4f, 15, 0.4f), 0.030f, 0.038f, 0.045f, 0, 0, 0);
+        addSky(boxAt(lp.first, 15, lp.second, 0, 2.6f, 0.3f, 1.0f), 0.030f, 0.038f, 0.045f, 0, 0, 0);
+        for (float dx : {-0.9f, 0.f, 0.9f})
+          addSky(boxAt(lp.first + dx, 14.8f, lp.second, 0, 0.55f, 0.1f, 0.6f), 0.03f, 0.03f, 0.03f, 8.f, 7.f, 5.f);
+      }
+      // 场内灯柱（杆 + 发光帽）
+      const float posts[6][4] = {{11.6f,-9.4f,0,0.85f},{-11.9f,8.2f,1,0.7f},{0,-14.6f,0,1.0f},
+                                 {-7.2f,-15.4f,0,0.8f},{7.4f,-15.0f,0,0.85f},{-16.0f,-1.0f,1,0.75f}};
+      for (auto& q : posts) {
+        addSky(boxAt(q[0], q[3] / 2, q[1], 0, 0.12f, q[3], 0.12f), 0.025f, 0.030f, 0.034f, 0, 0, 0);
+        if (q[2] < 0.5f) addSky(boxAt(q[0], q[3] + 0.05f, q[1], 0, 0.2f, 0.2f, 0.2f), 0.02f, 0.02f, 0.02f, 0.18f, 1.23f, 1.6f);
+        else addSky(boxAt(q[0], q[3] + 0.05f, q[1], 0, 0.2f, 0.2f, 0.2f), 0.02f, 0.02f, 0.02f, 1.4f, 0.36f, 0.03f);
+      }
+      // 平台边缘青色发光压条（PLATFORM (0,0.22,-5) 半边 8）
+      for (int e = 0; e < 4; e++) {
+        Mat4 m = e < 2 ? boxAt(0, 0.24f, -5 + (e == 0 ? 7.94f : -7.94f), 0, 15.8f, 0.035f, 0.05f)
+                       : boxAt(e == 2 ? 7.94f : -7.94f, 0.24f, -5, 0, 0.05f, 0.035f, 15.8f);
+        addSky(m, 0.02f, 0.02f, 0.02f, 0.13f, 0.88f, 1.15f);
+      }
+    }
+    spawnWorld(); instances=%zu enemies=%zu colliders=%zu soldier=%d weapon=%d",
          instances.size(), enemies.size(), colliders.size(), (int)soldierModel.ok, (int)weaponModel.ok);
     assetsLoaded = true;
   };
@@ -1327,6 +1418,16 @@ static void renderLoop() {
       uCam = glGetUniformLocation(p, "uCamPos");
       glUniformMatrix4fv(uLightVP, 1, GL_FALSE, lightVP.m);
       glUniform3f(uCam, camPos.x, camPos.y, camPos.z);
+      {
+        static const float ptPos[6][4] = {
+          {11.6f, 1.0f, -9.4f, 16}, {-11.9f, 0.9f, 8.2f, 16}, {0.f, 1.1f, -14.6f, 13},
+          {0.f, 9.2f, -19.5f, 34}, {30.f, 15.f, 22.f, 58}, {-30.f, 15.f, 22.f, 58}};
+        static const float ptCol[6][3] = {
+          {2.21f, 11.76f, 17.f}, {19.f, 3.87f, 0.86f}, {1.41f, 2.95f, 10.f},
+          {52.f, 36.4f, 18.5f}, {150.f, 130.7f, 94.5f}, {150.f, 130.7f, 94.5f}};
+        glUniform4fv(glGetUniformLocation(p, "uPtPos[0]"), 6, &ptPos[0][0]);
+        glUniform3fv(glGetUniformLocation(p, "uPtCol[0]"), 6, &ptCol[0][0]);
+      }
       glActiveTexture(GL_TEXTURE3); glBindTexture(GL_TEXTURE_2D, shadowTex);
     };
     auto setMaps = [&](const TexSet* ts) {
@@ -1451,6 +1552,16 @@ static void renderLoop() {
       glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, sp);
       LOGI("diag after-instances px = %d %d %d %d err=0x%x", sp[0], sp[1], sp[2], sp[3], glGetError());
     }
+    for (auto& sb : skyBoxes) {
+      glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vp, sb.mat).m);
+      glUniformMatrix4fv(uModel, 1, GL_FALSE, sb.mat.m);
+      glUniform4f(uBase, sb.col[0], sb.col[1], sb.col[2], 1);
+      glUniform3f(uEmis, sb.emis[0], sb.emis[1], sb.emis[2]);
+      glUniform1f(uMetal, 0.25f); glUniform1f(uRough, 0.8f); glUniform1f(uTexW, 0.f);
+      setMaps(nullptr);
+      glBindVertexArray(cubeVao);
+      glDrawArrays(GL_TRIANGLES, 0, 36);
+    }
     // 可碎木箱 + 补给箱
     for (auto& c : crates) {
       if (!c.alive) continue;
@@ -1466,14 +1577,21 @@ static void renderLoop() {
     }
     for (auto& p : pickups) {
       if (!p.active) continue;
-      Mat4 model = mul(translate(p.pos.x, p.pos.y + std::sin(bobPhase * 0.4f) * 0.03f, p.pos.z), mul(rotY(bobPhase * 0.3f), scaleM(0.5f, 0.3f, 0.5f)));
+      float bobY = std::sin(bobPhase * 0.4f) * 0.03f;
+      Mat4 model = mul(translate(p.pos.x, p.pos.y + bobY, p.pos.z), mul(rotY(bobPhase * 0.3f), scaleM(0.62f, 0.36f, 0.4f)));
       glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vp, model).m);
       glUniformMatrix4fv(uModel, 1, GL_FALSE, model.m);
-      glUniform4f(uBase, 0.29f, 0.31f, 0.25f, 1);
-      glUniform3f(uEmis, 0.05f, 0.2f, 0.08f);
+      glUniform4f(uBase, 0.073f, 0.085f, 0.052f, 1);
+      glUniform3f(uEmis, 0, 0, 0);
       glUniform1f(uMetal, 0.35f); glUniform1f(uRough, 0.6f); glUniform1f(uTexW, 0.f);
       setMaps(nullptr);
       glBindVertexArray(cubeVao);
+      glDrawArrays(GL_TRIANGLES, 0, 36);
+      Mat4 stripe = mul(translate(p.pos.x, p.pos.y + bobY + 0.12f, p.pos.z), mul(rotY(bobPhase * 0.3f), scaleM(0.64f, 0.07f, 0.42f)));
+      glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vp, stripe).m);
+      glUniformMatrix4fv(uModel, 1, GL_FALSE, stripe.m);
+      glUniform4f(uBase, 0.03f, 0.02f, 0.01f, 1);
+      glUniform3f(uEmis, 2.2f, 0.56f, 0.05f);
       glDrawArrays(GL_TRIANGLES, 0, 36);
     }
 

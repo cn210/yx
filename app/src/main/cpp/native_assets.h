@@ -102,7 +102,7 @@ struct Vertex { float px, py, pz, nx, ny, nz, u, v; };
 
 inline void appendNode(const cgltf_data* data, const cgltf_node* node, const float* parent, std::vector<Vertex>& verts, std::vector<uint32_t>& idx, Model& model);
 
-inline Model loadGlb(AAssetManager* mgr, const char* path) {
+inline Model loadGlb(AAssetManager* mgr, const char* path, bool dimKit = true) {
   Model model;
   auto bytes = readAsset(mgr, path);
   if (bytes.empty()) return model;
@@ -190,8 +190,10 @@ inline void appendNode(const cgltf_data* data, const cgltf_node* node, const flo
       sub.firstIndex = (uint32_t)indices.size();
       if (prim->material && prim->material->has_pbr_metallic_roughness) {
         const float* c = prim->material->pbr_metallic_roughness.base_color_factor;
-        // 网页版 kitMaterial：源颜色 ×0.62 压暗（见 LevelBuilder），原生侧保持一致
-        sub.color[0] = c[0] * 0.62f; sub.color[1] = c[1] * 0.62f; sub.color[2] = c[2] * 0.62f; sub.color[3] = c[3];
+        // 网页版 kitMaterial 对关卡套件源颜色 ×0.62 压暗（见 LevelBuilder）；
+        // 武器视图模型不压暗（WeaponViewmodel 保持 glTF 原色），故由调用方区分。
+        float dim = dimKit ? 0.62f : 1.0f;
+        sub.color[0] = c[0] * dim; sub.color[1] = c[1] * dim; sub.color[2] = c[2] * dim; sub.color[3] = c[3];
       }
       uint32_t base = (uint32_t)verts.size();
       for (size_t vi = 0; vi < posA->count; vi++) {
