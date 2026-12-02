@@ -48,7 +48,12 @@ inline GLuint loadImageTex(AAssetManager* mgr, const char* path, bool srgb) {
   int w, h, ch;
   stbi_set_flip_vertically_on_load(1);
   uint8_t* px = stbi_load_from_memory(bytes.data(), (int)bytes.size(), &w, &h, &ch, 4);
-  if (!px) return 0;
+  if (!px) { __android_log_print(ANDROID_LOG_ERROR, "OutpostNative", "stb decode FAILED: %s", path); return 0; }
+  {
+    long sum = 0; long n = (long)w * h * 4;
+    for (long i = 0; i < n; i += 4096) sum += px[i];
+    __android_log_print(ANDROID_LOG_INFO, "OutpostNative", "tex %s %dx%d bytes=%zu avgR~%ld", path, w, h, bytes.size(), n > 0 ? sum * 4096 / n : 0);
+  }
   GLuint t = makeTex(px, w, h, srgb);
   stbi_image_free(px);
   return t;
@@ -61,7 +66,12 @@ inline GLuint loadHdrTex(AAssetManager* mgr, const char* path) {
   int w, h, ch;
   stbi_set_flip_vertically_on_load(0);
   float* px = stbi_loadf_from_memory(bytes.data(), (int)bytes.size(), &w, &h, &ch, 3);
-  if (!px) return 0;
+  if (!px) { __android_log_print(ANDROID_LOG_ERROR, "OutpostNative", "hdr decode FAILED: %s", path); return 0; }
+  {
+    double sum = 0; long n = (long)w * h * 3;
+    for (long i = 0; i < n; i += 3000) sum += px[i];
+    __android_log_print(ANDROID_LOG_INFO, "OutpostNative", "hdr %s %dx%d bytes=%zu avg~%.3f", path, w, h, bytes.size(), n > 0 ? sum * 3000.0 / n : 0);
+  }
   GLuint t; glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
