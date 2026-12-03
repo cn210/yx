@@ -31,6 +31,8 @@ android {
 
     lint {
         checkReleaseBuilds = false
+        // lint 自带 BidiSpoofing 检测器在当前 JDK 上解析注释会崩（NoSuchMethodError: List.removeLast），禁用这一项
+        disable += "BidiSpoofing"
     }
 
     signingConfigs {
