@@ -83,11 +83,13 @@ Daemon will be stopped at the end of the build
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :app:processDebugMainManifest
-> Task :app:mergeExtDexDebug
 > Task :app:processDebugManifest
-> Task :app:configureCMakeDebug[arm64-v8a]
 > Task :app:processDebugManifestForPackage
 > Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:configureCMakeDebug[arm64-v8a]
 
 > Task :app:buildCMakeDebug[arm64-v8a]
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
@@ -108,8 +110,6 @@ C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=st
 C/C++:       |             ^~~~
 C/C++: 5 warnings generated.
 
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
 > Task :app:configureCMakeDebug[x86_64]
 
 > Task :app:buildCMakeDebug[x86_64]
@@ -155,6 +155,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 54s
+BUILD SUCCESSFUL in 57s
 39 actionable tasks: 39 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
