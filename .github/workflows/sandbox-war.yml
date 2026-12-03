@@ -95,10 +95,11 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE/sandbox-war"
           mkdir -p build
-          /tmp/Godot_v4.7.2-stable_linux.x86_64 --headless --export-release "Linux" build/sandbox-war.x86_64 2>&1 | tail -5
+          /tmp/Godot_v4.7.2-stable_linux.x86_64 --headless --export-release "Linux" build/sandbox-war.x86_64 > /tmp/export-linux.log 2>&1; echo "export exit=$?"; tail -20 /tmp/export-linux.log
           ls -la build/
           # 软件渲染(xvfb+lavapipe)跑基准：帧率为 CI 软件渲染数字，真机需另测（README 已注明）
-          timeout 300 xvfb-run -a -s "-screen 0 1280x720x24" ./build/sandbox-war.x86_64 --rendering-driver opengl3 --benchmark || true
+          timeout 300 xvfb-run -a -s "-screen 0 1280x720x24" ./build/sandbox-war.x86_64 --rendering-driver opengl3 --benchmark > /tmp/bench-run.log 2>&1 || true
+          tail -40 /tmp/bench-run.log
           UD="$HOME/.local/share/godot/app_userdata/Sandbox War"
           echo "--- benchmark.txt ---"; cat "$UD/benchmark.txt" || echo MISSING
           mkdir -p "$GITHUB_WORKSPACE/evidence"
@@ -108,12 +109,14 @@ jobs:
           if [ -d "$GITHUB_WORKSPACE/evidence/frames" ]; then
             ffmpeg -y -framerate 2 -i "$GITHUB_WORKSPACE/evidence/frames/frame_%03d.png" -pix_fmt yuv420p "$GITHUB_WORKSPACE/evidence/charge.mp4" 2>&1 | tail -2 || true
           fi
+          mkdir -p "$GITHUB_WORKSPACE/evidence/logs"
+          cp /tmp/export-linux.log /tmp/bench-run.log "$GITHUB_WORKSPACE/evidence/logs/" 2>/dev/null || true
           ls -la "$GITHUB_WORKSPACE/evidence"
 
       - name: Export Android APK + sign
         run: |
           cd "$GITHUB_WORKSPACE/sandbox-war"
-          /tmp/Godot_v4.7.2-stable_linux.x86_64 --headless --export-release "Android" build/sandbox-war.apk 2>&1 | tail -5
+          /tmp/Godot_v4.7.2-stable_linux.x86_64 --headless --export-release "Android" build/sandbox-war.apk > /tmp/android-export.log 2>&1; echo "android export exit=$?"; tail -30 /tmp/android-export.log
           ls -la build/
           BT=$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
           keytool -genkeypair -keystore /tmp/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" 2>/dev/null
@@ -128,6 +131,7 @@ jobs:
           mkdir -p /tmp/pub
           cp "$GITHUB_WORKSPACE/sandbox-war/build/sandbox-war.apk" /tmp/pub/ 2>/dev/null || echo "APK MISSING" > /tmp/pub/APK_MISSING.txt
           cp -r "$GITHUB_WORKSPACE/evidence" /tmp/pub/ 2>/dev/null || true
+          mkdir -p /tmp/pub/logs && cp /tmp/android-export.log /tmp/ndk-install.log /tmp/pub/logs/ 2>/dev/null || true
           printf 'run %s\nsha %s\nbuilt %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$(date -u +%FT%TZ)" > /tmp/pub/_meta.txt
           cd /tmp/pub
           git init -q -b pub
