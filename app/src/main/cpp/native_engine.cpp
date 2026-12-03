@@ -200,7 +200,7 @@ void main(){
     vec3 hemiVm = mix(vec3(0.024, 0.012, 0.005), vec3(0.345, 0.578, 1.0), n.y * 0.5 + 0.5) * 0.95;
     float d1 = max(dot(n, normalize(vec3(-1.2, 1.6, 0.9) - vWorld)), 0.0);
     float d2 = max(dot(n, normalize(vec3(1.4, -0.5, -0.8) - vWorld)), 0.0);
-    vec3 col = albedo * (hemiVm + vec3(0.30, 0.38, 0.50) * 0.42 + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) * 0.62 + uEmissive;
+    vec3 col = albedo * (hemiVm + vec3(0.30, 0.38, 0.50) * 0.42 + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) * 0.45 + uEmissive;
     fragColor = vec4(col, 1.0);
     return;
   }
@@ -225,7 +225,7 @@ void main(){
   for (int i = 0; i < 6; i++) {
     vec3 lv = uPtPos[i].xyz - vWorld;
     float dl = length(lv);
-    float att = pow(clamp(1.0 - pow(dl / uPtPos[i].w, 4.0), 0.0, 1.0), 2.0) / max(dl * dl, 0.05);
+    float att = pow(clamp(1.0 - pow(dl / uPtPos[i].w, 4.0), 0.0, 1.0), 2.0) / max(dl * dl, 2.25);
     col += albedo * uPtCol[i] * att * max(dot(n, lv / max(dl, 0.001)), 0.0) * uShade;
   }
   vec3 hv = normalize(sun + viewDir);
@@ -1562,6 +1562,8 @@ static void renderLoop() {
       glBindVertexArray(cubeVao);
       glDrawArrays(GL_TRIANGLES, 0, 36);
     }
+    glEnable(GL_CULL_FACE);
+    glCullFace(GL_BACK);
     for (auto& inst : instances) {
       if (!inst.model) continue;
       glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vp, inst.mat).m);
@@ -1577,6 +1579,7 @@ static void renderLoop() {
         glDrawElements(GL_TRIANGLES, sub.indexCount, GL_UNSIGNED_INT, (void*)(uintptr_t)(sub.firstIndex * 4));
       }
     }
+    glDisable(GL_CULL_FACE);
     for (auto& sb : skyBoxes) {
       glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vp, sb.mat).m);
       glUniformMatrix4fv(uModel, 1, GL_FALSE, sb.mat.m);
