@@ -62,9 +62,20 @@ jobs:
           git clone --depth 1 -b 4.5 https://github.com/godotengine/godot-cpp.git godot-cpp
           cd godot-cpp && git submodule update --init --depth 1 || true
           cd ..
-          scons platform=linux target=template_release arch=x86_64 -j4
-          scons platform=android target=template_release arch=arm64 -j4
+          scons platform=linux target=template_release arch=x86_64 -j4 2>&1 | tee /tmp/unitcore-linux.log | tail -40
+          scons platform=android target=template_release arch=arm64 -j4 2>&1 | tee /tmp/unitcore-android.log | tail -40
           ls -la bin/
+
+      - name: Upload UnitCore build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unitcore-build-logs
+          path: |
+            /tmp/unitcore-linux.log
+            /tmp/unitcore-android.log
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Import project (headless check)
         run: |

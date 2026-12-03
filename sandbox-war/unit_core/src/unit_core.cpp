@@ -2,6 +2,8 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <unordered_map>
+#include <vector>
+#include <algorithm>
 #include <cmath>
 
 using namespace godot;
