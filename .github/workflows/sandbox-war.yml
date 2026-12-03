@@ -71,7 +71,7 @@ jobs:
           cd ..
           set -o pipefail
           scons platform=linux target=template_release arch=x86_64 -j4 2>&1 | tee /tmp/unitcore-linux.log | tail -40
-          scons platform=android target=template_release arch=arm64 -j4 2>&1 | tee /tmp/unitcore-android.log | tail -40
+          scons platform=android target=template_release arch=arm64 ndk_version=27.2.12479018 -j4 2>&1 | tee /tmp/unitcore-android.log | tail -40
           ls -la bin/
 
       - name: Publish build logs to ci-logs branch
