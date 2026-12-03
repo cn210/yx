@@ -1,25 +1,25 @@
 --------- beginning of main
-12-03 02:05:52.497  6745  6745 I OutpostNative: native engine started (full game)
-12-03 02:05:52.611  6745  6803 I OutpostNative: GL vendor=Google (Google Inc.) renderer=Android Emulator OpenGL ES Translator (Google SwiftShader)
-12-03 02:05:52.611  6745  6803 I OutpostNative: software renderer — RT fallback to RGBA8
-12-03 02:05:53.893  6745  6803 I OutpostNative: tex www/assets/textures/ground/color.jpg 512x512 bytes=76360 avgR~96
-12-03 02:05:53.956  6745  6803 I OutpostNative: tex www/assets/textures/ground/normal.jpg 512x512 bytes=135650 avgR~125
-12-03 02:05:54.010  6745  6803 I OutpostNative: tex www/assets/textures/ground/roughness.jpg 256x256 bytes=16396 avgR~174
-12-03 02:05:54.075  6745  6803 I OutpostNative: tex www/assets/textures/concrete/color.jpg 512x512 bytes=63047 avgR~136
-12-03 02:05:54.138  6745  6803 I OutpostNative: tex www/assets/textures/concrete/normal.jpg 512x512 bytes=143744 avgR~129
-12-03 02:05:54.169  6745  6803 I OutpostNative: tex www/assets/textures/concrete/roughness.jpg 256x256 bytes=19253 avgR~149
-12-03 02:05:54.177  6745  6803 I OutpostNative: tex www/assets/textures/brick/color.jpg 512x512 bytes=59042 avgR~124
-12-03 02:05:54.194  6745  6803 I OutpostNative: tex www/assets/textures/brick/normal.jpg 512x512 bytes=66215 avgR~118
-12-03 02:05:54.211  6745  6803 I OutpostNative: tex www/assets/textures/brick/roughness.jpg 256x256 bytes=8113 avgR~150
-12-03 02:05:54.218  6745  6803 I OutpostNative: tex www/assets/textures/metal/color.jpg 512x512 bytes=57942 avgR~110
-12-03 02:05:54.220  6745  6803 I OutpostNative: tex www/assets/textures/metal/normal.jpg 512x512 bytes=3359 avgR~128
-12-03 02:05:54.236  6745  6803 I OutpostNative: tex www/assets/textures/metal/roughness.jpg 256x256 bytes=11880 avgR~38
-12-03 02:05:54.387  6745  6803 I OutpostNative: hdr www/assets/hdri/puresky_evening_srgb.hdr 2048x1024 bytes=3614377 avg~0.408
-12-03 02:05:54.399  6745  6803 I OutpostNative: HDRI loaded 2048x1024
-12-03 02:05:54.399  6745  6803 I OutpostNative: tex www/assets/textures/fx/spark.png 256x256 bytes=3808 avgR~0
-12-03 02:05:54.423  6745  6803 I OutpostNative: tex www/assets/textures/fx/bullet_hole.png 256x256 bytes=29741 avgR~0
-12-03 02:05:54.430  6745  6803 I OutpostNative: tex www/assets/textures/fx/muzzle_flash.png 512x256 bytes=6292 avgR~0
-12-03 02:05:54.530  6745  6803 I OutpostNative: skinned model ok: joints=15 clips=14 height=0.95
-12-03 02:05:54.530  6745  6803 I OutpostNative: N1 full assets: instances=54 enemies=11 colliders=31 soldier=1 weapon=1
-12-03 02:05:54.530  6745  6803 I OutpostNative: EGL + full game ready
-12-03 02:05:54.532  6745  6803 I OutpostNative: framebuffers 1560x678
+12-03 02:29:03.404  6890  6890 I OutpostNative: native engine started (full game)
+12-03 02:29:03.487  6890  6917 I OutpostNative: GL vendor=Google (Google Inc.) renderer=Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-03 02:29:03.487  6890  6917 I OutpostNative: software renderer — RT fallback to RGBA8
+12-03 02:29:03.548  6890  6917 I OutpostNative: tex www/assets/textures/ground/color.jpg 512x512 bytes=76360 avgR~96
+12-03 02:29:03.560  6890  6917 I OutpostNative: tex www/assets/textures/ground/normal.jpg 512x512 bytes=135650 avgR~125
+12-03 02:29:03.622  6890  6917 I OutpostNative: tex www/assets/textures/ground/roughness.jpg 256x256 bytes=16396 avgR~174
+12-03 02:29:03.632  6890  6917 I OutpostNative: tex www/assets/textures/concrete/color.jpg 512x512 bytes=63047 avgR~136
+12-03 02:29:03.637  6890  6917 I OutpostNative: tex www/assets/textures/concrete/normal.jpg 512x512 bytes=143744 avgR~129
+12-03 02:29:03.651  6890  6917 I OutpostNative: tex www/assets/textures/concrete/roughness.jpg 256x256 bytes=19253 avgR~149
+12-03 02:29:03.721  6890  6917 I OutpostNative: tex www/assets/textures/brick/color.jpg 512x512 bytes=59042 avgR~124
+12-03 02:29:03.780  6890  6917 I OutpostNative: tex www/assets/textures/brick/normal.jpg 512x512 bytes=66215 avgR~118
+12-03 02:29:03.799  6890  6917 I OutpostNative: tex www/assets/textures/brick/roughness.jpg 256x256 bytes=8113 avgR~150
+12-03 02:29:03.862  6890  6917 I OutpostNative: tex www/assets/textures/metal/color.jpg 512x512 bytes=57942 avgR~110
+12-03 02:29:03.872  6890  6917 I OutpostNative: tex www/assets/textures/metal/normal.jpg 512x512 bytes=3359 avgR~128
+12-03 02:29:03.940  6890  6917 I OutpostNative: tex www/assets/textures/metal/roughness.jpg 256x256 bytes=11880 avgR~38
+12-03 02:29:04.110  6890  6917 I OutpostNative: hdr www/assets/hdri/puresky_evening_srgb.hdr 2048x1024 bytes=3614377 avg~0.408
+12-03 02:29:04.118  6890  6917 I OutpostNative: HDRI loaded 2048x1024
+12-03 02:29:04.121  6890  6917 I OutpostNative: tex www/assets/textures/fx/spark.png 256x256 bytes=3808 avgR~0
+12-03 02:29:04.148  6890  6917 I OutpostNative: tex www/assets/textures/fx/bullet_hole.png 256x256 bytes=29741 avgR~0
+12-03 02:29:04.164  6890  6917 I OutpostNative: tex www/assets/textures/fx/muzzle_flash.png 512x256 bytes=6292 avgR~0
+12-03 02:29:04.245  6890  6917 I OutpostNative: skinned model ok: joints=15 clips=14 height=0.95
+12-03 02:29:04.246  6890  6917 I OutpostNative: N1 full assets: instances=54 enemies=11 colliders=31 soldier=1 weapon=1
+12-03 02:29:04.246  6890  6917 I OutpostNative: EGL + full game ready
+12-03 02:29:04.248  6890  6917 I OutpostNative: framebuffers 1560x678
