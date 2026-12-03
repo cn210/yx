@@ -113,6 +113,7 @@ jobs:
 
       - name: Upload APKs
         if: success()
+        continue-on-error: true # 产物服务偶发失败不挡正式发布（正式分发走 apk-artifacts 分支）
         uses: actions/upload-artifact@v4
         with:
           name: outpost07-apk
