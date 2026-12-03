@@ -2,6 +2,9 @@ name: Sandbox War (Godot)
 
 # 独立新项目 sandbox-war/：Godot 4.7.2 + Terrain3D 1.1.0 + LimboAI 1.8.1 + UnitCore(C++)
 # 沙盒环境无法直连 release 下载，故全部二进制在 CI 侧获取/构建。
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
