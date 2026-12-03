@@ -4,7 +4,7 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
        56  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
   5922300  1981-01-01 01:01   classes.dex
     38816  1981-01-01 01:01   classes2.dex
-    53608  1981-01-01 01:01   classes3.dex
+    54552  1981-01-01 01:01   classes3.dex
    112076  1981-01-01 01:01   classes4.dex
   1252080  1981-01-01 01:01   lib/x86_64/libc++_shared.so
  65061280  1981-01-01 01:01   lib/x86_64/libgodot_android.so
@@ -181,4 +181,4 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
      3399  1981-01-01 01:01   kotlin/ranges/ranges.kotlin_builtins
      2426  1981-01-01 01:01   kotlin/reflect/reflect.kotlin_builtins
 ---------                     -------
- 81611761                     179 files
+ 81612705                     179 files
