@@ -105,14 +105,14 @@ public class NativeGameActivity extends Activity implements SurfaceHolder.Callba
                 float cx = getWidth() / 2f, cy = getHeight() / 2f;
                 float density = getResources().getDisplayMetrics().density;
                 paint.setStyle(android.graphics.Paint.Style.STROKE);
-                paint.setStrokeWidth(1.6f * density);
-                paint.setColor(Color.argb(200, 235, 248, 255));
-                canvas.drawCircle(cx, cy, 24 * density, paint);
+                paint.setStrokeWidth(1.2f * density);
+                paint.setColor(Color.argb(175, 235, 248, 255));
+                canvas.drawCircle(cx, cy, 19 * density, paint);
                 paint.setStyle(android.graphics.Paint.Style.FILL);
-                canvas.drawCircle(cx, cy, 2.6f * density, paint);
+                canvas.drawCircle(cx, cy, 2.2f * density, paint);
             }
         };
-        int crossSize = (int) (56 * getResources().getDisplayMetrics().density);
+        int crossSize = (int) (44 * getResources().getDisplayMetrics().density);
         FrameLayout.LayoutParams cp = new FrameLayout.LayoutParams(crossSize, crossSize);
         cp.gravity = Gravity.CENTER;
         root.addView(cross, cp);
