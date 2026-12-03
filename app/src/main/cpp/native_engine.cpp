@@ -1457,7 +1457,7 @@ static void renderLoop() {
           {11.6f, 1.0f, -9.4f, 16}, {-11.9f, 0.9f, 8.2f, 16}, {0.f, 1.1f, -14.6f, 13},
           {0.f, 9.2f, -19.5f, 34}, {30.f, 15.f, 22.f, 58}, {-30.f, 15.f, 22.f, 58}};
         static const float ptCol[6][3] = {
-          {2.21f, 11.76f, 17.f}, {19.f, 3.87f, 0.86f}, {1.41f, 2.95f, 10.f},
+          {2.21f, 11.76f, 17.f}, {19.f, 3.87f, 0.86f}, {0.25f, 0.53f, 1.8f},
           {52.f, 36.4f, 18.5f}, {150.f, 130.7f, 94.5f}, {150.f, 130.7f, 94.5f}};
         glUniform4fv(glGetUniformLocation(p, "uPtPos[0]"), 6, &ptPos[0][0]);
         glUniform3fv(glGetUniformLocation(p, "uPtCol[0]"), 6, &ptCol[0][0]);
