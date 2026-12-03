@@ -1,32 +1,41 @@
-apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73860121
+apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73859993
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 4299
-WaitTime: 4971
+TotalTime: 4036
+WaitTime: 4113
 Complete
-web ready at 107s
-web.png bytes=796796
+web process died at 20s
+web 第一次未 ready（可能被系统连坐杀掉），重试一次
+Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.cn210.outpost07/.NativeGameActivity
+TotalTime: 2957
+WaitTime: 2967
+Complete
+web ready at 96s
+web.png bytes=1132129
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 2091
-WaitTime: 2129
+TotalTime: 2018
+WaitTime: 2050
 Complete
 native ready at 1s
-native.png bytes=901987
-total 9460
--rw-r--r-- 1 runner runner 1656933 Dec  3 01:02 logcat-native.txt
--rw-r--r-- 1 runner runner 3317872 Dec  3 01:01 logcat-web.txt
--rw-r--r-- 1 runner runner    3535 Dec  3 01:02 native-tag.txt
--rw-r--r-- 1 runner runner  901987 Dec  3 01:01 native.png
--rw-r--r-- 1 runner runner  902014 Dec  3 01:02 native2.png
--rw-r--r-- 1 runner runner  945395 Dec  3 01:02 native3.png
--rw-r--r-- 1 runner runner      27 Dec  3 01:01 result.txt
--rw-r--r-- 1 runner runner     566 Dec  3 01:02 run.log
--rw-r--r-- 1 runner runner  796796 Dec  3 01:00 web.png
--rw-r--r-- 1 runner runner 1135208 Dec  3 01:01 web2.png
+native.png bytes=768424
+total 8584
+-rw-r--r-- 1 runner runner 1378636 Dec  3 01:23 logcat-native.txt
+-rw-r--r-- 1 runner runner 2748848 Dec  3 01:22 logcat-web.txt
+-rw-r--r-- 1 runner runner    3532 Dec  3 01:23 native-tag.txt
+-rw-r--r-- 1 runner runner  768424 Dec  3 01:23 native.png
+-rw-r--r-- 1 runner runner  768417 Dec  3 01:23 native2.png
+-rw-r--r-- 1 runner runner  832493 Dec  3 01:23 native3.png
+-rw-r--r-- 1 runner runner      39 Dec  3 01:22 result.txt
+-rw-r--r-- 1 runner runner     858 Dec  3 01:23 run.log
+-rw-r--r-- 1 runner runner 1132129 Dec  3 01:22 web.png
+-rw-r--r-- 1 runner runner 1132516 Dec  3 01:22 web2.png
