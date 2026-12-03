@@ -170,6 +170,7 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity
     private boolean pageLoaded = false;
     private boolean jsAlive = false;
     private boolean isReady = false;
+    private boolean ciAutoStarted = false;
     private long createdInitedAt = 0L;
     private String lastFatalTitle = null;
 
@@ -433,6 +434,20 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity
             jsAlive = true;
             if (stage != null && stage.startsWith("ready")) {
                 isReady = true;
+                // CI 截图对比专用：adb 传 ci_autostart 时 ready 后自动点「点击进入」
+                // （坐标点按在模拟器里不可靠，还可能误触画质按钮；普通用户无此参数不受影响）
+                if (!ciAutoStarted && getIntent() != null
+                        && getIntent().getBooleanExtra("ci_autostart", false)) {
+                    ciAutoStarted = true;
+                    ui.postDelayed(() -> {
+                        if (webView != null) {
+                            webView.evaluateJavascript(
+                                "document.getElementById('btn-play')&&document.getElementById('btn-play').click()",
+                                null);
+                            Log.d(TAG, "CI autostart: btn-play clicked");
+                        }
+                    }, 1200L);
+                }
                 // 看门狗可能已经因为"长时间没进展"报过警，但网页其实只是慢。
                 // 一旦真的 ready 就把那个面板收起来，否则会盖住游戏画面。
                 if (lastFatalTitle != null && lastFatalTitle.startsWith("加载卡住")) {

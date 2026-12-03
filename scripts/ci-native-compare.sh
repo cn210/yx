@@ -51,8 +51,8 @@ if ! web_attempt; then
   web_attempt || true
 fi
 sleep 5
-adb shell input tap 780 530 2>/dev/null || true   # 「点击进入 TAP TO START」
-sleep 8
+# 进游戏由宿主 CI autostart 用 JS 点 btn-play（见 MainActivity.heartbeat）；坐标点按不可靠且会误触画质按钮，不再使用
+grep -q "web ready=1" "$OUT/result.txt" && sleep 10 || sleep 2
 dismiss_anr
 adb exec-out screencap -p > "$OUT/web.png" 2>/dev/null || true
 log "web.png bytes=$(stat -c%s "$OUT/web.png" 2>/dev/null || echo 0)"

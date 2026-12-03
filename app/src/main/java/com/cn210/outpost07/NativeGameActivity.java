@@ -163,7 +163,11 @@ public class NativeGameActivity extends Activity implements SurfaceHolder.Callba
         // CI 截图对比专用：adb 传 --ez ci_open_web true 时自动进网页版（普通用户无此参数，不受影响）
         if (getIntent() != null && getIntent().getBooleanExtra("ci_open_web", false)) {
             root.postDelayed(() -> {
-                try { startActivity(new Intent(this, MainActivity.class)); } catch (Throwable ignored) { }
+                try {
+                    Intent it = new Intent(this, MainActivity.class);
+                    it.putExtra("ci_autostart", true);
+                    startActivity(it);
+                } catch (Throwable ignored) { }
             }, 1500);
         }
     }
