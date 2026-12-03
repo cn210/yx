@@ -62,9 +62,9 @@ if [ -x "$AAPT2" ]; then
   "$AAPT2" dump badging "$DBG" 2>&1 | tee -a "$LOG" | grep -E "^(package|sdkVersion|targetSdkVersion|application-label|launchable-activity|uses-feature)" || true
   BADGING=$("$AAPT2" dump badging "$DBG" 2>&1)
   echo "$BADGING" | grep -q "package: name='com.cn210.outpost07'" || fail "包名不是 com.cn210.outpost07"
-  # 2026-12 原生全迁：默认入口改为原生 C++ 的 NativeGameActivity（Web 版退为备用）
-  echo "$BADGING" | grep -q "launchable-activity: name='com.cn210.outpost07.NativeGameActivity'" \
-    || fail "launchable-activity 不是 NativeGameActivity（点了图标起不来）"
+  # 2026-12 回退：原生 C++ 路线已删除，默认入口恢复 Web 宿主 MainActivity（Godot 探针融合于此宿主）
+  echo "$BADGING" | grep -q "launchable-activity: name='com.cn210.outpost07.MainActivity'" \
+    || fail "launchable-activity 不是 MainActivity（点了图标起不来）"
   echo "$BADGING" | grep -q "minSdkVersion:'26'" || fail "minSdk 不是 26"
   echo "$BADGING" | grep -q "targetSdkVersion:'36'" || fail "targetSdk 不是 36"
   echo "$BADGING" | grep -q "uses-gl-es: '0x30000'" || fail "没有声明 GLES 3.0 要求"

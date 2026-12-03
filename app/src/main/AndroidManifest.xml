@@ -22,18 +22,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <!-- Web 版宿主（备用入口；Godot 探针仍融合在此宿主内） -->
+        <!-- Web 版宿主（默认入口；Godot 探针融合在此宿主内，assets 无 project.binary 时自动跳过） -->
         <activity
             android:name=".MainActivity"
-            android:exported="false"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-            android:screenOrientation="sensorLandscape"
-            android:resizeableActivity="false"
-            android:theme="@style/AppTheme" />
-
-        <!-- 原生 C++ 游戏（默认入口）：EGL/OpenGL ES 自渲染，执行环境在应用进程内 -->
-        <activity
-            android:name=".NativeGameActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:screenOrientation="sensorLandscape"

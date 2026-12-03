@@ -67,24 +67,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    // 原生 C++ 引擎（N1a）：执行环境在应用进程内（NDK + EGL/OpenGL ES），不走 WebView 显示
-    ndkVersion = "27.2.12479018"
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
-        }
-    }
-    defaultConfig {
-        // 注意：不要在这里加 ndk.abiFilters —— 与上面的 splits.abi 冲突会配置期报错。
-        // 原生库的架构由 splits（arm64-v8a 真机 + x86_64 模拟器）决定，CMake 每个 split 各编一份。
-        externalNativeBuild {
-            cmake {
-                arguments += listOf("-DANDROID_STL=c++_shared")
-            }
-        }
-    }
-
     // G1a 分包（用户拍板：不管老机型）：只出 arm64-v8a（真机分发，单包 <100MB 可直链下载）
     // 与 x86_64（CI 模拟器验证）。不再打 294MB 的四架构全量包。
     splits {
