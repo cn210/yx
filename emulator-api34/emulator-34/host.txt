@@ -1,5 +1,9 @@
-12-03 03:32:11.238   521   555 I ActivityManager: Start proc 2878:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
-12-03 03:32:11.326   521   555 I ActivityManager: Start proc 2893:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
-12-03 03:32:13.885   521   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
-12-03 03:32:13.885   521   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
-12-03 03:32:13.885   521   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-03 04:07:10.162   524   558 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-03 04:07:10.465   524   558 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-03 04:07:10.626   524   560 I ActivityManager: Start proc 2873:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-03 04:07:10.927   524   558 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-03 04:07:14.415   524   560 I ActivityManager: Start proc 3089:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-03 04:07:15.233  1897  2416 W earchbox:search: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 144.963ms (6967.27 bytecodes/s) (27720B approximate peak alloc)
+12-03 04:07:18.119   524  2127 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+12-03 04:07:20.625  2436  2765 W org.webrtc.Logging: ConferenceCrashRecorder: Uncaught exception in thread Blocking Thread #2
+12-03 04:07:20.625  2436  2765 W kch     : [Conf] ConferenceCrashRecorder: Uncaught exception in thread Blocking Thread #2
