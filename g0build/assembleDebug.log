@@ -14,7 +14,7 @@ To honour the JVM settings for this build a single-use Daemon process will be fo
 Daemon will be stopped at the end of the build 
 
 > Configure project :app
-w: file:///home/runner/work/yx/yx/app/build.gradle.kts:63:5: 'fun aaptOptions(action: AaptOptions.() -> Unit): Unit' is deprecated. Replaced by.
+w: file:///home/runner/work/yx/yx/app/build.gradle.kts:65:5: 'fun aaptOptions(action: AaptOptions.() -> Unit): Unit' is deprecated. Replaced by.
 
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
@@ -99,6 +99,6 @@ Unable to strip the following libraries, packaging them as they are: libc++_shar
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 2m 28s
+BUILD SUCCESSFUL in 2m
 35 actionable tasks: 35 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
