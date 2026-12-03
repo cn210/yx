@@ -1,0 +1,141 @@
+# Sandbox War — GitLab CI（替代 GitHub Actions，逻辑与 .github/workflows/sandbox-war.yml 等价）
+# 三个 job 拆分以避开 GitLab 免费 runner 的单 job 时长上限：
+#   unitcore   : 从源码编译 UnitCore GDExtension（Linux + Android）
+#   benchmark  : 导出 Linux 包并跑 100 人基准（帧率/截图/录屏证据）
+#   android    : 导出并签名 Android APK
+# 首次使用见 sandbox-war/GITLAB.md
+
+stages:
+  - build
+  - export
+
+variables:
+  GODOT_VERSION: "4.7.2"
+  GIT_DEPTH: "1"
+
+.base_setup: &base_setup
+  - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl unzip rsync git python3-pip openjdk-17-jdk-headless xvfb mesa-vulkan-drivers ffmpeg > /dev/null
+  - pip install -q scons
+  - |
+    cd /tmp
+    curl -sL -o godot.zip https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+    curl -sL -o templates.tpz https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+    unzip -q godot.zip && chmod +x Godot_v${GODOT_VERSION}-stable_linux.x86_64
+    mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+    unzip -q templates.tpz -d /tmp/tpz && cp -r /tmp/tpz/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+  - |
+    cd /tmp
+    curl -sL -o terrain.zip https://github.com/TokisanGames/Terrain3D/releases/download/v1.1.0-stable/Terrain3D_v1.1.0-stable.zip
+    curl -sL -o limbo.zip "https://github.com/limbonaut/limboai/releases/download/v1.8.1/limboai+v1.8.1.gdextension-4.6.zip"
+    mkdir -p tz lz && unzip -q terrain.zip -d tz && unzip -q limbo.zip -d lz
+    rsync -a tz/addons/terrain_3d/ "$CI_PROJECT_DIR/sandbox-war/addons/terrain_3d/"
+    rsync -a lz/addons/limboai/ "$CI_PROJECT_DIR/sandbox-war/addons/limboai/"
+    ls "$CI_PROJECT_DIR/sandbox-war/addons/terrain_3d/bin" | head -3
+    ls "$CI_PROJECT_DIR/sandbox-war/addons/limboai/bin" | head -3
+
+unitcore:
+  stage: build
+  image: ubuntu:22.04
+  timeout: 55m
+  script:
+    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl unzip git python3-pip openjdk-17-jdk-headless g++ > /dev/null
+    - pip install -q scons
+    # Android SDK/NDK（GitLab runner 互联网开放，可直连 dl.google.com）
+    - |
+      mkdir -p /opt/android-sdk/cmdline-tools
+      curl -sL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+      unzip -q /tmp/cmdtools.zip -d /opt/android-sdk/cmdline-tools
+      mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest
+      export ANDROID_HOME=/opt/android-sdk
+      yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+      $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "build-tools;34.0.0" > /tmp/sdk.log 2>&1 || (tail -5 /tmp/sdk.log; exit 1)
+      echo "SDK ready: $(ls $ANDROID_HOME/ndk)"
+    - |
+      cd "$CI_PROJECT_DIR/sandbox-war/unit_core"
+      git clone --depth 1 -b 4.5 https://github.com/godotengine/godot-cpp.git godot-cpp
+      export ANDROID_HOME=/opt/android-sdk
+      set -o pipefail
+      scons platform=linux target=template_release arch=x86_64 -j4 2>&1 | tail -20
+      scons platform=linux target=template_debug arch=x86_64 -j4 2>&1 | tail -20
+      scons platform=android target=template_release arch=arm64 ndk_version=27.2.12479018 -j4 2>&1 | tail -20
+      ls -la bin/
+  artifacts:
+    name: "unitcore-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - sandbox-war/unit_core/bin/
+    expire_in: 14 days
+
+benchmark:
+  stage: export
+  image: ubuntu:22.04
+  timeout: 55m
+  needs:
+    - job: unitcore
+      artifacts: true
+  script:
+    - *base_setup
+    - |
+      cd "$CI_PROJECT_DIR/sandbox-war"
+      timeout 600 /tmp/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --editor --import --quit > /tmp/import.log 2>&1 || true
+      tail -5 /tmp/import.log
+      mkdir -p build
+      /tmp/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --export-release "Linux" build/sandbox-war.x86_64 > /tmp/export-linux.log 2>&1; echo "export exit=$?"; tail -20 /tmp/export-linux.log
+      ls -la build/
+    - |
+      cd "$CI_PROJECT_DIR/sandbox-war"
+      timeout 300 xvfb-run -a -s "-screen 0 1280x720x24" ./build/sandbox-war.x86_64 --rendering-driver opengl3 --benchmark > /tmp/bench-run.log 2>&1 || true
+      tail -40 /tmp/bench-run.log
+      UD="$HOME/.local/share/godot/app_userdata/Sandbox War"
+      cat "$UD/benchmark.txt" || echo "BENCHMARK MISSING"
+      mkdir -p "$CI_PROJECT_DIR/evidence/logs"
+      cp "$UD/benchmark.txt" "$CI_PROJECT_DIR/evidence/" 2>/dev/null || true
+      cp "$UD/screenshot_battle.png" "$CI_PROJECT_DIR/evidence/" 2>/dev/null || true
+      cp -r "$UD/frames" "$CI_PROJECT_DIR/evidence/" 2>/dev/null || true
+      if [ -d "$CI_PROJECT_DIR/evidence/frames" ]; then
+        ffmpeg -y -framerate 2 -i "$CI_PROJECT_DIR/evidence/frames/frame_%03d.png" -pix_fmt yuv420p "$CI_PROJECT_DIR/evidence/charge.mp4" 2>&1 | tail -2 || true
+      fi
+      cp /tmp/import.log /tmp/export-linux.log /tmp/bench-run.log "$CI_PROJECT_DIR/evidence/logs/" 2>/dev/null || true
+      ls -la "$CI_PROJECT_DIR/evidence"
+  artifacts:
+    name: "sandbox-war-evidence-$CI_COMMIT_SHORT_SHA"
+    when: always
+    paths:
+      - evidence/
+      - sandbox-war/build/sandbox-war.x86_64
+    expire_in: 14 days
+
+android:
+  stage: export
+  image: ubuntu:22.04
+  timeout: 55m
+  needs:
+    - job: unitcore
+      artifacts: true
+  script:
+    - *base_setup
+    # Android 导出本身只需 Godot 模板；签名需要 build-tools（apksigner/zipalign）
+    - |
+      mkdir -p /opt/android-sdk/cmdline-tools
+      curl -sL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+      unzip -q /tmp/cmdtools.zip -d /opt/android-sdk/cmdline-tools
+      mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest
+      export ANDROID_HOME=/opt/android-sdk
+      yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+      $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;34.0.0" > /tmp/sdk.log 2>&1 || (tail -5 /tmp/sdk.log; exit 1)
+    - |
+      cd "$CI_PROJECT_DIR/sandbox-war"
+      timeout 600 /tmp/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --editor --import --quit > /tmp/import.log 2>&1 || true
+      mkdir -p build
+      /tmp/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --export-release "Android" build/sandbox-war.apk > /tmp/android-export.log 2>&1; echo "android export exit=$?"; tail -30 /tmp/android-export.log
+      ls -la build/
+      BT=/opt/android-sdk/build-tools/34.0.0
+      keytool -genkeypair -keystore /tmp/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" 2>/dev/null
+      $BT/zipalign -f 4 build/sandbox-war.apk /tmp/aligned.apk
+      $BT/apksigner sign --ks /tmp/debug.keystore --ks-pass pass:android --key-pass pass:android --out build/sandbox-war.apk /tmp/aligned.apk
+      $BT/apksigner verify build/sandbox-war.apk && echo APK_SIGNED_OK
+  artifacts:
+    name: "sandbox-war-apk-$CI_COMMIT_SHORT_SHA"
+    when: always
+    paths:
+      - sandbox-war/build/sandbox-war.apk
+    expire_in: 14 days
