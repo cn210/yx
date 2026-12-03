@@ -1,32 +1,32 @@
-apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73857609
+apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73858985
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 4595
-WaitTime: 4609
+TotalTime: 4349
+WaitTime: 4409
 Complete
-web ready at 103s
-web.png bytes=1136403
+web ready at 111s
+web.png bytes=1131994
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 2484
-WaitTime: 2563
+TotalTime: 2729
+WaitTime: 2759
 Complete
 native ready at 1s
-native.png bytes=749041
-total 8428
--rw-r--r-- 1 runner runner  605826 Dec  3 01:44 logcat-native.txt
--rw-r--r-- 1 runner runner 3418576 Dec  3 01:43 logcat-web.txt
--rw-r--r-- 1 runner runner    2683 Dec  3 01:44 native-tag.txt
--rw-r--r-- 1 runner runner  749041 Dec  3 01:43 native.png
--rw-r--r-- 1 runner runner  748804 Dec  3 01:44 native2.png
--rw-r--r-- 1 runner runner  811409 Dec  3 01:44 native3.png
--rw-r--r-- 1 runner runner      27 Dec  3 01:43 result.txt
--rw-r--r-- 1 runner runner     567 Dec  3 01:44 run.log
--rw-r--r-- 1 runner runner 1136403 Dec  3 01:43 web.png
--rw-r--r-- 1 runner runner 1135668 Dec  3 01:43 web2.png
+native.png bytes=744098
+total 10028
+-rw-r--r-- 1 runner runner 1832206 Dec  3 02:06 logcat-native.txt
+-rw-r--r-- 1 runner runner 3841636 Dec  3 02:05 logcat-web.txt
+-rw-r--r-- 1 runner runner    2683 Dec  3 02:06 native-tag.txt
+-rw-r--r-- 1 runner runner  744098 Dec  3 02:06 native.png
+-rw-r--r-- 1 runner runner  744099 Dec  3 02:06 native2.png
+-rw-r--r-- 1 runner runner  814636 Dec  3 02:06 native3.png
+-rw-r--r-- 1 runner runner      27 Dec  3 02:05 result.txt
+-rw-r--r-- 1 runner runner     567 Dec  3 02:06 run.log
+-rw-r--r-- 1 runner runner 1131994 Dec  3 02:05 web.png
+-rw-r--r-- 1 runner runner 1136480 Dec  3 02:05 web2.png
