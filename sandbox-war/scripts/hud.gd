@@ -155,7 +155,7 @@ func _input(event: InputEvent) -> void:
 				return
 			if mb.pressed:
 				if _pending_ground_order != "":
-					var g := _screen_to_ground(mb.position)
+					var g: Variant = _screen_to_ground(mb.position)
 					if g != null:
 						_apply_order(_pending_ground_order, g)
 						_pending_ground_order = ""
