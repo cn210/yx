@@ -53,8 +53,14 @@ fi
 sleep 5
 # 进游戏由宿主 CI autostart 用 JS 点 btn-play（见 MainActivity.heartbeat）；坐标点按不可靠且会误触画质按钮，不再使用
 grep -q "web ready=1" "$OUT/result.txt" && sleep 10 || sleep 2
+# ANR 弹窗可能在点掉后又冒出来（软渲染负载高）：拍前连点两次，并连拍两张兜底
+dismiss_anr
+sleep 4
 dismiss_anr
 adb exec-out screencap -p > "$OUT/web.png" 2>/dev/null || true
+dismiss_anr
+sleep 2
+adb exec-out screencap -p > "$OUT/web2.png" 2>/dev/null || true
 log "web.png bytes=$(stat -c%s "$OUT/web.png" 2>/dev/null || echo 0)"
 adb logcat -d -v brief > "$OUT/logcat-web.txt" 2>/dev/null || true
 
