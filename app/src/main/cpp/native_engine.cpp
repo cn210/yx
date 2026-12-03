@@ -197,10 +197,10 @@ void main(){
   if (uVm > 0.5) {
     vec3 n = normalize(vNormal);
     vec3 albedo = texture(uColorMap, vUv).rgb * uBaseColor.rgb;
-    vec3 hemiVm = mix(vec3(0.024, 0.012, 0.005), vec3(0.345, 0.578, 1.0), n.y * 0.5 + 0.5) * 0.95;
+    vec3 hemiVm = mix(vec3(0.024, 0.012, 0.005), vec3(0.345, 0.578, 1.0), n.y * 0.5 + 0.5) * 0.85;
     float d1 = max(dot(n, normalize(vec3(-1.2, 1.6, 0.9) - vWorld)), 0.0);
     float d2 = max(dot(n, normalize(vec3(1.4, -0.5, -0.8) - vWorld)), 0.0);
-    vec3 col = albedo * (hemiVm + vec3(0.30, 0.38, 0.50) * 0.42 + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) * 0.45 + uEmissive;
+    vec3 col = albedo * (hemiVm + vec3(0.30, 0.38, 0.50) * 0.18 + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) * 0.45 + uEmissive;
     fragColor = vec4(col, 1.0);
     return;
   }
@@ -1476,7 +1476,7 @@ static void renderLoop() {
       auto box = [&](float cx, float cy, float cz, float sx, float sy, float sz, const TexSet* ts, float tw, float metal, float rough) {
         texBoxes.push_back({mul(translate(cx, cy, cz), scaleM(sx, sy, sz)), ts, tw, metal, rough});
       };
-      texBoxes.push_back({mul(translate(0, -0.05f, -3), scaleM(44, 0.1f, 42)), &texGround, 8.f, 0.03f, 1.0f, {0.484f, 0.510f, 0.523f}});
+      texBoxes.push_back({mul(translate(0, -0.05f, -3), scaleM(44, 0.1f, 42)), &texGround, 8.f, 0.03f, 1.0f, {0.435f, 0.462f, 0.478f}});
       box(0, 1.8f, -24, 44, 3.6f, 0.5f, &texBrick, 5.f, 0.02f, 0.96f);
       box(0, 1.8f, 18, 44, 3.6f, 0.5f, &texBrick, 5.f, 0.02f, 0.96f);
       box(-22, 1.8f, -3, 0.5f, 3.6f, 42, &texBrick, 5.f, 0.02f, 0.96f);
