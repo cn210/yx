@@ -19,7 +19,7 @@ Archive:  ../build/g0/probe.apk
       100  1981-01-01 01:01   assets/scenes/monster.tscn.remap
        98  1981-01-01 01:01   assets/scenes/probe.tscn.remap
        47  1981-01-01 01:01   assets/scripts/monster_test.gd.remap
-     4080  1981-01-01 01:01   assets/scripts/monster_test.gdc
+     4084  1981-01-01 01:01   assets/scripts/monster_test.gdc
        40  1981-01-01 01:01   assets/scripts/probe.gd.remap
       260  1981-01-01 01:01   assets/scripts/probe.gdc
      1738  1981-01-01 01:01   DebugProbesKt.bin
@@ -118,4 +118,4 @@ Archive:  ../build/g0/probe.apk
       668  1981-01-01 01:01   res/xml/godot_provider_paths.xml
     51496  1981-01-01 01:01   resources.arsc
 ---------                     -------
- 78692312                     116 files
+ 78692316                     116 files
