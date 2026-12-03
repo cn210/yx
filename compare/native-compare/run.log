@@ -1,32 +1,26 @@
-apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73859897
+apk=app/build/outputs/apk/debug/app-x86_64-debug.apk size=73860121
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 6546
-WaitTime: 6736
+TotalTime: 5853
+WaitTime: 6151
 Complete
-web ready at 54s
-web.png bytes=855348
-Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
-Status: ok
-LaunchState: COLD
-Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 2158
-WaitTime: 2242
-Complete
-native ready at 1s
-native.png bytes=896609
-total 7580
--rw-r--r-- 1 runner runner  450661 Dec  3 00:30 logcat-native.txt
--rw-r--r-- 1 runner runner 2841699 Dec  3 00:29 logcat-web.txt
--rw-r--r-- 1 runner runner    3535 Dec  3 00:30 native-tag.txt
--rw-r--r-- 1 runner runner  896609 Dec  3 00:30 native.png
--rw-r--r-- 1 runner runner  896415 Dec  3 00:30 native2.png
--rw-r--r-- 1 runner runner  944777 Dec  3 00:30 native3.png
--rw-r--r-- 1 runner runner      27 Dec  3 00:29 result.txt
--rw-r--r-- 1 runner runner     565 Dec  3 00:30 run.log
--rw-r--r-- 1 runner runner  855348 Dec  3 00:29 web.png
--rw-r--r-- 1 runner runner  853218 Dec  3 00:29 web2.png
+web ready at 115s
+web.png bytes=360509
+cmd: Failure calling service activity: Broken pipe (32)
+native process died at 1s
+native.png bytes=694003
+total 9588
+-rw-r--r-- 1 runner runner 3500512 Dec  3 00:44 logcat-native.txt
+-rw-r--r-- 1 runner runner 3495216 Dec  3 00:43 logcat-web.txt
+-rw-r--r-- 1 runner runner       0 Dec  3 00:44 native-tag.txt
+-rw-r--r-- 1 runner runner  694003 Dec  3 00:44 native.png
+-rw-r--r-- 1 runner runner  690594 Dec  3 00:44 native2.png
+-rw-r--r-- 1 runner runner  690594 Dec  3 00:44 native3.png
+-rw-r--r-- 1 runner runner      27 Dec  3 00:43 result.txt
+-rw-r--r-- 1 runner runner     445 Dec  3 00:44 run.log
+-rw-r--r-- 1 runner runner  360509 Dec  3 00:42 web.png
+-rw-r--r-- 1 runner runner  360509 Dec  3 00:43 web2.png
