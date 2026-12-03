@@ -62,6 +62,7 @@ jobs:
           git clone --depth 1 -b 4.5 https://github.com/godotengine/godot-cpp.git godot-cpp
           cd godot-cpp && git submodule update --init --depth 1 || true
           cd ..
+          set -o pipefail
           scons platform=linux target=template_release arch=x86_64 -j4 2>&1 | tee /tmp/unitcore-linux.log | tail -40
           scons platform=android target=template_release arch=arm64 -j4 2>&1 | tee /tmp/unitcore-android.log | tail -40
           ls -la bin/
@@ -113,12 +114,17 @@ jobs:
           $ANDROID_HOME/build-tools/$BT/apksigner sign --ks /tmp/debug.keystore --ks-pass pass:android --key-pass pass:android --out build/sandbox-war.apk /tmp/aligned.apk
           $ANDROID_HOME/build-tools/$BT/apksigner verify build/sandbox-war.apk && echo APK_SIGNED_OK
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: sandbox-war-build
-          path: |
-            sandbox-war/build/sandbox-war.apk
-            sandbox-war/build/sandbox-war.x86_64
-            evidence/**
-          retention-days: 14
+      # Actions artifact 配额已满：改为发布到 sandbox-war-artifacts 分支（可直链下载）
+      - name: Publish builds to sandbox-war-artifacts branch
+        if: always()
+        run: |
+          mkdir -p /tmp/pub
+          cp "$GITHUB_WORKSPACE/sandbox-war/build/sandbox-war.apk" /tmp/pub/ 2>/dev/null || echo "APK MISSING" > /tmp/pub/APK_MISSING.txt
+          cp -r "$GITHUB_WORKSPACE/evidence" /tmp/pub/ 2>/dev/null || true
+          printf 'run %s\nsha %s\nbuilt %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$(date -u +%FT%TZ)" > /tmp/pub/_meta.txt
+          cd /tmp/pub
+          git init -q -b pub
+          git config user.email "ci@local" && git config user.name "ci"
+          git add -A && git commit -qm "sandbox-war build $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pub:sandbox-war-artifacts 2>&1 | tail -1 || echo PUB_FAILED
+          ls -la /tmp/pub
