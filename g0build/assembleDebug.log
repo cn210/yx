@@ -95,17 +95,17 @@ Installing NDK (Side by side) 27.2.12479018 in /usr/local/lib/android/sdk/ndk/27
 
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJavaResource
 > Task :app:checkDebugDuplicateClasses
 > Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJavaResource
 > Task :app:mergeLibDexDebug
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
+> Task :app:mergeExtDexDebug
 > Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
-> Task :app:mergeExtDexDebug
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 
@@ -186,6 +186,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 2m 59s
+BUILD SUCCESSFUL in 3m 54s
 39 actionable tasks: 39 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
