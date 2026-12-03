@@ -71,8 +71,8 @@ w: file:///home/runner/work/yx/yx/app/build.gradle.kts:65:5: 'fun aaptOptions(ac
 > Task :app:processDebugResources
 > Task :app:mergeExtDexDebug
 > Task :app:dexBuilderDebug
-> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeDebugNativeLibs
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
@@ -87,6 +87,6 @@ Unable to strip the following libraries, packaging them as they are: libc++_shar
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 27s
+BUILD SUCCESSFUL in 33s
 35 actionable tasks: 35 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
