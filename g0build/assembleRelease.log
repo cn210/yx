@@ -9,6 +9,9 @@ C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/RelWithDebInf
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1244:32: warning: unused parameter 'e' [-Wunused-parameter]
 C/C++:  1244 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1504:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
+C/C++:  1504 |     static int frameNo = 0; frameNo++;
+C/C++:       |                ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:725:10: warning: unused variable 'decalCursor' [-Wunused-variable]
 C/C++:   725 |   size_t decalCursor = 0;
 C/C++:       |          ^~~~~~~~~~~
@@ -18,7 +21,7 @@ C/C++:       |                                                                 ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
 C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
 C/C++:       |             ^~~~
-C/C++: 4 warnings generated.
+C/C++: 5 warnings generated.
 
 > Task :app:configureCMakeRelWithDebInfo[x86_64]
 
@@ -27,6 +30,9 @@ C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/RelWithDebInf
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1244:32: warning: unused parameter 'e' [-Wunused-parameter]
 C/C++:  1244 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1504:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
+C/C++:  1504 |     static int frameNo = 0; frameNo++;
+C/C++:       |                ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:725:10: warning: unused variable 'decalCursor' [-Wunused-variable]
 C/C++:   725 |   size_t decalCursor = 0;
 C/C++:       |          ^~~~~~~~~~~
@@ -36,7 +42,7 @@ C/C++:       |                                                                 ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
 C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
 C/C++:       |             ^~~~
-C/C++: 4 warnings generated.
+C/C++: 5 warnings generated.
 
 > Task :app:mergeReleaseJniLibFolders
 > Task :app:checkReleaseDuplicateClasses
@@ -116,17 +122,17 @@ Inputs:
                                               ^
 18 warnings
 
-> Task :app:stripReleaseDebugSymbols
 > Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:compileReleaseNavigationResources
+> Task :app:stripReleaseDebugSymbols
 > Task :app:mergeReleaseResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
-> Task :app:extractReleaseNativeSymbolTables
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
 > Task :app:processReleaseManifestForPackage
+> Task :app:extractReleaseNativeSymbolTables
 > Task :app:processReleaseResources
 > Task :app:dexBuilderRelease
 > Task :app:desugarReleaseFileDependencies
@@ -140,8 +146,8 @@ Inputs:
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:mergeReleaseJavaResource
-> Task :app:optimizeReleaseResources
 > Task :app:mergeExtDexRelease
+> Task :app:optimizeReleaseResources
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
@@ -155,6 +161,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 1m 10s
+BUILD SUCCESSFUL in 1m 6s
 47 actionable tasks: 47 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html

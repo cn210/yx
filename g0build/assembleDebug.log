@@ -105,8 +105,8 @@ Installing NDK (Side by side) 27.2.12479018 in /usr/local/lib/android/sdk/ndk/27
 > Task :app:mergeExtDexDebug
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
-> Task :app:processDebugMainManifest
 > Task :app:mergeDebugResources
+> Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 
 > Task :app:configureCMakeDebug[arm64-v8a]
@@ -126,6 +126,9 @@ C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1244:32: warning: unused parameter 'e' [-Wunused-parameter]
 C/C++:  1244 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1504:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
+C/C++:  1504 |     static int frameNo = 0; frameNo++;
+C/C++:       |                ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:725:10: warning: unused variable 'decalCursor' [-Wunused-variable]
 C/C++:   725 |   size_t decalCursor = 0;
 C/C++:       |          ^~~~~~~~~~~
@@ -135,7 +138,7 @@ C/C++:       |                                                                 ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
 C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
 C/C++:       |             ^~~~
-C/C++: 4 warnings generated.
+C/C++: 5 warnings generated.
 
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
@@ -146,6 +149,9 @@ C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1244:32: warning: unused parameter 'e' [-Wunused-parameter]
 C/C++:  1244 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1504:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
+C/C++:  1504 |     static int frameNo = 0; frameNo++;
+C/C++:       |                ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:725:10: warning: unused variable 'decalCursor' [-Wunused-variable]
 C/C++:   725 |   size_t decalCursor = 0;
 C/C++:       |          ^~~~~~~~~~~
@@ -155,7 +161,7 @@ C/C++:       |                                                                 ^
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
 C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
 C/C++:       |             ^~~~
-C/C++: 4 warnings generated.
+C/C++: 5 warnings generated.
 
 > Task :app:mergeDebugJniLibFolders
 
@@ -181,6 +187,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 2m 57s
+BUILD SUCCESSFUL in 2m 46s
 39 actionable tasks: 39 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
