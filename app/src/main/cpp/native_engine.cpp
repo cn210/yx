@@ -195,10 +195,10 @@ void main(){
   if (uVm > 0.5) {
     vec3 n = normalize(vNormal);
     vec3 albedo = texture(uColorMap, vUv).rgb * uBaseColor.rgb;
-    vec3 hemiVm = mix(vec3(0.024, 0.012, 0.005), vec3(0.345, 0.578, 1.0), n.y * 0.5 + 0.5) * 1.15;
+    vec3 hemiVm = mix(vec3(0.024, 0.012, 0.005), vec3(0.345, 0.578, 1.0), n.y * 0.5 + 0.5) * 0.95;
     float d1 = max(dot(n, normalize(vec3(-1.2, 1.6, 0.9) - vWorld)), 0.0);
     float d2 = max(dot(n, normalize(vec3(1.4, -0.5, -0.8) - vWorld)), 0.0);
-    vec3 col = albedo * (hemiVm + vec3(0.30, 0.38, 0.50) * 0.85 + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) + uEmissive;
+    vec3 col = albedo * (hemiVm + vec3(0.30, 0.38, 0.50) * 0.42 + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) + uEmissive;
     fragColor = vec4(col, 1.0);
     return;
   }
@@ -224,17 +224,21 @@ void main(){
     vec3 lv = uPtPos[i].xyz - vWorld;
     float dl = length(lv);
     float att = pow(clamp(1.0 - pow(dl / uPtPos[i].w, 4.0), 0.0, 1.0), 2.0) / max(dl * dl, 0.05);
-    col += albedo * uPtCol[i] * att * max(dot(n, lv / max(dl, 0.001)), 0.0) * shadow;
+    col += albedo * uPtCol[i] * att * max(dot(n, lv / max(dl, 0.001)), 0.0);
   }
   vec3 hv = normalize(sun + viewDir);
   float spec = pow(max(dot(n, hv), 0.0), mix(220.0, 18.0, rough)) * mix(0.06, 1.0, uMetalness) * shadow * ndl;
   col += uSunColor * spec + uEmissive;
   {
     vec3 rdir = reflect(-viewDir, n);
-    vec3 envCol = mix(vec3(0.10, 0.085, 0.07), vec3(0.35, 0.48, 0.65), rdir.y * 0.5 + 0.5);
+    vec3 envCol = mix(vec3(0.13, 0.115, 0.095), vec3(0.36, 0.43, 0.53), rdir.y * 0.5 + 0.5);
     float fres = pow(1.0 - max(dot(n, viewDir), 0.0), 5.0);
     vec3 f0 = mix(vec3(0.04), albedo, uMetalness);
     col += envCol * mix(f0, vec3(1.0), fres) * (1.0 - rough * 0.85) * uEnvInt;
+  }
+  {
+    vec3 irr = mix(vec3(0.13, 0.115, 0.095), vec3(0.36, 0.43, 0.53), n.y * 0.5 + 0.5);
+    col += albedo * irr * uEnvInt * (1.0 - uMetalness) * 0.55 * (1.0 - rough * 0.5);
   }
   float dist = length(vWorld - uCamPos);
   float fogF = smoothstep(26.0, 118.0, dist);
@@ -268,7 +272,8 @@ void main(){
   d = vec3(cy * d.x + sy * d.z, d.y, -sy * d.x + cy * d.z);
   float u = atan(d.z, d.x) / 6.2831853 + 0.5;
   float v = asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5;
-  fragColor = vec4(texture(uHdr, vec2(u, v)).rgb * 0.36, 1.0);
+  vec3 sc = texture(uHdr, vec2(u, v)).rgb * 0.36;
+  fragColor = vec4(mix(sc, vec3(dot(sc, vec3(0.3333))), 0.15), 1.0);
 }
 )GLSL";
 
