@@ -33,6 +33,8 @@ android {
         checkReleaseBuilds = false
         // lint 自带 BidiSpoofing 检测器在当前 JDK 上解析注释会崩（NoSuchMethodError: List.removeLast），禁用这一项
         disable += "BidiSpoofing"
+        // Godot 库自带的 SystemFacade 触发 NotificationPermission；本游戏不发通知，不引入该权限
+        disable += "NotificationPermission"
     }
 
     signingConfigs {
