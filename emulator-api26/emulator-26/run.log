@@ -10,9 +10,9 @@ Success
 
 == 启动 ==
 Starting: Intent { cmp=com.cn210.outpost07/.MainActivity }
-Security exception: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=4582, uid=2000) not exported from uid 10077
+Security exception: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=4631, uid=2000) not exported from uid 10077
 
-java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=4582, uid=2000) not exported from uid 10077
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.cn210.outpost07/.MainActivity } from null (pid=4631, uid=2000) not exported from uid 10077
 	at com.android.server.am.ActivityStackSupervisor.checkStartAnyActivityPermission(ActivityStackSupervisor.java:1624)
 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:434)
 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
@@ -31,7 +31,7 @@ java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000
 存活采样：0/300 秒 · ready=0
 display:     mDisplayInfos=
     mBaseDisplayInfo=DisplayInfo{"Built-in Screen", uniqueId "local:0", app 1080 x 2340, real 1080 x 2340, largest app 1080 x 2340, smallest app 1080 x 2340, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004}], colorMode -22, supportedColorModes [-22], hdrCapabilities android.view.Display$HdrCapabilities@1d6308, rotation 0, density 440 (440.0 x 440.0) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 16666666, type BUILT_IN, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}
-当前焦点窗口：    mFocusedApp=Token{37d0d2 ActivityRecord{2efcf5d u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t5}}
+当前焦点窗口：    mFocusedApp=Token{29ccae7 ActivityRecord{584c0a6 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t5}}
 !! App 不在前台，先重新拉起一次再截图
 截图判定：unknown
 !! 进程提前退出但没有 FATAL
