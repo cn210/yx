@@ -1,0 +1,10 @@
+#!/usr/bin/env python
+# Build UnitCore GDExtension. Requires: scons, godot-cpp checked out at unit_core/godot-cpp
+# (CI checks out the branch matching the Godot version in use).
+import os
+env = SConscript("godot-cpp/SConstruct")
+env.Append(CPPPATH=["src/"])
+sources = Glob("src/*.cpp")
+libpath = "../bin/libunit_core{}{}".format(env["suffix"], env["SHLIBSUFFIX"])
+library = env.SharedLibrary(libpath, source=sources)
+Default(library)

@@ -1,0 +1,228 @@
+class_name Soldier
+extends Node3D
+
+## 单个士兵：低模原语拼装（零贴图）、统一武器、简易状态机
+## 状态：IDLE/PATROL/FOLLOW/MOVE(charge/hold point)/COMBAT/RETREAT/DEAD
+## LimboAI 可用时由 UnitManager 挂 BTPlayer 驱动同一套状态变量；不可用时走内置 FSM。
+## 两条路径写同一组字段，避免双份逻辑。
+
+const FACTION_PLAYER := 0
+const FACTION_ENEMY := 1
+
+var faction := FACTION_ENEMY
+var hp := 100.0
+var max_hp := 100.0
+var weapon: WeaponData
+var speed := 3.4
+var state := "PATROL"
+var order := "follow" # 玩家小队指令: follow/charge/hold/retreat
+var move_target := Vector3.ZERO
+var has_move_target := false
+var target: Soldier = null
+var home := Vector3.ZERO
+var patrol_seed := 0.0
+var selected := false
+var unit_index := -1
+
+var _world: TerrainWorld
+var _manager: Node # UnitManager
+var _attack_cd := 0.0
+var _scan_t := 0.0
+var _walk_phase := 0.0
+var _body: MeshInstance3D
+var _head: MeshInstance3D
+var _weapon_mesh: MeshInstance3D
+var _bar_bg: MeshInstance3D
+var _bar_fg: MeshInstance3D
+var _ring: MeshInstance3D
+var _rng := RandomNumberGenerator.new()
+
+static var _mat_cache := {}
+
+static func _mat(color: Color) -> StandardMaterial3D:
+	if _mat_cache.has(color):
+		return _mat_cache[color]
+	var m := StandardMaterial3D.new()
+	m.albedo_color = color
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED if color.a < 0.99 else BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	_mat_cache[color] = m
+	return m
+
+func setup(p_world: TerrainWorld, p_manager: Node, p_faction: int, p_weapon: WeaponData, pos: Vector3, p_index: int) -> void:
+	_world = p_world
+	_manager = p_manager
+	faction = p_faction
+	weapon = p_weapon
+	unit_index = p_index
+	home = pos
+	patrol_seed = randf() * 100.0
+	global_position = pos
+	_rng.randomize()
+	_build_visuals()
+
+func _build_visuals() -> void:
+	var team := Color(0.25, 0.5, 1.0) if faction == FACTION_PLAYER else Color(0.9, 0.3, 0.25)
+	_body = MeshInstance3D.new()
+	var cap := CapsuleMesh.new()
+	cap.radius = 0.32
+	cap.height = 1.15
+	_body.mesh = cap
+	_body.position.y = 0.95
+	_body.material_override = _mat(team)
+	add_child(_body)
+	_head = MeshInstance3D.new()
+	var sph := SphereMesh.new()
+	sph.radius = 0.21
+	sph.height = 0.42
+	_head.mesh = sph
+	_head.position.y = 1.75
+	_head.material_override = _mat(Color(0.92, 0.78, 0.65))
+	add_child(_head)
+	# 武器：按类型一根细长盒/棍，颜色来自 WeaponData（矢量色块，无贴图）
+	_weapon_mesh = MeshInstance3D.new()
+	var wb := BoxMesh.new()
+	match weapon.kind:
+		WeaponData.Kind.MELEE: wb.size = Vector3(0.06, 0.95, 0.06)
+		WeaponData.Kind.BOW: wb.size = Vector3(0.05, 1.1, 0.05)
+		_: wb.size = Vector3(0.08, 0.18, 0.95)
+	_weapon_mesh.mesh = wb
+	_weapon_mesh.position = Vector3(0.42, 1.15, 0.15)
+	_weapon_mesh.material_override = _mat(weapon.color)
+	add_child(_weapon_mesh)
+	# 血条：两块无光照薄盒（背景红/前景绿），按 hp 缩放——纯几何，无贴图
+	_bar_bg = MeshInstance3D.new()
+	var bb := BoxMesh.new()
+	bb.size = Vector3(0.9, 0.09, 0.02)
+	_bar_bg.mesh = bb
+	_bar_bg.position.y = 2.15
+	_bar_bg.material_override = _mat(Color(0.25, 0.05, 0.05, 0.9))
+	add_child(_bar_bg)
+	_bar_fg = MeshInstance3D.new()
+	_bar_fg.mesh = bb.duplicate()
+	_bar_fg.position.y = 2.15
+	_bar_fg.material_override = _mat(Color(0.3, 0.95, 0.35, 0.95))
+	add_child(_bar_fg)
+	# 选中圈：扁圆柱
+	_ring = MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.62
+	cyl.bottom_radius = 0.62
+	cyl.height = 0.04
+	_ring.mesh = cyl
+	_ring.position.y = 0.05
+	_ring.material_override = _mat(Color(0.4, 1.0, 0.5, 0.85))
+	_ring.visible = false
+	add_child(_ring)
+
+func is_dead() -> bool:
+	return hp <= 0.0
+
+func take_damage(dmg: float, _from_faction: int) -> void:
+	if is_dead():
+		return
+	hp -= dmg
+	if _manager != null and _manager.has_method("on_soldier_damaged"):
+		_manager.on_soldier_damaged(self, dmg)
+	if hp <= 0.0:
+		state = "DEAD"
+		rotation.z = deg_to_rad(84.0)
+		position.y = _world.ground_height(global_position) + 0.25
+		_bar_bg.visible = false
+		_bar_fg.visible = false
+		if _manager != null and _manager.has_method("on_soldier_died"):
+			_manager.on_soldier_died(self)
+
+## 由 UnitManager 每帧调用（位置最终由 UnitCore 批量步进写回，这里只做决策与朝向/动画）
+func decide(delta: float, player_pos: Vector3) -> Vector3:
+	if is_dead():
+		return global_position
+	_attack_cd = maxf(_attack_cd - delta, 0.0)
+	_scan_t -= delta
+	if _scan_t <= 0.0:
+		_scan_t = 0.25 + _rng.randf_range(0.0, 0.1)
+		target = _manager.nearest_enemy(self, weapon.range_m + 26.0) if _manager else null
+	var desired := global_position
+	var want_state := state
+	if target != null and is_instance_valid(target) and not target.is_dead():
+		var d := global_position.distance_to(target.global_position)
+		if d <= weapon.range_m + 0.4:
+			want_state = "COMBAT"
+			_face(target.global_position, delta)
+			if _attack_cd <= 0.0:
+				_attack_cd = 1.0 / maxf(weapon.attacks_per_sec, 0.05)
+				_do_attack(target)
+			desired = global_position
+		else:
+			want_state = "COMBAT"
+			desired = target.global_position
+	elif faction == FACTION_PLAYER:
+		match order:
+			"follow":
+				want_state = "FOLLOW"
+				desired = _manager.formation_target(self, player_pos) if _manager else player_pos
+			"charge":
+				want_state = "MOVE"
+				desired = move_target if has_move_target else player_pos
+			"hold":
+				want_state = "MOVE"
+				desired = move_target if has_move_target else global_position
+			"retreat":
+				want_state = "RETREAT"
+				desired = home
+	else:
+		# 敌军：据点巡逻，超出据点半径则回防
+		want_state = "PATROL"
+		var t := Time.get_ticks_msec() / 1000.0 + patrol_seed
+		var anchor := home + Vector3(sin(t * 0.11) * 16.0, 0, cos(t * 0.09) * 16.0)
+		if global_position.distance_to(home) > 60.0:
+			anchor = home
+		desired = anchor
+	state = want_state
+	desired.y = _world.ground_height(desired)
+	return desired
+
+func _do_attack(t: Soldier) -> void:
+	match weapon.ballistic:
+		WeaponData.Ballistic.HITSCAN:
+			# 保守实现：瞬时射线 + 固定命中（注明：未做逐弹道物理/遮挡，见 README）
+			if global_position.distance_to(t.global_position) <= weapon.range_m:
+				t.take_damage(weapon.damage, faction)
+				if _manager: _manager.spawn_tracer(global_position + Vector3(0, 1.4, 0), t.global_position + Vector3(0, 1.2, 0), weapon.color)
+		WeaponData.Ballistic.PROJECTILE_GRAVITY:
+			if _manager: _manager.spawn_arrow(self, t)
+		_:
+			t.take_damage(weapon.damage, faction)
+			if _weapon_mesh: _weapon_mesh.rotation.x = -0.9
+
+func _face(pos: Vector3, delta: float) -> void:
+	var to: Vector3 = pos - global_position
+	to.y = 0
+	if to.length() < 0.01:
+		return
+	var target_yaw := atan2(to.x, to.z)
+	rotation.y = lerp_angle(rotation.y, target_yaw, minf(delta * 8.0, 1.0))
+
+## UnitManager 写回位置后更新朝向/走路摆动/血条
+func post_step(delta: float, moved: float) -> void:
+	if is_dead():
+		return
+	if moved > 0.01:
+		_walk_phase += delta * 9.0
+		_body.position.y = 0.95 + sin(_walk_phase) * 0.05
+		_weapon_mesh.rotation.x = lerpf(_weapon_mesh.rotation.x, sin(_walk_phase) * 0.25, 0.2)
+	else:
+		_weapon_mesh.rotation.x = lerpf(_weapon_mesh.rotation.x, 0.0, 0.15)
+	_ring.visible = selected
+	var frac := clampf(hp / max_hp, 0.0, 1.0)
+	_bar_fg.scale.x = maxf(frac, 0.001)
+	_bar_fg.position.x = -(1.0 - frac) * 0.45
+	# 血条恒朝相机
+	var cam := get_viewport().get_camera_3d()
+	if cam:
+		var gp := global_position + Vector3(0, 2.15, 0)
+		_bar_bg.global_position = gp
+		_bar_fg.global_position = gp + (cam.global_transform.basis.x * -(1.0 - frac) * 0.45)
+		_bar_bg.look_at(cam.global_position, Vector3.UP)
+		_bar_fg.look_at(cam.global_position, Vector3.UP)
+	if _ring:
+		_ring.visible = selected

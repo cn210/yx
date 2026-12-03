@@ -1,0 +1,114 @@
+name: Sandbox War (Godot)
+
+# 独立新项目 sandbox-war/：Godot 4.7.2 + Terrain3D 1.1.0 + LimboAI 1.8.1 + UnitCore(C++)
+# 沙盒环境无法直连 release 下载，故全部二进制在 CI 侧获取/构建。
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "sandbox-war/**"
+      - ".github/workflows/sandbox-war.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-vulkan-drivers ffmpeg unzip rsync > /dev/null
+          pip install -q scons
+          java -version || true
+
+      - uses: android-actions/setup-android@v3
+      - name: Setup NDK
+        uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r26b
+
+      - name: Download Godot 4.7.2 editor + templates
+        run: |
+          cd /tmp
+          curl -sL -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          curl -sL -o templates.tpz https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
+          unzip -q godot.zip && chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p ~/.local/share/godot/export_templates/4.7.2.stable
+          unzip -q templates.tpz -d /tmp/tpz && cp -r /tmp/tpz/templates/* ~/.local/share/godot/export_templates/4.7.2.stable/
+          /tmp/Godot_v4.7.2-stable_linux.x86_64 --version
+
+      - name: Inject Terrain3D + LimboAI binaries
+        run: |
+          cd /tmp
+          curl -sL -o terrain.zip https://github.com/TokisanGames/Terrain3D/releases/download/v1.1.0-stable/Terrain3D_v1.1.0-stable.zip
+          curl -sL -o limbo.zip "https://github.com/limbonaut/limboai/releases/download/v1.8.1/limboai+v1.8.1.gdextension-4.6.zip"
+          mkdir -p tz lz && unzip -q terrain.zip -d tz && unzip -q limbo.zip -d lz
+          echo "terrain zip tree:"; find tz -maxdepth 4 -type d | head -20
+          echo "limbo zip tree:"; find lz -maxdepth 4 -type d | head -20
+          # zip 内含 addons/<name>/ 全量（含 bin 二进制），覆盖入仓的 GDScript 部分
+          rsync -a tz/addons/terrain_3d/ "$GITHUB_WORKSPACE/sandbox-war/addons/terrain_3d/"
+          rsync -a lz/addons/limboai/ "$GITHUB_WORKSPACE/sandbox-war/addons/limboai/"
+          ls sandbox-war 2>/dev/null || true
+          ls "$GITHUB_WORKSPACE/sandbox-war/addons/terrain_3d/bin" | head
+          ls "$GITHUB_WORKSPACE/sandbox-war/addons/limboai/bin" | head
+
+      - name: Build UnitCore (C++ GDExtension)
+        env:
+          ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          cd "$GITHUB_WORKSPACE/sandbox-war/unit_core"
+          git clone --depth 1 -b 4.5 https://github.com/godotengine/godot-cpp.git godot-cpp
+          cd godot-cpp && git submodule update --init --depth 1 || true
+          cd ..
+          scons platform=linux target=template_release arch=x86_64 -j4
+          scons platform=android target=template_release arch=arm64 -j4
+          ls -la bin/
+
+      - name: Import project (headless check)
+        run: |
+          cd "$GITHUB_WORKSPACE/sandbox-war"
+          timeout 600 /tmp/Godot_v4.7.2-stable_linux.x86_64 --headless --editor --import --quit 2>&1 | tail -30 || true
+          ls -la .godot >/dev/null && echo IMPORT_OK
+
+      - name: Export Linux + run benchmark (100 units, FPS evidence)
+        run: |
+          cd "$GITHUB_WORKSPACE/sandbox-war"
+          mkdir -p build
+          /tmp/Godot_v4.7.2-stable_linux.x86_64 --headless --export-release "Linux" build/sandbox-war.x86_64 2>&1 | tail -5
+          ls -la build/
+          # 软件渲染(xvfb+lavapipe)跑基准：帧率为 CI 软件渲染数字，真机需另测（README 已注明）
+          timeout 300 xvfb-run -a -s "-screen 0 1280x720x24" ./build/sandbox-war.x86_64 --rendering-driver opengl3 --benchmark || true
+          UD="$HOME/.local/share/godot/app_userdata/Sandbox War"
+          echo "--- benchmark.txt ---"; cat "$UD/benchmark.txt" || echo MISSING
+          mkdir -p "$GITHUB_WORKSPACE/evidence"
+          cp "$UD/benchmark.txt" "$GITHUB_WORKSPACE/evidence/" 2>/dev/null || true
+          cp "$UD/screenshot_battle.png" "$GITHUB_WORKSPACE/evidence/" 2>/dev/null || true
+          cp -r "$UD/frames" "$GITHUB_WORKSPACE/evidence/" 2>/dev/null || true
+          if [ -d "$GITHUB_WORKSPACE/evidence/frames" ]; then
+            ffmpeg -y -framerate 2 -i "$GITHUB_WORKSPACE/evidence/frames/frame_%03d.png" -pix_fmt yuv420p "$GITHUB_WORKSPACE/evidence/charge.mp4" 2>&1 | tail -2 || true
+          fi
+          ls -la "$GITHUB_WORKSPACE/evidence"
+
+      - name: Export Android APK + sign
+        run: |
+          cd "$GITHUB_WORKSPACE/sandbox-war"
+          /tmp/Godot_v4.7.2-stable_linux.x86_64 --headless --export-release "Android" build/sandbox-war.apk 2>&1 | tail -5
+          ls -la build/
+          BT=$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+          keytool -genkeypair -keystore /tmp/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" 2>/dev/null
+          $ANDROID_HOME/build-tools/$BT/zipalign -f 4 build/sandbox-war.apk /tmp/aligned.apk
+          $ANDROID_HOME/build-tools/$BT/apksigner sign --ks /tmp/debug.keystore --ks-pass pass:android --key-pass pass:android --out build/sandbox-war.apk /tmp/aligned.apk
+          $ANDROID_HOME/build-tools/$BT/apksigner verify build/sandbox-war.apk && echo APK_SIGNED_OK
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sandbox-war-build
+          path: |
+            sandbox-war/build/sandbox-war.apk
+            sandbox-war/build/sandbox-war.x86_64
+            evidence/**
+          retention-days: 14

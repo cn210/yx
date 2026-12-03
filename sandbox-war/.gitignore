@@ -1,0 +1,8 @@
+.godot/
+build/
+unit_core/godot-cpp/
+unit_core/bin/
+addons/terrain_3d/bin/
+addons/limboai/bin/
+*.import
+evidence/

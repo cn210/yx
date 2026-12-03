@@ -1,0 +1,328 @@
+class_name HUD
+extends Control
+
+## 全部 UI 纯矢量：Control + StyleBoxFlat + _draw()，零贴图文件。
+## 含：血条/小地图/框选矩形/环形指令菜单/伤害飘字/虚拟摇杆/指令按钮/据点状态。
+
+var manager: UnitManager
+var player: Player
+var world: TerrainWorld
+var strongholds: Array = [] # {name:String, pos:Vector3, owner:int}
+
+var selected: Array[Soldier] = []
+var _dragging := false
+var _drag_start := Vector2.ZERO
+var _drag_now := Vector2.ZERO
+var _radial_open := false
+var _radial_pos := Vector2.ZERO
+var _pending_ground_order := "" # charge/hold 等待点选地面
+var _floaters: Array = [] # {pos:Vector3, text:String, life:float, color:Color}
+var _joy_id := -1
+var _joy_vec := Vector2.ZERO
+var _cam_drag_id := -1
+var _cam_last := Vector2.ZERO
+var _message := ""
+var _msg_t := 0.0
+var font: Font
+
+const ORDERS := ["follow", "charge", "hold", "retreat"]
+const ORDER_LABELS := {"follow": "跟随", "charge": "冲锋", "hold": "驻守", "retreat": "撤退"}
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	font = ThemeDB.fallback_font
+	_build_buttons()
+	if manager:
+		_connect_manager()
+
+func bind(p_manager: UnitManager, p_player: Player, p_world: TerrainWorld) -> void:
+	manager = p_manager
+	player = p_player
+	world = p_world
+	_connect_manager()
+
+func _connect_manager() -> void:
+	if manager and not manager.soldier_damaged.is_connected(_on_damaged):
+		manager.soldier_damaged.connect(_on_damaged)
+
+func _on_damaged(s: Soldier, dmg: float) -> void:
+	_floaters.append({"pos": s.global_position + Vector3(0, 2.4, 0), "text": "-%d" % int(round(dmg)),
+		"life": 0.9, "color": Color(1, 0.45, 0.4) if s.faction == 1 else Color(0.6, 0.85, 1)})
+
+func show_message(t: String) -> void:
+	_message = t
+	_msg_t = 3.0
+
+# ---------------- 按钮（StyleBoxFlat，零贴图） ----------------
+func _style(color: Color) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = color
+	s.corner_radius_top_left = 10
+	s.corner_radius_top_right = 10
+	s.corner_radius_bottom_left = 10
+	s.corner_radius_bottom_right = 10
+	s.border_color = Color(1, 1, 1, 0.35)
+	s.set_border_width_all(1)
+	return s
+
+func _make_button(text: String, pos: Vector2, on_press: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.position = pos
+	b.size = Vector2(92, 46)
+	b.add_theme_stylebox_override("normal", _style(Color(0.1, 0.14, 0.2, 0.85)))
+	b.add_theme_stylebox_override("hover", _style(Color(0.2, 0.3, 0.45, 0.9)))
+	b.add_theme_stylebox_override("pressed", _style(Color(0.25, 0.5, 0.3, 0.95)))
+	b.add_theme_color_override("font_color", Color.WHITE)
+	if on_press.is_valid():
+		b.pressed.connect(on_press)
+	add_child(b)
+	return b
+
+func _build_buttons() -> void:
+	# 右下指令按钮组（与环形菜单等效，触屏友好）
+	var labels := ["跟随", "冲锋", "驻守", "撤退"]
+	for i in 4:
+		var pos := Vector2(-420 + i * 102, -64)
+		var b := _make_button(labels[i], pos, Callable())
+		b.pressed.connect(_order_pressed.bind(ORDERS[i]))
+		b.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		b.position = pos
+	var pos_all := Vector2(-420, -118)
+	var b_all := _make_button("全选小队", pos_all, Callable())
+	b_all.pressed.connect(_select_all)
+	b_all.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	b_all.position = pos_all
+	var pos_jump := Vector2(-110, -128)
+	var b_jump := _make_button("跳跃", pos_jump, Callable())
+	b_jump.pressed.connect(_on_jump)
+	b_jump.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	b_jump.position = pos_jump
+
+func _on_jump() -> void:
+	if player:
+		player.jump_pressed = true
+
+func _select_all() -> void:
+	selected.clear()
+	for s in manager.soldiers:
+		if s.faction == Soldier.FACTION_PLAYER and not s.is_dead():
+			selected.append(s)
+			if selected.size() >= 30:
+				break
+	_apply_selection_flags()
+	show_message("已选中 %d 人（上限30）" % selected.size())
+
+func _apply_selection_flags() -> void:
+	for s in manager.soldiers:
+		s.selected = selected.has(s)
+
+func _order_pressed(order: String) -> void:
+	if selected.is_empty():
+		_select_all()
+	if order == "charge" or order == "hold":
+		_pending_ground_order = order
+		show_message("点选地面：%s 目标点" % ORDER_LABELS[order])
+	else:
+		_apply_order(order, player.global_position if player else Vector3.ZERO)
+
+func _apply_order(order: String, ground: Vector3) -> void:
+	for s in selected:
+		s.order = order
+		if order == "charge" or order == "hold":
+			s.move_target = ground
+			s.has_move_target = true
+		if order == "retreat":
+			s.has_move_target = false
+	show_message("指令：%s（%d 人）" % [ORDER_LABELS[order], selected.size()])
+
+# ---------------- 输入：框选/环形/相机/摇杆 ----------------
+func _input(event: InputEvent) -> void:
+	if manager == null or player == null:
+		return
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
+			_radial_open = true
+			_radial_pos = mb.position
+			get_viewport().set_input_as_handled()
+		elif mb.button_index == MOUSE_BUTTON_LEFT:
+			if _radial_open:
+				if mb.pressed:
+					_radial_click(mb.position)
+				get_viewport().set_input_as_handled()
+				return
+			if mb.pressed:
+				if _pending_ground_order != "":
+					var g := _screen_to_ground(mb.position)
+					if g != null:
+						_apply_order(_pending_ground_order, g)
+						_pending_ground_order = ""
+					return
+				_dragging = true
+				_drag_start = mb.position
+				_drag_now = mb.position
+			else:
+				if _dragging:
+					_finish_drag()
+				_dragging = false
+	elif event is InputEventMouseMotion and _dragging:
+		_drag_now = (event as InputEventMouseMotion).position
+	elif event is InputEventScreenTouch:
+		var st := event as InputEventScreenTouch
+		var vp := get_viewport_rect().size
+		if st.pressed:
+			if st.position.x < vp.x * 0.32 and st.position.y > vp.y * 0.55:
+				_joy_id = st.index
+			elif st.position.x > vp.x * 0.45:
+				_cam_drag_id = st.index
+				_cam_last = st.position
+		else:
+			if st.index == _joy_id:
+				_joy_id = -1
+				_joy_vec = Vector2.ZERO
+			if st.index == _cam_drag_id:
+				_cam_drag_id = -1
+	elif event is InputEventScreenDrag:
+		var sd := event as InputEventScreenDrag
+		if sd.index == _joy_id:
+			_joy_vec = (sd.relative).limit_length(1.0) if false else _joy_vec + sd.relative * 0.02
+			_joy_vec = _joy_vec.limit_length(1.0)
+		elif sd.index == _cam_drag_id:
+			player.rotate_camera(sd.relative.x * 0.005, sd.relative.y * 0.005)
+	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE):
+		var mm := event as InputEventMouseMotion
+		player.rotate_camera(mm.relative.x * 0.005, mm.relative.y * 0.005)
+
+func _radial_click(pos: Vector2) -> void:
+	var d := pos - _radial_pos
+	if d.length() < 24.0:
+		_radial_open = false
+		return
+	var idx := int(floor(((atan2(d.y, d.x) + PI) / TAU) * 4.0)) % 4
+	_radial_open = false
+	_order_pressed(ORDERS[idx])
+
+func _finish_drag() -> void:
+	var rect := Rect2(_drag_start, _drag_now - _drag_start).abs()
+	if rect.size.length() < 12.0:
+		return
+	selected.clear()
+	var cam := player.camera()
+	for s in manager.soldiers:
+		if s.faction != Soldier.FACTION_PLAYER or s.is_dead():
+			continue
+		if cam.is_position_behind(s.global_position):
+			continue
+		var sp := cam.unproject_position(s.global_position + Vector3(0, 1.2, 0))
+		if rect.has_point(sp):
+			selected.append(s)
+			if selected.size() >= 30:
+				break
+	_apply_selection_flags()
+	show_message("框选 %d 人" % selected.size())
+
+func _screen_to_ground(screen: Vector2) -> Variant:
+	var cam := player.camera()
+	var from := cam.project_ray_origin(screen)
+	var dir := cam.project_ray_normal(screen)
+	var prev := from
+	for i in range(1, 120):
+		var p := from + dir * float(i) * 2.0
+		if p.y <= world.ground_height(p):
+			return prev.lerp(p, 0.5)
+		prev = p
+	return null
+
+# ---------------- 每帧 ----------------
+func _process(delta: float) -> void:
+	if player:
+		player.move_input = _joy_vec
+		if _joy_id == -1:
+			# 无触摸时摇杆归零（键鼠走 player 内部）
+			player.move_input = Vector2.ZERO
+	_msg_t = maxf(_msg_t - delta, 0.0)
+	for i in range(_floaters.size() - 1, -1, -1):
+		_floaters[i]["life"] = float(_floaters[i]["life"]) - delta
+		_floaters[i]["pos"] = (_floaters[i]["pos"] as Vector3) + Vector3(0, delta * 0.9, 0)
+		if float(_floaters[i]["life"]) <= 0.0:
+			_floaters.remove_at(i)
+	queue_redraw()
+
+# ---------------- 矢量绘制 ----------------
+func _draw() -> void:
+	if manager == null or player == null:
+		return
+	var vp := get_viewport_rect().size
+	# 顶部状态条
+	draw_rect(Rect2(8, 8, 330, 54), Color(0.05, 0.08, 0.12, 0.78))
+	draw_string(font, Vector2(18, 32), "我方存活 %d  敌方存活 %d" % [manager.alive_count(0), manager.alive_count(1)], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color.WHITE)
+	draw_string(font, Vector2(18, 54), "已选 %d/30  FPS %d" % [selected.size(), Engine.get_frames_per_second()], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.75, 0.85, 1))
+	# 玩家血条
+	draw_rect(Rect2(8, 68, 220, 12), Color(0.3, 0.05, 0.05, 0.9))
+	draw_rect(Rect2(8, 68, 220 * clampf(player.hp / 100.0, 0, 1), 12), Color(0.3, 0.95, 0.4, 0.95))
+	# 据点状态
+	var y := 92.0
+	for h in strongholds:
+		var owner: int = h["owner"]
+		var col := Color(0.3, 0.6, 1) if owner == 0 else (Color(0.95, 0.35, 0.3) if owner == 1 else Color(0.8, 0.8, 0.8))
+		draw_circle(Vector2(20, y + 5), 6, col)
+		draw_string(font, Vector2(32, y + 10), String(h["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+		y += 20.0
+	# 小地图（右上）
+	var mm := Rect2(vp.x - 208, 8, 200, 200)
+	draw_rect(mm, Color(0.04, 0.09, 0.05, 0.85))
+	draw_rect(mm, Color(1, 1, 1, 0.4), false, 1.5)
+	var to_map := func(p: Vector3) -> Vector2:
+		return mm.position + Vector2((p.x + 750.0) / 1500.0, (p.z + 750.0) / 1500.0) * mm.size
+	# 河流近似线
+	for i in range(0, 40):
+		var x0 := -750.0 + i * 37.5
+		draw_line(to_map.call(Vector3(x0, 0, TerrainWorld.river_center_z(x0))), to_map.call(Vector3(x0 + 37.5, 0, TerrainWorld.river_center_z(x0 + 37.5))), Color(0.3, 0.55, 0.95, 0.8), 3.0)
+	for h in strongholds:
+		draw_rect(Rect2(to_map.call(h["pos"]) - Vector2(4, 4), Vector2(8, 8)), Color(1, 0.9, 0.3))
+	for s in manager.soldiers:
+		if s.is_dead():
+			continue
+		draw_circle(to_map.call(s.global_position), 2.2, Color(0.35, 0.65, 1) if s.faction == 0 else Color(1, 0.4, 0.35))
+	draw_circle(to_map.call(player.global_position), 4, Color(1, 0.9, 0.3))
+	# 框选矩形
+	if _dragging:
+		draw_rect(Rect2(_drag_start, _drag_now - _drag_start).abs(), Color(0.4, 1, 0.5, 0.18))
+		draw_rect(Rect2(_drag_start, _drag_now - _drag_start).abs(), Color(0.4, 1, 0.5, 0.9), false, 1.5)
+	# 环形菜单
+	if _radial_open:
+		var labels := ["跟随", "冲锋", "驻守", "撤退"]
+		for i in 4:
+			var a0 := -PI + i * TAU / 4.0 + 0.06
+			var a1 := -PI + (i + 1) * TAU / 4.0 - 0.06
+			var pts := PackedVector2Array([_radial_pos])
+			for k in range(9):
+				var a := lerpf(a0, a1, k / 8.0)
+				pts.append(_radial_pos + Vector2(cos(a), sin(a)) * 86.0)
+			draw_colored_polygon(pts, Color(0.12, 0.2, 0.34, 0.92) if i % 2 == 0 else Color(0.2, 0.16, 0.1, 0.92))
+			var mid := (a0 + a1) * 0.5
+			var lp := _radial_pos + Vector2(cos(mid), sin(mid)) * 56.0
+			draw_string(font, lp - Vector2(16, -5), labels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
+		draw_circle(_radial_pos, 20, Color(0.05, 0.07, 0.1, 0.95))
+	# 伤害飘字
+	var cam := player.camera()
+	for f in _floaters:
+		if cam.is_position_behind(f["pos"]):
+			continue
+		var sp := cam.unproject_position(f["pos"])
+		var a: float = clampf(float(f["life"]) / 0.9, 0.0, 1.0)
+		var c: Color = f["color"]
+		c.a = a
+		draw_string(font, sp, String(f["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, c)
+	# 摇杆
+	var joy_base := Vector2(110, vp.y - 110)
+	draw_circle(joy_base, 52, Color(1, 1, 1, 0.12))
+	draw_circle(joy_base, 52, Color(1, 1, 1, 0.35), false, 2)
+	draw_circle(joy_base + _joy_vec * 34.0, 22, Color(1, 1, 1, 0.35))
+	# 消息
+	if _msg_t > 0.0:
+		draw_string(font, Vector2(vp.x * 0.5 - 120, 36), _message, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.95, 0.6))
+	if _pending_ground_order != "":
+		draw_string(font, Vector2(vp.x * 0.5 - 140, 62), "点选地面设置%s点" % ORDER_LABELS.get(_pending_ground_order, ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.6, 1, 0.7))

@@ -1,0 +1,172 @@
+extends Node3D
+
+## Sandbox War 主装配：地形/水/光照/据点/100 单位/玩家/HUD/指令/基准模式。
+## 基准模式： --benchmark （或 OS.has_feature 检测参数）自动冲锋并在 12 秒后
+## 写 user://benchmark.txt（平均帧率/最差1%帧时/UnitCore 后端），供 CI 产出真实证据。
+
+var world: TerrainWorld
+var manager: UnitManager
+var pool: ProjectilePool
+var player: Player
+var hud: HUD
+var strongholds: Array[Stronghold] = []
+var _bench := false
+var _bench_t := 0.0
+var _frame_times: Array[float] = []
+var _bench_phase := 0
+
+func _ready() -> void:
+	_bench = "--benchmark" in OS.get_cmdline_user_args() or "--benchmark" in OS.get_cmdline_args()
+	_build_environment()
+	world = TerrainWorld.new()
+	add_child(world)
+	var use_fallback := "--fallback-terrain" in OS.get_cmdline_user_args()
+	world.build(self, use_fallback)
+	world.build_water(self)
+	_build_strongholds()
+	pool = ProjectilePool.new()
+	add_child(pool)
+	player = Player.new()
+	add_child(player)
+	var spawn := Vector3(-120, 0, TerrainWorld.river_center_z(-120) + 130.0)
+	spawn.y = world.ground_height(spawn) + 0.2
+	player.setup(world, spawn)
+	manager = UnitManager.new()
+	add_child(manager)
+	manager.setup(world, pool, player)
+	_spawn_armies()
+	hud = HUD.new()
+	add_child(hud)
+	var hs: Array = []
+	for h in strongholds:
+		hs.append({"name": h.display_name, "pos": h.global_position, "owner": h.owner})
+	hud.strongholds = hs
+	hud.bind(manager, player, world)
+	hud.show_message("Sandbox War：拖框选兵 → 右键环形菜单/按钮下令；WASD+中键拖动相机")
+	if _bench:
+		_run_benchmark_setup()
+
+func _build_environment() -> void:
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-52, -38, 0)
+	sun.shadow_enabled = true
+	sun.light_energy = 1.15
+	add_child(sun)
+	var we := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.45, 0.62, 0.82)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.55, 0.62, 0.72)
+	env.ambient_light_energy = 0.7
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.62, 0.72, 0.86)
+	env.fog_density = 0.0016
+	we.environment = env
+	add_child(we)
+
+func _stronghold_spots() -> Array:
+	return [
+		{"name": "河畔村庄", "pos": Vector3(-260, 0, TerrainWorld.river_center_z(-260) + 70.0), "kind": "village"},
+		{"name": "中央堡垒", "pos": Vector3(30, 0, TerrainWorld.river_center_z(30) - 120.0), "kind": "fort"},
+		{"name": "北山哨塔", "pos": Vector3(300, 0, -330), "kind": "tower"},
+		{"name": "东原村庄", "pos": Vector3(430, 0, 190), "kind": "village"},
+	]
+
+func _build_strongholds() -> void:
+	for spot in _stronghold_spots():
+		var h := Stronghold.new()
+		add_child(h)
+		h.setup(spot["name"], spot["pos"], world, spot["kind"])
+		strongholds.append(h)
+
+func _spawn_armies() -> void:
+	# 玩家小队 30：剑10/弓10/枪10（混编）
+	var p0 := player.global_position
+	var weapons: Array[WeaponData] = []
+	for i in 10: weapons.append(WeaponData.make_sword())
+	for i in 10: weapons.append(WeaponData.make_bow())
+	for i in 10: weapons.append(WeaponData.make_rifle())
+	for i in weapons.size():
+		var off := Vector3((i % 6 - 2.5) * 2.0, 0, -4.0 - float(i / 6) * 2.0)
+		var s := manager.spawn_soldier(Soldier.FACTION_PLAYER, weapons[i], p0 + off)
+		s.home = p0
+	# 敌军 70：分驻 4 据点（18/22/12/18），同混编
+	var per := [18, 22, 12, 18]
+	for hi in strongholds.size():
+		var h := strongholds[hi]
+		for i in per[hi]:
+			var w: WeaponData
+			match i % 3:
+				0: w = WeaponData.make_sword()
+				1: w = WeaponData.make_bow()
+				_: w = WeaponData.make_rifle()
+			var a := TAU * float(i) / float(per[hi])
+			var pos := h.global_position + Vector3(cos(a) * (6.0 + float(i % 4) * 2.5), 0, sin(a) * (6.0 + float(i % 4) * 2.5))
+			manager.spawn_soldier(Soldier.FACTION_ENEMY, w, pos)
+
+func _process(delta: float) -> void:
+	manager.step_all(delta)
+	for i in strongholds.size():
+		if strongholds[i].tick(delta, manager):
+			hud.strongholds[i]["owner"] = strongholds[i].owner
+			hud.show_message("据点易主：%s" % strongholds[i].display_name)
+	if _bench:
+		_bench_tick(delta)
+
+# ---------------- 基准/证据模式 ----------------
+func _run_benchmark_setup() -> void:
+	# 全选并冲锋向中央堡垒，制造 100 人同屏交战
+	hud._select_all()
+	var fort := strongholds[1].global_position
+	hud._apply_order("charge", fort)
+	# 敌军向玩家推进制造混战
+	for s in manager.soldiers:
+		if s.faction == Soldier.FACTION_ENEMY:
+			s.home = fort
+	print("[BENCH] start units=", manager.soldiers.size(), " native_unitcore=", manager.core.using_native, " terrain3d=", world.terrain_ok)
+
+func _bench_tick(delta: float) -> void:
+	_bench_t += delta
+	if delta > 0:
+		_frame_times.append(delta)
+	# 相机缓慢环绕战场中心展示
+	var fort := strongholds[1].global_position
+	var t := _bench_t
+	player.global_position = fort + Vector3(sin(t * 0.05) * 60.0, 0, cos(t * 0.05) * 60.0)
+	player.global_position.y = world.ground_height(player.global_position) + 0.2
+	# 每 0.5 秒截一帧，CI 用 ffmpeg 合成为冲锋录屏（真实帧序列，非伪造视频）
+	_cap_t += delta
+	if _cap_t >= 0.5 and _cap_idx < 24:
+		_cap_t = 0.0
+		await get_tree().process_frame
+		var fimg := get_viewport().get_texture().get_image()
+		DirAccess.make_dir_recursive_absolute("user://frames")
+		fimg.save_png("user://frames/frame_%03d.png" % _cap_idx)
+		_cap_idx += 1
+	if _bench_t >= 12.0 and _bench_phase == 0:
+		_bench_phase = 1
+		_write_benchmark()
+
+func _write_benchmark() -> void:
+	_frame_times.sort()
+	var n := _frame_times.size()
+	var sum := 0.0
+	for f in _frame_times:
+		sum += f
+	var avg_fps := float(n) / maxf(sum, 0.001)
+	var p99_idx := clampi(int(n * 0.99), 0, n - 1)
+	var worst_ms := _frame_times[p99_idx] * 1000.0 if n > 0 else 0.0
+	var text := "sandbox-war benchmark\nunits=%d\navg_fps=%.2f\np99_frame_ms=%.2f\nframes=%d\nunitcore_native=%s\nterrain3d=%s\nlimbo_available=%s\nrenderer=%s\n" % [
+		manager.soldiers.size(), avg_fps, worst_ms, n, str(manager.core.using_native), str(world.terrain_ok),
+		str(ClassDB.class_exists("BTPlayer")), RenderingServer.get_current_rendering_method()]
+	print(text)
+	var f := FileAccess.open("user://benchmark.txt", FileAccess.WRITE)
+	if f:
+		f.store_string(text)
+	# 截图证据（矢量 UI + 战场）
+	await get_tree().create_timer(0.3).timeout
+	var img := get_viewport().get_texture().get_image()
+	img.save_png("user://screenshot_battle.png")
+	print("[BENCH] screenshot saved ", img.get_size())
+	get_tree().quit()

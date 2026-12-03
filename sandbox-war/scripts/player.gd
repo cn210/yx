@@ -1,0 +1,110 @@
+class_name Player
+extends CharacterBody3D
+
+## 第三人称玩家：WASD/左虚拟摇杆移动，鼠标拖动/右摇杆区转相机，空格跳跃（触屏按钮）。
+## 横屏安卓优先：所有输入同时支持键鼠与触屏（HUD 提供摇杆与按钮，写入 move_input/jump_pressed）。
+
+var hp := 100.0
+var speed := 6.2
+var move_input := Vector2.ZERO # HUD 摇杆写入 (-1..1)
+var jump_pressed := false
+
+var _yaw := 0.0
+var _pitch := -0.42
+var _world: TerrainWorld
+var _rig: Node3D
+var _cam: Camera3D
+var _body_mesh: MeshInstance3D
+
+func setup(p_world: TerrainWorld, spawn: Vector3) -> void:
+	_world = p_world
+	global_position = spawn
+	_build()
+
+func _build() -> void:
+	var col := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.35
+	cap.height = 1.7
+	col.shape = cap
+	col.position.y = 0.9
+	add_child(col)
+	_body_mesh = MeshInstance3D.new()
+	var cm := CapsuleMesh.new()
+	cm.radius = 0.34
+	cm.height = 1.25
+	_body_mesh.mesh = cm
+	_body_mesh.position.y = 0.95
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.95, 0.8, 0.25)
+	_body_mesh.material_override = mat
+	add_child(_body_mesh)
+	# 头
+	var head := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.22
+	sm.height = 0.44
+	head.mesh = sm
+	head.position.y = 1.8
+	var hm := StandardMaterial3D.new()
+	hm.albedo_color = Color(0.92, 0.78, 0.65)
+	head.material_override = hm
+	add_child(head)
+	_rig = Node3D.new()
+	add_child(_rig)
+	_cam = Camera3D.new()
+	_cam.position = Vector3(0, 3.2, 7.5)
+	_cam.fov = 62.0
+	_rig.add_child(_cam)
+	_cam.look_at_from_position(_cam.global_position, global_position + Vector3(0, 1.6, 0), Vector3.UP)
+
+func facing_dir() -> Vector3:
+	return Vector3(-sin(_yaw), 0, -cos(_yaw))
+
+func camera() -> Camera3D:
+	return _cam
+
+## HUD/Commander 调用：拖动旋转视角
+func rotate_camera(dyaw: float, dpitch: float) -> void:
+	_yaw -= dyaw
+	_pitch = clampf(_pitch - dpitch, -1.2, 0.35)
+
+func _physics_process(delta: float) -> void:
+	var input_dir := move_input
+	if Input.is_physical_key_pressed(KEY_A): input_dir.x -= 1.0
+	if Input.is_physical_key_pressed(KEY_D): input_dir.x += 1.0
+	if Input.is_physical_key_pressed(KEY_W): input_dir.y -= 1.0
+	if Input.is_physical_key_pressed(KEY_S): input_dir.y += 1.0
+	input_dir = input_dir.limit_length(1.0)
+	# 键盘相机
+	if Input.is_physical_key_pressed(KEY_Q): _yaw += 1.8 * delta
+	if Input.is_physical_key_pressed(KEY_E): _yaw -= 1.8 * delta
+	var fwd := facing_dir()
+	var right := Vector3(fwd.z, 0, -fwd.x)
+	var wish := (right * input_dir.x - fwd * input_dir.y)
+	wish.y = 0
+	wish = wish.normalized() if wish.length() > 0.01 else Vector3.ZERO
+	velocity.x = wish.x * speed
+	velocity.z = wish.z * speed
+	if _world:
+		var gy := _world.ground_height(global_position)
+		if is_on_floor() or global_position.y <= gy + 0.1:
+			velocity.y = 0.0
+			if jump_pressed or Input.is_physical_key_pressed(KEY_SPACE):
+				velocity.y = 6.5
+		else:
+			velocity.y -= 18.0 * delta
+	jump_pressed = false
+	move_and_slide()
+	if _world:
+		var gy2 := _world.ground_height(global_position)
+		if global_position.y < gy2:
+			global_position.y = gy2
+	# 身体朝向
+	if wish.length() > 0.01:
+		_body_mesh.get_parent().rotation.y = lerp_angle(rotation.y, atan2(wish.x, wish.z), 0.2)
+		rotation.y = lerp_angle(rotation.y, atan2(wish.x, wish.z), 0.2)
+	# 相机臂
+	_rig.rotation = Vector3(_pitch, _yaw, 0)
+	# 玩家本体 yaw 与相机同步（移动相对相机）
+	rotation.y = _yaw
