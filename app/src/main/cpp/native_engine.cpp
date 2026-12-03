@@ -169,6 +169,8 @@ uniform vec4 uPtPos[6];
 uniform vec3 uPtCol[6];
 uniform float uVm;
 uniform float uEnvInt;
+uniform float uShade;
+uniform float uFogMul;
 out vec4 fragColor;
 
 vec3 perturbNormal(vec3 n, vec3 wp, vec2 uv) {
@@ -219,12 +221,12 @@ void main(){
   float shadow = shadowFactor(vLightPos);
   vec3 hemi = mix(vec3(0.017, 0.011, 0.007), vec3(0.185, 0.265, 0.375), n.y * 0.5 + 0.5) * 0.24;
   vec3 ambSky = vec3(0.085, 0.105, 0.13) * 0.30;
-  vec3 col = albedo * (hemi + ambSky + uSunColor * 3.0 * ndl * shadow * (1.0 - uMetalness * 0.85));
+  vec3 col = albedo * (hemi + ambSky + uSunColor * 3.0 * ndl * shadow * (1.0 - uMetalness * 0.85)) * uShade;
   for (int i = 0; i < 6; i++) {
     vec3 lv = uPtPos[i].xyz - vWorld;
     float dl = length(lv);
     float att = pow(clamp(1.0 - pow(dl / uPtPos[i].w, 4.0), 0.0, 1.0), 2.0) / max(dl * dl, 0.05);
-    col += albedo * uPtCol[i] * att * max(dot(n, lv / max(dl, 0.001)), 0.0);
+    col += albedo * uPtCol[i] * att * max(dot(n, lv / max(dl, 0.001)), 0.0) * uShade;
   }
   vec3 hv = normalize(sun + viewDir);
   float spec = pow(max(dot(n, hv), 0.0), mix(220.0, 18.0, rough)) * mix(0.06, 1.0, uMetalness) * shadow * ndl;
@@ -238,10 +240,10 @@ void main(){
   }
   {
     vec3 irr = mix(vec3(0.125, 0.11, 0.092), vec3(0.335, 0.395, 0.475), n.y * 0.5 + 0.5);
-    col += albedo * irr * uEnvInt * (1.0 - uMetalness) * 0.28 * (1.0 - rough * 0.5);
+    col += albedo * irr * uEnvInt * (1.0 - uMetalness) * 0.28 * (1.0 - rough * 0.5) * uShade;
   }
   float dist = length(vWorld - uCamPos);
-  float fogF = smoothstep(26.0, 118.0, dist);
+  float fogF = smoothstep(26.0, 118.0, dist) * uFogMul;
   col = mix(col, vec3(0.047, 0.069, 0.100), fogF);
   fragColor = vec4(col, 1.0);
 }
@@ -711,7 +713,7 @@ static void renderLoop() {
   nassets::Model weaponModel;
   nskin::SkinnedModel soldierModel;
   bool assetsLoaded = false;
-  struct SkyBox { Mat4 mat; float col[3]; float emis[3]; };
+  struct SkyBox { Mat4 mat; float col[3]; float emis[3]; float shade = 1.f; float fogMul = 1.f; };
   std::vector<SkyBox> skyBoxes;
 
   // 游戏状态（每上下文重置）
@@ -866,7 +868,9 @@ static void renderLoop() {
         float angle = -0.5f + (i / 8.f) * 3.0f;
         float radius = 40 + rng() * 16, hgt = 7 + rng() * 9, wid = 12 + rng() * 14;
         float bx = std::sin(angle) * radius, bz = std::cos(angle) * radius - 6;
-        addSky(boxAt(bx, hgt / 2 - 0.4f, bz, angle, wid, hgt, wid * 0.7f), 0.024f, 0.033f, 0.042f, 0, 0, 0);
+        { SkyBox sb; sb.mat = boxAt(bx, hgt / 2 - 0.4f, bz, angle, wid, hgt, wid * 0.7f);
+          sb.col[0]=0.024f; sb.col[1]=0.033f; sb.col[2]=0.042f; sb.emis[0]=sb.emis[1]=sb.emis[2]=0;
+          sb.shade = 0.22f; sb.fogMul = 0.35f; skyBoxes.push_back(sb); }
         const float par[4][4] = {{0, -wid*0.35f, wid*1.04f, 0.3f}, {0, wid*0.35f, wid*1.04f, 0.3f},
                                  {-wid*0.52f, 0, 0.3f, wid*0.74f}, {wid*0.52f, 0, 0.3f, wid*0.74f}};
         for (auto& q : par)
@@ -886,8 +890,9 @@ static void renderLoop() {
         float radius = 78 + rng() * 42, hgt = 10 + rng() * 40, wid = 6 + rng() * 12;
         float depth = wid * (0.7f + rng() * 0.7f);
         float ry = rng() * 3.14159f;
-        addSky(boxAt(std::sin(angle) * radius, hgt / 2 - 1, std::cos(angle) * radius, ry, wid, hgt, depth),
-               0.012f, 0.018f, 0.024f, 0, 0, 0);
+        { SkyBox sb; sb.mat = boxAt(std::sin(angle) * radius, hgt / 2 - 1, std::cos(angle) * radius, ry, wid, hgt, depth);
+          sb.col[0]=0.012f; sb.col[1]=0.018f; sb.col[2]=0.024f; sb.emis[0]=sb.emis[1]=sb.emis[2]=0;
+          sb.shade = 0.22f; sb.fogMul = 0.35f; skyBoxes.push_back(sb); }
       }
       // 瞭望塔 (0,0,-19.5)
       {
@@ -1445,6 +1450,8 @@ static void renderLoop() {
       glUniform3f(uCam, camPos.x, camPos.y, camPos.z);
       glUniform1f(glGetUniformLocation(p, "uVm"), 0.f);
       glUniform1f(glGetUniformLocation(p, "uEnvInt"), 0.55f);
+      glUniform1f(glGetUniformLocation(p, "uShade"), 1.f);
+      glUniform1f(glGetUniformLocation(p, "uFogMul"), 1.f);
       {
         static const float ptPos[6][4] = {
           {11.6f, 1.0f, -9.4f, 16}, {-11.9f, 0.9f, 8.2f, 16}, {0.f, 1.1f, -14.6f, 13},
@@ -1576,6 +1583,8 @@ static void renderLoop() {
       glUniform4f(uBase, sb.col[0], sb.col[1], sb.col[2], 1);
       glUniform3f(uEmis, sb.emis[0], sb.emis[1], sb.emis[2]);
       glUniform1f(uMetal, 0.25f); glUniform1f(uRough, 0.8f); glUniform1f(uTexW, 0.f);
+      glUniform1f(glGetUniformLocation(litProg, "uShade"), sb.shade);
+      glUniform1f(glGetUniformLocation(litProg, "uFogMul"), sb.fogMul);
       setMaps(nullptr);
       glBindVertexArray(cubeVao);
       glDrawArrays(GL_TRIANGLES, 0, 36);
