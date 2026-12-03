@@ -98,12 +98,22 @@ public class NativeGameActivity extends Activity implements SurfaceHolder.Callba
         hp2.setMargins(24, 0, 0, 24);
         root.addView(hudText, hp2);
 
-        TextView cross = new TextView(this);
-        cross.setText("+");
-        cross.setTextColor(Color.argb(220, 255, 255, 255));
-        cross.setTextSize(22);
-        FrameLayout.LayoutParams cp = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        // 准星对齐网页版：圆环 + 中心点（原来是「+」字，与网页版不一致）
+        android.view.View cross = new android.view.View(this) {
+            private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            @Override protected void onDraw(android.graphics.Canvas canvas) {
+                float cx = getWidth() / 2f, cy = getHeight() / 2f;
+                float density = getResources().getDisplayMetrics().density;
+                paint.setStyle(android.graphics.Paint.Style.STROKE);
+                paint.setStrokeWidth(1.6f * density);
+                paint.setColor(Color.argb(200, 235, 248, 255));
+                canvas.drawCircle(cx, cy, 24 * density, paint);
+                paint.setStyle(android.graphics.Paint.Style.FILL);
+                canvas.drawCircle(cx, cy, 2.6f * density, paint);
+            }
+        };
+        int crossSize = (int) (56 * getResources().getDisplayMetrics().density);
+        FrameLayout.LayoutParams cp = new FrameLayout.LayoutParams(crossSize, crossSize);
         cp.gravity = Gravity.CENTER;
         root.addView(cross, cp);
 
