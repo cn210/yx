@@ -217,8 +217,8 @@ void main(){
   vec3 sun = normalize(uSunDir);
   float ndl = max(dot(n, sun), 0.0);
   float shadow = shadowFactor(vLightPos);
-  vec3 hemi = mix(vec3(0.017, 0.011, 0.007), vec3(0.163, 0.294, 0.482), n.y * 0.5 + 0.5) * 0.30;
-  vec3 ambSky = vec3(0.09, 0.115, 0.145) * 0.38;
+  vec3 hemi = mix(vec3(0.017, 0.011, 0.007), vec3(0.185, 0.265, 0.375), n.y * 0.5 + 0.5) * 0.24;
+  vec3 ambSky = vec3(0.085, 0.105, 0.13) * 0.30;
   vec3 col = albedo * (hemi + ambSky + uSunColor * 3.0 * ndl * shadow * (1.0 - uMetalness * 0.85));
   for (int i = 0; i < 6; i++) {
     vec3 lv = uPtPos[i].xyz - vWorld;
@@ -231,14 +231,14 @@ void main(){
   col += uSunColor * spec + uEmissive;
   {
     vec3 rdir = reflect(-viewDir, n);
-    vec3 envCol = mix(vec3(0.13, 0.115, 0.095), vec3(0.36, 0.43, 0.53), rdir.y * 0.5 + 0.5);
+    vec3 envCol = mix(vec3(0.125, 0.11, 0.092), vec3(0.335, 0.395, 0.475), rdir.y * 0.5 + 0.5);
     float fres = pow(1.0 - max(dot(n, viewDir), 0.0), 5.0);
     vec3 f0 = mix(vec3(0.04), albedo, uMetalness);
     col += envCol * mix(f0, vec3(1.0), fres) * (1.0 - rough * 0.85) * uEnvInt;
   }
   {
-    vec3 irr = mix(vec3(0.13, 0.115, 0.095), vec3(0.36, 0.43, 0.53), n.y * 0.5 + 0.5);
-    col += albedo * irr * uEnvInt * (1.0 - uMetalness) * 0.35 * (1.0 - rough * 0.5);
+    vec3 irr = mix(vec3(0.125, 0.11, 0.092), vec3(0.335, 0.395, 0.475), n.y * 0.5 + 0.5);
+    col += albedo * irr * uEnvInt * (1.0 - uMetalness) * 0.28 * (1.0 - rough * 0.5);
   }
   float dist = length(vWorld - uCamPos);
   float fogF = smoothstep(26.0, 118.0, dist);
@@ -1502,7 +1502,6 @@ static void renderLoop() {
     (void)drawEnemiesDepth;
 
     static int frameNo = 0; frameNo++;
-    bool diagFrameProbe = (frameNo == 6);
     // ===== 阴影 pass =====
     glBindFramebuffer(GL_FRAMEBUFFER, shadowFbo);
     glViewport(0, 0, 2048, 2048);
@@ -1541,11 +1540,6 @@ static void renderLoop() {
       glBindVertexArray(skyVao);
       glDrawArrays(GL_TRIANGLES, 0, 3);
       glEnable(GL_DEPTH_TEST);
-      if (diagFrameProbe) {
-        uint8_t sp[4] = {0, 0, 0, 0};
-        glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, sp);
-        LOGI("diag after-sky px = %d %d %d %d err=0x%x skyProg=%u", sp[0], sp[1], sp[2], sp[3], glGetError(), skyProg);
-      }
     }
     glClear(GL_DEPTH_BUFFER_BIT | (hdrTex ? 0 : GL_COLOR_BUFFER_BIT));
 
@@ -1575,11 +1569,6 @@ static void renderLoop() {
         glUniform1f(uRough, sub.rough >= 0 ? sub.rough : inst.rough);
         glDrawElements(GL_TRIANGLES, sub.indexCount, GL_UNSIGNED_INT, (void*)(uintptr_t)(sub.firstIndex * 4));
       }
-    }
-    if (diagFrameProbe) {
-      uint8_t sp[4] = {0, 0, 0, 0};
-      glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, sp);
-      LOGI("diag after-instances px = %d %d %d %d err=0x%x", sp[0], sp[1], sp[2], sp[3], glGetError());
     }
     for (auto& sb : skyBoxes) {
       glUniformMatrix4fv(uMVP, 1, GL_FALSE, mul(vp, sb.mat).m);
@@ -1679,11 +1668,6 @@ static void renderLoop() {
       }
     }
 
-    if (diagFrameProbe) {
-      uint8_t sp[4] = {0, 0, 0, 0};
-      glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, sp);
-      LOGI("diag after-enemies px = %d %d %d %d err=0x%x", sp[0], sp[1], sp[2], sp[3], glGetError());
-    }
     // 弹孔
     if (holeTex) {
       glUseProgram(quadProg);
@@ -1818,31 +1802,6 @@ static void renderLoop() {
         glDisable(GL_BLEND);
       }
     }
-    if (diagFrameProbe) {
-      uint8_t sp[4] = {0, 0, 0, 0};
-      glBindFramebuffer(GL_FRAMEBUFFER, sceneFbo);
-      glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, sp);
-      LOGI("diag after-weapon px = %d %d %d %d err=0x%x", sp[0], sp[1], sp[2], sp[3], glGetError());
-      glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    }
-    // 一次性诊断（第 6 帧）：回读场景离屏图中心像素（此刻武器已画完、仍是场景内容）
-    if (diagFrameProbe) {
-      glBindFramebuffer(GL_FRAMEBUFFER, sceneFbo);
-      uint8_t px[4] = {0, 0, 0, 0};
-      glReadPixels(w / 2, h / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
-      LOGI("diag scene center px = %d %d %d %d (err 0x%x)", px[0], px[1], px[2], px[3], glGetError());
-      uint8_t px2[4] = {0, 0, 0, 0};
-      glReadPixels(w / 2, h / 4, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px2);
-      LOGI("diag scene lower px = %d %d %d %d", px2[0], px2[1], px2[2], px2[3]);
-      uint8_t px3[4] = {0, 0, 0, 0};
-      glReadPixels(w / 2, h - 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px3);
-      LOGI("diag scene sky px = %d %d %d %d", px3[0], px3[1], px3[2], px3[3]);
-      uint8_t px4[4] = {0, 0, 0, 0};
-      glReadPixels(12, 12, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px4);
-      LOGI("diag scene corner px = %d %d %d %d texIds ground=%u hdr=%u white=%u", px4[0], px4[1], px4[2], px4[3],
-           texGround.color, hdrTex, whiteTex);
-      glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    }
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
     // ===== 后期：Bloom + 合成 =====
@@ -1876,12 +1835,6 @@ static void renderLoop() {
     glDrawArrays(GL_TRIANGLES, 0, 3);
     glEnable(GL_DEPTH_TEST);
 
-    // 一次性诊断（第 6 帧）：回读最终画面中心像素，区分场景暗 vs 合成暗
-    if (frameNo == 7) {
-      uint8_t px[4] = {0, 0, 0, 0};
-      glReadPixels(w / 2, h / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
-      LOGI("diag composite center px = %d %d %d %d (err 0x%x)", px[0], px[1], px[2], px[3], glGetError());
-    }
 
     if (!eglSwapBuffers(display, surface)) {
       EGLint err = eglGetError();
