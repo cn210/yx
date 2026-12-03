@@ -1,4 +1,4 @@
 bsdiff: /usr/bin/bsdiff
-old size: 68003108
+old size: 68003772
 new path: app/build/outputs/apk/release/app-arm64-v8a-release.apk
--rw-r--r-- 1 runner runner 21913 Dec  2 23:51 update-delta.apk
+-rw-r--r-- 1 runner runner 1740573 Dec  3 00:13 update-delta.apk
