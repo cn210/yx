@@ -59,8 +59,12 @@ jobs:
 
       - name: Build UnitCore (C++ GDExtension)
         run: |
-          if [ -z "$ANDROID_NDK_ROOT" ]; then export ANDROID_NDK_ROOT=$(ls -d /usr/local/lib/android/sdk/ndk/* 2>/dev/null | sort -V | tail -1); fi
+          # runner 预装 NDK 目录不完整（缺 toolchains/llvm），用 sdkmanager 装完整 NDK 27
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" > /tmp/ndk-install.log 2>&1 || (tail -5 /tmp/ndk-install.log; exit 1)
+          export ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/27.2.12479018
           echo "Using NDK: $ANDROID_NDK_ROOT"
+          ls "$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin" | head -3
           cd "$GITHUB_WORKSPACE/sandbox-war/unit_core"
           git clone --depth 1 -b 4.5 https://github.com/godotengine/godot-cpp.git godot-cpp
           cd godot-cpp && git submodule update --init --depth 1 || true
