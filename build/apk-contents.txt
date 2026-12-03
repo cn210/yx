@@ -4,11 +4,10 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
        56  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
   5922300  1981-01-01 01:01   classes.dex
     38816  1981-01-01 01:01   classes2.dex
-    54552  1981-01-01 01:01   classes3.dex
+    38584  1981-01-01 01:01   classes3.dex
    112076  1981-01-01 01:01   classes4.dex
-  1252080  1981-01-01 01:01   lib/x86_64/libc++_shared.so
- 65061280  1981-01-01 01:01   lib/x86_64/libgodot_android.so
-   435648  1981-01-01 01:01   lib/x86_64/liboutpost_native.so
+  6716064  1981-01-01 01:01   lib/x86_64/libc++_shared.so
+ 65061288  1981-01-01 01:01   lib/x86_64/libgodot_android.so
      1062  1981-01-01 01:01   assets/www/assets/audio/KENNEY-LICENSE.md
     14032  1981-01-01 01:01   assets/www/assets/audio/blaster.ogg
     13024  1981-01-01 01:01   assets/www/assets/audio/blaster_repeater.ogg
@@ -72,7 +71,7 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
      3359  1981-01-01 01:01   assets/www/assets/textures/metal/normal.jpg
     11880  1981-01-01 01:01   assets/www/assets/textures/metal/roughness.jpg
     13904  1981-01-01 01:01   assets/www/index.html
-     6444  1981-01-01 01:01   AndroidManifest.xml
+     6180  1981-01-01 01:01   AndroidManifest.xml
       364  1981-01-01 01:01   res/anim-v21/fragment_fast_out_extra_slow_in.xml
      1128  1981-01-01 01:01   res/animator/fragment_close_enter.xml
      1128  1981-01-01 01:01   res/animator/fragment_close_exit.xml
@@ -181,4 +180,4 @@ Archive:  app/build/outputs/apk/debug/app-x86_64-debug.apk
      3399  1981-01-01 01:01   kotlin/ranges/ranges.kotlin_builtins
      2426  1981-01-01 01:01   kotlin/reflect/reflect.kotlin_builtins
 ---------                     -------
- 81612705                     179 files
+ 86624817                     178 files

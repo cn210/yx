@@ -14,61 +14,40 @@ Daemon will be stopped at the end of the build
 > Task :app:compressDebugAssets
 
 > Task :app:compileDebugJavaWithJavac
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:187: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
-        d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                                    ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:188: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
-                | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                      ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:188: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
-                | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:189: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                      ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:189: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                                              ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:190: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
-                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
-                      ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:187: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
-        d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-         ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:765: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:730: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
                     View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                         ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:766: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:731: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
                             | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:767: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:732: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
                             | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:768: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:733: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
                             | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:769: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:734: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
                             | View.SYSTEM_UI_FLAG_FULLSCREEN
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:770: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:735: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
                             | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:764: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:729: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
             getWindow().getDecorView().setSystemUiVisibility(
                                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:842: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:807: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                           ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:842: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:807: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                                               ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:852: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:817: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                           ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:852: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:817: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                                               ^
-18 warnings
+11 warnings
 
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:processDebugJavaRes NO-SOURCE
@@ -85,76 +64,25 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 > Task :app:processDebugManifestForPackage
-> Task :app:processDebugResources
 > Task :app:mergeExtDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libc++_shared.so, libgodot_android.so. Run with --info option to learn more.
+
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
-> Task :app:configureCMakeDebug[arm64-v8a]
-
-> Task :app:buildCMakeDebug[arm64-v8a]
-C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1249:32: warning: unused parameter 'e' [-Wunused-parameter]
-C/C++:  1249 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
-C/C++:       |                                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1511:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
-C/C++:  1511 |     static int frameNo = 0; frameNo++;
-C/C++:       |                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:727:10: warning: unused variable 'decalCursor' [-Wunused-variable]
-C/C++:   727 |   size_t decalCursor = 0;
-C/C++:       |          ^~~~~~~~~~~
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:732:65: warning: unused variable 'hurtCd' [-Wunused-variable]
-C/C++:   732 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
-C/C++:       |                                                                 ^~~~~~
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
-C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
-C/C++:       |             ^~~~
-C/C++: 5 warnings generated.
-
-> Task :app:configureCMakeDebug[x86_64]
-
-> Task :app:buildCMakeDebug[x86_64]
-C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/x86_64'
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1249:32: warning: unused parameter 'e' [-Wunused-parameter]
-C/C++:  1249 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
-C/C++:       |                                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1511:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
-C/C++:  1511 |     static int frameNo = 0; frameNo++;
-C/C++:       |                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:727:10: warning: unused variable 'decalCursor' [-Wunused-variable]
-C/C++:   727 |   size_t decalCursor = 0;
-C/C++:       |          ^~~~~~~~~~~
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:732:65: warning: unused variable 'hurtCd' [-Wunused-variable]
-C/C++:   732 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
-C/C++:       |                                                                 ^~~~~~
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
-C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
-C/C++:       |             ^~~~
-C/C++: 5 warnings generated.
-
-> Task :app:mergeDebugJniLibFolders
-
-> Task :app:mergeDebugNativeLibs
-2 files found for path 'lib/arm64-v8a/libc++_shared.so'. This version of the Android Gradle Plugin chooses the file from the app or dynamic-feature module, but this can cause unexpected behavior or errors at runtime. Future versions of the Android Gradle Plugin may throw an error in this case.
-Inputs:
- - /home/runner/work/yx/yx/app/build/intermediates/cxx/Debug/no194x2u/obj/arm64-v8a/libc++_shared.so
- - /home/runner/.gradle/caches/9.6.1/transforms/962a194f77035f981a0931b54c5c7fdf/transformed/godot-4.3.0.stable/jni/arm64-v8a/libc++_shared.so
-
-2 files found for path 'lib/x86_64/libc++_shared.so'. This version of the Android Gradle Plugin chooses the file from the app or dynamic-feature module, but this can cause unexpected behavior or errors at runtime. Future versions of the Android Gradle Plugin may throw an error in this case.
-Inputs:
- - /home/runner/work/yx/yx/app/build/intermediates/cxx/Debug/no194x2u/obj/x86_64/libc++_shared.so
- - /home/runner/.gradle/caches/9.6.1/transforms/962a194f77035f981a0931b54c5c7fdf/transformed/godot-4.3.0.stable/jni/x86_64/libc++_shared.so
-
-
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :app:stripDebugDebugSymbols
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 57s
-39 actionable tasks: 39 executed
+BUILD SUCCESSFUL in 38s
+35 actionable tasks: 35 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
