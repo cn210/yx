@@ -102,11 +102,11 @@ Installing NDK (Side by side) 27.2.12479018 in /usr/local/lib/android/sdk/ndk/27
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
-> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
-> Task :app:mergeDebugResources
 > Task :app:processDebugMainManifest
+> Task :app:mergeExtDexDebug
 > Task :app:processDebugManifest
 
 > Task :app:configureCMakeDebug[arm64-v8a]
@@ -123,17 +123,17 @@ Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 
 > Task :app:buildCMakeDebug[arm64-v8a]
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/arm64-v8a'
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1244:32: warning: unused parameter 'e' [-Wunused-parameter]
-C/C++:  1244 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1249:32: warning: unused parameter 'e' [-Wunused-parameter]
+C/C++:  1249 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1504:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
-C/C++:  1504 |     static int frameNo = 0; frameNo++;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1511:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
+C/C++:  1511 |     static int frameNo = 0; frameNo++;
 C/C++:       |                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:725:10: warning: unused variable 'decalCursor' [-Wunused-variable]
-C/C++:   725 |   size_t decalCursor = 0;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:727:10: warning: unused variable 'decalCursor' [-Wunused-variable]
+C/C++:   727 |   size_t decalCursor = 0;
 C/C++:       |          ^~~~~~~~~~~
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:730:65: warning: unused variable 'hurtCd' [-Wunused-variable]
-C/C++:   730 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:732:65: warning: unused variable 'hurtCd' [-Wunused-variable]
+C/C++:   732 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
 C/C++:       |                                                                 ^~~~~~
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
 C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
@@ -146,17 +146,17 @@ C/C++: 5 warnings generated.
 
 > Task :app:buildCMakeDebug[x86_64]
 C/C++: ninja: Entering directory `/home/runner/work/yx/yx/app/.cxx/Debug/no194x2u/x86_64'
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1244:32: warning: unused parameter 'e' [-Wunused-parameter]
-C/C++:  1244 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1249:32: warning: unused parameter 'e' [-Wunused-parameter]
+C/C++:  1249 |     auto enemyLos = [&](Enemy& e, V3 from, V3 to) {
 C/C++:       |                                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1504:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
-C/C++:  1504 |     static int frameNo = 0; frameNo++;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:1511:16: warning: variable 'frameNo' set but not used [-Wunused-but-set-variable]
+C/C++:  1511 |     static int frameNo = 0; frameNo++;
 C/C++:       |                ^
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:725:10: warning: unused variable 'decalCursor' [-Wunused-variable]
-C/C++:   725 |   size_t decalCursor = 0;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:727:10: warning: unused variable 'decalCursor' [-Wunused-variable]
+C/C++:   727 |   size_t decalCursor = 0;
 C/C++:       |          ^~~~~~~~~~~
-C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:730:65: warning: unused variable 'hurtCd' [-Wunused-variable]
-C/C++:   730 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
+C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:732:65: warning: unused variable 'hurtCd' [-Wunused-variable]
+C/C++:   732 |   float fireTimer = 0, reloadTimer = 0, kick = 0, bobPhase = 0, hurtCd = 0, respawnTimer = 0;
 C/C++:       |                                                                 ^~~~~~
 C/C++: /home/runner/work/yx/yx/app/src/main/cpp/native_engine.cpp:70:13: warning: unused function 'rotZ' [-Wunused-function]
 C/C++:    70 | static Mat4 rotZ(float a) { Mat4 r = Mat4::identity(); float c=std::cos(a), s=std::sin(a); r.m[0]=c; r.m[1]=s; r.m[4]=-s; r.m[5]=c; return r; }
@@ -187,6 +187,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 2m 46s
+BUILD SUCCESSFUL in 3m 18s
 39 actionable tasks: 39 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
