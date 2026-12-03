@@ -55,9 +55,9 @@ jobs:
           ls "$GITHUB_WORKSPACE/sandbox-war/addons/limboai/bin" | head
 
       - name: Build UnitCore (C++ GDExtension)
-        env:
-          ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
         run: |
+          if [ -z "$ANDROID_NDK_ROOT" ]; then export ANDROID_NDK_ROOT=$(ls -d /usr/local/lib/android/sdk/ndk/* 2>/dev/null | sort -V | tail -1); fi
+          echo "Using NDK: $ANDROID_NDK_ROOT"
           cd "$GITHUB_WORKSPACE/sandbox-war/unit_core"
           git clone --depth 1 -b 4.5 https://github.com/godotengine/godot-cpp.git godot-cpp
           cd godot-cpp && git submodule update --init --depth 1 || true
@@ -67,16 +67,16 @@ jobs:
           scons platform=android target=template_release arch=arm64 -j4 2>&1 | tee /tmp/unitcore-android.log | tail -40
           ls -la bin/
 
-      - name: Upload UnitCore build logs
+      - name: Publish build logs to ci-logs branch
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: unitcore-build-logs
-          path: |
-            /tmp/unitcore-linux.log
-            /tmp/unitcore-android.log
-          retention-days: 7
-          if-no-files-found: ignore
+        run: |
+          mkdir -p /tmp/logpub && cp /tmp/unitcore-linux.log /tmp/unitcore-android.log /tmp/logpub/ 2>/dev/null || echo "no logs" > /tmp/logpub/nolog.txt
+          cd /tmp/logpub
+          git init -q -b ci-logs-sandbox
+          git config user.email "ci@local" && git config user.name "ci"
+          printf 'run %s sha %s built %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$(date -u +%FT%TZ)" > _meta.txt
+          git add -A && git commit -qm "sandbox-war unitcore logs run $GITHUB_RUN_ID"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-logs-sandbox:ci-logs-sandbox 2>&1 | tail -1 || echo LOGPUSH_FAILED
 
       - name: Import project (headless check)
         run: |
