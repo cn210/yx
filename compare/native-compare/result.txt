@@ -1,2 +1,2 @@
 web ready=1
-native ready=0
+native ready=1

@@ -5,22 +5,28 @@ Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 5853
-WaitTime: 6151
+TotalTime: 4299
+WaitTime: 4971
 Complete
-web ready at 115s
-web.png bytes=360509
-cmd: Failure calling service activity: Broken pipe (32)
-native process died at 1s
-native.png bytes=694003
-total 9588
--rw-r--r-- 1 runner runner 3500512 Dec  3 00:44 logcat-native.txt
--rw-r--r-- 1 runner runner 3495216 Dec  3 00:43 logcat-web.txt
--rw-r--r-- 1 runner runner       0 Dec  3 00:44 native-tag.txt
--rw-r--r-- 1 runner runner  694003 Dec  3 00:44 native.png
--rw-r--r-- 1 runner runner  690594 Dec  3 00:44 native2.png
--rw-r--r-- 1 runner runner  690594 Dec  3 00:44 native3.png
--rw-r--r-- 1 runner runner      27 Dec  3 00:43 result.txt
--rw-r--r-- 1 runner runner     445 Dec  3 00:44 run.log
--rw-r--r-- 1 runner runner  360509 Dec  3 00:42 web.png
--rw-r--r-- 1 runner runner  360509 Dec  3 00:43 web2.png
+web ready at 107s
+web.png bytes=796796
+Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.cn210.outpost07/.NativeGameActivity
+TotalTime: 2091
+WaitTime: 2129
+Complete
+native ready at 1s
+native.png bytes=901987
+total 9460
+-rw-r--r-- 1 runner runner 1656933 Dec  3 01:02 logcat-native.txt
+-rw-r--r-- 1 runner runner 3317872 Dec  3 01:01 logcat-web.txt
+-rw-r--r-- 1 runner runner    3535 Dec  3 01:02 native-tag.txt
+-rw-r--r-- 1 runner runner  901987 Dec  3 01:01 native.png
+-rw-r--r-- 1 runner runner  902014 Dec  3 01:02 native2.png
+-rw-r--r-- 1 runner runner  945395 Dec  3 01:02 native3.png
+-rw-r--r-- 1 runner runner      27 Dec  3 01:01 result.txt
+-rw-r--r-- 1 runner runner     566 Dec  3 01:02 run.log
+-rw-r--r-- 1 runner runner  796796 Dec  3 01:00 web.png
+-rw-r--r-- 1 runner runner 1135208 Dec  3 01:01 web2.png
