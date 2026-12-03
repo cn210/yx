@@ -5,28 +5,37 @@ Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 4794
-WaitTime: 4948
+TotalTime: 4981
+WaitTime: 5008
 Complete
-web ready at 108s
-web.png bytes=1132336
+web process died at 21s
+web 第一次未 ready（可能被系统连坐杀掉），重试一次
+Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.cn210.outpost07/.NativeGameActivity
+TotalTime: 2814
+WaitTime: 2866
+Complete
+web ready at 87s
+web.png bytes=1139170
 Starting: Intent { cmp=com.cn210.outpost07/.NativeGameActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.cn210.outpost07/.NativeGameActivity
-TotalTime: 2892
-WaitTime: 3009
+TotalTime: 2203
+WaitTime: 2249
 Complete
 native ready at 1s
-native.png bytes=741646
-total 9152
--rw-r--r-- 1 runner runner 1814412 Dec  3 02:49 logcat-native.txt
--rw-r--r-- 1 runner runner 2964999 Dec  3 02:48 logcat-web.txt
--rw-r--r-- 1 runner runner    2683 Dec  3 02:49 native-tag.txt
--rw-r--r-- 1 runner runner  741646 Dec  3 02:49 native.png
--rw-r--r-- 1 runner runner  742125 Dec  3 02:49 native2.png
--rw-r--r-- 1 runner runner  811499 Dec  3 02:49 native3.png
--rw-r--r-- 1 runner runner      27 Dec  3 02:48 result.txt
--rw-r--r-- 1 runner runner     567 Dec  3 02:49 run.log
--rw-r--r-- 1 runner runner 1132336 Dec  3 02:48 web.png
--rw-r--r-- 1 runner runner 1135315 Dec  3 02:48 web2.png
+native.png bytes=734666
+total 7968
+-rw-r--r-- 1 runner runner 1381157 Dec  3 03:13 logcat-native.txt
+-rw-r--r-- 1 runner runner 2479194 Dec  3 03:11 logcat-web.txt
+-rw-r--r-- 1 runner runner    2683 Dec  3 03:13 native-tag.txt
+-rw-r--r-- 1 runner runner  734666 Dec  3 03:12 native.png
+-rw-r--r-- 1 runner runner  734582 Dec  3 03:12 native2.png
+-rw-r--r-- 1 runner runner  803235 Dec  3 03:13 native3.png
+-rw-r--r-- 1 runner runner      39 Dec  3 03:12 result.txt
+-rw-r--r-- 1 runner runner     858 Dec  3 03:13 run.log
+-rw-r--r-- 1 runner runner 1139170 Dec  3 03:11 web.png
+-rw-r--r-- 1 runner runner  852702 Dec  3 03:11 web2.png
