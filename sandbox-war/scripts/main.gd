@@ -14,6 +14,8 @@ var _bench := false
 var _bench_t := 0.0
 var _frame_times: Array[float] = []
 var _bench_phase := 0
+var _cap_t := 0.0
+var _cap_idx := 0
 
 func _ready() -> void:
 	_bench = "--benchmark" in OS.get_cmdline_user_args() or "--benchmark" in OS.get_cmdline_args()

@@ -14,7 +14,9 @@ func setup(p_name: String, pos: Vector3, world: TerrainWorld, kind: String) -> v
 	global_position = Vector3(pos.x, world.ground_height(pos), pos.z)
 	_build(kind)
 
-func _box(size: Vector3, pos: Vector3, color: Color, parent: Node3D = self) -> MeshInstance3D:
+func _box(size: Vector3, pos: Vector3, color: Color, parent: Node3D = null) -> MeshInstance3D:
+	if parent == null:
+		parent = self
 	var mi := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = size
