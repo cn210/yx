@@ -198,7 +198,7 @@ void main(){
     vec3 hemiVm = mix(vec3(0.024, 0.012, 0.005), vec3(0.345, 0.578, 1.0), n.y * 0.5 + 0.5) * 0.95;
     float d1 = max(dot(n, normalize(vec3(-1.2, 1.6, 0.9) - vWorld)), 0.0);
     float d2 = max(dot(n, normalize(vec3(1.4, -0.5, -0.8) - vWorld)), 0.0);
-    vec3 col = albedo * (hemiVm + vec3(0.30, 0.38, 0.50) * 0.42 + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) + uEmissive;
+    vec3 col = albedo * (hemiVm + vec3(0.30, 0.38, 0.50) * 0.42 + vec3(1.0, 0.671, 0.408) * 2.4 * d1 + vec3(0.216, 0.455, 1.0) * 0.85 * d2) * 0.62 + uEmissive;
     fragColor = vec4(col, 1.0);
     return;
   }
@@ -218,7 +218,7 @@ void main(){
   float ndl = max(dot(n, sun), 0.0);
   float shadow = shadowFactor(vLightPos);
   vec3 hemi = mix(vec3(0.017, 0.011, 0.007), vec3(0.163, 0.294, 0.482), n.y * 0.5 + 0.5) * 0.30;
-  vec3 ambSky = vec3(0.10, 0.13, 0.17) * 0.55;
+  vec3 ambSky = vec3(0.09, 0.115, 0.145) * 0.38;
   vec3 col = albedo * (hemi + ambSky + uSunColor * 3.0 * ndl * shadow * (1.0 - uMetalness * 0.85));
   for (int i = 0; i < 6; i++) {
     vec3 lv = uPtPos[i].xyz - vWorld;
@@ -238,7 +238,7 @@ void main(){
   }
   {
     vec3 irr = mix(vec3(0.13, 0.115, 0.095), vec3(0.36, 0.43, 0.53), n.y * 0.5 + 0.5);
-    col += albedo * irr * uEnvInt * (1.0 - uMetalness) * 0.55 * (1.0 - rough * 0.5);
+    col += albedo * irr * uEnvInt * (1.0 - uMetalness) * 0.35 * (1.0 - rough * 0.5);
   }
   float dist = length(vWorld - uCamPos);
   float fogF = smoothstep(26.0, 118.0, dist);
@@ -1431,8 +1431,8 @@ static void renderLoop() {
     Mat4 rotXp = Mat4::identity(); rotXp.m[5]=cp; rotXp.m[6]=sp; rotXp.m[9]=-sp; rotXp.m[10]=cp;
     Mat4 view = mul(rotXp, mul(rotY(in.yaw), translate(-camPos.x, -camPos.y, -camPos.z)));
     Mat4 vp = mul(proj, view);
-    V3 sunPos = {camPos.x + kSunDir.x * 60.f, kSunDir.y * 60.f + 20.f, camPos.z + kSunDir.z * 60.f};
-    Mat4 lightVP = mul(ortho(-30, 30, -30, 30, 1, 140), lookAt(sunPos, {camPos.x, 0, camPos.z}, {0, 1, 0}));
+    V3 sunPos = {camPos.x + kSunDir.x * 70.f, camPos.y + kSunDir.y * 70.f, camPos.z + kSunDir.z * 70.f};
+    Mat4 lightVP = mul(ortho(-38, 38, -38, 38, 20, 160), lookAt(sunPos, {camPos.x, camPos.y, camPos.z}, {0, 1, 0}));
 
     GLint uMVP, uModel, uLightVP, uBase, uEmis, uMetal, uRough, uTexW, uCam;
     auto bindLitUniforms = [&](GLuint p) {
