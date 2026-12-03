@@ -4,7 +4,7 @@ extends Node3D
 ## 据点：原语建筑（村庄/堡垒/哨塔，零贴图）+ 占领判定（半径内阵营人数优势持续 5 秒易主）。
 
 var display_name := "据点"
-var owner := 1 # 0 玩家 1 敌方 -1 中立
+var owner_faction := 1 # 0 玩家 1 敌方 -1 中立
 var radius := 22.0
 var _hold_time := 0.0
 var _flag_mat: StandardMaterial3D
@@ -58,7 +58,7 @@ func _build(kind: String) -> void:
 				add_child(h)
 				_box(Vector3(4, 2.6, 3.4), Vector3(0, 1.3, 0), Color(0.75, 0.68, 0.55), h)
 				_box(Vector3(4.8, 0.5, 4.2), Vector3(0, 2.9, 0), roof, h)
-	# 旗杆 + 旗（颜色随 owner 变）
+	# 旗杆 + 旗（颜色随 owner_faction 变）
 	var pole := MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.07
@@ -95,12 +95,12 @@ func tick(delta: float, manager: UnitManager) -> bool:
 		attacker = 0
 	elif theirs > mine + 2:
 		attacker = 1
-	if attacker != -2 and attacker != owner:
+	if attacker != -2 and attacker != owner_faction:
 		_hold_time += delta
 		if _hold_time >= 5.0:
-			owner = attacker
+			owner_faction = attacker
 			_hold_time = 0.0
-			_flag_mat.albedo_color = Color(0.3, 0.6, 1) if owner == 0 else Color(0.95, 0.35, 0.3)
+			_flag_mat.albedo_color = Color(0.3, 0.6, 1) if owner_faction == 0 else Color(0.95, 0.35, 0.3)
 			return true
 	else:
 		_hold_time = maxf(_hold_time - delta, 0.0)

@@ -41,7 +41,7 @@ func _ready() -> void:
 	add_child(hud)
 	var hs: Array = []
 	for h in strongholds:
-		hs.append({"name": h.display_name, "pos": h.global_position, "owner": h.owner})
+		hs.append({"name": h.display_name, "pos": h.global_position, "owner": h.owner_faction})
 	hud.strongholds = hs
 	hud.bind(manager, player, world)
 	hud.show_message("Sandbox War：拖框选兵 → 右键环形菜单/按钮下令；WASD+中键拖动相机")
@@ -111,7 +111,7 @@ func _process(delta: float) -> void:
 	manager.step_all(delta)
 	for i in strongholds.size():
 		if strongholds[i].tick(delta, manager):
-			hud.strongholds[i]["owner"] = strongholds[i].owner
+			hud.strongholds[i]["owner"] = strongholds[i].owner_faction
 			hud.show_message("据点易主：%s" % strongholds[i].display_name)
 	if _bench:
 		_bench_tick(delta)
