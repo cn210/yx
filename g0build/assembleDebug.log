@@ -37,69 +37,69 @@ Installing NDK (Side by side) 27.2.12479018 in /usr/local/lib/android/sdk/ndk/27
 > Task :app:compressDebugAssets
 
 > Task :app:compileDebugJavaWithJavac
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:173: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:177: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
         d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                                     ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:174: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:178: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
                 | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:174: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:178: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
                 | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                                                        ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:175: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:179: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:175: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:179: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                                                               ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:176: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:180: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
                 | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:173: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/NativeGameActivity.java:177: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
         d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
          ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:750: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:765: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_STABLE in View has been deprecated
                     View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                         ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:751: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:766: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION in View has been deprecated
                             | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:752: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:767: warning: [deprecation] SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN in View has been deprecated
                             | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:753: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:768: warning: [deprecation] SYSTEM_UI_FLAG_HIDE_NAVIGATION in View has been deprecated
                             | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:754: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:769: warning: [deprecation] SYSTEM_UI_FLAG_FULLSCREEN in View has been deprecated
                             | View.SYSTEM_UI_FLAG_FULLSCREEN
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:755: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:770: warning: [deprecation] SYSTEM_UI_FLAG_IMMERSIVE_STICKY in View has been deprecated
                             | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
                                   ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:749: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:764: warning: [deprecation] setSystemUiVisibility(int) in View has been deprecated
             getWindow().getDecorView().setSystemUiVisibility(
                                       ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:827: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:842: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                           ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:827: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:842: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                                               ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:837: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:852: warning: [deprecation] getDefaultDisplay() in WindowManager has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                           ^
-/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:837: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
+/home/runner/work/yx/yx/app/src/main/java/com/cn210/outpost07/MainActivity.java:852: warning: [deprecation] getMetrics(DisplayMetrics) in Display has been deprecated
         getWindowManager().getDefaultDisplay().getMetrics(m);
                                               ^
 18 warnings
 
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:processDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
-> Task :app:checkDebugAarMetadata
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJavaResource
 > Task :app:mergeLibDexDebug
+> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
 > Task :app:mergeDebugResources
@@ -181,6 +181,6 @@ Inputs:
 
 [Incubating] Problems report is available at: file:///home/runner/work/yx/yx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 3m 5s
+BUILD SUCCESSFUL in 3m 25s
 39 actionable tasks: 39 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
