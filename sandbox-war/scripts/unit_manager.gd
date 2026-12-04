@@ -38,6 +38,7 @@ func spawn_soldier(faction: int, weapon: WeaponData, pos: Vector3) -> Soldier:
 	_try_attach_limbo(s)
 	return s
 
+var _form_cache := {}
 var _limbo_tree: Resource = null
 var _limbo_probed := false
 
@@ -139,7 +140,10 @@ func formation_target(s: Soldier, player_pos: Vector3) -> Vector3:
 	var tight := s.order == "charge"
 	var spacing := 1.1 if tight else 1.9
 	var cols := 6
-	var offsets := core.compute_formation(squad.size(), cols, spacing)
+	var key := "%d_%s" % [squad.size(), str(tight)]
+	if not _form_cache.has(key):
+		_form_cache[key] = core.compute_formation(squad.size(), cols, spacing)
+	var offsets: PackedVector3Array = _form_cache[key]
 	var fwd := Vector3.FORWARD
 	if player_ref and player_ref.has_method("facing_dir"):
 		fwd = player_ref.facing_dir()
