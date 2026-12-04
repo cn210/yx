@@ -19,6 +19,7 @@ var _pending_ground_order := "" # charge/hold 等待点选地面
 var _floaters: Array = [] # {pos:Vector3, text:String, life:float, color:Color}
 var _joy_id := -1
 var _joy_vec := Vector2.ZERO
+var _joy_anchor := Vector2.ZERO
 var _cam_drag_id := -1
 var _cam_last := Vector2.ZERO
 var _message := ""
@@ -175,6 +176,7 @@ func _input(event: InputEvent) -> void:
 		if st.pressed:
 			if st.position.x < vp.x * 0.32 and st.position.y > vp.y * 0.55:
 				_joy_id = st.index
+				_joy_anchor = st.position
 			elif st.position.x > vp.x * 0.45:
 				_cam_drag_id = st.index
 				_cam_last = st.position
@@ -187,8 +189,7 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag:
 		var sd := event as InputEventScreenDrag
 		if sd.index == _joy_id:
-			_joy_vec = (sd.relative).limit_length(1.0) if false else _joy_vec + sd.relative * 0.02
-			_joy_vec = _joy_vec.limit_length(1.0)
+			_joy_vec = ((sd.position - _joy_anchor) / 55.0).limit_length(1.0)
 		elif sd.index == _cam_drag_id:
 			player.rotate_camera(sd.relative.x * 0.005, sd.relative.y * 0.005)
 	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE):
@@ -316,8 +317,8 @@ func _draw() -> void:
 		var c: Color = f["color"]
 		c.a = a
 		draw_string(font, sp, String(f["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, c)
-	# 摇杆
-	var joy_base := Vector2(110, vp.y - 110)
+	# 摇杆（触摸中以触点为原点，否则画默认位置）
+	var joy_base := _joy_anchor if _joy_id != -1 else Vector2(110, vp.y - 110)
 	draw_circle(joy_base, 52, Color(1, 1, 1, 0.12))
 	draw_circle(joy_base, 52, Color(1, 1, 1, 0.35), false, 2)
 	draw_circle(joy_base + _joy_vec * 34.0, 22, Color(1, 1, 1, 0.35))

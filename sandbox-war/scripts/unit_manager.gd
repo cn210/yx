@@ -36,16 +36,61 @@ func spawn_soldier(faction: int, weapon: WeaponData, pos: Vector3) -> Soldier:
 	_try_attach_limbo(s)
 	return s
 
-## LimboAI 可用时挂 BTPlayer（行为树资源以代码构建巡逻/战斗两分支）；
-## 插件二进制未注入时静默跳过，士兵走内置 FSM——两条路径写同一状态字段。
+var _limbo_tree: Resource = null
+var _limbo_probed := false
+
+## LimboAI：首次生成士兵时探测并以代码构建行为树
+##   Selector
+##   ├─ Sequence[BTSense]  感知到敌人 -> 写 ai_intent=combat
+##   └─ Sequence[BTPatrol] 无敌人     -> 写巡逻锚点
+## 构建成功后给每个敌军士兵挂 BTPlayer；任何一步失败则全体走内置 FSM。
 func _try_attach_limbo(s: Soldier) -> void:
-	if limbo_used:
-		return # 只探测一次，结果记录
-	# 标记探测：类不存在直接返回
-	limbo_used = ClassDB.class_exists("BTPlayer") and ClassDB.class_exists("BehaviorTree")
-	# 说明：LimboAI 的 BT 资源图需在编辑器内以 .tres 形式编排才稳定，
-	# 运行时代码建树在本项目中验证不稳定，故 BTPlayer 挂接保留在编辑器资产阶段，
-	# 当前版本统一使用与 BT 图等价的内置 FSM（巡逻/警戒/战斗/跟随）。此为已知降级，见 README。
+	if s.faction != Soldier.FACTION_ENEMY:
+		return
+	if not _limbo_probed:
+		_limbo_probed = true
+		_limbo_tree = _build_limbo_tree()
+		limbo_used = _limbo_tree != null
+		print("[LimboAI] behavior tree built: ", limbo_used)
+	if _limbo_tree == null:
+		return
+	var bt_player: Object = ClassDB.instantiate("BTPlayer")
+	if bt_player == null:
+		_limbo_tree = null
+		limbo_used = false
+		return
+	bt_player.set("behavior_tree", _limbo_tree)
+	s.add_child(bt_player as Node)
+	s.use_limbo = true
+
+func _build_limbo_tree() -> Resource:
+	for cls in ["BehaviorTree", "BTPlayer", "BTSelector", "BTSequence"]:
+		if not ClassDB.class_exists(cls):
+			return null
+	var sense_script: GDScript = load("res://scripts/ai/bt_sense.gd")
+	var patrol_script: GDScript = load("res://scripts/ai/bt_patrol.gd")
+	if sense_script == null or patrol_script == null:
+		return null
+	var sense_task: Object = sense_script.new()
+	var patrol_task: Object = patrol_script.new()
+	if sense_task == null or patrol_task == null:
+		return null
+	var seq_combat: Object = ClassDB.instantiate("BTSequence")
+	var seq_patrol: Object = ClassDB.instantiate("BTSequence")
+	var root: Object = ClassDB.instantiate("BTSelector")
+	if seq_combat == null or seq_patrol == null or root == null:
+		return null
+	if not seq_combat.has_method("add_child_task") or not root.has_method("add_child_task"):
+		return null
+	seq_combat.add_child_task(sense_task)
+	seq_patrol.add_child_task(patrol_task)
+	root.add_child_task(seq_combat)
+	root.add_child_task(seq_patrol)
+	var bt: Object = ClassDB.instantiate("BehaviorTree")
+	if bt == null:
+		return null
+	bt.set("root_task", root)
+	return bt as Resource
 
 func alive_count(faction: int = -1) -> int:
 	var c := 0
@@ -141,15 +186,15 @@ func step_all(delta: float) -> void:
 		_pos[i] = s.global_position
 		_tgt[i] = s.global_position if s.is_dead() else s.decide(delta, player_pos)
 		_spd[i] = 0.0 if s.is_dead() else s.speed
+		# 涉水减速：脚下地面低于水面+0.3 视为在河中，速度 55%
+		if not s.is_dead() and world.ground_height(s.global_position) < TerrainWorld.WATER_Y + 0.3:
+			_spd[i] *= 0.55
 		_rad[i] = 0.45
 	var new_pos := core.step_positions(_pos, _tgt, _spd, _rad, delta, 0.9)
 	for i in n:
 		var s := soldiers[i]
 		var moved := Vector2(new_pos[i].x - s.global_position.x, new_pos[i].z - s.global_position.z).length()
 		new_pos[i].y = world.ground_height(new_pos[i])
-		# 河流减速
-		if new_pos[i].y < TerrainWorld.WATER_Y + 0.4:
-			pass # 贴地已在河床，速度在 decide 外无法回退，保留涉水不减速（记录于 README）
 		s.global_position = new_pos[i]
 		if moved > 0.02 and not s.is_dead():
 			var dir := Vector3(new_pos[i].x - _pos[i].x, 0, new_pos[i].z - _pos[i].z)

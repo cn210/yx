@@ -16,6 +16,8 @@ var _frame_times: Array[float] = []
 var _bench_phase := 0
 var _cap_t := 0.0
 var _cap_idx := 0
+var _end_shown := false
+var _end_check_t := 0.0
 
 func _ready() -> void:
 	_bench = "--benchmark" in OS.get_cmdline_user_args() or "--benchmark" in OS.get_cmdline_args()
@@ -109,6 +111,15 @@ func _spawn_armies() -> void:
 
 func _process(delta: float) -> void:
 	manager.step_all(delta)
+	_end_check_t += delta
+	if not _end_shown and _end_check_t >= 1.0:
+		_end_check_t = 0.0
+		if manager.alive_count(Soldier.FACTION_ENEMY) <= 0:
+			_end_shown = true
+			hud.show_message("胜利！敌军已被全歼，据点尽归我方。")
+		elif manager.alive_count(Soldier.FACTION_PLAYER) <= 0:
+			_end_shown = true
+			hud.show_message("小队全灭……撤退重整后再来。")
 	for i in strongholds.size():
 		if strongholds[i].tick(delta, manager):
 			hud.strongholds[i]["owner"] = strongholds[i].owner_faction

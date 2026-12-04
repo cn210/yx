@@ -21,6 +21,10 @@ var has_move_target := false
 var target: Soldier = null
 var home := Vector3.ZERO
 var patrol_seed := 0.0
+# LimboAI 行为树写入的意图（use_limbo 时敌军分支读取；否则走内置 FSM）
+var use_limbo := false
+var ai_intent := "patrol"
+var ai_target_pos := Vector3.ZERO
 var selected := false
 var unit_index := -1
 
@@ -170,13 +174,18 @@ func decide(delta: float, player_pos: Vector3) -> Vector3:
 				want_state = "RETREAT"
 				desired = home
 	else:
-		# 敌军：据点巡逻，超出据点半径则回防
+		# 敌军：据点巡逻，超出据点半径则回防。
+		# LimboAI 已挂接时巡逻锚点由行为树（BTPatrol）写入 ai_target_pos；
+		# 未挂接时用内置等价公式。战斗目标仍走上方统一索敌，避免双份逻辑。
 		want_state = "PATROL"
-		var t := Time.get_ticks_msec() / 1000.0 + patrol_seed
-		var anchor := home + Vector3(sin(t * 0.11) * 16.0, 0, cos(t * 0.09) * 16.0)
-		if global_position.distance_to(home) > 60.0:
-			anchor = home
-		desired = anchor
+		if use_limbo:
+			desired = ai_target_pos
+		else:
+			var t := Time.get_ticks_msec() / 1000.0 + patrol_seed
+			var anchor := home + Vector3(sin(t * 0.11) * 16.0, 0, cos(t * 0.09) * 16.0)
+			if global_position.distance_to(home) > 60.0:
+				anchor = home
+			desired = anchor
 	state = want_state
 	desired.y = _world.ground_height(desired)
 	return desired
