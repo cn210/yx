@@ -15,6 +15,9 @@ var player_ref: Node3D
 var limbo_used := false
 
 var deaths := 0
+var perf_step_ms := 0.0
+var _perf_calls := 0
+var _perf_accum_ms := 0.0
 var total_damage := 0.0
 var _corpse_t := 0.0
 var _pos := PackedVector3Array()
@@ -229,7 +232,11 @@ func step_all(delta: float) -> void:
 		if not s.is_dead() and world.ground_height(s.global_position) < TerrainWorld.WATER_Y + 0.3:
 			_spd[i] *= 0.55
 		_rad[i] = 0.45
+	var _t0 := Time.get_ticks_usec()
 	var new_pos := core.step_positions(_pos, _tgt, _spd, _rad, delta, 0.9)
+	_perf_accum_ms += float(Time.get_ticks_usec() - _t0) / 1000.0
+	_perf_calls += 1
+	perf_step_ms = _perf_accum_ms / float(maxi(_perf_calls, 1))
 	for i in n:
 		var s := soldiers[i]
 		var moved := Vector2(new_pos[i].x - s.global_position.x, new_pos[i].z - s.global_position.z).length()

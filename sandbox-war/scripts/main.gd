@@ -29,6 +29,8 @@ var _sync_t := 0.0
 func _ready() -> void:
 	_bench = "--benchmark" in OS.get_cmdline_user_args() or "--benchmark" in OS.get_cmdline_args()
 	_headless = DisplayServer.get_name() == "headless"
+	if _bench or _soak:
+		Engine.max_fps = 0 # 解除无头帧率上限，测真实逻辑吞吐
 	_soak = "--soak" in OS.get_cmdline_user_args() or "--soak" in OS.get_cmdline_args()
 	_build_environment()
 	world = TerrainWorld.new()
@@ -288,6 +290,7 @@ func _write_benchmark() -> void:
 			if cand.faction == Soldier.FACTION_ENEMY:
 				e0 = cand
 				break
+		text += "unit_step_avg_ms=%.3f\n" % manager.perf_step_ms
 		text += "sample_player pos=%s state=%s order=%s hp=%.0f\n" % [str(s0.global_position), s0.state, s0.order, s0.hp]
 		if e0:
 			text += "sample_enemy pos=%s state=%s hp=%.0f dist_to_fort=%.1f\n" % [str(e0.global_position), e0.state, e0.hp, e0.global_position.distance_to(strongholds[1].global_position)]
