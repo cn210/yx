@@ -23,6 +23,8 @@ var _joy_anchor := Vector2.ZERO
 var _cam_drag_id := -1
 var _cam_last := Vector2.ZERO
 var external_status := "" # main 写入（增援倒计时等）
+var ground_marker := Vector3.ZERO
+var marker_t := 0.0
 var _message := ""
 var _msg_t := 0.0
 var font: Font
@@ -139,6 +141,9 @@ func _order_pressed(order: String) -> void:
 		_apply_order(order, player.global_position if player else Vector3.ZERO)
 
 func _apply_order(order: String, ground: Vector3) -> void:
+	if order == "charge" or order == "hold":
+		ground_marker = ground
+		marker_t = 5.0
 	for s in selected:
 		s.order = order
 		if order == "charge" or order == "hold":
@@ -323,6 +328,15 @@ func _draw() -> void:
 			var lp := _radial_pos + Vector2(cos(mid), sin(mid)) * 56.0
 			draw_string(font, lp - Vector2(16, -5), labels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
 		draw_circle(_radial_pos, 20, Color(0.05, 0.07, 0.1, 0.95))
+	# 指令落点标记（冲锋/驻守目标，5 秒）
+	if marker_t > 0.0:
+		marker_t -= get_process_delta_time()
+		var cam2 := player.camera()
+		if not cam2.is_position_behind(ground_marker):
+			var mp := cam2.unproject_position(ground_marker + Vector3(0, 0.4, 0))
+			draw_circle(mp, 10, Color(1, 0.85, 0.3, 0.9), false, 2.5)
+			draw_line(mp + Vector2(-14, 0), mp + Vector2(14, 0), Color(1, 0.85, 0.3, 0.9), 2.0)
+			draw_line(mp + Vector2(0, -14), mp + Vector2(0, 14), Color(1, 0.85, 0.3, 0.9), 2.0)
 	# 伤害飘字
 	var cam := player.camera()
 	for f in _floaters:

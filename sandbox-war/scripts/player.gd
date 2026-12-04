@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody3D
 
+signal player_shot
+
 ## 第三人称玩家：WASD/左虚拟摇杆移动，鼠标拖动/右摇杆区转相机，空格跳跃（触屏按钮）。
 ## 横屏安卓优先：所有输入同时支持键鼠与触屏（HUD 提供摇杆与按钮，写入 move_input/jump_pressed）。
 
@@ -90,6 +92,7 @@ func try_attack() -> void:
 			bd = d
 			best = s
 	if best != null:
+		player_shot.emit()
 		best.take_damage(16.0, Soldier.FACTION_PLAYER)
 		if manager_ref.pool:
 			manager_ref.pool.fire_tracer(global_position + Vector3(0, 1.5, 0), best.global_position + Vector3(0, 1.2, 0))

@@ -19,6 +19,7 @@ var _cap_idx := 0
 var _end_shown := false
 var _end_check_t := 0.0
 var _wave_t := 45.0
+var sound: SoundBank
 var _sync_t := 0.0
 
 func _ready() -> void:
@@ -41,6 +42,10 @@ func _ready() -> void:
 	add_child(manager)
 	manager.setup(world, pool, player)
 	player.manager_ref = manager
+	sound = SoundBank.new()
+	add_child(sound)
+	manager.soldier_died.connect(func(_s): sound.play("die", -18.0))
+	player.player_shot.connect(func(): sound.play("shoot", -14.0))
 	_spawn_armies()
 	hud = HUD.new()
 	add_child(hud)
@@ -127,6 +132,7 @@ func _process(delta: float) -> void:
 	if _wave_t <= 0.0:
 		_wave_t = 45.0
 		_reinforce()
+		_enemy_assault()
 	_end_check_t += delta
 	if not _end_shown and _end_check_t >= 1.0:
 		_end_check_t = 0.0
@@ -162,6 +168,35 @@ func _reinforce() -> void:
 				var s := manager.spawn_soldier(Soldier.FACTION_PLAYER, w2, h.global_position + Vector3(float(i - 1) * 2.5, 0, 6.0))
 				s.home = h.global_position
 			hud.show_message("我方增援抵达：%s（全选小队可纳入指挥）" % h.display_name)
+
+## 敌军攻势：随机一个敌方据点派出约 6 人向我方小队当前位置推进（改巡逻锚点实现）
+func _enemy_assault() -> void:
+	var enemy_holds: Array[Stronghold] = []
+	for h in strongholds:
+		if h.owner_faction == Soldier.FACTION_ENEMY:
+			enemy_holds.append(h)
+	if enemy_holds.is_empty() or player == null:
+		return
+	var src: Stronghold = enemy_holds[randi() % enemy_holds.size()]
+	var centroid := Vector3.ZERO
+	var cnt := 0
+	for s in manager.soldiers:
+		if s.faction == Soldier.FACTION_PLAYER and not s.is_dead():
+			centroid += s.global_position
+			cnt += 1
+	if cnt == 0:
+		return
+	centroid /= float(cnt)
+	var moved := 0
+	for s in manager.soldiers:
+		if moved >= 6:
+			break
+		if s.faction == Soldier.FACTION_ENEMY and not s.is_dead() and s.global_position.distance_to(src.global_position) < 30.0:
+			s.home = centroid + Vector3(randf_range(-8.0, 8.0), 0, randf_range(-8.0, 8.0))
+			moved += 1
+	if moved > 0:
+		hud.show_message("敌军自 %s 向我方推进！" % src.display_name)
+		sound.play("order", -16.0)
 
 # ---------------- 基准/证据模式 ----------------
 func _run_benchmark_setup() -> void:
