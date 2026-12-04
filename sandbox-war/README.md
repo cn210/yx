@@ -32,6 +32,14 @@
 4. 导出 Android APK 并以 debug keystore 签名（可侧载，非商店签名）。
 产物：Actions artifact `sandbox-war-build`（APK、Linux 包、evidence/ 基准与截图与录屏）。
 
+## 本地实跑验证（2026-12-04，开发沙盒内完成，不依赖 CI）
+- 沙盒从源码编译 Godot 4.7 模板（x11/vulkan 全关的无头构建）+ 从源码编译 UnitCore/Terrain3D/LimboAI
+  三个 GDExtension，手工 PCK 打包（tools/pack_pck.py）后无头实跑：
+  **100 单位、零 SCRIPT ERROR、平均 143 FPS（无头逻辑帧率，非渲染帧率）、20 秒内 27+ 人阵亡、
+  总伤害约 3500、中央堡垒被夺取**；120 秒浸泡测试验证增援/攻势/夺点/尸体清理全循环稳定。
+  原始输出见 `evidence/benchmark-headless.txt` 与 `evidence/soak-120s.txt`。
+- 复现：`tools/run_headless_test.sh <Godot二进制>`（基准）；`--soak` 参数跑浸泡测试。
+
 ## 已知降级 / 未实现（如实列明）
 1. **LimboAI 行为树为代码构建而非 .tres 资产**：BT 图（Selector→感知/巡逻两个 Sequence）在运行时以代码
    构建并挂 BTPlayer（自定义任务 `scripts/ai/bt_sense.gd`、`bt_patrol.gd`），构建任一步失败即全体回退内置

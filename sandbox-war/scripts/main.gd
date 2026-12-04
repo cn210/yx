@@ -17,6 +17,9 @@ var _bench_phase := 0
 var _cap_t := 0.0
 var _cap_idx := 0
 var _headless := false
+var _soak := false
+var _soak_t := 0.0
+var _soak_log: Array[String] = []
 var _end_shown := false
 var _end_check_t := 0.0
 var _wave_t := 45.0
@@ -26,6 +29,7 @@ var _sync_t := 0.0
 func _ready() -> void:
 	_bench = "--benchmark" in OS.get_cmdline_user_args() or "--benchmark" in OS.get_cmdline_args()
 	_headless = DisplayServer.get_name() == "headless"
+	_soak = "--soak" in OS.get_cmdline_user_args() or "--soak" in OS.get_cmdline_args()
 	_build_environment()
 	world = TerrainWorld.new()
 	add_child(world)
@@ -59,6 +63,9 @@ func _ready() -> void:
 	hud.show_message("Sandbox War：拖框选兵 → 右键环形菜单/按钮下令；WASD+中键拖动相机")
 	if _bench:
 		_run_benchmark_setup()
+	if _soak:
+		_run_benchmark_setup()
+		print("[SOAK] start")
 
 func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()
@@ -150,6 +157,8 @@ func _process(delta: float) -> void:
 			hud.show_message("据点易主：%s" % strongholds[i].display_name)
 	if _bench:
 		_bench_tick(delta)
+	if _soak:
+		_soak_tick(delta)
 
 ## 增援波次：每 45 秒，各据点按归属补充兵力（有上限，长局可持续交战）
 func _reinforce() -> void:
@@ -199,6 +208,22 @@ func _enemy_assault() -> void:
 	if moved > 0:
 		hud.show_message("敌军自 %s 向我方推进！" % src.display_name)
 		sound.play("order", -16.0)
+
+## 浸泡测试：120 秒自动战争（冲锋+增援+攻势+夺点全开），记录据点归属变化后退出
+func _soak_tick(delta: float) -> void:
+	_soak_t += delta
+	if int(_soak_t) % 10 == 0 and not _soak_log.has("t=%d" % int(_soak_t)):
+		_soak_log.append("t=%d" % int(_soak_t))
+		var owners := ""
+		for h in strongholds:
+			owners += "%s=%d " % [h.display_name, h.owner_faction]
+		print("[SOAK] t=%ds alive P=%d E=%d deaths=%d dmg=%.0f | %s" % [int(_soak_t), manager.alive_count(0), manager.alive_count(1), manager.deaths, manager.total_damage, owners])
+	if _soak_t >= 120.0:
+		var f := FileAccess.open("user://soak.txt", FileAccess.WRITE)
+		if f:
+			f.store_string("soak done\ndeaths=%d\ndamage=%.0f\nplayer_alive=%d\nenemy_alive=%d\nunits_total=%d\n" % [manager.deaths, manager.total_damage, manager.alive_count(0), manager.alive_count(1), manager.soldiers.size()])
+		print("[SOAK] done deaths=", manager.deaths)
+		get_tree().quit()
 
 # ---------------- 基准/证据模式 ----------------
 func _run_benchmark_setup() -> void:

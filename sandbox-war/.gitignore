@@ -5,4 +5,3 @@ unit_core/bin/
 addons/terrain_3d/bin/
 addons/limboai/bin/
 *.import
-evidence/
