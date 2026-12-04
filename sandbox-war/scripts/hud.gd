@@ -32,7 +32,10 @@ var font: Font
 const ORDERS := ["follow", "charge", "hold", "retreat"]
 const ORDER_LABELS := {"follow": "跟随", "charge": "冲锋", "hold": "驻守", "retreat": "撤退"}
 
+var _elapsed := 0.0
+
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS # 暂停时仍可接收输入取消暂停
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	font = ThemeDB.fallback_font
@@ -157,6 +160,19 @@ func _apply_order(order: String, ground: Vector3) -> void:
 func _input(event: InputEvent) -> void:
 	if manager == null or player == null:
 		return
+	if event is InputEventKey:
+		var k := event as InputEventKey
+		if k.pressed and not k.echo:
+			match k.keycode:
+				KEY_P, KEY_ESCAPE:
+					get_tree().paused = not get_tree().paused
+					show_message("已暂停（P 继续）" if get_tree().paused else "继续战斗")
+				KEY_1: _order_pressed("follow")
+				KEY_2: _order_pressed("charge")
+				KEY_3: _order_pressed("hold")
+				KEY_4: _order_pressed("retreat")
+				KEY_F: if player: player.attack_pressed = true
+		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
@@ -253,6 +269,7 @@ func _screen_to_ground(screen: Vector2) -> Variant:
 
 # ---------------- 每帧 ----------------
 func _process(delta: float) -> void:
+	_elapsed += delta
 	if player:
 		player.move_input = _joy_vec
 		if _joy_id == -1:
@@ -309,6 +326,16 @@ func _draw() -> void:
 			continue
 		draw_circle(to_map.call(s.global_position), 2.2, Color(0.35, 0.65, 1) if s.faction == 0 else Color(1, 0.4, 0.35))
 	draw_circle(to_map.call(player.global_position), 4, Color(1, 0.9, 0.3))
+	# 开局操作提示（30 秒后自动隐藏）
+	if _elapsed < 30.0:
+		var hy := vp.y - 190.0
+		draw_rect(Rect2(8, hy, 300, 76), Color(0.04, 0.07, 0.11, 0.72))
+		draw_string(font, Vector2(16, hy + 20), "左键拖拽框选小队（≤30）", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.9, 0.93, 1))
+		draw_string(font, Vector2(16, hy + 40), "右键环形菜单 / 按钮 / 数字键1-4 下令", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.9, 0.93, 1))
+		draw_string(font, Vector2(16, hy + 60), "WASD移动 Q/E转相机 F射击 P暂停", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.9, 0.93, 1))
+	if get_tree().paused:
+		draw_rect(Rect2(0, 0, vp.x, vp.y), Color(0, 0, 0, 0.45))
+		draw_string(font, Vector2(vp.x * 0.5 - 60, vp.y * 0.5), "已暂停", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color.WHITE)
 	# 框选矩形
 	if _dragging:
 		draw_rect(Rect2(_drag_start, _drag_now - _drag_start).abs(), Color(0.4, 1, 0.5, 0.18))
