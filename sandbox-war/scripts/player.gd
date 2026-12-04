@@ -96,6 +96,9 @@ func _physics_process(delta: float) -> void:
 			velocity.y -= 18.0 * delta
 	jump_pressed = false
 	move_and_slide()
+	# 地图边界钳制（盆地边缘内）
+	global_position.x = clampf(global_position.x, -742.0, 742.0)
+	global_position.z = clampf(global_position.z, -742.0, 742.0)
 	if _world:
 		var gy2 := _world.ground_height(global_position)
 		if global_position.y < gy2:

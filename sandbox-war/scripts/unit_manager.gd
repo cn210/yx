@@ -194,6 +194,8 @@ func step_all(delta: float) -> void:
 	for i in n:
 		var s := soldiers[i]
 		var moved := Vector2(new_pos[i].x - s.global_position.x, new_pos[i].z - s.global_position.z).length()
+		new_pos[i].x = clampf(new_pos[i].x, -745.0, 745.0)
+		new_pos[i].z = clampf(new_pos[i].z, -745.0, 745.0)
 		new_pos[i].y = world.ground_height(new_pos[i])
 		s.global_position = new_pos[i]
 		if moved > 0.02 and not s.is_dead():
