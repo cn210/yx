@@ -82,8 +82,9 @@ func _build_terrain3d(parent: Node3D) -> bool:
 		parent.remove_child(t)
 		t.queue_free()
 		return false
-	# import_images(images, global_position, offset, scale)：高度图缩放至覆盖全图
-	data.import_images([img], Vector3(-HALF, 0, -HALF), 0.0, MAP_SIZE / float(res))
+	# import_images(images, global_position, offset, scale)：global_position 为导入区中心，
+	# 水平覆盖 = 图像尺寸 x vertex_spacing(769x2=1538m)，scale 为高度倍率（RH 已是米，用 1.0）
+	data.import_images([img, null, null], Vector3.ZERO, 0.0, 1.0) # 数组须满 TYPE_MAX(3)，其余可 null
 	if data.has_method("get_height"):
 		var probe: float = data.get_height(Vector3(0, 0, 0))
 		if is_nan(probe):

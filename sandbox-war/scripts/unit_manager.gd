@@ -15,6 +15,7 @@ var player_ref: Node3D
 var limbo_used := false
 
 var deaths := 0
+var total_damage := 0.0
 var _corpse_t := 0.0
 var _pos := PackedVector3Array()
 var _tgt := PackedVector3Array()
@@ -86,12 +87,12 @@ func _build_limbo_tree() -> Resource:
 	var root: Object = ClassDB.instantiate("BTSelector")
 	if seq_combat == null or seq_patrol == null or root == null:
 		return null
-	if not seq_combat.has_method("add_child_task") or not root.has_method("add_child_task"):
+	if not seq_combat.has_method("add_child") or not root.has_method("add_child"):
 		return null
-	seq_combat.add_child_task(sense_task)
-	seq_patrol.add_child_task(patrol_task)
-	root.add_child_task(seq_combat)
-	root.add_child_task(seq_patrol)
+	seq_combat.add_child(sense_task)
+	seq_patrol.add_child(patrol_task)
+	root.add_child(seq_combat)
+	root.add_child(seq_patrol)
 	var bt: Object = ClassDB.instantiate("BehaviorTree")
 	if bt == null:
 		return null
@@ -174,6 +175,7 @@ func spawn_tracer(from: Vector3, to: Vector3, _color: Color) -> void:
 		pool.fire_tracer(from, to)
 
 func on_soldier_damaged(s: Soldier, dmg: float) -> void:
+	total_damage += dmg
 	soldier_damaged.emit(s, dmg)
 	# 受击警戒：敌军被打后索敌范围扩大（通过切到 COMBAT 巡逻锚点实现近似）
 	if s.faction == Soldier.FACTION_ENEMY:

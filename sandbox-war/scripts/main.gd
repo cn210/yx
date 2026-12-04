@@ -16,6 +16,7 @@ var _frame_times: Array[float] = []
 var _bench_phase := 0
 var _cap_t := 0.0
 var _cap_idx := 0
+var _headless := false
 var _end_shown := false
 var _end_check_t := 0.0
 var _wave_t := 45.0
@@ -24,6 +25,7 @@ var _sync_t := 0.0
 
 func _ready() -> void:
 	_bench = "--benchmark" in OS.get_cmdline_user_args() or "--benchmark" in OS.get_cmdline_args()
+	_headless = DisplayServer.get_name() == "headless"
 	_build_environment()
 	world = TerrainWorld.new()
 	add_child(world)
@@ -200,9 +202,18 @@ func _enemy_assault() -> void:
 
 # ---------------- 基准/证据模式 ----------------
 func _run_benchmark_setup() -> void:
-	# 全选并冲锋向中央堡垒，制造 100 人同屏交战
-	hud._select_all()
+	# 传送到中央堡垒 28m 外再全选冲锋，12 秒内必然接敌（原出生点距堡垒 200m 跑不到）
 	var fort := strongholds[1].global_position
+	player.global_position = fort + Vector3(0, 0, 28.0)
+	player.global_position.y = world.ground_height(player.global_position) + 0.2
+	# 小队一并传送到堡垒 26m 外环形展开，否则从出生点跑 240m 基准内接不上敌
+	for i in manager.soldiers.size():
+		var st := manager.soldiers[i]
+		if st.faction == Soldier.FACTION_PLAYER:
+			var ang := TAU * float(i) / 30.0
+			st.global_position = fort + Vector3(cos(ang) * 26.0, 0, sin(ang) * 26.0)
+			st.global_position.y = world.ground_height(st.global_position)
+	hud._select_all()
 	hud._apply_order("charge", fort)
 	# 敌军向玩家推进制造混战
 	for s in manager.soldiers:
@@ -221,14 +232,14 @@ func _bench_tick(delta: float) -> void:
 	player.global_position.y = world.ground_height(player.global_position) + 0.2
 	# 每 0.5 秒截一帧，CI 用 ffmpeg 合成为冲锋录屏（真实帧序列，非伪造视频）
 	_cap_t += delta
-	if _cap_t >= 0.5 and _cap_idx < 24:
+	if not _headless and _cap_t >= 0.5 and _cap_idx < 24:
 		_cap_t = 0.0
 		await get_tree().process_frame
 		var fimg := get_viewport().get_texture().get_image()
 		DirAccess.make_dir_recursive_absolute("user://frames")
 		fimg.save_png("user://frames/frame_%03d.png" % _cap_idx)
 		_cap_idx += 1
-	if _bench_t >= 12.0 and _bench_phase == 0:
+	if _bench_t >= 20.0 and _bench_phase == 0:
 		_bench_phase = 1
 		_write_benchmark()
 
@@ -244,14 +255,25 @@ func _write_benchmark() -> void:
 	var text := "sandbox-war benchmark\nunits=%d\navg_fps=%.2f\np99_frame_ms=%.2f\nframes=%d\nunitcore_native=%s\nterrain3d=%s\nlimbo_available=%s\nrenderer=%s\nplayer_alive=%d\nenemy_alive=%d\ndeaths=%d\nlimbo_driven=%s\n" % [
 		manager.soldiers.size(), avg_fps, worst_ms, n, str(manager.core.using_native), str(world.terrain_ok),
 		str(ClassDB.class_exists("BTPlayer")), RenderingServer.get_current_rendering_method(),
-		manager.alive_count(0), manager.alive_count(1), manager.deaths, str(manager.limbo_used)]
+		manager.alive_count(0), manager.alive_count(1), manager.deaths, str(manager.limbo_used)] + "\ntotal_damage=%.0f" % manager.total_damage
+	if manager.soldiers.size() > 1:
+		var s0 := manager.soldiers[0]
+		var e0: Soldier = null
+		for cand in manager.soldiers:
+			if cand.faction == Soldier.FACTION_ENEMY:
+				e0 = cand
+				break
+		text += "sample_player pos=%s state=%s order=%s hp=%.0f\n" % [str(s0.global_position), s0.state, s0.order, s0.hp]
+		if e0:
+			text += "sample_enemy pos=%s state=%s hp=%.0f dist_to_fort=%.1f\n" % [str(e0.global_position), e0.state, e0.hp, e0.global_position.distance_to(strongholds[1].global_position)]
 	print(text)
 	var f := FileAccess.open("user://benchmark.txt", FileAccess.WRITE)
 	if f:
 		f.store_string(text)
-	# 截图证据（矢量 UI + 战场）
-	await get_tree().create_timer(0.3).timeout
-	var img := get_viewport().get_texture().get_image()
-	img.save_png("user://screenshot_battle.png")
-	print("[BENCH] screenshot saved ", img.get_size())
+	# 截图证据（矢量 UI + 战场）；无头模式无真实渲染，跳过截图（帧率数据仍有效）
+	if not _headless:
+		await get_tree().create_timer(0.3).timeout
+		var img := get_viewport().get_texture().get_image()
+		img.save_png("user://screenshot_battle.png")
+		print("[BENCH] screenshot saved ", img.get_size())
 	get_tree().quit()
