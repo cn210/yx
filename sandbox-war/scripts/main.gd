@@ -42,6 +42,7 @@ func _ready() -> void:
 	var use_fallback := "--fallback-terrain" in OS.get_cmdline_user_args()
 	world.build(self, use_fallback)
 	world.build_water(self)
+	_scatter_vegetation()
 	_build_strongholds()
 	pool = ProjectilePool.new()
 	add_child(pool)
@@ -101,6 +102,83 @@ func _stronghold_spots() -> Array:
 		{"name": "北山哨塔", "pos": Vector3(300, 0, -330), "kind": "tower"},
 		{"name": "东原村庄", "pos": Vector3(430, 0, 190), "kind": "village"},
 	]
+
+## 植被/岩石散布：MultiMesh 批量实例（2 个 draw call 量级），纯原语零贴图。
+## 确定性随机（种子固定），避开河流、据点与出生点；仅装饰无碰撞。
+func _scatter_vegetation() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261204
+	var trunk_xf: Array[Transform3D] = []
+	var leaf_xf: Array[Transform3D] = []
+	var rock_xf: Array[Transform3D] = []
+	var spawn := Vector3(-120, 0, TerrainWorld.river_center_z(-120) + 130.0)
+	var tries := 0
+	while trunk_xf.size() < 200 and tries < 3000:
+		tries += 1
+		var x := rng.randf_range(-720.0, 720.0)
+		var z := rng.randf_range(-720.0, 720.0)
+		if absf(z - TerrainWorld.river_center_z(x)) < 26.0:
+			continue # 河中不种
+		var p := Vector3(x, 0, z)
+		if p.distance_to(spawn) < 25.0:
+			continue
+		var bad := false
+		for spot in _stronghold_spots():
+			if p.distance_to(spot["pos"]) < 30.0:
+				bad = true
+				break
+		if bad:
+			continue
+		p.y = world.ground_height(p)
+		if p.y < TerrainWorld.WATER_Y + 0.5:
+			continue
+		var sc := rng.randf_range(0.8, 1.5)
+		var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * sc)
+		trunk_xf.append(Transform3D(basis, p + Vector3(0, 0.9 * sc, 0)))
+		leaf_xf.append(Transform3D(basis, p + Vector3(0, (1.8 + 1.1) * sc, 0)))
+	while rock_xf.size() < 90 and tries < 6000:
+		tries += 1
+		var x2 := rng.randf_range(-720.0, 720.0)
+		var z2 := rng.randf_range(-720.0, 720.0)
+		var p2 := Vector3(x2, 0, z2)
+		p2.y = world.ground_height(p2)
+		if p2.y < TerrainWorld.WATER_Y + 0.3:
+			continue
+		var sc2 := rng.randf_range(0.5, 2.2)
+		var b2 := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(sc2, sc2 * 0.7, sc2))
+		rock_xf.append(Transform3D(b2, p2 + Vector3(0, 0.2, 0)))
+	_add_multimesh(CylinderMesh.new(), Color(0.4, 0.28, 0.16), trunk_xf, Vector2(0.16, 1.8))
+	_add_multimesh(CylinderMesh.new(), Color(0.16, 0.38, 0.14), leaf_xf, Vector2(1.5, 3.4)) # 锥形树冠（圆柱顶半径小）
+	_add_multimesh(BoxMesh.new(), Color(0.5, 0.5, 0.52), rock_xf, Vector2(1.2, 1.0))
+	print("[Scatter] trees=", trunk_xf.size(), " rocks=", rock_xf.size())
+
+func _add_multimesh(mesh: Mesh, color: Color, xforms: Array, top_scale: Vector2) -> void:
+	if xforms.is_empty():
+		return
+	if mesh is CylinderMesh:
+		var cyl := mesh as CylinderMesh
+		if top_scale.x < 0.5: # 树干
+			cyl.top_radius = 0.13
+			cyl.bottom_radius = 0.18
+			cyl.height = top_scale.y
+		else: # 树冠锥
+			cyl.top_radius = 0.05
+			cyl.bottom_radius = top_scale.x
+			cyl.height = top_scale.y
+	elif mesh is BoxMesh:
+		(mesh as BoxMesh).size = Vector3(top_scale.x, top_scale.y, top_scale.x)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = xforms.size()
+	for i in xforms.size():
+		mm.set_instance_transform(i, xforms[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mmi.material_override = mat
+	add_child(mmi)
 
 func _build_strongholds() -> void:
 	for spot in _stronghold_spots():
