@@ -18,6 +18,8 @@ var _cap_t := 0.0
 var _cap_idx := 0
 var _headless := false
 var _soak := false
+var _stress := false
+var _respawn_t := -1.0
 var _soak_t := 0.0
 var _soak_log: Array[String] = []
 var _end_shown := false
@@ -32,6 +34,8 @@ func _ready() -> void:
 	if _bench or _soak:
 		Engine.max_fps = 0 # 解除无头帧率上限，测真实逻辑吞吐
 	_soak = "--soak" in OS.get_cmdline_user_args() or "--soak" in OS.get_cmdline_args()
+	if "--stress" in OS.get_cmdline_user_args():
+		_stress = true
 	_build_environment()
 	world = TerrainWorld.new()
 	add_child(world)
@@ -127,6 +131,14 @@ func _spawn_armies() -> void:
 			var a := TAU * float(i) / float(per[hi])
 			var pos := h.global_position + Vector3(cos(a) * (6.0 + float(i % 4) * 2.5), 0, sin(a) * (6.0 + float(i % 4) * 2.5))
 			manager.spawn_soldier(Soldier.FACTION_ENEMY, w, pos)
+	# 压力模式：额外 200 敌军（总 300 人）测 UnitCore 扩展性
+	if _stress:
+		for k in 200:
+			var h2 := strongholds[k % strongholds.size()]
+			var w3: WeaponData = [WeaponData.make_sword(), WeaponData.make_bow(), WeaponData.make_rifle()][k % 3]
+			var a3 := TAU * float(k % 40) / 40.0
+			manager.spawn_soldier(Soldier.FACTION_ENEMY, w3, h2.global_position + Vector3(cos(a3) * (14.0 + float(k % 5) * 3.0), 0, sin(a3) * (14.0 + float(k % 5) * 3.0)))
+		print("[STRESS] total units=", manager.soldiers.size())
 
 func _process(delta: float) -> void:
 	manager.step_all(delta)
@@ -150,9 +162,22 @@ func _process(delta: float) -> void:
 		if manager.alive_count(Soldier.FACTION_ENEMY) <= 0:
 			_end_shown = true
 			hud.show_message("胜利！敌军已被全歼，据点尽归我方。")
-		elif manager.alive_count(Soldier.FACTION_PLAYER) <= 0:
+		elif manager.alive_count(Soldier.FACTION_PLAYER) <= 0 and not _bench:
 			_end_shown = true
-			hud.show_message("小队全灭……撤退重整后再来。")
+			hud.show_message("小队全灭……5 秒后在出发点重整旗鼓。")
+			_respawn_t = 5.0
+	if _respawn_t > 0.0:
+		_respawn_t -= delta
+		if _respawn_t <= 0.0:
+			_end_shown = false
+			var home0 := Vector3(-120, 0, TerrainWorld.river_center_z(-120) + 130.0)
+			for i in 12:
+				var w4: WeaponData = [WeaponData.make_sword(), WeaponData.make_bow(), WeaponData.make_rifle()][i % 3]
+				var s2 := manager.spawn_soldier(Soldier.FACTION_PLAYER, w4, home0 + Vector3((i % 4 - 1.5) * 2.2, 0, -float(i / 4) * 2.2))
+				s2.home = home0
+			player.global_position = home0 + Vector3(0, 0, 6)
+			player.global_position.y = world.ground_height(player.global_position) + 0.2
+			hud.show_message("新小队抵达出发点，全选小队重新指挥！")
 	for i in strongholds.size():
 		if strongholds[i].tick(delta, manager):
 			hud.strongholds[i]["owner"] = strongholds[i].owner_faction

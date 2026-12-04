@@ -39,6 +39,9 @@
   总伤害约 3500、中央堡垒被夺取**；120 秒浸泡测试验证增援/攻势/夺点/尸体清理全循环稳定。
   原始输出见 `evidence/benchmark-headless.txt` 与 `evidence/soak-120s.txt`。
 - 复现：`tools/run_headless_test.sh <Godot二进制>`（基准）；`--soak` 参数跑浸泡测试。
+- UnitCore 步进耗时实测（每帧 1 次批量调用，沙盒 2 核无头）：100 人 原生 0.041ms vs GDScript 降级 0.301ms；
+  300 人（`--stress`）原生 0.085ms vs 降级 0.986ms。C++ 后端约 7–12 倍余量，GDScript 降级在 100 人规模亦可用。
+  注意：无头模式帧率被引擎上限锁定在约 144，avg_fps 不作渲染性能结论，真机帧率仍需 APK 实测。
 
 ## 已知降级 / 未实现（如实列明）
 1. **LimboAI 行为树为代码构建而非 .tres 资产**：BT 图（Selector→感知/巡逻两个 Sequence）在运行时以代码
