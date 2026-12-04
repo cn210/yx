@@ -158,7 +158,13 @@ func decide(delta: float, player_pos: Vector3) -> Vector3:
 			desired = global_position
 		else:
 			want_state = "COMBAT"
-			desired = target.global_position
+			# 远程兵种风筝：目标贴得太近时后撤保持距离
+			if weapon.kind != WeaponData.Kind.MELEE and d < weapon.range_m * 0.45:
+				var away: Vector3 = global_position - target.global_position
+				away.y = 0
+				desired = global_position + away.normalized() * 6.0
+			else:
+				desired = target.global_position
 	elif faction == FACTION_PLAYER:
 		match order:
 			"follow":

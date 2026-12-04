@@ -38,6 +38,7 @@ func _ready() -> void:
 	manager = UnitManager.new()
 	add_child(manager)
 	manager.setup(world, pool, player)
+	player.manager_ref = manager
 	_spawn_armies()
 	hud = HUD.new()
 	add_child(hud)
@@ -170,9 +171,10 @@ func _write_benchmark() -> void:
 	var avg_fps := float(n) / maxf(sum, 0.001)
 	var p99_idx := clampi(int(n * 0.99), 0, n - 1)
 	var worst_ms := _frame_times[p99_idx] * 1000.0 if n > 0 else 0.0
-	var text := "sandbox-war benchmark\nunits=%d\navg_fps=%.2f\np99_frame_ms=%.2f\nframes=%d\nunitcore_native=%s\nterrain3d=%s\nlimbo_available=%s\nrenderer=%s\n" % [
+	var text := "sandbox-war benchmark\nunits=%d\navg_fps=%.2f\np99_frame_ms=%.2f\nframes=%d\nunitcore_native=%s\nterrain3d=%s\nlimbo_available=%s\nrenderer=%s\nplayer_alive=%d\nenemy_alive=%d\ndeaths=%d\nlimbo_driven=%s\n" % [
 		manager.soldiers.size(), avg_fps, worst_ms, n, str(manager.core.using_native), str(world.terrain_ok),
-		str(ClassDB.class_exists("BTPlayer")), RenderingServer.get_current_rendering_method()]
+		str(ClassDB.class_exists("BTPlayer")), RenderingServer.get_current_rendering_method(),
+		manager.alive_count(0), manager.alive_count(1), manager.deaths, str(manager.limbo_used)]
 	print(text)
 	var f := FileAccess.open("user://benchmark.txt", FileAccess.WRITE)
 	if f:

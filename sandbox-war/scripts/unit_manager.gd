@@ -14,6 +14,8 @@ var soldiers: Array[Soldier] = []
 var player_ref: Node3D
 var limbo_used := false
 
+var deaths := 0
+var _corpse_t := 0.0
 var _pos := PackedVector3Array()
 var _tgt := PackedVector3Array()
 var _spd := PackedFloat32Array()
@@ -169,9 +171,31 @@ func on_soldier_damaged(s: Soldier, dmg: float) -> void:
 		s.state = "COMBAT"
 
 func on_soldier_died(s: Soldier) -> void:
+	deaths += 1
 	soldier_died.emit(s)
 
+## 尸体 8 秒后沉入地面并释放，避免长局积累
+func cleanup_corpses(delta: float) -> void:
+	_corpse_t += delta
+	if _corpse_t < 1.0:
+		return
+	_corpse_t = 0.0
+	for i in range(soldiers.size() - 1, -1, -1):
+		var s := soldiers[i]
+		if s.is_dead():
+			s.set_meta("corpse_age", float(s.get_meta("corpse_age", 0.0)) + 1.0)
+			if float(s.get_meta("corpse_age", 0.0)) > 8.0:
+				soldiers.remove_at(i)
+				s.queue_free()
+	# 数组尺寸变化后强制重建批量缓冲
+	if _pos.size() != soldiers.size():
+		_pos.resize(soldiers.size())
+		_tgt.resize(soldiers.size())
+		_spd.resize(soldiers.size())
+		_rad.resize(soldiers.size())
+
 func step_all(delta: float) -> void:
+	cleanup_corpses(delta)
 	var n := soldiers.size()
 	if n == 0:
 		return
@@ -186,6 +210,8 @@ func step_all(delta: float) -> void:
 		_pos[i] = s.global_position
 		_tgt[i] = s.global_position if s.is_dead() else s.decide(delta, player_pos)
 		_spd[i] = 0.0 if s.is_dead() else s.speed
+		if s.faction == Soldier.FACTION_PLAYER and s.order == "charge":
+			_spd[i] *= 1.25 # 冲锋提速
 		# 涉水减速：脚下地面低于水面+0.3 视为在河中，速度 55%
 		if not s.is_dead() and world.ground_height(s.global_position) < TerrainWorld.WATER_Y + 0.3:
 			_spd[i] *= 0.55

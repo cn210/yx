@@ -8,6 +8,9 @@ var hp := 100.0
 var speed := 6.2
 var move_input := Vector2.ZERO # HUD 摇杆写入 (-1..1)
 var jump_pressed := false
+var attack_pressed := false
+var _attack_cd := 0.0
+var manager_ref: Node = null # UnitManager，由 main 注入
 
 var _yaw := 0.0
 var _pitch := -0.42
@@ -69,7 +72,33 @@ func rotate_camera(dyaw: float, dpitch: float) -> void:
 	_yaw -= dyaw
 	_pitch = clampf(_pitch - dpitch, -1.2, 0.35)
 
+## 玩家射击：前方 60° 锥内最近敌军，火枪手武器参数（与士兵统一 WeaponData 口径）
+func try_attack() -> void:
+	if _attack_cd > 0.0 or manager_ref == null:
+		return
+	_attack_cd = 0.38
+	var fwd := facing_dir()
+	var best: Soldier = null
+	var bd := 65.0
+	for s in manager_ref.soldiers:
+		if s.faction != Soldier.FACTION_ENEMY or s.is_dead():
+			continue
+		var to: Vector3 = s.global_position - global_position
+		to.y = 0
+		var d := to.length()
+		if d < bd and to.normalized().dot(fwd) > 0.5:
+			bd = d
+			best = s
+	if best != null:
+		best.take_damage(16.0, Soldier.FACTION_PLAYER)
+		if manager_ref.pool:
+			manager_ref.pool.fire_tracer(global_position + Vector3(0, 1.5, 0), best.global_position + Vector3(0, 1.2, 0))
+
 func _physics_process(delta: float) -> void:
+	_attack_cd = maxf(_attack_cd - delta, 0.0)
+	if attack_pressed or Input.is_physical_key_pressed(KEY_F):
+		attack_pressed = false
+		try_attack()
 	var input_dir := move_input
 	if Input.is_physical_key_pressed(KEY_A): input_dir.x -= 1.0
 	if Input.is_physical_key_pressed(KEY_D): input_dir.x += 1.0

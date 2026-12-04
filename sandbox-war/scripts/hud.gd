@@ -100,6 +100,15 @@ func _build_buttons() -> void:
 	b_jump.pressed.connect(_on_jump)
 	b_jump.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	b_jump.position = pos_jump
+	var pos_fire := Vector2(-110, -186)
+	var b_fire := _make_button("射击", pos_fire, Callable())
+	b_fire.pressed.connect(_on_fire)
+	b_fire.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	b_fire.position = pos_fire
+
+func _on_fire() -> void:
+	if player:
+		player.attack_pressed = true
 
 func _on_jump() -> void:
 	if player:
