@@ -171,7 +171,9 @@ func _input(event: InputEvent) -> void:
 				KEY_2: _order_pressed("charge")
 				KEY_3: _order_pressed("hold")
 				KEY_4: _order_pressed("retreat")
-				KEY_F: if player: player.attack_pressed = true
+				KEY_F:
+					if player:
+						player.attack_pressed = true
 		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
