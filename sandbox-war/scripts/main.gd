@@ -164,6 +164,9 @@ func _process(delta: float) -> void:
 		if manager.alive_count(Soldier.FACTION_ENEMY) <= 0:
 			_end_shown = true
 			hud.show_message("胜利！敌军已被全歼，据点尽归我方。")
+		elif strongholds.all(func(h): return h.owner_faction == Soldier.FACTION_PLAYER):
+			_end_shown = true
+			hud.show_message("胜利！全部据点已被我方占领。")
 		elif manager.alive_count(Soldier.FACTION_PLAYER) <= 0 and not _bench:
 			_end_shown = true
 			hud.show_message("小队全灭……5 秒后在出发点重整旗鼓。")

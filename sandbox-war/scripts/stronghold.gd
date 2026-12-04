@@ -102,6 +102,9 @@ func tick(delta: float, manager: UnitManager) -> bool:
 	for s in manager.soldiers:
 		if s.is_dead():
 			continue
+		# 守军回防：据点被夺时，周边本方士兵把巡逻锚点收缩到旗点
+		if contest_faction != -1 and contest_faction != owner_faction and s.faction == owner_faction 				and s.global_position.distance_to(global_position) <= 48.0:
+			s.home = global_position
 		if s.global_position.distance_to(global_position) <= radius:
 			if s.faction == 0:
 				mine += 1
