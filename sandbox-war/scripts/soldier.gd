@@ -45,6 +45,33 @@ var _ring: MeshInstance3D
 var _rng := RandomNumberGenerator.new()
 
 static var _mat_cache := {}
+# 类级共享网格（300 人时避免每人新建 Mesh 资源）
+static var _mesh_body: CapsuleMesh = null
+static var _mesh_head: SphereMesh = null
+static var _mesh_bar: BoxMesh = null
+static var _mesh_ring: CylinderMesh = null
+static var _mesh_weapons := {}
+
+static func _shared_meshes() -> void:
+	if _mesh_body != null:
+		return
+	_mesh_body = CapsuleMesh.new()
+	_mesh_body.radius = 0.32
+	_mesh_body.height = 1.15
+	_mesh_head = SphereMesh.new()
+	_mesh_head.radius = 0.21
+	_mesh_head.height = 0.42
+	_mesh_bar = BoxMesh.new()
+	_mesh_bar.size = Vector3(0.9, 0.09, 0.02)
+	_mesh_ring = CylinderMesh.new()
+	_mesh_ring.top_radius = 0.62
+	_mesh_ring.bottom_radius = 0.62
+	_mesh_ring.height = 0.04
+	var sizes := {WeaponData.Kind.MELEE: Vector3(0.06, 0.95, 0.06), WeaponData.Kind.BOW: Vector3(0.05, 1.1, 0.05), WeaponData.Kind.FIREARM: Vector3(0.08, 0.18, 0.95)}
+	for k in sizes:
+		var bm := BoxMesh.new()
+		bm.size = sizes[k]
+		_mesh_weapons[k] = bm
 
 static func _mat(color: Color) -> StandardMaterial3D:
 	if _mat_cache.has(color):
@@ -69,30 +96,20 @@ func setup(p_world: TerrainWorld, p_manager: Node, p_faction: int, p_weapon: Wea
 
 func _build_visuals() -> void:
 	var team := Color(0.25, 0.5, 1.0) if faction == FACTION_PLAYER else Color(0.9, 0.3, 0.25)
+	_shared_meshes()
 	_body = MeshInstance3D.new()
-	var cap := CapsuleMesh.new()
-	cap.radius = 0.32
-	cap.height = 1.15
-	_body.mesh = cap
+	_body.mesh = _mesh_body
 	_body.position.y = 0.95
 	_body.material_override = _mat(team)
 	add_child(_body)
 	_head = MeshInstance3D.new()
-	var sph := SphereMesh.new()
-	sph.radius = 0.21
-	sph.height = 0.42
-	_head.mesh = sph
+	_head.mesh = _mesh_head
 	_head.position.y = 1.75
 	_head.material_override = _mat(Color(0.92, 0.78, 0.65))
 	add_child(_head)
 	# 武器：按类型一根细长盒/棍，颜色来自 WeaponData（矢量色块，无贴图）
 	_weapon_mesh = MeshInstance3D.new()
-	var wb := BoxMesh.new()
-	match weapon.kind:
-		WeaponData.Kind.MELEE: wb.size = Vector3(0.06, 0.95, 0.06)
-		WeaponData.Kind.BOW: wb.size = Vector3(0.05, 1.1, 0.05)
-		_: wb.size = Vector3(0.08, 0.18, 0.95)
-	_weapon_mesh.mesh = wb
+	_weapon_mesh.mesh = _mesh_weapons[weapon.kind]
 	_weapon_mesh.position = Vector3(0.42, 1.15, 0.15)
 	_weapon_mesh.material_override = _mat(weapon.color)
 	add_child(_weapon_mesh)
@@ -116,24 +133,18 @@ func _build_visuals() -> void:
 	add_child(mark)
 	# 血条：两块无光照薄盒（背景红/前景绿），按 hp 缩放——纯几何，无贴图
 	_bar_bg = MeshInstance3D.new()
-	var bb := BoxMesh.new()
-	bb.size = Vector3(0.9, 0.09, 0.02)
-	_bar_bg.mesh = bb
+	_bar_bg.mesh = _mesh_bar
 	_bar_bg.position.y = 2.15
 	_bar_bg.material_override = _mat(Color(0.25, 0.05, 0.05, 0.9))
 	add_child(_bar_bg)
 	_bar_fg = MeshInstance3D.new()
-	_bar_fg.mesh = bb.duplicate()
+	_bar_fg.mesh = _mesh_bar
 	_bar_fg.position.y = 2.15
 	_bar_fg.material_override = _mat(Color(0.3, 0.95, 0.35, 0.95))
 	add_child(_bar_fg)
 	# 选中圈：扁圆柱
 	_ring = MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.62
-	cyl.bottom_radius = 0.62
-	cyl.height = 0.04
-	_ring.mesh = cyl
+	_ring.mesh = _mesh_ring
 	_ring.position.y = 0.05
 	_ring.material_override = _mat(Color(0.4, 1.0, 0.5, 0.85))
 	_ring.visible = false
