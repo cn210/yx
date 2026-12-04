@@ -4,6 +4,7 @@ extends Control
 ## 全部 UI 纯矢量：Control + StyleBoxFlat + _draw()，零贴图文件。
 ## 含：血条/小地图/框选矩形/环形指令菜单/伤害飘字/虚拟摇杆/指令按钮/据点状态。
 
+signal order_given
 var manager: UnitManager
 var player: Player
 var world: TerrainWorld
@@ -147,6 +148,16 @@ func _apply_order(order: String, ground: Vector3) -> void:
 	if order == "charge" or order == "hold":
 		ground_marker = ground
 		marker_t = 5.0
+		# 阵型槽位：以玩家朝向为正前方，选中者成 6 列落位到目标点周边
+		var yaw := 0.0
+		if player:
+			yaw = atan2(player.facing_dir().x, player.facing_dir().z)
+		for i in selected.size():
+			var col := i % 6
+			var row := i / 6
+			selected[i].slot_offset = Vector3((float(col) - 2.5) * 1.6, 0, -float(row) * 1.6)
+			selected[i].slot_yaw = yaw
+	order_given.emit()
 	for s in selected:
 		s.order = order
 		if order == "charge" or order == "hold":
@@ -296,7 +307,18 @@ func _draw() -> void:
 	# 顶部状态条
 	draw_rect(Rect2(8, 8, 330, 54), Color(0.05, 0.08, 0.12, 0.78))
 	draw_string(font, Vector2(18, 32), "我方存活 %d  敌方存活 %d" % [manager.alive_count(0), manager.alive_count(1)], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color.WHITE)
-	draw_string(font, Vector2(18, 54), "已选 %d/30  FPS %d" % [selected.size(), Engine.get_frames_per_second()], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.75, 0.85, 1))
+	if selected.is_empty():
+		draw_string(font, Vector2(18, 54), "已选 0/30  FPS %d" % Engine.get_frames_per_second(), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.75, 0.85, 1))
+	else:
+		var ns := 0
+		var nb := 0
+		var nr := 0
+		for su in selected:
+			match su.weapon.kind:
+				WeaponData.Kind.MELEE: ns += 1
+				WeaponData.Kind.BOW: nb += 1
+				_: nr += 1
+		draw_string(font, Vector2(18, 54), "已选 %d/30（剑%d 弓%d 枪%d） FPS %d" % [selected.size(), ns, nb, nr, Engine.get_frames_per_second()], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.75, 0.85, 1))
 	# 玩家血条
 	draw_rect(Rect2(8, 68, 220, 12), Color(0.3, 0.05, 0.05, 0.9))
 	draw_rect(Rect2(8, 68, 220 * clampf(player.hp / 100.0, 0, 1), 12), Color(0.3, 0.95, 0.4, 0.95))
@@ -325,7 +347,8 @@ func _draw() -> void:
 		var x0 := -750.0 + i * 37.5
 		draw_line(to_map.call(Vector3(x0, 0, TerrainWorld.river_center_z(x0))), to_map.call(Vector3(x0 + 37.5, 0, TerrainWorld.river_center_z(x0 + 37.5))), Color(0.3, 0.55, 0.95, 0.8), 3.0)
 	for h in strongholds:
-		draw_rect(Rect2(to_map.call(h["pos"]) - Vector2(4, 4), Vector2(8, 8)), Color(1, 0.9, 0.3))
+		var hoc: int = int(h.get("owner", -1))
+		draw_rect(Rect2(to_map.call(h["pos"]) - Vector2(4, 4), Vector2(8, 8)), Color(0.35, 0.65, 1) if hoc == 0 else (Color(1, 0.4, 0.35) if hoc == 1 else Color(1, 0.9, 0.3)))
 	for s in manager.soldiers:
 		if s.is_dead():
 			continue

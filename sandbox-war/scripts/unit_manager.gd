@@ -8,6 +8,10 @@ signal soldier_damaged(soldier: Soldier, damage: float)
 signal soldier_died(soldier: Soldier)
 
 var world: TerrainWorld
+var strongholds_ref: Array = []
+
+func get_strongholds() -> Array:
+	return strongholds_ref
 var pool: ProjectilePool
 var core := UnitCoreWrapper.new()
 var soldiers: Array[Soldier] = []

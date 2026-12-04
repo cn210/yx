@@ -10,6 +10,7 @@ var _hold_time := 0.0
 var contest_faction := -1 # 正在夺点的阵营
 var contest_frac := 0.0 # 0..1 夺点进度
 var _flag_mat: StandardMaterial3D
+var _ring_mat: StandardMaterial3D
 
 func setup(p_name: String, pos: Vector3, world: TerrainWorld, kind: String) -> void:
 	display_name = p_name
@@ -60,6 +61,20 @@ func _build(kind: String) -> void:
 				add_child(h)
 				_box(Vector3(4, 2.6, 3.4), Vector3(0, 1.3, 0), Color(0.75, 0.68, 0.55), h)
 				_box(Vector3(4.8, 0.5, 4.2), Vector3(0, 2.9, 0), roof, h)
+	# 占领圈：贴地薄 disc，颜色随归属，争夺时加亮（纯几何，无贴图）
+	var ring := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = radius
+	disc.bottom_radius = radius
+	disc.height = 0.06
+	ring.mesh = disc
+	ring.position.y = 0.12
+	_ring_mat = StandardMaterial3D.new()
+	_ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ring_mat.albedo_color = Color(0.95, 0.35, 0.3, 0.16)
+	ring.material_override = _ring_mat
+	add_child(ring)
 	# 旗杆 + 旗（颜色随 owner_faction 变）
 	var pole := MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
@@ -97,6 +112,10 @@ func tick(delta: float, manager: UnitManager) -> bool:
 		attacker = 0
 	elif theirs > mine + 2:
 		attacker = 1
+	if _ring_mat:
+		var base_col := Color(0.3, 0.6, 1) if owner_faction == 0 else Color(0.95, 0.35, 0.3)
+		var contested := contest_faction != -1 and contest_faction != owner_faction
+		_ring_mat.albedo_color = Color(base_col.r, base_col.g, base_col.b, 0.34 if contested else 0.16)
 	if attacker != -2 and attacker != owner_faction:
 		_hold_time += delta
 		contest_faction = attacker

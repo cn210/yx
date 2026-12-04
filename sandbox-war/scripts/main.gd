@@ -53,6 +53,7 @@ func _ready() -> void:
 	manager = UnitManager.new()
 	add_child(manager)
 	manager.setup(world, pool, player)
+	manager.strongholds_ref = strongholds
 	player.manager_ref = manager
 	sound = SoundBank.new()
 	add_child(sound)
@@ -66,6 +67,7 @@ func _ready() -> void:
 		hs.append({"name": h.display_name, "pos": h.global_position, "owner": h.owner_faction})
 	hud.strongholds = hs
 	hud.bind(manager, player, world)
+	hud.order_given.connect(func(): sound.play("order", -14.0))
 	hud.show_message("Sandbox War：拖框选兵 → 右键环形菜单/按钮下令；WASD+中键拖动相机")
 	if _bench:
 		_run_benchmark_setup()
@@ -225,6 +227,14 @@ func _enemy_assault() -> void:
 	if cnt == 0:
 		return
 	centroid /= float(cnt)
+	# 一半概率改夺点导向：直扑最近的我方据点而非小队本身
+	var player_holds: Array[Stronghold] = []
+	for h in strongholds:
+		if h.owner_faction == Soldier.FACTION_PLAYER:
+			player_holds.append(h)
+	if not player_holds.is_empty() and randf() < 0.5:
+		var ph: Stronghold = player_holds[randi() % player_holds.size()]
+		centroid = ph.global_position
 	var moved := 0
 	for s in manager.soldiers:
 		if moved >= 6:

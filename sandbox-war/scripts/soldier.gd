@@ -18,6 +18,9 @@ var state := "PATROL"
 var order := "follow" # 玩家小队指令: follow/charge/hold/retreat
 var move_target := Vector3.ZERO
 var has_move_target := false
+var slot_offset := Vector3.ZERO # 冲锋/驻守阵型槽位（下令时由 HUD 分配）
+var slot_yaw := 0.0
+var _flee_t := 0.0
 var target: Soldier = null
 var home := Vector3.ZERO
 var patrol_seed := 0.0
@@ -93,6 +96,24 @@ func _build_visuals() -> void:
 	_weapon_mesh.position = Vector3(0.42, 1.15, 0.15)
 	_weapon_mesh.material_override = _mat(weapon.color)
 	add_child(_weapon_mesh)
+	# 兵种标记（纯几何）：弓兵背箭囊、枪兵平顶帽、剑士肩甲
+	var mark := MeshInstance3D.new()
+	var mb := BoxMesh.new()
+	match weapon.kind:
+		WeaponData.Kind.BOW:
+			mb.size = Vector3(0.22, 0.5, 0.14)
+			mark.position = Vector3(0, 1.15, -0.3)
+			mark.material_override = _mat(Color(0.4, 0.28, 0.15))
+		WeaponData.Kind.FIREARM:
+			mb.size = Vector3(0.46, 0.08, 0.46)
+			mark.position = Vector3(0, 1.92, 0)
+			mark.material_override = _mat(Color(0.2, 0.22, 0.3))
+		_:
+			mb.size = Vector3(0.62, 0.12, 0.4)
+			mark.position = Vector3(0, 1.48, 0)
+			mark.material_override = _mat(Color(0.75, 0.77, 0.8))
+	mark.mesh = mb
+	add_child(mark)
 	# 血条：两块无光照薄盒（背景红/前景绿），按 hp 缩放——纯几何，无贴图
 	_bar_bg = MeshInstance3D.new()
 	var bb := BoxMesh.new()
@@ -165,6 +186,15 @@ func decide(delta: float, player_pos: Vector3) -> Vector3:
 				desired = global_position + away.normalized() * 6.0
 			else:
 				desired = target.global_position
+	elif faction == FACTION_ENEMY and hp < 22.0:
+		# 残血溃逃：远离战场回据点，脱战 4 秒后恢复（仅敌军，制造追击/放跑的战场感）
+		_flee_t = 4.0
+		want_state = "RETREAT"
+		desired = home
+	elif _flee_t > 0.0:
+		_flee_t -= delta
+		want_state = "RETREAT"
+		desired = home
 	elif faction == FACTION_PLAYER:
 		match order:
 			"follow":
@@ -172,10 +202,10 @@ func decide(delta: float, player_pos: Vector3) -> Vector3:
 				desired = _manager.formation_target(self, player_pos) if _manager else player_pos
 			"charge":
 				want_state = "MOVE"
-				desired = move_target if has_move_target else player_pos
+				desired = (move_target + slot_offset.rotated(Vector3.UP, slot_yaw)) if has_move_target else player_pos
 			"hold":
 				want_state = "MOVE"
-				desired = move_target if has_move_target else global_position
+				desired = (move_target + slot_offset.rotated(Vector3.UP, slot_yaw)) if has_move_target else global_position
 			"retreat":
 				want_state = "RETREAT"
 				desired = home
@@ -193,8 +223,19 @@ func decide(delta: float, player_pos: Vector3) -> Vector3:
 				anchor = home
 			desired = anchor
 	state = want_state
+	# 据点回血：站在己方据点半径内缓慢恢复
+	if hp < max_hp:
+		for h in _manager_strongholds():
+			if h.owner_faction == faction and global_position.distance_to(h.global_position) <= h.radius:
+				hp = minf(hp + 3.0 * delta, max_hp)
+				break
 	desired.y = _world.ground_height(desired)
 	return desired
+
+func _manager_strongholds() -> Array:
+	if _manager != null and _manager.has_method("get_strongholds"):
+		return _manager.get_strongholds()
+	return []
 
 func _do_attack(t: Soldier) -> void:
 	match weapon.ballistic:
