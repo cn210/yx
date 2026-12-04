@@ -7,6 +7,8 @@ var display_name := "据点"
 var owner_faction := 1 # 0 玩家 1 敌方 -1 中立
 var radius := 22.0
 var _hold_time := 0.0
+var contest_faction := -1 # 正在夺点的阵营
+var contest_frac := 0.0 # 0..1 夺点进度
 var _flag_mat: StandardMaterial3D
 
 func setup(p_name: String, pos: Vector3, world: TerrainWorld, kind: String) -> void:
@@ -97,6 +99,8 @@ func tick(delta: float, manager: UnitManager) -> bool:
 		attacker = 1
 	if attacker != -2 and attacker != owner_faction:
 		_hold_time += delta
+		contest_faction = attacker
+		contest_frac = clampf(_hold_time / 5.0, 0.0, 1.0)
 		if _hold_time >= 5.0:
 			owner_faction = attacker
 			_hold_time = 0.0
@@ -104,4 +108,7 @@ func tick(delta: float, manager: UnitManager) -> bool:
 			return true
 	else:
 		_hold_time = maxf(_hold_time - delta, 0.0)
+		contest_frac = clampf(_hold_time / 5.0, 0.0, 1.0)
+		if _hold_time <= 0.0:
+			contest_faction = -1
 	return false

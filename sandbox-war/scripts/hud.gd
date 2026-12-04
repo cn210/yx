@@ -22,6 +22,7 @@ var _joy_vec := Vector2.ZERO
 var _joy_anchor := Vector2.ZERO
 var _cam_drag_id := -1
 var _cam_last := Vector2.ZERO
+var external_status := "" # main 写入（增援倒计时等）
 var _message := ""
 var _msg_t := 0.0
 var font: Font
@@ -279,6 +280,12 @@ func _draw() -> void:
 		var col := Color(0.3, 0.6, 1) if owner == 0 else (Color(0.95, 0.35, 0.3) if owner == 1 else Color(0.8, 0.8, 0.8))
 		draw_circle(Vector2(20, y + 5), 6, col)
 		draw_string(font, Vector2(32, y + 10), String(h["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+		var prog: float = float(h.get("progress", 0.0))
+		if prog > 0.01:
+			var cf: int = int(h.get("contest", -1))
+			draw_rect(Rect2(32, y + 13, 90, 5), Color(0.2, 0.2, 0.2, 0.85))
+			draw_rect(Rect2(32, y + 13, 90 * prog, 5), Color(0.35, 0.65, 1) if cf == 0 else Color(0.95, 0.4, 0.3))
+			y += 8.0
 		y += 20.0
 	# 小地图（右上）
 	var mm := Rect2(vp.x - 208, 8, 200, 200)
@@ -334,5 +341,7 @@ func _draw() -> void:
 	# 消息
 	if _msg_t > 0.0:
 		draw_string(font, Vector2(vp.x * 0.5 - 120, 36), _message, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.95, 0.6))
+	if external_status != "":
+		draw_string(font, Vector2(10, vp.y - 14), external_status, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.85, 0.9, 1))
 	if _pending_ground_order != "":
 		draw_string(font, Vector2(vp.x * 0.5 - 140, 62), "点选地面设置%s点" % ORDER_LABELS.get(_pending_ground_order, ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.6, 1, 0.7))

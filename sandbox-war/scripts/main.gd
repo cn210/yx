@@ -18,6 +18,8 @@ var _cap_t := 0.0
 var _cap_idx := 0
 var _end_shown := false
 var _end_check_t := 0.0
+var _wave_t := 45.0
+var _sync_t := 0.0
 
 func _ready() -> void:
 	_bench = "--benchmark" in OS.get_cmdline_user_args() or "--benchmark" in OS.get_cmdline_args()
@@ -112,6 +114,19 @@ func _spawn_armies() -> void:
 
 func _process(delta: float) -> void:
 	manager.step_all(delta)
+	_sync_t += delta
+	if _sync_t >= 0.25:
+		_sync_t = 0.0
+		for i in strongholds.size():
+			hud.strongholds[i]["progress"] = strongholds[i].contest_frac
+			hud.strongholds[i]["contest"] = strongholds[i].contest_faction
+	_wave_t -= delta
+	hud.external_status = "增援倒计时 %ds   据点 我方 %d / 敌方 %d" % [maxi(int(ceil(_wave_t)), 0),
+		strongholds.filter(func(h): return h.owner_faction == 0).size(),
+		strongholds.filter(func(h): return h.owner_faction == 1).size()]
+	if _wave_t <= 0.0:
+		_wave_t = 45.0
+		_reinforce()
 	_end_check_t += delta
 	if not _end_shown and _end_check_t >= 1.0:
 		_end_check_t = 0.0
@@ -127,6 +142,26 @@ func _process(delta: float) -> void:
 			hud.show_message("据点易主：%s" % strongholds[i].display_name)
 	if _bench:
 		_bench_tick(delta)
+
+## 增援波次：每 45 秒，各据点按归属补充兵力（有上限，长局可持续交战）
+func _reinforce() -> void:
+	for h in strongholds:
+		if h.owner_faction == Soldier.FACTION_ENEMY and manager.alive_count(1) < 85:
+			for i in 4:
+				var w: WeaponData
+				match i % 3:
+					0: w = WeaponData.make_sword()
+					1: w = WeaponData.make_bow()
+					_: w = WeaponData.make_rifle()
+				var a := TAU * float(i) / 4.0
+				manager.spawn_soldier(Soldier.FACTION_ENEMY, w, h.global_position + Vector3(cos(a) * 8.0, 0, sin(a) * 8.0))
+			hud.show_message("敌军增援抵达：%s" % h.display_name)
+		elif h.owner_faction == Soldier.FACTION_PLAYER and manager.alive_count(0) < 40:
+			for i in 3:
+				var w2: WeaponData = [WeaponData.make_sword(), WeaponData.make_bow(), WeaponData.make_rifle()][i % 3]
+				var s := manager.spawn_soldier(Soldier.FACTION_PLAYER, w2, h.global_position + Vector3(float(i - 1) * 2.5, 0, 6.0))
+				s.home = h.global_position
+			hud.show_message("我方增援抵达：%s（全选小队可纳入指挥）" % h.display_name)
 
 # ---------------- 基准/证据模式 ----------------
 func _run_benchmark_setup() -> void:
