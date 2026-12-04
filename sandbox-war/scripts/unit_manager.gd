@@ -35,10 +35,13 @@ func spawn_soldier(faction: int, weapon: WeaponData, pos: Vector3) -> Soldier:
 	pos.y = world.ground_height(pos)
 	s.setup(world, self, faction, weapon, pos, soldiers.size())
 	soldiers.append(s)
+	_squad_dirty = true
 	_try_attach_limbo(s)
 	return s
 
 var _form_cache := {}
+var _squad_cache: Array[Soldier] = []
+var _squad_dirty := true
 var _limbo_tree: Resource = null
 var _limbo_probed := false
 
@@ -112,11 +115,7 @@ func nearest_enemy(me: Soldier, max_dist: float) -> Soldier:
 		if d < bd * bd:
 			bd = sqrt(d)
 			best = s
-	# 玩家本人也可被敌军攻击
-	if me.faction == Soldier.FACTION_ENEMY and player_ref != null:
-		var d := me.global_position.distance_to(player_ref.global_position)
-		if d < bd:
-			pass # 玩家有独立生命系统，敌军只索敌士兵，避免围殴玩家本体（设计决策）
+	# 设计决策：敌军只索敌士兵，不围殴玩家本体（玩家血量独立，见 README）
 	return best
 
 func soldier_at(pos: Vector3, shooter_faction: int, radius: float) -> Soldier:
@@ -128,12 +127,18 @@ func soldier_at(pos: Vector3, shooter_faction: int, radius: float) -> Soldier:
 			return s
 	return null
 
+func _get_squad() -> Array[Soldier]:
+	if _squad_dirty:
+		_squad_dirty = false
+		_squad_cache.clear()
+		for o in soldiers:
+			if o.faction == Soldier.FACTION_PLAYER and not o.is_dead():
+				_squad_cache.append(o)
+	return _squad_cache
+
 func formation_target(s: Soldier, player_pos: Vector3) -> Vector3:
 	# 玩家小队在玩家身后成 6 列松散阵型；冲锋时阵型由 move_target 直接给出
-	var squad: Array[Soldier] = []
-	for o in soldiers:
-		if o.faction == Soldier.FACTION_PLAYER and not o.is_dead():
-			squad.append(o)
+	var squad := _get_squad()
 	var idx := squad.find(s)
 	if idx < 0:
 		return player_pos
@@ -176,6 +181,7 @@ func on_soldier_damaged(s: Soldier, dmg: float) -> void:
 
 func on_soldier_died(s: Soldier) -> void:
 	deaths += 1
+	_squad_dirty = true
 	soldier_died.emit(s)
 
 ## 尸体 8 秒后沉入地面并释放，避免长局积累
@@ -190,6 +196,7 @@ func cleanup_corpses(delta: float) -> void:
 			s.set_meta("corpse_age", float(s.get_meta("corpse_age", 0.0)) + 1.0)
 			if float(s.get_meta("corpse_age", 0.0)) > 8.0:
 				soldiers.remove_at(i)
+				_squad_dirty = true
 				s.queue_free()
 	# 数组尺寸变化后强制重建批量缓冲
 	if _pos.size() != soldiers.size():
