@@ -177,6 +177,9 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
+		if mb.pressed and (mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+			player.cam_dist = clampf(player.cam_dist + (-0.8 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 0.8), 4.0, 14.0)
+			return
 		if mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
 			_radial_open = true
 			_radial_pos = mb.position

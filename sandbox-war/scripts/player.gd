@@ -14,6 +14,7 @@ var attack_pressed := false
 var _attack_cd := 0.0
 var manager_ref: Node = null # UnitManager，由 main 注入
 
+var cam_dist := 7.5
 var _yaw := 0.0
 var _pitch := -0.42
 var _world: TerrainWorld
@@ -58,7 +59,7 @@ func _build() -> void:
 	_rig = Node3D.new()
 	add_child(_rig)
 	_cam = Camera3D.new()
-	_cam.position = Vector3(0, 3.2, 7.5)
+	_cam.position = Vector3(0, 3.2, cam_dist)
 	_cam.fov = 62.0
 	_rig.add_child(_cam)
 	_cam.look_at_from_position(_cam.global_position, global_position + Vector3(0, 1.6, 0), Vector3.UP)
@@ -98,6 +99,7 @@ func try_attack() -> void:
 			manager_ref.pool.fire_tracer(global_position + Vector3(0, 1.5, 0), best.global_position + Vector3(0, 1.2, 0))
 
 func _physics_process(delta: float) -> void:
+	_cam.position = Vector3(0, 3.2, cam_dist)
 	_attack_cd = maxf(_attack_cd - delta, 0.0)
 	if attack_pressed or Input.is_physical_key_pressed(KEY_F):
 		attack_pressed = false
@@ -116,8 +118,9 @@ func _physics_process(delta: float) -> void:
 	var wish := (right * input_dir.x - fwd * input_dir.y)
 	wish.y = 0
 	wish = wish.normalized() if wish.length() > 0.01 else Vector3.ZERO
-	velocity.x = wish.x * speed
-	velocity.z = wish.z * speed
+	var run_speed := speed * (1.6 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0)
+	velocity.x = wish.x * run_speed
+	velocity.z = wish.z * run_speed
 	if _world:
 		var gy := _world.ground_height(global_position)
 		if is_on_floor() or global_position.y <= gy + 0.1:
