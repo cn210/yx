@@ -443,6 +443,7 @@ func _do_attack(t: Soldier) -> void:
 		_:
 			t.take_damage(weapon.damage * _rng.randf_range(0.85, 1.15), faction)
 			if _arm_r: _arm_r.rotation.x = -1.5
+			if _manager: _manager.spawn_tracer(global_position + Vector3(0, 1.35, 0), t.global_position + Vector3(0, 1.1, 0), Color(0.9, 0.95, 1.0)) # 挥剑弧光
 
 func _face(pos: Vector3, delta: float) -> void:
 	var to: Vector3 = pos - global_position

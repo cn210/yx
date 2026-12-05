@@ -50,6 +50,27 @@ func ground_height(pos: Vector3) -> float:
 	return height_at(pos.x, pos.z)
 
 ## 地表颜色（高度+坡度驱动，两条渲染路径共用）：深水沙滩/草地渐变/岩石/雪线
+## 据点间土路（颜色驱动）：点到线段距离场，宽约 7m 渐变土色
+static var _paths: Array = []
+
+static func _seg_dist(px: float, pz: float, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	var t := clampf((Vector2(px, pz) - a).dot(ab) / maxf(ab.length_squared(), 0.001), 0.0, 1.0)
+	return (a + ab * t).distance_to(Vector2(px, pz))
+
+static func _path_dist(x: float, z: float) -> float:
+	if _paths.is_empty():
+		var spawn := Vector2(-120, river_center_z(-120) + 130.0)
+		var v1 := Vector2(-260, river_center_z(-260) + 70.0)
+		var fort := Vector2(30, river_center_z(30) - 120.0)
+		var tower := Vector2(300, -330)
+		var v2 := Vector2(430, 190)
+		_paths = [[v1, spawn], [spawn, fort], [v1, fort], [fort, tower], [fort, v2]]
+	var d := 1e9
+	for seg in _paths:
+		d = minf(d, _seg_dist(x, z, seg[0], seg[1]))
+	return d
+
 func color_at(x: float, z: float, h: float, slope: float) -> Color:
 	if h < WATER_Y + 0.7:
 		return Color(0.55, 0.48, 0.32) # 河岸沙
@@ -62,6 +83,9 @@ func color_at(x: float, z: float, h: float, slope: float) -> Color:
 	c = c.lerp(Color(0.13, 0.26, 0.1), n2 * 0.35) # 苔藓斑块
 	c = c.lerp(Color(0.5, 0.44, 0.3), smoothstep(0.75, 0.95, _noise.get_noise_2d(x * 0.05 - 300.0, z * 0.05) * 0.5 + 0.5) * 0.3) # 细土斑
 	c = c.lerp(rock, clampf((slope - 0.45) / 0.6, 0.0, 1.0))
+	var pd := _path_dist(x, z)
+	if pd < 7.0 and slope < 0.5:
+		c = c.lerp(Color(0.52, 0.44, 0.3), smoothstep(7.0, 2.5, pd) * 0.75) # 土路
 	if h > 46.0:
 		c = c.lerp(Color(0.9, 0.92, 0.95), clampf((h - 46.0) / 12.0, 0.0, 1.0))
 	return c
