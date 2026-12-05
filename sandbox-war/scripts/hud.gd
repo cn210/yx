@@ -343,6 +343,12 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if manager == null or player == null:
 		return
+	# 剪除已死亡/已释放的选中引用（尸体清理会 queue_free，避免悬空引用逐帧报错）
+	if not selected.is_empty():
+		var before := selected.size()
+		selected = selected.filter(func(su): return is_instance_valid(su) and not su.is_dead())
+		if selected.size() != before:
+			_apply_selection_flags()
 	var vp := get_viewport_rect().size
 	# 顶部状态条
 	draw_rect(Rect2(8, 8, 330, 54), Color(0.05, 0.08, 0.12, 0.78))
