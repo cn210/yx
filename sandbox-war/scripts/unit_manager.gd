@@ -19,6 +19,7 @@ var player_ref: Node3D
 var limbo_used := false
 
 var deaths := 0
+var kills := [0, 0] # 按击杀方阵营计
 var perf_step_ms := 0.0
 var _perf_calls := 0
 var _perf_accum_ms := 0.0
@@ -190,6 +191,8 @@ func on_soldier_damaged(s: Soldier, dmg: float) -> void:
 
 func on_soldier_died(s: Soldier) -> void:
 	deaths += 1
+	if s.last_attacker_faction >= 0 and s.last_attacker_faction != s.faction:
+		kills[s.last_attacker_faction] += 1
 	_squad_dirty = true
 	soldier_died.emit(s)
 

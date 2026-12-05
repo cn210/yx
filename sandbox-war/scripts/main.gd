@@ -20,6 +20,8 @@ var _headless := false
 var _soak := false
 var _stress := false
 var _respawn_t := -1.0
+var _slow_t := 0.0
+var _auto_quality_done := false
 var _soak_t := 0.0
 var _soak_log: Array[String] = []
 var _end_shown := false
@@ -79,6 +81,7 @@ func _ready() -> void:
 
 func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()
+	sun.add_to_group("sun_light")
 	sun.rotation_degrees = Vector3(-52, -38, 0)
 	sun.light_color = Color(1.0, 0.94, 0.85)
 	sun.shadow_enabled = true
@@ -321,6 +324,17 @@ func _spawn_armies() -> void:
 
 func _process(delta: float) -> void:
 	manager.step_all(delta)
+	# 自动降质：真实渲染下持续慢帧（>24ms 超 3 秒）自动关阴影保帧率（仅一次，无头不触发）
+	if not _headless and not _auto_quality_done and delta > 0.024:
+		_slow_t += delta
+		if _slow_t > 3.0:
+			_auto_quality_done = true
+			var sun := get_tree().get_first_node_in_group("sun_light") as DirectionalLight3D
+			if sun and sun.shadow_enabled:
+				sun.shadow_enabled = false
+				hud.show_message("已自动关闭阴影以保帧率（暂停菜单可重开）")
+	elif delta <= 0.024:
+		_slow_t = maxf(_slow_t - delta, 0.0)
 	_sync_t += delta
 	if _sync_t >= 0.25:
 		_sync_t = 0.0

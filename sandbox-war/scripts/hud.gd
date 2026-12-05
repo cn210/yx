@@ -41,6 +41,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	font = ThemeDB.fallback_font
 	_build_buttons()
+	_build_settings()
 	if manager:
 		_connect_manager()
 
@@ -112,6 +113,45 @@ func _build_buttons() -> void:
 	b_fire.pressed.connect(_on_fire)
 	b_fire.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	b_fire.position = pos_fire
+
+var _setting_btns: Array[Button] = []
+
+func _build_settings() -> void:
+	var defs := [["阴影：开", "_toggle_shadow"], ["音效：开", "_toggle_sound"], ["清晰度：100%", "_toggle_scale"]]
+	for i in defs.size():
+		var b := _make_button(defs[i][0], Vector2(0, 0), Callable())
+		b.size = Vector2(170, 48)
+		b.visible = false
+		b.pressed.connect(Callable(self, defs[i][1]).bind(b))
+		_setting_btns.append(b)
+		add_child(b)
+
+func _layout_settings() -> void:
+	var vp := get_viewport_rect().size
+	var show := get_tree().paused
+	for i in _setting_btns.size():
+		var b := _setting_btns[i]
+		b.visible = show
+		if show:
+			b.position = Vector2(vp.x * 0.5 - 85, vp.y * 0.5 + 20 + i * 58)
+
+func _toggle_shadow(b: Button) -> void:
+	var sun := get_tree().get_first_node_in_group("sun_light") as DirectionalLight3D
+	if sun:
+		sun.shadow_enabled = not sun.shadow_enabled
+		b.text = "阴影：开" if sun.shadow_enabled else "阴影：关"
+
+func _toggle_sound(b: Button) -> void:
+	var idx := AudioServer.get_bus_index("Master")
+	AudioServer.set_bus_mute(idx, not AudioServer.is_bus_mute(idx))
+	b.text = "音效：关" if AudioServer.is_bus_mute(idx) else "音效：开"
+
+func _toggle_scale(b: Button) -> void:
+	var vp := get_viewport()
+	var cur := vp.scaling_3d_scale
+	var nxt := 0.75 if cur > 0.9 else (0.5 if cur > 0.6 else 1.0)
+	vp.scaling_3d_scale = nxt
+	b.text = "清晰度：%d%%" % int(nxt * 100.0)
 
 func _on_fire() -> void:
 	if player:
@@ -291,6 +331,7 @@ func _process(delta: float) -> void:
 		if _joy_id == -1:
 			# 无触摸时摇杆归零（键鼠走 player 内部）
 			player.move_input = Vector2.ZERO
+	_layout_settings()
 	_msg_t = maxf(_msg_t - delta, 0.0)
 	for i in range(_floaters.size() - 1, -1, -1):
 		_floaters[i]["life"] = float(_floaters[i]["life"]) - delta
@@ -306,7 +347,7 @@ func _draw() -> void:
 	var vp := get_viewport_rect().size
 	# 顶部状态条
 	draw_rect(Rect2(8, 8, 330, 54), Color(0.05, 0.08, 0.12, 0.78))
-	draw_string(font, Vector2(18, 32), "我方存活 %d  敌方存活 %d" % [manager.alive_count(0), manager.alive_count(1)], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color.WHITE)
+	draw_string(font, Vector2(18, 32), "我方存活 %d  敌方存活 %d  击杀 %d:%d" % [manager.alive_count(0), manager.alive_count(1), manager.kills[0], manager.kills[1]], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color.WHITE)
 	if selected.is_empty():
 		draw_string(font, Vector2(18, 54), "已选 0/30  FPS %d" % Engine.get_frames_per_second(), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.75, 0.85, 1))
 	else:

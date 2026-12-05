@@ -43,6 +43,7 @@ var _leg_r: Node3D
 var _arm_l: Node3D
 var _arm_r: Node3D
 var _pulse := 0.0
+var last_attacker_faction := -1
 var _weapon_mesh: MeshInstance3D
 var _bar_bg: MeshInstance3D
 var _bar_fg: MeshInstance3D
@@ -213,9 +214,10 @@ func _build_visuals() -> void:
 func is_dead() -> bool:
 	return hp <= 0.0
 
-func take_damage(dmg: float, _from_faction: int) -> void:
+func take_damage(dmg: float, from_faction: int) -> void:
 	if is_dead():
 		return
+	last_attacker_faction = from_faction
 	hp -= dmg
 	_pulse = 1.0
 	if _manager != null and _manager.has_method("on_soldier_damaged"):
