@@ -100,6 +100,9 @@ func _build_environment() -> void:
 	sky_mat.ground_bottom_color = Color(0.3, 0.32, 0.3)
 	sky_mat.ground_horizon_color = Color(0.68, 0.74, 0.8)
 	sky_mat.sun_angle_max = 25.0
+	sky_mat.energy_multiplier = 1.15
+	sky_mat.sky_curve = 0.12
+	sky_mat.ground_curve = 0.08
 	sky.sky_material = sky_mat
 	env.sky = sky
 	env.background_mode = Environment.BG_SKY
@@ -212,7 +215,23 @@ func _scatter_vegetation() -> void:
 	for xf in leaf_xf:
 		leaf2_xf.append(Transform3D(xf.basis.scaled(Vector3(0.62, 0.62, 0.62)), xf.origin + Vector3(0, 1.7 * xf.basis.get_scale().y, 0)))
 	_add_multimesh(CylinderMesh.new(), Color(0.11, 0.3, 0.11), leaf2_xf, Vector2(1.5, 3.4))
-	_add_multimesh(BoxMesh.new(), Color(0.5, 0.5, 0.52), rock_xf, Vector2(1.2, 1.0))
+	_add_multimesh(CylinderMesh.new(), Color(0.5, 0.5, 0.52), rock_xf, Vector2(1.2, 1.0))
+	# 灌木：150 簇低矮深绿球冠，填充林下空间
+	var bush_xf: Array[Transform3D] = []
+	var btries := 0
+	while bush_xf.size() < 150 and btries < 1200:
+		btries += 1
+		var bx := rng.randf_range(-700.0, 700.0)
+		var bz := rng.randf_range(-700.0, 700.0)
+		if absf(bz - TerrainWorld.river_center_z(bx)) < 24.0:
+			continue
+		var bp := Vector3(bx, 0, bz)
+		bp.y = world.ground_height(bp)
+		if bp.y < TerrainWorld.WATER_Y + 0.5:
+			continue
+		var bs := rng.randf_range(0.7, 1.6)
+		bush_xf.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(bs, bs * 0.62, bs)), bp + Vector3(0, 0.35 * bs, 0)))
+	_add_multimesh(SphereMesh.new(), Color(0.13, 0.33, 0.12), bush_xf, Vector2(1.1, 1.1))
 	# 草丛：1200 小锥 MultiMesh 一次绘制，近地表细节
 	var grass_xf: Array[Transform3D] = []
 	var gtries := 0
@@ -239,7 +258,7 @@ void vertex() {
 	VERTEX.x += sin(TIME * 1.6 + float(INSTANCE_ID) * 1.7) * sway * h;
 	VERTEX.z += cos(TIME * 1.3 + float(INSTANCE_ID) * 2.3) * sway * 0.6 * h;
 }
-void fragment() { ALBEDO = albedo.rgb; ROUGHNESS = 1.0; }
+void fragment() { ALBEDO = albedo.rgb * COLOR.rgb; ROUGHNESS = 1.0; }
 """
 
 func _foliage_mat(color: Color, sway: float) -> ShaderMaterial:
@@ -254,9 +273,20 @@ func _foliage_mat(color: Color, sway: float) -> ShaderMaterial:
 func _add_multimesh(mesh: Mesh, color: Color, xforms: Array, top_scale: Vector2) -> void:
 	if xforms.is_empty():
 		return
-	if mesh is CylinderMesh:
+	if mesh is SphereMesh:
+		var sph := mesh as SphereMesh
+		sph.radius = top_scale.x
+		sph.height = top_scale.x * 2.0
+		sph.radial_segments = 8
+		sph.rings = 4
+	elif mesh is CylinderMesh:
 		var cyl := mesh as CylinderMesh
-		if top_scale.x < 0.5: # 树干
+		if absf(color.r - color.g) < 0.03 and absf(color.g - color.b) < 0.04: # 岩块：六棱柱
+			cyl.top_radius = top_scale.x * 0.55
+			cyl.bottom_radius = top_scale.x * 0.8
+			cyl.height = top_scale.y
+			cyl.radial_segments = 6
+		elif top_scale.x < 0.5: # 树干
 			cyl.top_radius = 0.13
 			cyl.bottom_radius = 0.18
 			cyl.height = top_scale.y
@@ -268,10 +298,15 @@ func _add_multimesh(mesh: Mesh, color: Color, xforms: Array, top_scale: Vector2)
 		(mesh as BoxMesh).size = Vector3(top_scale.x, top_scale.y, top_scale.x)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
 	mm.mesh = mesh
 	mm.instance_count = xforms.size()
+	var crng := RandomNumberGenerator.new()
+	crng.seed = 777 + xforms.size()
 	for i in xforms.size():
 		mm.set_instance_transform(i, xforms[i])
+		var v := crng.randf_range(0.82, 1.18) # 实例色差，打破整齐划一
+		mm.set_instance_color(i, Color(v, v * crng.randf_range(0.92, 1.08), v))
 	var mmi := MultiMeshInstance3D.new()
 	mmi.multimesh = mm
 	if color.g > color.r + 0.05 and mesh is CylinderMesh: # 绿色植被走风吹 shader
@@ -279,6 +314,8 @@ func _add_multimesh(mesh: Mesh, color: Color, xforms: Array, top_scale: Vector2)
 	else:
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = color
+		mat.vertex_color_use_as_albedo = true
+		mat.roughness = 0.95
 		mmi.material_override = mat
 	add_child(mmi)
 
