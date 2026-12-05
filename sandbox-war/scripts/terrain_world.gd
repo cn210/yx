@@ -97,6 +97,10 @@ func color_at(x: float, z: float, h: float, slope: float) -> Color:
 
 ## 构建地形。返回 true 表示 Terrain3D 路径成功，false 走后备网格。
 func build(parent: Node3D, force_fallback: bool) -> bool:
+	# Android（含安卓编辑器）上 Terrain3D 的编辑器库/材质链不稳定，曾出现地表不可见；
+	# 手机端直接使用同源高度/颜色生成的自建地形网格，保证土地可见且与玩法高度一致。
+	if OS.has_feature("android"):
+		force_fallback = true
 	if not force_fallback and ClassDB.class_exists("Terrain3D"):
 		if _build_terrain3d(parent):
 			terrain_ok = true
@@ -156,34 +160,49 @@ func _build_terrain3d(parent: Node3D) -> bool:
 	return true
 
 func _build_fallback_mesh(parent: Node3D) -> void:
+	# 先铺一层不透明大地兜底，避免任何网格/插件异常时看到透明地板。
+	var under := MeshInstance3D.new()
+	var upm := PlaneMesh.new()
+	upm.size = Vector2(MAP_SIZE, MAP_SIZE)
+	under.mesh = upm
+	under.position.y = 0.0
+	var umat := StandardMaterial3D.new()
+	umat.albedo_color = Color(0.32, 0.34, 0.2)
+	umat.roughness = 1.0
+	under.material_override = umat
+	parent.add_child(under)
 	var step := 6.0
 	var n := int(MAP_SIZE / step)
+	# 预采样网格高度，避免每条边重复计算噪声。
+	var heights := PackedFloat32Array()
+	heights.resize((n + 1) * (n + 1))
+	for j in n + 1:
+		for i in n + 1:
+			heights[j * (n + 1) + i] = height_at(-HALF + i * step, -HALF + j * step)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var verts: PackedVector3Array = []
 	for j in n:
 		for i in n:
-			var x0 := -HALF + i * step
-			var z0 := -HALF + j * step
-			var quad := [
-				Vector3(x0, 0, z0), Vector3(x0 + step, 0, z0), Vector3(x0 + step, 0, z0 + step),
-				Vector3(x0, 0, z0), Vector3(x0 + step, 0, z0 + step), Vector3(x0, 0, z0 + step),
+			var idx := [j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1]
+			var pts := [
+				Vector3(-HALF + i * step, heights[idx[0]], -HALF + j * step),
+				Vector3(-HALF + (i + 1) * step, heights[idx[1]], -HALF + j * step),
+				Vector3(-HALF + i * step, heights[idx[2]], -HALF + (j + 1) * step),
+				Vector3(-HALF + (i + 1) * step, heights[idx[3]], -HALF + (j + 1) * step),
 			]
-			for v in quad:
-				verts.append(Vector3(v.x, height_at(v.x, v.z), v.z))
-	for v in verts:
-		st.set_normal(Vector3.UP)
-		var hv := height_at(v.x, v.z)
-		var sl := absf(height_at(v.x + 4.0, v.z) - hv) + absf(height_at(v.x, v.z + 4.0) - hv)
-		st.set_color(color_at(v.x, v.z, hv, sl * 0.35))
-		st.add_vertex(v)
-	# 用简单法线重算（逐面）交给 generate_normals 近似
+			# Godot 中向上可见的缠绕：a-d-b / a-c-d（旧顺序法线朝下，会被背面剔除成“透明地板”）。
+			for v in [pts[0], pts[3], pts[1], pts[0], pts[2], pts[3]]:
+				var sl := absf(height_at(v.x + 4.0, v.z) - v.y) + absf(height_at(v.x, v.z + 4.0) - v.y)
+				st.set_color(color_at(v.x, v.z, v.y, sl * 0.35))
+				st.add_vertex(v)
+	st.generate_normals()
 	var mesh := st.commit()
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	var smat := StandardMaterial3D.new()
 	smat.vertex_color_use_as_albedo = true
 	smat.roughness = 1.0
+	smat.cull_mode = BaseMaterial3D.CULL_DISABLED # 双保险：任何视角都不让地表被剔除
 	mi.material_override = smat
 	parent.add_child(mi)
 

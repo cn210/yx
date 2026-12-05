@@ -170,6 +170,59 @@ func _build_bridges() -> void:
 				post.material_override = dark
 				bridge.add_child(post)
 
+## 自定义低多边形二十面体网格：每个面单独法线，形成真正的 low-poly 切面感。
+## 用同一套函数生成树冠、灌木和岩石，避免满屏圆锥/圆柱堆叠。
+func _faceted_mesh(radius: float, y_squash: float, seed_value: int) -> ArrayMesh:
+	var phi := (1.0 + sqrt(5.0)) * 0.5
+	var raw := [
+		Vector3(-1, phi, 0), Vector3(1, phi, 0), Vector3(-1, -phi, 0), Vector3(1, -phi, 0),
+		Vector3(0, -1, phi), Vector3(0, 1, phi), Vector3(0, -1, -phi), Vector3(0, 1, -phi),
+		Vector3(phi, 0, -1), Vector3(phi, 0, 1), Vector3(-phi, 0, -1), Vector3(-phi, 0, 1),
+	]
+	var verts: Array[Vector3] = []
+	for i in raw.size():
+		var jitter := 0.86 + 0.28 * float((i * 37 + seed_value * 17) % 13) / 12.0
+		var v: Vector3 = raw[i].normalized() * radius * jitter
+		v.y *= y_squash
+		verts.append(v)
+	var faces := [
+		[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+		[1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+		[3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+		[4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+	]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for f in faces:
+		var a := verts[int(f[0])]
+		var b := verts[int(f[1])]
+		var c := verts[int(f[2])]
+		var n := (b - a).cross(c - a)
+		if n.dot((a + b + c) / 3.0) < 0.0:
+			var tmp := b
+			b = c
+			c = tmp
+			n = (b - a).cross(c - a)
+		n = n.normalized()
+		for v in [a, b, c]:
+			st.set_normal(n)
+			st.add_vertex(v)
+	return st.commit()
+
+## 草叶簇网格：三片交叉草叶（三角面），比小圆锥更像草。
+func _grass_blade_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for k in 3:
+		var ang := float(k) * PI / 3.0
+		var dir := Vector3(cos(ang), 0, sin(ang))
+		var side := Vector3(-sin(ang), 0, cos(ang)) * 0.1
+		var tip := dir * 0.14 + Vector3(0, 0.72, 0)
+		for v in [-side, side, tip, side, -side, tip]:
+			st.set_normal(Vector3.UP)
+			st.add_vertex(v)
+	return st.commit()
+
 ## 植被/岩石散布：MultiMesh 批量实例（2 个 draw call 量级），纯原语零贴图。
 ## 确定性随机（种子固定），避开河流、据点与出生点；仅装饰无碰撞。
 func _scatter_vegetation() -> void:
@@ -178,6 +231,7 @@ func _scatter_vegetation() -> void:
 	var trunk_xf: Array[Transform3D] = []
 	var leaf_xf: Array[Transform3D] = []
 	var rock_xf: Array[Transform3D] = []
+	var branch_xf: Array[Transform3D] = []
 	var spawn := Vector3(-120, 0, TerrainWorld.river_center_z(-120) + 130.0)
 	var tries := 0
 	while trunk_xf.size() < 200 and tries < 3000:
@@ -200,9 +254,13 @@ func _scatter_vegetation() -> void:
 		if p.y < TerrainWorld.WATER_Y + 0.5:
 			continue
 		var sc := rng.randf_range(0.8, 1.5)
-		var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * sc)
+		var yaw := rng.randf_range(0.0, TAU)
+		var basis := Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc)
 		trunk_xf.append(Transform3D(basis, p + Vector3(0, 0.9 * sc, 0)))
 		leaf_xf.append(Transform3D(basis, p + Vector3(0, (1.8 + 1.1) * sc, 0)))
+		for side in [-1.0, 1.0]:
+			var bb := Basis.from_euler(Vector3(0.62 * side, yaw, 0.3 * side)).scaled(Vector3.ONE * sc)
+			branch_xf.append(Transform3D(bb, p + Vector3(0, 1.42 * sc, 0)))
 	while rock_xf.size() < 90 and tries < 6000:
 		tries += 1
 		var x2 := rng.randf_range(-720.0, 720.0)
@@ -215,19 +273,21 @@ func _scatter_vegetation() -> void:
 		var b2 := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(sc2, sc2 * 0.7, sc2))
 		rock_xf.append(Transform3D(b2, p2 + Vector3(0, 0.2, 0)))
 	_add_multimesh(CylinderMesh.new(), Color(0.4, 0.28, 0.16), trunk_xf, Vector2(0.16, 1.8))
-	_add_multimesh(CylinderMesh.new(), Color(0.16, 0.38, 0.14), leaf_xf, Vector2(1.5, 3.4)) # 锥形树冠（圆柱顶半径小）
-	# 第二层小树冠（更高更窄，深绿）增加轮廓层次
+	_add_multimesh(CylinderMesh.new(), Color(0.36, 0.25, 0.15), branch_xf, Vector2(0.07, 1.15))
+	# 树形变化：每三棵做成宽阔叶、每三棵做成高瘦，其余标准，避免整齐复制。
+	for i in leaf_xf.size():
+		if i % 3 == 0:
+			leaf_xf[i] = Transform3D(leaf_xf[i].basis.scaled(Vector3(1.3, 0.78, 1.3)), leaf_xf[i].origin + Vector3(0, -0.12, 0))
+		elif i % 3 == 1:
+			leaf_xf[i] = Transform3D(leaf_xf[i].basis.scaled(Vector3(0.9, 1.2, 0.9)), leaf_xf[i].origin)
+	_add_multimesh(_faceted_mesh(1.65, 0.74, 3), Color(0.16, 0.38, 0.14), leaf_xf, Vector2(1, 1))
+	# 内层深色冠心，增加体积层次（仍是切面网格，不再叠圆锥）。
 	var leaf2_xf: Array[Transform3D] = []
 	for xf in leaf_xf:
-		leaf2_xf.append(Transform3D(xf.basis.scaled(Vector3(0.62, 0.62, 0.62)), xf.origin + Vector3(0, 1.7 * xf.basis.get_scale().y, 0)))
-	_add_multimesh(CylinderMesh.new(), Color(0.11, 0.3, 0.11), leaf2_xf, Vector2(1.5, 3.4))
-	# 阔叶树：取每第 3 棵的树冠位换球冠，与针叶锥冠混交
-	var broad_xf: Array[Transform3D] = []
-	for i in range(0, leaf_xf.size(), 3):
-		broad_xf.append(leaf_xf[i])
-	_add_multimesh(SphereMesh.new(), Color(0.21, 0.43, 0.15), broad_xf, Vector2(1.35, 1.35))
-	_add_multimesh(CylinderMesh.new(), Color(0.5, 0.5, 0.52), rock_xf, Vector2(1.2, 1.0))
-	# 灌木：150 簇低矮深绿球冠，填充林下空间
+		leaf2_xf.append(Transform3D(xf.basis.scaled(Vector3(0.58, 0.58, 0.58)), xf.origin + Vector3(0, 1.05 * xf.basis.get_scale().y, 0)))
+	_add_multimesh(_faceted_mesh(1.5, 0.7, 19), Color(0.1, 0.29, 0.1), leaf2_xf, Vector2(1, 1))
+	_add_multimesh(_faceted_mesh(1.05, 0.62, 11), Color(0.5, 0.5, 0.52), rock_xf, Vector2(1, 1))
+	# 灌木：150 簇低矮切面灌木，填充林下空间
 	var bush_xf: Array[Transform3D] = []
 	var btries := 0
 	while bush_xf.size() < 150 and btries < 1200:
@@ -242,8 +302,8 @@ func _scatter_vegetation() -> void:
 			continue
 		var bs := rng.randf_range(0.7, 1.6)
 		bush_xf.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(bs, bs * 0.62, bs)), bp + Vector3(0, 0.35 * bs, 0)))
-	_add_multimesh(SphereMesh.new(), Color(0.13, 0.33, 0.12), bush_xf, Vector2(1.1, 1.1))
-	# 草丛：1200 小锥 MultiMesh 一次绘制，近地表细节
+	_add_multimesh(_faceted_mesh(0.95, 0.55, 23), Color(0.13, 0.33, 0.12), bush_xf, Vector2(1, 1))
+	# 草丛：1200 簇三叶草 MultiMesh 一次绘制，近地表细节
 	var grass_xf: Array[Transform3D] = []
 	var gtries := 0
 	while grass_xf.size() < 1200 and gtries < 4000:
@@ -255,8 +315,8 @@ func _scatter_vegetation() -> void:
 		if gp.y < TerrainWorld.WATER_Y + 0.4:
 			continue
 		var gs := rng.randf_range(0.6, 1.3)
-		grass_xf.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * gs), gp + Vector3(0, 0.3 * gs, 0)))
-	_add_multimesh(CylinderMesh.new(), Color(0.24, 0.44, 0.16), grass_xf, Vector2(0.5, 0.7))
+		grass_xf.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * gs), gp))
+	_add_multimesh(_grass_blade_mesh(), Color(0.24, 0.44, 0.16), grass_xf, Vector2(1, 1))
 	# 遗迹石基：26 处残垣方块（古战场叙事）
 	var ruin_xf: Array[Transform3D] = []
 	var rtries := 0
@@ -277,7 +337,7 @@ func _scatter_vegetation() -> void:
 
 const FOLIAGE_SHADER := """
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled;
+render_mode diffuse_lambert, specular_disabled, cull_disabled;
 uniform vec4 albedo : source_color = vec4(0.16, 0.38, 0.14, 1.0);
 uniform float sway : hint_range(0.0, 0.3) = 0.06;
 void vertex() {
@@ -336,7 +396,7 @@ func _add_multimesh(mesh: Mesh, color: Color, xforms: Array, top_scale: Vector2)
 		mm.set_instance_color(i, Color(v, v * crng.randf_range(0.92, 1.08), v))
 	var mmi := MultiMeshInstance3D.new()
 	mmi.multimesh = mm
-	if color.g > color.r + 0.05 and mesh is CylinderMesh: # 绿色植被走风吹 shader
+	if color.g > color.r + 0.05 and (mesh is CylinderMesh or mesh is ArrayMesh): # 绿色植被走风吹 shader
 		mmi.material_override = _foliage_mat(color, 0.05 if top_scale.y > 1.0 else 0.12)
 	else:
 		var mat := StandardMaterial3D.new()

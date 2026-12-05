@@ -30,6 +30,7 @@ var _arm_r: Node3D
 var _cape: MeshInstance3D
 var _banner: MeshInstance3D
 var _walk_phase := 0.0
+var _attack_anim := 0.0
 
 func setup(p_world: TerrainWorld, spawn: Vector3) -> void:
 	_world = p_world
@@ -203,19 +204,31 @@ func try_attack() -> void:
 	if _attack_cd > 0.0 or manager_ref == null:
 		return
 	_attack_cd = 0.38
+	_attack_anim = 1.0 # 无论是否命中都有明确挥剑动作和按钮反馈
 	var fwd := facing_dir()
 	var best: Soldier = null
 	var bd := 65.0
+	var near: Soldier = null
+	var nd := 14.0
 	for s in manager_ref.soldiers:
 		if s.faction != Soldier.FACTION_ENEMY or s.is_dead():
 			continue
 		var to: Vector3 = s.global_position - global_position
 		to.y = 0
 		var d := to.length()
-		if d < bd and to.normalized().dot(fwd) > 0.5:
+		if d < nd:
+			nd = d
+			near = s
+		if d < bd and to.normalized().dot(fwd) > 0.35: # 放宽瞄准锥，触屏更好命中
 			bd = d
 			best = s
+	if best == null:
+		best = near # 身边有敌人时自动转身攻击，不再要求必须先对准 60 度锥
 	if best != null:
+		var aim: Vector3 = best.global_position - global_position
+		aim.y = 0
+		if aim.length() > 0.01:
+			rotation.y = atan2(aim.x, aim.z)
 		player_shot.emit()
 		best.take_damage(16.0, Soldier.FACTION_PLAYER)
 		if manager_ref.pool:
@@ -302,6 +315,9 @@ func _physics_process(delta: float) -> void:
 		var bt := Time.get_ticks_msec() / 1000.0
 		_banner.rotation.y = sin(bt * 2.6) * 0.22
 		_banner.position.y = 2.55 + sin(bt * 3.4) * 0.02
+	if _attack_anim > 0.0 and _arm_r:
+		_attack_anim = maxf(_attack_anim - delta * 4.5, 0.0)
+		_arm_r.rotation.x = -0.25 - sin(clampf(_attack_anim, 0.0, 1.0) * PI) * 1.25
 	elif _leg_l:
 		_leg_l.rotation.x = lerpf(_leg_l.rotation.x, 0.0, delta * 8.0)
 		_leg_r.rotation.x = lerpf(_leg_r.rotation.x, 0.0, delta * 8.0)
@@ -313,15 +329,13 @@ func _physics_process(delta: float) -> void:
 		var gy2 := _world.ground_height(global_position)
 		if global_position.y < gy2:
 			global_position.y = gy2
-	# 身体朝向
+	# 身体朝向：人物必须朝实际移动方向，而不是永远朝相机方向。
 	if wish.length() > 0.01:
-		_body_mesh.get_parent().rotation.y = lerp_angle(rotation.y, atan2(wish.x, wish.z), 0.2)
-		rotation.y = lerp_angle(rotation.y, atan2(wish.x, wish.z), 0.2)
+		rotation.y = lerp_angle(rotation.y, atan2(wish.x, wish.z), minf(delta * 14.0, 1.0))
 	# 相机臂 + 防穿地（相机低于地形时抬升 Rig）
-	_rig.rotation = Vector3(_pitch, _yaw, 0)
+	# Rig 是玩家子节点：用相对偏航抵消人物转身，镜头方向只由玩家拖动/相机输入控制。
+	_rig.rotation = Vector3(_pitch, _yaw - rotation.y, 0)
 	if _world and _cam:
 		var cp := _cam.global_position
 		var gy := _world.ground_height(cp)
 		_rig.position.y = maxf(_rig.position.y + (gy + 0.5 - cp.y), 0.0) if cp.y < gy + 0.5 else maxf(_rig.position.y - delta * 2.0, 0.0)
-	# 玩家本体 yaw 与相机同步（移动相对相机）
-	rotation.y = _yaw

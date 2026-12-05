@@ -118,6 +118,16 @@ func _build_buttons() -> void:
 	b_shout.pressed.connect(_on_shout)
 	b_shout.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	b_shout.position = pos_shout
+	# 大号攻击键：触屏上必须一眼可见，士兵会自动接敌，玩家本体用这个键主动攻击。
+	var b_attack := _make_button("攻击 ATK", Vector2(-356, -286), Callable())
+	b_attack.size = Vector2(132, 76)
+	b_attack.add_theme_font_size_override("font_size", 24)
+	b_attack.add_theme_stylebox_override("normal", _style(Color(0.62, 0.16, 0.12, 0.94)))
+	b_attack.add_theme_stylebox_override("hover", _style(Color(0.78, 0.22, 0.16, 0.96)))
+	b_attack.add_theme_stylebox_override("pressed", _style(Color(0.95, 0.35, 0.2, 0.98)))
+	b_attack.pressed.connect(_on_fire)
+	b_attack.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	b_attack.position = Vector2(-356, -286)
 
 var _setting_btns: Array[Button] = []
 
