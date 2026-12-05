@@ -27,6 +27,7 @@ var _soak_log: Array[String] = []
 var _end_shown := false
 var _end_check_t := 0.0
 var _wave_t := 45.0
+var _wave_count := 0
 var sound: SoundBank
 var _sync_t := 0.0
 
@@ -384,6 +385,7 @@ func _process(delta: float) -> void:
 		strongholds.filter(func(h): return h.owner_faction == 1).size()]
 	if _wave_t <= 0.0:
 		_wave_t = 45.0
+		_wave_count += 1
 		_reinforce()
 		_enemy_assault()
 	_end_check_t += delta
@@ -424,7 +426,7 @@ func _process(delta: float) -> void:
 func _reinforce() -> void:
 	for h in strongholds:
 		if h.owner_faction == Soldier.FACTION_ENEMY and manager.alive_count(1) < 85:
-			for i in 4:
+			for i in mini(4 + _wave_count / 2, 7): # 波次越深增援越多（上限7/据点）
 				var w: WeaponData
 				match i % 3:
 					0: w = WeaponData.make_sword()

@@ -32,6 +32,33 @@ func _ready() -> void:
 		m.albedo_color = Color(0.6, 0.45, 0.25)
 		a.mesh.material_override = m
 		add_child(a.mesh)
+		# 箭头（金属锥，前 -z）+ 白色尾羽（十字两片）
+		var tip := MeshInstance3D.new()
+		var tm := CylinderMesh.new()
+		tm.top_radius = 0.0
+		tm.bottom_radius = 0.035
+		tm.height = 0.12
+		tm.radial_segments = 6
+		tip.mesh = tm
+		tip.rotation_degrees.x = -90.0
+		tip.position.z = -0.32
+		var tmat := StandardMaterial3D.new()
+		tmat.albedo_color = Color(0.75, 0.77, 0.8)
+		tmat.metallic = 0.8
+		tmat.roughness = 0.35
+		tip.material_override = tmat
+		a.mesh.add_child(tip)
+		var fmat := StandardMaterial3D.new()
+		fmat.albedo_color = Color(0.92, 0.9, 0.85)
+		for rot in [0.0, 90.0]:
+			var fin := MeshInstance3D.new()
+			var fm := BoxMesh.new()
+			fm.size = Vector3(0.01, 0.11, 0.16)
+			fin.mesh = fm
+			fin.position.z = 0.22
+			fin.rotation_degrees.z = rot
+			fin.material_override = fmat
+			a.mesh.add_child(fin)
 		arrows.append(a)
 	_tracer_mat = StandardMaterial3D.new()
 	_tracer_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -62,7 +89,7 @@ func fire_tracer(from: Vector3, to: Vector3) -> void:
 	mi.material_override = _tracer_mat
 	add_child(mi)
 	var tw := create_tween()
-	tw.tween_interval(0.06)
+	tw.tween_property(mi, "transparency", 1.0, 0.09)
 	tw.tween_callback(mi.queue_free)
 
 func _physics_process(delta: float) -> void:

@@ -44,6 +44,7 @@ var _leg_r: Node3D
 var _arm_l: Node3D
 var _arm_r: Node3D
 var _pulse := 0.0
+var _fall := -1.0 # 死亡倒地进度（-1 未死）
 var last_attacker_faction := -1
 var _weapon_mesh: MeshInstance3D
 var _bar_bg: MeshInstance3D
@@ -330,7 +331,7 @@ func take_damage(dmg: float, from_faction: int) -> void:
 		_manager.on_soldier_damaged(self, dmg)
 	if hp <= 0.0:
 		state = "DEAD"
-		rotation.z = deg_to_rad(84.0)
+		_fall = 0.0 # post_step 中渐进倒地（替代瞬间翻转）
 		position.y = _world.ground_height(global_position) + 0.25
 		_bar_bg.visible = false
 		_bar_fg.visible = false
@@ -443,6 +444,10 @@ func _face(pos: Vector3, delta: float) -> void:
 ## UnitManager 写回位置后更新朝向/走路摆动/血条
 func post_step(delta: float, moved: float) -> void:
 	if is_dead():
+		if _fall >= 0.0 and _fall < 1.0:
+			_fall = minf(_fall + delta * 2.8, 1.0)
+			var e := 1.0 - (1.0 - _fall) * (1.0 - _fall)
+			rotation.z = deg_to_rad(84.0) * e
 		return
 	if moved > 0.01:
 		_walk_phase += delta * 9.0
