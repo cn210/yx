@@ -382,7 +382,7 @@ func _process(delta: float) -> void:
 			hud.strongholds[i]["progress"] = strongholds[i].contest_frac
 			hud.strongholds[i]["contest"] = strongholds[i].contest_faction
 	_wave_t -= delta
-	hud.external_status = "增援倒计时 %ds   据点 我方 %d / 敌方 %d" % [maxi(int(ceil(_wave_t)), 0),
+	hud.external_status = "第 %d 波 · 增援倒计时 %ds   据点 我方 %d / 敌方 %d" % [_wave_count + 1, maxi(int(ceil(_wave_t)), 0),
 		strongholds.filter(func(h): return h.owner_faction == 0).size(),
 		strongholds.filter(func(h): return h.owner_faction == 1).size()]
 	if _wave_t <= 0.0:
@@ -472,7 +472,7 @@ func _enemy_assault() -> void:
 		centroid = ph.global_position
 	var moved := 0
 	for s in manager.soldiers:
-		if moved >= 6:
+		if moved >= mini(6 + _wave_count / 3, 10): # 攻势规模随波次增长
 			break
 		if s.faction == Soldier.FACTION_ENEMY and not s.is_dead() and s.global_position.distance_to(src.global_position) < 30.0:
 			s.home = centroid + Vector3(randf_range(-8.0, 8.0), 0, randf_range(-8.0, 8.0))

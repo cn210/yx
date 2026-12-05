@@ -142,6 +142,32 @@ func _build(kind: String) -> void:
 				_box(Vector3(0.3, 0.25, 4.4), Vector3(0, 3.95, 0), wood, h)
 				_box(Vector3(0.5, 1.1, 0.5), Vector3(1.2, 3.4, 0.8), stone, h) # 烟囱
 				_box(Vector3(0.9, 1.4, 0.1), Vector3(0, 0.9, 1.75), wood, h) # 门
+				# 烟囱炊烟（CPU 粒子，移动端安全）
+				var smoke := CPUParticles3D.new()
+				smoke.amount = 7
+				smoke.lifetime = 3.0
+				smoke.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+				smoke.emission_sphere_radius = 0.15
+				smoke.direction = Vector3(0.15, 1, 0.1)
+				smoke.spread = 12.0
+				smoke.initial_velocity_min = 0.9
+				smoke.initial_velocity_max = 1.4
+				smoke.gravity = Vector3(0.1, 0.35, 0)
+				smoke.scale_amount_min = 0.6
+				smoke.scale_amount_max = 1.3
+				smoke.position = Vector3(1.2, 4.1, 0.8)
+				var sm := SphereMesh.new()
+				sm.radius = 0.22
+				sm.height = 0.44
+				sm.radial_segments = 8
+				sm.rings = 4
+				smoke.mesh = sm
+				var smat := StandardMaterial3D.new()
+				smat.albedo_color = Color(0.75, 0.76, 0.78, 0.32)
+				smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				smoke.material_override = smat
+				h.add_child(smoke)
 				_box(Vector3(0.7, 0.7, 0.08), Vector3(-1.1, 1.5, 1.72), Color(0.95, 0.8, 0.5), h) # 亮窗
 			# 中央水井
 			var well := MeshInstance3D.new()
