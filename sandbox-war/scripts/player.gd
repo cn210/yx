@@ -25,6 +25,7 @@ var _leg_l: Node3D
 var _leg_r: Node3D
 var _arm_r: Node3D
 var _cape: MeshInstance3D
+var _banner: MeshInstance3D
 var _walk_phase := 0.0
 
 func setup(p_world: TerrainWorld, spawn: Vector3) -> void:
@@ -143,6 +144,29 @@ func _build() -> void:
 	hlmat.roughness = 0.32
 	helm.material_override = hlmat
 	add_child(helm)
+	# 背负小队军旗（蓝旗，随风摆动见 _physics_process）
+	var pole := MeshInstance3D.new()
+	var pom := CylinderMesh.new()
+	pom.top_radius = 0.03
+	pom.bottom_radius = 0.03
+	pom.height = 1.7
+	pom.radial_segments = 6
+	pole.mesh = pom
+	pole.position = Vector3(0.18, 1.9, -0.2)
+	var pmat := StandardMaterial3D.new()
+	pmat.albedo_color = Color(0.3, 0.22, 0.14)
+	pole.material_override = pmat
+	add_child(pole)
+	_banner = MeshInstance3D.new()
+	var bnm := BoxMesh.new()
+	bnm.size = Vector3(0.62, 0.42, 0.03)
+	_banner.mesh = bnm
+	_banner.position = Vector3(0.5, 2.55, -0.2)
+	var bnmat := StandardMaterial3D.new()
+	bnmat.albedo_color = Color(0.25, 0.5, 1.0)
+	bnmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_banner.material_override = bnmat
+	add_child(_banner)
 	var plume := MeshInstance3D.new()
 	var plm := BoxMesh.new()
 	plm.size = Vector3(0.05, 0.16, 0.36)
@@ -236,6 +260,10 @@ func _physics_process(delta: float) -> void:
 		if _leg_r: _leg_r.rotation.x = -sw
 		if _arm_r: _arm_r.rotation.x = -sw * 0.5
 		if _cape: _cape.rotation.x = 0.12 + clampf(hspeed / 9.0, 0.0, 1.0) * 0.45
+	if _banner:
+		var bt := Time.get_ticks_msec() / 1000.0
+		_banner.rotation.y = sin(bt * 2.6) * 0.22
+		_banner.position.y = 2.55 + sin(bt * 3.4) * 0.02
 	elif _leg_l:
 		_leg_l.rotation.x = lerpf(_leg_l.rotation.x, 0.0, delta * 8.0)
 		_leg_r.rotation.x = lerpf(_leg_r.rotation.x, 0.0, delta * 8.0)
