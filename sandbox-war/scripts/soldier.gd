@@ -62,6 +62,13 @@ static var _mesh_limb: BoxMesh = null
 static var _mesh_torso: BoxMesh = null
 static var _mesh_helm: SphereMesh = null
 static var _mesh_blob: CylinderMesh = null
+static var _mesh_helm_top: CylinderMesh = null
+static var _mesh_brim: CylinderMesh = null
+static var _mesh_foot: BoxMesh = null
+static var _mesh_shield: BoxMesh = null
+static var _mesh_chest: BoxMesh = null
+static var _mesh_barrel: CylinderMesh = null
+static var _metal_cache := {}
 
 static func _shared_meshes() -> void:
 	if _mesh_body != null:
@@ -94,6 +101,27 @@ static func _shared_meshes() -> void:
 	_mesh_blob.top_radius = 0.48
 	_mesh_blob.bottom_radius = 0.48
 	_mesh_blob.height = 0.02
+	_mesh_helm_top = CylinderMesh.new()
+	_mesh_helm_top.top_radius = 0.06
+	_mesh_helm_top.bottom_radius = 0.235
+	_mesh_helm_top.height = 0.24
+	_mesh_helm_top.radial_segments = 10
+	_mesh_brim = CylinderMesh.new()
+	_mesh_brim.top_radius = 0.30
+	_mesh_brim.bottom_radius = 0.30
+	_mesh_brim.height = 0.045
+	_mesh_brim.radial_segments = 10
+	_mesh_foot = BoxMesh.new()
+	_mesh_foot.size = Vector3(0.17, 0.09, 0.28)
+	_mesh_shield = BoxMesh.new()
+	_mesh_shield.size = Vector3(0.07, 0.78, 0.52)
+	_mesh_chest = BoxMesh.new()
+	_mesh_chest.size = Vector3(0.56, 0.4, 0.06)
+	_mesh_barrel = CylinderMesh.new()
+	_mesh_barrel.top_radius = 0.035
+	_mesh_barrel.bottom_radius = 0.035
+	_mesh_barrel.height = 0.85
+	_mesh_barrel.radial_segments = 8
 
 static func _mat(color: Color) -> StandardMaterial3D:
 	if _mat_cache.has(color):
@@ -101,7 +129,18 @@ static func _mat(color: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = color
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED if color.a < 0.99 else BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	m.roughness = 0.92
 	_mat_cache[color] = m
+	return m
+
+static func _mat_metal(color: Color) -> StandardMaterial3D:
+	if _metal_cache.has(color):
+		return _metal_cache[color]
+	var m := StandardMaterial3D.new()
+	m.albedo_color = color
+	m.metallic = 0.85
+	m.roughness = 0.38
+	_metal_cache[color] = m
 	return m
 
 func setup(p_world: TerrainWorld, p_manager: Node, p_faction: int, p_weapon: WeaponData, pos: Vector3, p_index: int) -> void:
@@ -124,6 +163,12 @@ func _limb(parent: Node3D, x: float, y: float, color: Color) -> Node3D:
 	m.position = Vector3(0, -0.24, 0)
 	m.material_override = _mat(color)
 	pivot.add_child(m)
+	if y < 1.0: # 腿：末端加鞋
+		var foot := MeshInstance3D.new()
+		foot.mesh = _mesh_foot
+		foot.position = Vector3(0, -0.47, 0.05)
+		foot.material_override = _mat(Color(0.16, 0.12, 0.09))
+		pivot.add_child(foot)
 	parent.add_child(pivot)
 	return pivot
 
@@ -147,6 +192,22 @@ func _build_visuals() -> void:
 	_body.position.y = 1.06
 	_body.material_override = _mat(team)
 	add_child(_body)
+	# 胸甲（剑士金属/远程皮革）+ 腰带
+	var chest := MeshInstance3D.new()
+	chest.mesh = _mesh_chest
+	chest.position = Vector3(0, 1.12, 0.16)
+	if weapon.kind == WeaponData.Kind.MELEE:
+		chest.material_override = _mat_metal(Color(0.58, 0.6, 0.64))
+	else:
+		chest.material_override = _mat(Color(0.35, 0.25, 0.16))
+	add_child(chest)
+	var belt := MeshInstance3D.new()
+	var bm2 := BoxMesh.new()
+	bm2.size = Vector3(0.54, 0.09, 0.32)
+	belt.mesh = bm2
+	belt.position.y = 0.78
+	belt.material_override = _mat(Color(0.25, 0.18, 0.12))
+	add_child(belt)
 	# 双臂（右臂持武器）
 	_arm_l = _limb(self, -0.34, 1.3, team_dark)
 	_arm_r = _limb(self, 0.34, 1.3, team_dark)
@@ -157,17 +218,61 @@ func _build_visuals() -> void:
 	_head.material_override = _mat(Color(0.92, 0.78, 0.65))
 	add_child(_head)
 	var helm := MeshInstance3D.new()
-	helm.mesh = _mesh_helm
-	helm.position.y = 1.68
-	helm.material_override = _mat(team_dark)
+	helm.mesh = _mesh_helm_top
+	helm.position.y = 1.72
+	helm.material_override = _mat_metal(Color(0.62, 0.64, 0.68))
 	add_child(helm)
+	var brim := MeshInstance3D.new()
+	brim.mesh = _mesh_brim
+	brim.position.y = 1.615
+	brim.material_override = _mat_metal(Color(0.5, 0.52, 0.56))
+	add_child(brim)
+	var crest := MeshInstance3D.new()
+	var cm := BoxMesh.new()
+	cm.size = Vector3(0.05, 0.12, 0.34)
+	crest.mesh = cm
+	crest.position.y = 1.88
+	crest.material_override = _mat(team)
+	add_child(crest)
 	# 武器挂右臂末端
 	_weapon_mesh = MeshInstance3D.new()
 	_weapon_mesh.mesh = _mesh_weapons[weapon.kind]
 	_weapon_mesh.position = Vector3(0, -0.48, 0.12)
 	_weapon_mesh.material_override = _mat(weapon.color)
 	_arm_r.add_child(_weapon_mesh)
+	if weapon.kind == WeaponData.Kind.FIREARM:
+		_weapon_mesh.material_override = _mat(Color(0.3, 0.2, 0.12))
+		var barrel := MeshInstance3D.new()
+		barrel.mesh = _mesh_barrel
+		barrel.rotation_degrees.x = 90.0
+		barrel.position = Vector3(0, -0.48, 0.45)
+		barrel.material_override = _mat_metal(Color(0.25, 0.25, 0.28))
+		_arm_r.add_child(barrel)
+	elif weapon.kind == WeaponData.Kind.BOW:
+		_weapon_mesh.material_override = _mat(Color(0.4, 0.28, 0.15))
+		for sgn in [-1.0, 1.0]:
+			var seg := MeshInstance3D.new()
+			var sm := BoxMesh.new()
+			sm.size = Vector3(0.045, 0.55, 0.045)
+			seg.mesh = sm
+			seg.position = Vector3(0, -0.48 + sgn * 0.62, 0.12)
+			seg.rotation_degrees.x = sgn * 18.0
+			seg.material_override = _mat(Color(0.4, 0.28, 0.15))
+			_arm_r.add_child(seg)
 	if weapon.kind == WeaponData.Kind.MELEE:
+		_weapon_mesh.material_override = _mat_metal(Color(0.78, 0.8, 0.84))
+		var shield := MeshInstance3D.new()
+		shield.mesh = _mesh_shield
+		shield.position = Vector3(-0.1, -0.3, 0.05)
+		shield.material_override = _mat(team_dark)
+		_arm_l.add_child(shield)
+		var boss := MeshInstance3D.new()
+		var bom := BoxMesh.new()
+		bom.size = Vector3(0.05, 0.2, 0.2)
+		boss.mesh = bom
+		boss.position = Vector3(-0.15, -0.3, 0.05)
+		boss.material_override = _mat_metal(Color(0.7, 0.72, 0.76))
+		_arm_l.add_child(boss)
 		var guard := MeshInstance3D.new()
 		var gm := BoxMesh.new()
 		gm.size = Vector3(0.2, 0.05, 0.16)

@@ -81,10 +81,10 @@ func _build_terrain3d(parent: Node3D) -> bool:
 	if t == null:
 		return false
 	t.set("region_size", 256)
-	t.set("vertex_spacing", 2.0)
+	t.set("vertex_spacing", 1500.0 / 1024.0)
 	parent.add_child(t)
-	# 生成高度图+颜色图（769x769 @2m）并导入 Terrain3D 数据
-	var res := 769
+	# 生成高度图+颜色图（1025x1025 @1.46m）并导入 Terrain3D 数据
+	var res := 1025
 	var img := Image.create(res, res, false, Image.FORMAT_RH)
 	var cimg := Image.create(res, res, false, Image.FORMAT_RGBA8)
 	var heights := PackedFloat32Array()
@@ -111,7 +111,7 @@ func _build_terrain3d(parent: Node3D) -> bool:
 		t.queue_free()
 		return false
 	# import_images(images, global_position, offset, scale)：global_position 为导入区中心，
-	# 水平覆盖 = 图像尺寸 x vertex_spacing(769x2=1538m)，scale 为高度倍率（RH 已是米，用 1.0）
+	# 水平覆盖 = 图像尺寸 x vertex_spacing(1025x1.4648≈1500m)，scale 为高度倍率（RH 已是米，用 1.0）
 	data.import_images([img, null, cimg], Vector3.ZERO, 0.0, 1.0) # [高度, 控制(可空), 颜色]
 	if data.has_method("get_height"):
 		var probe: float = data.get_height(Vector3(0, 0, 0))
@@ -120,10 +120,7 @@ func _build_terrain3d(parent: Node3D) -> bool:
 			t.queue_free()
 			return false
 	_terrain3d = t
-	# 材质：用工程内程序纹理（草地/岩石双色噪声），无外部贴图依赖也可跑
-	var mat_res = load("res://data/terrain_material.tres")
-	if mat_res != null:
-		t.set("material", mat_res)
+	# 上色走导入的颜色图（见上），不加载外部材质资源
 	return true
 
 func _build_fallback_mesh(parent: Node3D) -> void:
