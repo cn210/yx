@@ -18,6 +18,7 @@ func _ready() -> void:
 	_streams["hit"] = _tone(220.0, 0.09, 0.3)
 	_streams["die"] = _tone(110.0, 0.22, 0.35)
 	_streams["order"] = _tone(1320.0, 0.06, 0.22)
+	_streams["horn"] = _tone(196.0, 0.4, 0.3)
 
 func _tone(freq: float, dur: float, vol: float) -> AudioStreamWAV:
 	var rate := 22050

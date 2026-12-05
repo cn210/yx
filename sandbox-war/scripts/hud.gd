@@ -113,6 +113,11 @@ func _build_buttons() -> void:
 	b_fire.pressed.connect(_on_fire)
 	b_fire.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	b_fire.position = pos_fire
+	var pos_shout := Vector2(-212, -186)
+	var b_shout := _make_button("战吼", pos_shout, Callable())
+	b_shout.pressed.connect(_on_shout)
+	b_shout.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	b_shout.position = pos_shout
 
 var _setting_btns: Array[Button] = []
 
@@ -182,6 +187,10 @@ func _toggle_dusk(b: Button) -> void:
 				sm.ground_horizon_color = Color(0.68, 0.74, 0.8)
 		env.fog_light_color = Color(0.85, 0.6, 0.48) if _dusk else Color(0.62, 0.72, 0.86)
 		env.ambient_light_energy = 0.45 if _dusk else 0.65
+
+func _on_shout() -> void:
+	if player:
+		player.shout_pressed = true
 
 func _on_fire() -> void:
 	if player:
@@ -255,6 +264,9 @@ func _input(event: InputEvent) -> void:
 				KEY_F:
 					if player:
 						player.attack_pressed = true
+				KEY_G:
+					if player:
+						player.shout_pressed = true
 		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton

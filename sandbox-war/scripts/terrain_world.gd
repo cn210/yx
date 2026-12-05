@@ -38,6 +38,10 @@ func height_at(x: float, z: float) -> float:
 	var d := absf(z - river_center_z(x))
 	var carve := smoothstep(46.0, 6.0, d)
 	base = lerpf(base, 2.0, carve * 0.92)
+	# 东南湖泊（洼地蓄水，与河流同水面）
+	var ld := Vector2(x, z).distance_to(Vector2(480.0, 470.0))
+	if ld < 140.0:
+		base = lerpf(base, 1.2, smoothstep(140.0, 55.0, ld) * 0.95)
 	return base
 
 func ground_height(pos: Vector3) -> float:
@@ -65,7 +69,8 @@ static func _path_dist(x: float, z: float) -> float:
 		var fort := Vector2(30, river_center_z(30) - 120.0)
 		var tower := Vector2(300, -330)
 		var v2 := Vector2(430, 190)
-		_paths = [[v1, spawn], [spawn, fort], [v1, fort], [fort, tower], [fort, v2]]
+		var lake := Vector2(330, 400)
+		_paths = [[v1, spawn], [spawn, fort], [v1, fort], [fort, tower], [fort, v2], [fort, lake], [v2, lake]]
 	var d := 1e9
 	for seg in _paths:
 		d = minf(d, _seg_dist(x, z, seg[0], seg[1]))

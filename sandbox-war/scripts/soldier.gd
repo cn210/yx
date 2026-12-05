@@ -48,6 +48,7 @@ var _fall := -1.0 # 死亡倒地进度（-1 未死）
 var elite := false
 var armor := 0.0 # 平甲减伤（精锐 3），被 pierce 武器无视
 var mounted := false # 骑兵（weapon.id == "lance" 时坐骑建模/高速）
+var buff_t := 0.0 # 战吼增益剩余秒（移速 x1.3，UnitManager 读取）
 var _horse_legs: Array[Node3D] = []
 var _horse_body: MeshInstance3D = null
 var _base_scale := 1.0
@@ -500,6 +501,7 @@ func take_damage(dmg: float, from_faction: int, pierce: bool = false) -> void:
 func decide(delta: float, player_pos: Vector3) -> Vector3:
 	if is_dead():
 		return global_position
+	buff_t = maxf(buff_t - delta, 0.0)
 	_attack_cd = maxf(_attack_cd - delta, 0.0)
 	_scan_t -= delta
 	if _scan_t <= 0.0:

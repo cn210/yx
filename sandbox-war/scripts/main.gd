@@ -65,6 +65,7 @@ func _ready() -> void:
 	manager.soldier_died.connect(func(_s): sound.play("die", -18.0))
 	manager.soldier_damaged.connect(func(_s, _d): sound.play("hit", -22.0))
 	player.player_shot.connect(func(): sound.play("shoot", -14.0))
+	player.shout_used.connect(func(): sound.play("horn", -10.0))
 	_spawn_armies()
 	hud = HUD.new()
 	add_child(hud)
@@ -128,11 +129,12 @@ func _stronghold_spots() -> Array:
 		{"name": "中央堡垒", "pos": Vector3(30, 0, TerrainWorld.river_center_z(30) - 120.0), "kind": "fort"},
 		{"name": "北山哨塔", "pos": Vector3(300, 0, -330), "kind": "tower"},
 		{"name": "东原村庄", "pos": Vector3(430, 0, 190), "kind": "village"},
+		{"name": "湖畔哨所", "pos": Vector3(330, 0, 400), "kind": "tower"},
 	]
 
 ## 木桥：两处跨河点（纯原语；涉水减速仍按河床判定，桥为视觉地标与行军参考线）
 func _build_bridges() -> void:
-	for bx in [-260.0, 30.0]:
+	for bx in [-260.0, 30.0, 430.0]:
 		var cz := TerrainWorld.river_center_z(bx)
 		var bridge := Node3D.new()
 		bridge.position = Vector3(bx, TerrainWorld.WATER_Y + 0.55, cz)
@@ -254,6 +256,22 @@ func _scatter_vegetation() -> void:
 		var gs := rng.randf_range(0.6, 1.3)
 		grass_xf.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * gs), gp + Vector3(0, 0.3 * gs, 0)))
 	_add_multimesh(CylinderMesh.new(), Color(0.24, 0.44, 0.16), grass_xf, Vector2(0.5, 0.7))
+	# 遗迹石基：26 处残垣方块（古战场叙事）
+	var ruin_xf: Array[Transform3D] = []
+	var rtries := 0
+	while ruin_xf.size() < 26 and rtries < 900:
+		rtries += 1
+		var rx := rng.randf_range(-680.0, 680.0)
+		var rz := rng.randf_range(-680.0, 680.0)
+		if absf(rz - TerrainWorld.river_center_z(rx)) < 22.0:
+			continue
+		var rp := Vector3(rx, 0, rz)
+		rp.y = world.ground_height(rp)
+		if rp.y < TerrainWorld.WATER_Y + 0.5:
+			continue
+		var rs := rng.randf_range(0.8, 1.9)
+		ruin_xf.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(rs, rs * rng.randf_range(0.5, 1.1), rs)), rp + Vector3(0, 0.5, 0)))
+	_add_multimesh(BoxMesh.new(), Color(0.52, 0.5, 0.47), ruin_xf, Vector2(3.4, 2.2))
 	print("[Scatter] trees=", trunk_xf.size(), " rocks=", rock_xf.size(), " grass=", grass_xf.size())
 
 const FOLIAGE_SHADER := """
@@ -349,7 +367,7 @@ func _spawn_armies() -> void:
 		var s := manager.spawn_soldier(Soldier.FACTION_PLAYER, weapons[i], p0 + off, i == 0) # 首兵为队长（精锐规格）
 		s.home = p0
 	# 敌军 70：分驻 4 据点（18/22/12/18），同混编
-	var per := [18, 22, 12, 18]
+	var per := [15, 19, 11, 15, 10] # 五据点驻军（总敌军仍为 70）
 	for hi in strongholds.size():
 		var h := strongholds[hi]
 		for i in per[hi]:

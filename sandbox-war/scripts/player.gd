@@ -2,6 +2,7 @@ class_name Player
 extends CharacterBody3D
 
 signal player_shot
+signal shout_used
 
 ## 第三人称玩家：WASD/左虚拟摇杆移动，鼠标拖动/右摇杆区转相机，空格跳跃（触屏按钮）。
 ## 横屏安卓优先：所有输入同时支持键鼠与触屏（HUD 提供摇杆与按钮，写入 move_input/jump_pressed）。
@@ -11,6 +12,8 @@ var speed := 6.2
 var move_input := Vector2.ZERO # HUD 摇杆写入 (-1..1)
 var jump_pressed := false
 var attack_pressed := false
+var shout_pressed := false
+var _shout_cd := 0.0
 var _attack_cd := 0.0
 var manager_ref: Node = null # UnitManager，由 main 注入
 
@@ -218,9 +221,44 @@ func try_attack() -> void:
 		if manager_ref.pool:
 			manager_ref.pool.fire_tracer(global_position + Vector3(0, 1.5, 0), best.global_position + Vector3(0, 1.2, 0))
 
+## 战吼（G）：20 秒冷却，18m 内友军 +15 血并获 4 秒移速增益，带扩散光环
+func try_shout() -> void:
+	if _shout_cd > 0.0 or manager_ref == null:
+		return
+	_shout_cd = 20.0
+	for s in manager_ref.soldiers:
+		if s.faction == Soldier.FACTION_PLAYER and not s.is_dead() \
+				and s.global_position.distance_to(global_position) <= 18.0:
+			s.buff_t = 4.0
+			s.hp = minf(s.hp + 15.0, s.max_hp)
+	shout_used.emit()
+	var ring := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 1.0
+	cm.bottom_radius = 1.0
+	cm.height = 0.06
+	cm.radial_segments = 40
+	ring.mesh = cm
+	ring.position = Vector3(0, 0.25, 0)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(1.0, 0.85, 0.4, 0.55)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ring.material_override = m
+	add_child(ring)
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(ring, "scale", Vector3(18.0, 1.0, 18.0), 0.7)
+	tw.tween_property(ring, "transparency", 1.0, 0.7)
+	tw.chain().tween_callback(ring.queue_free)
+
 func _physics_process(delta: float) -> void:
 	_cam.position = Vector3(0, 3.2, cam_dist)
 	_attack_cd = maxf(_attack_cd - delta, 0.0)
+	_shout_cd = maxf(_shout_cd - delta, 0.0)
+	if shout_pressed or Input.is_physical_key_pressed(KEY_G):
+		shout_pressed = false
+		try_shout()
 	if attack_pressed or Input.is_physical_key_pressed(KEY_F):
 		attack_pressed = false
 		try_attack()

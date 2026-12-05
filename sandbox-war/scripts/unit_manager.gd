@@ -239,6 +239,8 @@ func step_all(delta: float) -> void:
 		_spd[i] = 0.0 if s.is_dead() else s.speed
 		if s.faction == Soldier.FACTION_PLAYER and s.order == "charge":
 			_spd[i] *= 1.25 # 冲锋提速
+		if s.buff_t > 0.0:
+			_spd[i] *= 1.3 # 战吼增益
 		# 掉队追赶：离目标超过 12m 时加速，避免玩家疾跑甩掉小队
 		if not s.is_dead() and _tgt[i].distance_squared_to(_pos[i]) > 144.0:
 			_spd[i] *= 1.45
