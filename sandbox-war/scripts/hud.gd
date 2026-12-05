@@ -123,8 +123,7 @@ func _build_settings() -> void:
 		b.size = Vector2(170, 48)
 		b.visible = false
 		b.pressed.connect(Callable(self, defs[i][1]).bind(b))
-		_setting_btns.append(b)
-		add_child(b)
+		_setting_btns.append(b) # _make_button 内部已 add_child
 
 func _layout_settings() -> void:
 	var vp := get_viewport_rect().size
