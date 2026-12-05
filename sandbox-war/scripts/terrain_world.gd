@@ -58,6 +58,9 @@ func color_at(x: float, z: float, h: float, slope: float) -> Color:
 	var dry := Color(0.45, 0.4, 0.22)
 	var rock := Color(0.36, 0.34, 0.32)
 	var c := grass.lerp(dry, clampf((h - 18.0) / 30.0, 0.0, 1.0))
+	var n2 := _noise.get_noise_2d(x * 0.008 + 500.0, z * 0.008) * 0.5 + 0.5
+	c = c.lerp(Color(0.13, 0.26, 0.1), n2 * 0.35) # 苔藓斑块
+	c = c.lerp(Color(0.5, 0.44, 0.3), smoothstep(0.75, 0.95, _noise.get_noise_2d(x * 0.05 - 300.0, z * 0.05) * 0.5 + 0.5) * 0.3) # 细土斑
 	c = c.lerp(rock, clampf((slope - 0.45) / 0.6, 0.0, 1.0))
 	if h > 46.0:
 		c = c.lerp(Color(0.9, 0.92, 0.95), clampf((h - 46.0) / 12.0, 0.0, 1.0))
@@ -162,12 +165,17 @@ render_mode blend_mix, depth_prepass_alpha, specular_schlick_ggx;
 uniform vec4 shallow_color : source_color = vec4(0.16, 0.38, 0.55, 0.78);
 uniform vec4 deep_color : source_color = vec4(0.05, 0.18, 0.34, 0.86);
 varying vec3 wp;
-void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void vertex() {
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	VERTEX.y += sin(wp.x * 0.05 + TIME * 0.9) * cos(wp.z * 0.045 - TIME * 0.7) * 0.14;
+}
 void fragment() {
 	float w1 = sin(wp.x * 0.11 + TIME * 1.3) * sin(wp.z * 0.13 - TIME * 1.1);
 	float w2 = sin(wp.x * 0.021 - TIME * 0.6) * sin(wp.z * 0.017 + TIME * 0.5);
+	float w3 = sin(wp.x * 0.55 - TIME * 2.2) * sin(wp.z * 0.48 + TIME * 1.9);
 	float m = clamp(0.5 + w1 * 0.25 + w2 * 0.35, 0.0, 1.0);
 	vec4 c = mix(deep_color, shallow_color, m);
+	c.rgb += vec3(0.10, 0.12, 0.12) * smoothstep(0.75, 1.0, w3); // 细碎波光
 	ALBEDO = c.rgb;
 	ALPHA = c.a;
 	ROUGHNESS = 0.12;
@@ -179,8 +187,8 @@ func build_water(parent: Node3D) -> void:
 	var plane := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(MAP_SIZE, MAP_SIZE)
-	pm.subdivide_width = 64
-	pm.subdivide_depth = 64
+	pm.subdivide_width = 96
+	pm.subdivide_depth = 96
 	plane.mesh = pm
 	plane.position.y = WATER_Y
 	var sh := Shader.new()
