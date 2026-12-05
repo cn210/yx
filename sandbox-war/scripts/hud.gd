@@ -117,7 +117,7 @@ func _build_buttons() -> void:
 var _setting_btns: Array[Button] = []
 
 func _build_settings() -> void:
-	var defs := [["阴影：开", "_toggle_shadow"], ["音效：开", "_toggle_sound"], ["清晰度：100%", "_toggle_scale"]]
+	var defs := [["阴影：开", "_toggle_shadow"], ["音效：开", "_toggle_sound"], ["清晰度：100%", "_toggle_scale"], ["黄昏：关", "_toggle_dusk"]]
 	for i in defs.size():
 		var b := _make_button(defs[i][0], Vector2(0, 0), Callable())
 		b.size = Vector2(170, 48)
@@ -151,6 +151,37 @@ func _toggle_scale(b: Button) -> void:
 	var nxt := 0.75 if cur > 0.9 else (0.5 if cur > 0.6 else 1.0)
 	vp.scaling_3d_scale = nxt
 	b.text = "清晰度：%d%%" % int(nxt * 100.0)
+
+var _dusk := false
+
+func _toggle_dusk(b: Button) -> void:
+	_dusk = not _dusk
+	b.text = "黄昏：开" if _dusk else "黄昏：关"
+	var sun := get_tree().get_first_node_in_group("sun_light") as DirectionalLight3D
+	var we := get_tree().get_first_node_in_group("world_env") as WorldEnvironment
+	if sun:
+		if _dusk:
+			sun.rotation_degrees = Vector3(-16, -55, 0)
+			sun.light_color = Color(1.0, 0.52, 0.28)
+			sun.light_energy = 0.95
+		else:
+			sun.rotation_degrees = Vector3(-52, -38, 0)
+			sun.light_color = Color(1.0, 0.94, 0.85)
+			sun.light_energy = 1.15
+	if we and we.environment and we.environment.sky:
+		var env := we.environment
+		var sm := env.sky.sky_material as ProceduralSkyMaterial
+		if sm:
+			if _dusk:
+				sm.sky_top_color = Color(0.16, 0.22, 0.45)
+				sm.sky_horizon_color = Color(0.96, 0.55, 0.32)
+				sm.ground_horizon_color = Color(0.55, 0.4, 0.35)
+			else:
+				sm.sky_top_color = Color(0.25, 0.46, 0.78)
+				sm.sky_horizon_color = Color(0.72, 0.82, 0.92)
+				sm.ground_horizon_color = Color(0.68, 0.74, 0.8)
+		env.fog_light_color = Color(0.85, 0.6, 0.48) if _dusk else Color(0.62, 0.72, 0.86)
+		env.ambient_light_energy = 0.45 if _dusk else 0.65
 
 func _on_fire() -> void:
 	if player:

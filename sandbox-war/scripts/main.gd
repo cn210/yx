@@ -119,6 +119,7 @@ func _build_environment() -> void:
 	env.fog_light_color = Color(0.62, 0.72, 0.86)
 	env.fog_density = 0.0016
 	we.environment = env
+	we.add_to_group("world_env")
 	add_child(we)
 
 func _stronghold_spots() -> Array:
@@ -217,6 +218,11 @@ func _scatter_vegetation() -> void:
 	for xf in leaf_xf:
 		leaf2_xf.append(Transform3D(xf.basis.scaled(Vector3(0.62, 0.62, 0.62)), xf.origin + Vector3(0, 1.7 * xf.basis.get_scale().y, 0)))
 	_add_multimesh(CylinderMesh.new(), Color(0.11, 0.3, 0.11), leaf2_xf, Vector2(1.5, 3.4))
+	# 阔叶树：取每第 3 棵的树冠位换球冠，与针叶锥冠混交
+	var broad_xf: Array[Transform3D] = []
+	for i in range(0, leaf_xf.size(), 3):
+		broad_xf.append(leaf_xf[i])
+	_add_multimesh(SphereMesh.new(), Color(0.21, 0.43, 0.15), broad_xf, Vector2(1.35, 1.35))
 	_add_multimesh(CylinderMesh.new(), Color(0.5, 0.5, 0.52), rock_xf, Vector2(1.2, 1.0))
 	# 灌木：150 簇低矮深绿球冠，填充林下空间
 	var bush_xf: Array[Transform3D] = []
