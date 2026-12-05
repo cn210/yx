@@ -21,6 +21,11 @@ var _world: TerrainWorld
 var _rig: Node3D
 var _cam: Camera3D
 var _body_mesh: MeshInstance3D
+var _leg_l: Node3D
+var _leg_r: Node3D
+var _arm_r: Node3D
+var _cape: MeshInstance3D
+var _walk_phase := 0.0
 
 func setup(p_world: TerrainWorld, spawn: Vector3) -> void:
 	_world = p_world
@@ -43,24 +48,75 @@ func _build() -> void:
 	_body_mesh.position.y = 1.06
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.95, 0.8, 0.25)
+	mat.metallic = 0.7
+	mat.roughness = 0.35
 	_body_mesh.material_override = mat
 	add_child(_body_mesh)
+	# 肩甲
+	for sx in [-0.36, 0.36]:
+		var pad := MeshInstance3D.new()
+		var pm := BoxMesh.new()
+		pm.size = Vector3(0.24, 0.14, 0.3)
+		pad.mesh = pm
+		pad.position = Vector3(sx, 1.36, 0)
+		pad.material_override = mat
+		add_child(pad)
+	# 双腿（枢轴，行走摆动）
+	var lm := BoxMesh.new()
+	lm.size = Vector3(0.16, 0.55, 0.16)
+	var lmat := StandardMaterial3D.new()
+	lmat.albedo_color = Color(0.3, 0.25, 0.2)
 	for lx in [-0.14, 0.14]:
+		var pivot := Node3D.new()
+		pivot.position = Vector3(lx, 0.72, 0)
 		var leg := MeshInstance3D.new()
-		var lm := BoxMesh.new()
-		lm.size = Vector3(0.16, 0.55, 0.16)
 		leg.mesh = lm
-		leg.position = Vector3(lx, 0.45, 0)
-		var lmat := StandardMaterial3D.new()
-		lmat.albedo_color = Color(0.3, 0.25, 0.2)
+		leg.position = Vector3(0, -0.26, 0)
 		leg.material_override = lmat
-		add_child(leg)
+		pivot.add_child(leg)
+		var boot := MeshInstance3D.new()
+		var btm := BoxMesh.new()
+		btm.size = Vector3(0.17, 0.09, 0.28)
+		boot.mesh = btm
+		boot.position = Vector3(0, -0.5, 0.05)
+		var btmat := StandardMaterial3D.new()
+		btmat.albedo_color = Color(0.16, 0.12, 0.09)
+		boot.material_override = btmat
+		pivot.add_child(boot)
+		add_child(pivot)
+		if lx < 0.0:
+			_leg_l = pivot
+		else:
+			_leg_r = pivot
+	# 右臂 + 金柄长剑
+	_arm_r = Node3D.new()
+	_arm_r.position = Vector3(0.36, 1.3, 0)
+	var arm := MeshInstance3D.new()
+	var am := BoxMesh.new()
+	am.size = Vector3(0.15, 0.52, 0.15)
+	arm.mesh = am
+	arm.position = Vector3(0, -0.24, 0)
+	arm.material_override = lmat
+	_arm_r.add_child(arm)
+	var blade := MeshInstance3D.new()
+	var blm := BoxMesh.new()
+	blm.size = Vector3(0.045, 0.85, 0.11)
+	blade.mesh = blm
+	blade.position = Vector3(0, -0.85, 0.1)
+	var blmat := StandardMaterial3D.new()
+	blmat.albedo_color = Color(0.8, 0.82, 0.86)
+	blmat.metallic = 0.85
+	blmat.roughness = 0.3
+	blade.material_override = blmat
+	_arm_r.add_child(blade)
+	add_child(_arm_r)
 	var cape := MeshInstance3D.new()
 	var cpm := BoxMesh.new()
 	cpm.size = Vector3(0.5, 0.95, 0.06)
 	cape.mesh = cpm
 	cape.position = Vector3(0, 1.05, -0.22)
 	cape.rotation.x = 0.12
+	_cape = cape
 	var cpmat := StandardMaterial3D.new()
 	cpmat.albedo_color = Color(0.75, 0.15, 0.2)
 	cape.material_override = cpmat
@@ -83,8 +139,19 @@ func _build() -> void:
 	helm.position.y = 1.7
 	var hlmat := StandardMaterial3D.new()
 	hlmat.albedo_color = Color(0.85, 0.65, 0.2)
+	hlmat.metallic = 0.8
+	hlmat.roughness = 0.32
 	helm.material_override = hlmat
 	add_child(helm)
+	var plume := MeshInstance3D.new()
+	var plm := BoxMesh.new()
+	plm.size = Vector3(0.05, 0.16, 0.36)
+	plume.mesh = plm
+	plume.position.y = 1.9
+	var plmat := StandardMaterial3D.new()
+	plmat.albedo_color = Color(0.8, 0.16, 0.2)
+	plume.material_override = plmat
+	add_child(plume)
 	_rig = Node3D.new()
 	add_child(_rig)
 	_cam = Camera3D.new()
@@ -160,6 +227,19 @@ func _physics_process(delta: float) -> void:
 			velocity.y -= 18.0 * delta
 	jump_pressed = false
 	move_and_slide()
+	# 行走动画：腿摆 + 披风后扬 + 持剑臂轻摆
+	var hspeed := Vector2(velocity.x, velocity.z).length()
+	if hspeed > 0.4:
+		_walk_phase += delta * hspeed * 1.6
+		var sw := sin(_walk_phase) * 0.5
+		if _leg_l: _leg_l.rotation.x = sw
+		if _leg_r: _leg_r.rotation.x = -sw
+		if _arm_r: _arm_r.rotation.x = -sw * 0.5
+		if _cape: _cape.rotation.x = 0.12 + clampf(hspeed / 9.0, 0.0, 1.0) * 0.45
+	elif _leg_l:
+		_leg_l.rotation.x = lerpf(_leg_l.rotation.x, 0.0, delta * 8.0)
+		_leg_r.rotation.x = lerpf(_leg_r.rotation.x, 0.0, delta * 8.0)
+		if _cape: _cape.rotation.x = lerpf(_cape.rotation.x, 0.12, delta * 4.0)
 	# 地图边界钳制（盆地边缘内）
 	global_position.x = clampf(global_position.x, -742.0, 742.0)
 	global_position.z = clampf(global_position.z, -742.0, 742.0)
