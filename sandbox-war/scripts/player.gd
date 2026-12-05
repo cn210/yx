@@ -35,27 +35,56 @@ func _build() -> void:
 	col.shape = cap
 	col.position.y = 0.9
 	add_child(col)
+	# 分体造型：躯干（金）+ 双腿 + 头盔 + 红披风，一眼区分于士兵
 	_body_mesh = MeshInstance3D.new()
-	var cm := CapsuleMesh.new()
-	cm.radius = 0.34
-	cm.height = 1.25
+	var cm := BoxMesh.new()
+	cm.size = Vector3(0.55, 0.65, 0.32)
 	_body_mesh.mesh = cm
-	_body_mesh.position.y = 0.95
+	_body_mesh.position.y = 1.06
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.95, 0.8, 0.25)
 	_body_mesh.material_override = mat
 	add_child(_body_mesh)
-	# 头
+	for lx in [-0.14, 0.14]:
+		var leg := MeshInstance3D.new()
+		var lm := BoxMesh.new()
+		lm.size = Vector3(0.16, 0.55, 0.16)
+		leg.mesh = lm
+		leg.position = Vector3(lx, 0.45, 0)
+		var lmat := StandardMaterial3D.new()
+		lmat.albedo_color = Color(0.3, 0.25, 0.2)
+		leg.material_override = lmat
+		add_child(leg)
+	var cape := MeshInstance3D.new()
+	var cpm := BoxMesh.new()
+	cpm.size = Vector3(0.5, 0.95, 0.06)
+	cape.mesh = cpm
+	cape.position = Vector3(0, 1.05, -0.22)
+	cape.rotation.x = 0.12
+	var cpmat := StandardMaterial3D.new()
+	cpmat.albedo_color = Color(0.75, 0.15, 0.2)
+	cape.material_override = cpmat
+	add_child(cape)
 	var head := MeshInstance3D.new()
 	var sm := SphereMesh.new()
 	sm.radius = 0.22
 	sm.height = 0.44
 	head.mesh = sm
-	head.position.y = 1.8
+	head.position.y = 1.6
 	var hm := StandardMaterial3D.new()
 	hm.albedo_color = Color(0.92, 0.78, 0.65)
 	head.material_override = hm
 	add_child(head)
+	var helm := MeshInstance3D.new()
+	var hlm := SphereMesh.new()
+	hlm.radius = 0.24
+	hlm.height = 0.3
+	helm.mesh = hlm
+	helm.position.y = 1.7
+	var hlmat := StandardMaterial3D.new()
+	hlmat.albedo_color = Color(0.85, 0.65, 0.2)
+	helm.material_override = hlmat
+	add_child(helm)
 	_rig = Node3D.new()
 	add_child(_rig)
 	_cam = Camera3D.new()
@@ -142,7 +171,11 @@ func _physics_process(delta: float) -> void:
 	if wish.length() > 0.01:
 		_body_mesh.get_parent().rotation.y = lerp_angle(rotation.y, atan2(wish.x, wish.z), 0.2)
 		rotation.y = lerp_angle(rotation.y, atan2(wish.x, wish.z), 0.2)
-	# 相机臂
+	# 相机臂 + 防穿地（相机低于地形时抬升 Rig）
 	_rig.rotation = Vector3(_pitch, _yaw, 0)
+	if _world and _cam:
+		var cp := _cam.global_position
+		var gy := _world.ground_height(cp)
+		_rig.position.y = maxf(_rig.position.y + (gy + 0.5 - cp.y), 0.0) if cp.y < gy + 0.5 else maxf(_rig.position.y - delta * 2.0, 0.0)
 	# 玩家本体 yaw 与相机同步（移动相对相机）
 	rotation.y = _yaw

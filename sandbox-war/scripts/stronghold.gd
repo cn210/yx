@@ -41,9 +41,24 @@ func _build(kind: String) -> void:
 			_box(Vector3(14, 5, 1.2), Vector3(0, 2.5, 7), stone)
 			_box(Vector3(1.2, 5, 14), Vector3(-7, 2.5, 0), stone)
 			_box(Vector3(1.2, 5, 14), Vector3(7, 2.5, 0), stone)
+			# 城门（南墙开口意象：双柱+门楣，中央留空用双段墙实现）
+			_box(Vector3(4.5, 5, 1.2), Vector3(-4.75, 2.5, 7), stone)
+			_box(Vector3(4.5, 5, 1.2), Vector3(4.75, 2.5, 7), stone)
+			_box(Vector3(5.0, 1.2, 1.4), Vector3(0, 4.6, 7), wood)
 			for cx in [-7.0, 7.0]:
 				for cz in [-7.0, 7.0]:
 					_box(Vector3(2.4, 9, 2.4), Vector3(cx, 4.5, cz), stone)
+					var cone := MeshInstance3D.new()
+					var cm := CylinderMesh.new()
+					cm.top_radius = 0.05
+					cm.bottom_radius = 2.1
+					cm.height = 2.6
+					cone.mesh = cm
+					cone.position = Vector3(cx, 10.3, cz)
+					var cmat := StandardMaterial3D.new()
+					cmat.albedo_color = roof
+					cone.material_override = cmat
+					add_child(cone)
 			_box(Vector3(6, 4, 6), Vector3(0, 2, 0), wood)
 			_box(Vector3(7.5, 0.6, 7.5), Vector3(0, 4.3, 0), roof)
 		"tower":
@@ -61,6 +76,20 @@ func _build(kind: String) -> void:
 				add_child(h)
 				_box(Vector3(4, 2.6, 3.4), Vector3(0, 1.3, 0), Color(0.75, 0.68, 0.55), h)
 				_box(Vector3(4.8, 0.5, 4.2), Vector3(0, 2.9, 0), roof, h)
+				_box(Vector3(0.5, 1.1, 0.5), Vector3(1.2, 3.4, 0.8), stone, h) # 烟囱
+				_box(Vector3(0.9, 1.4, 0.1), Vector3(0, 0.9, 1.75), wood, h) # 门
+			# 中央水井
+			var well := MeshInstance3D.new()
+			var wm := CylinderMesh.new()
+			wm.top_radius = 0.9
+			wm.bottom_radius = 0.9
+			wm.height = 0.9
+			well.mesh = wm
+			well.position.y = 0.45
+			var wmat := StandardMaterial3D.new()
+			wmat.albedo_color = stone
+			well.material_override = wmat
+			add_child(well)
 	# 占领圈：贴地薄 disc，颜色随归属，争夺时加亮（纯几何，无贴图）
 	var ring := MeshInstance3D.new()
 	var disc := CylinderMesh.new()

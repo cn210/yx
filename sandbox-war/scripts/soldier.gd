@@ -38,6 +38,11 @@ var _scan_t := 0.0
 var _walk_phase := 0.0
 var _body: MeshInstance3D
 var _head: MeshInstance3D
+var _leg_l: Node3D
+var _leg_r: Node3D
+var _arm_l: Node3D
+var _arm_r: Node3D
+var _pulse := 0.0
 var _weapon_mesh: MeshInstance3D
 var _bar_bg: MeshInstance3D
 var _bar_fg: MeshInstance3D
@@ -51,6 +56,10 @@ static var _mesh_head: SphereMesh = null
 static var _mesh_bar: BoxMesh = null
 static var _mesh_ring: CylinderMesh = null
 static var _mesh_weapons := {}
+static var _mesh_limb: BoxMesh = null
+static var _mesh_torso: BoxMesh = null
+static var _mesh_helm: SphereMesh = null
+static var _mesh_blob: CylinderMesh = null
 
 static func _shared_meshes() -> void:
 	if _mesh_body != null:
@@ -67,11 +76,22 @@ static func _shared_meshes() -> void:
 	_mesh_ring.top_radius = 0.62
 	_mesh_ring.bottom_radius = 0.62
 	_mesh_ring.height = 0.04
-	var sizes := {WeaponData.Kind.MELEE: Vector3(0.06, 0.95, 0.06), WeaponData.Kind.BOW: Vector3(0.05, 1.1, 0.05), WeaponData.Kind.FIREARM: Vector3(0.08, 0.18, 0.95)}
+	var sizes := {WeaponData.Kind.MELEE: Vector3(0.05, 0.8, 0.12), WeaponData.Kind.BOW: Vector3(0.05, 1.05, 0.05), WeaponData.Kind.FIREARM: Vector3(0.07, 0.16, 0.9)}
 	for k in sizes:
 		var bm := BoxMesh.new()
 		bm.size = sizes[k]
 		_mesh_weapons[k] = bm
+	_mesh_limb = BoxMesh.new()
+	_mesh_limb.size = Vector3(0.15, 0.52, 0.15)
+	_mesh_torso = BoxMesh.new()
+	_mesh_torso.size = Vector3(0.52, 0.62, 0.3)
+	_mesh_helm = SphereMesh.new()
+	_mesh_helm.radius = 0.23
+	_mesh_helm.height = 0.3
+	_mesh_blob = CylinderMesh.new()
+	_mesh_blob.top_radius = 0.48
+	_mesh_blob.bottom_radius = 0.48
+	_mesh_blob.height = 0.02
 
 static func _mat(color: Color) -> StandardMaterial3D:
 	if _mat_cache.has(color):
@@ -94,44 +114,84 @@ func setup(p_world: TerrainWorld, p_manager: Node, p_faction: int, p_weapon: Wea
 	_rng.randomize()
 	_build_visuals()
 
+func _limb(parent: Node3D, x: float, y: float, color: Color) -> Node3D:
+	var pivot := Node3D.new()
+	pivot.position = Vector3(x, y, 0)
+	var m := MeshInstance3D.new()
+	m.mesh = _mesh_limb
+	m.position = Vector3(0, -0.24, 0)
+	m.material_override = _mat(color)
+	pivot.add_child(m)
+	parent.add_child(pivot)
+	return pivot
+
 func _build_visuals() -> void:
-	var team := Color(0.25, 0.5, 1.0) if faction == FACTION_PLAYER else Color(0.9, 0.3, 0.25)
 	_shared_meshes()
+	var team := Color(0.25, 0.5, 1.0) if faction == FACTION_PLAYER else Color(0.9, 0.3, 0.25)
+	var team_dark := team.darkened(0.35)
+	var pants := Color(0.23, 0.2, 0.18)
+	# 脚下接触阴影（贴地黑 disc，解决悬浮感）
+	var blob := MeshInstance3D.new()
+	blob.mesh = _mesh_blob
+	blob.position.y = 0.03
+	blob.material_override = _mat(Color(0, 0, 0, 0.32))
+	add_child(blob)
+	# 双腿（枢轴摆动）
+	_leg_l = _limb(self, -0.13, 0.74, pants)
+	_leg_r = _limb(self, 0.13, 0.74, pants)
+	# 躯干
 	_body = MeshInstance3D.new()
-	_body.mesh = _mesh_body
-	_body.position.y = 0.95
+	_body.mesh = _mesh_torso
+	_body.position.y = 1.06
 	_body.material_override = _mat(team)
 	add_child(_body)
+	# 双臂（右臂持武器）
+	_arm_l = _limb(self, -0.34, 1.3, team_dark)
+	_arm_r = _limb(self, 0.34, 1.3, team_dark)
+	# 头 + 头盔
 	_head = MeshInstance3D.new()
 	_head.mesh = _mesh_head
-	_head.position.y = 1.75
+	_head.position.y = 1.58
 	_head.material_override = _mat(Color(0.92, 0.78, 0.65))
 	add_child(_head)
-	# 武器：按类型一根细长盒/棍，颜色来自 WeaponData（矢量色块，无贴图）
+	var helm := MeshInstance3D.new()
+	helm.mesh = _mesh_helm
+	helm.position.y = 1.68
+	helm.material_override = _mat(team_dark)
+	add_child(helm)
+	# 武器挂右臂末端
 	_weapon_mesh = MeshInstance3D.new()
 	_weapon_mesh.mesh = _mesh_weapons[weapon.kind]
-	_weapon_mesh.position = Vector3(0.42, 1.15, 0.15)
+	_weapon_mesh.position = Vector3(0, -0.48, 0.12)
 	_weapon_mesh.material_override = _mat(weapon.color)
-	add_child(_weapon_mesh)
-	# 兵种标记（纯几何）：弓兵背箭囊、枪兵平顶帽、剑士肩甲
+	_arm_r.add_child(_weapon_mesh)
+	if weapon.kind == WeaponData.Kind.MELEE:
+		var guard := MeshInstance3D.new()
+		var gm := BoxMesh.new()
+		gm.size = Vector3(0.2, 0.05, 0.16)
+		guard.mesh = gm
+		guard.position = Vector3(0, -0.48, 0.12)
+		guard.material_override = _mat(Color(0.85, 0.7, 0.3))
+		_arm_r.add_child(guard)
+	# 兵种标记：弓兵箭囊 / 枪兵帽 / 剑士肩甲
 	var mark := MeshInstance3D.new()
 	var mb := BoxMesh.new()
 	match weapon.kind:
 		WeaponData.Kind.BOW:
 			mb.size = Vector3(0.22, 0.5, 0.14)
-			mark.position = Vector3(0, 1.15, -0.3)
+			mark.position = Vector3(0, 1.1, -0.24)
 			mark.material_override = _mat(Color(0.4, 0.28, 0.15))
 		WeaponData.Kind.FIREARM:
 			mb.size = Vector3(0.46, 0.08, 0.46)
-			mark.position = Vector3(0, 1.92, 0)
+			mark.position = Vector3(0, 1.72, 0)
 			mark.material_override = _mat(Color(0.2, 0.22, 0.3))
 		_:
 			mb.size = Vector3(0.62, 0.12, 0.4)
-			mark.position = Vector3(0, 1.48, 0)
+			mark.position = Vector3(0, 1.34, 0)
 			mark.material_override = _mat(Color(0.75, 0.77, 0.8))
 	mark.mesh = mb
 	add_child(mark)
-	# 血条：两块无光照薄盒（背景红/前景绿），按 hp 缩放——纯几何，无贴图
+	# 血条
 	_bar_bg = MeshInstance3D.new()
 	_bar_bg.mesh = _mesh_bar
 	_bar_bg.position.y = 2.15
@@ -142,7 +202,7 @@ func _build_visuals() -> void:
 	_bar_fg.position.y = 2.15
 	_bar_fg.material_override = _mat(Color(0.3, 0.95, 0.35, 0.95))
 	add_child(_bar_fg)
-	# 选中圈：扁圆柱
+	# 选中圈
 	_ring = MeshInstance3D.new()
 	_ring.mesh = _mesh_ring
 	_ring.position.y = 0.05
@@ -157,6 +217,7 @@ func take_damage(dmg: float, _from_faction: int) -> void:
 	if is_dead():
 		return
 	hp -= dmg
+	_pulse = 1.0
 	if _manager != null and _manager.has_method("on_soldier_damaged"):
 		_manager.on_soldier_damaged(self, dmg)
 	if hp <= 0.0:
@@ -252,14 +313,16 @@ func _do_attack(t: Soldier) -> void:
 	match weapon.ballistic:
 		WeaponData.Ballistic.HITSCAN:
 			# 保守实现：瞬时射线 + 固定命中（注明：未做逐弹道物理/遮挡，见 README）
+			if _arm_r: _arm_r.rotation.x = -1.1
 			if global_position.distance_to(t.global_position) <= weapon.range_m:
 				t.take_damage(weapon.damage, faction)
 				if _manager: _manager.spawn_tracer(global_position + Vector3(0, 1.4, 0), t.global_position + Vector3(0, 1.2, 0), weapon.color)
 		WeaponData.Ballistic.PROJECTILE_GRAVITY:
+			if _arm_r: _arm_r.rotation.x = -0.85
 			if _manager: _manager.spawn_arrow(self, t)
 		_:
 			t.take_damage(weapon.damage, faction)
-			if _weapon_mesh: _weapon_mesh.rotation.x = -0.9
+			if _arm_r: _arm_r.rotation.x = -1.5
 
 func _face(pos: Vector3, delta: float) -> void:
 	var to: Vector3 = pos - global_position
@@ -275,10 +338,26 @@ func post_step(delta: float, moved: float) -> void:
 		return
 	if moved > 0.01:
 		_walk_phase += delta * 9.0
-		_body.position.y = 0.95 + sin(_walk_phase) * 0.05
-		_weapon_mesh.rotation.x = lerpf(_weapon_mesh.rotation.x, sin(_walk_phase) * 0.25, 0.2)
+		var sw := sin(_walk_phase) * 0.55
+		if _leg_l:
+			_leg_l.rotation.x = sw
+			_leg_r.rotation.x = -sw
+			_arm_l.rotation.x = -sw * 0.8
+			_arm_r.rotation.x = lerpf(_arm_r.rotation.x, sw * 0.8, 0.4)
+		_body.position.y = 1.06 + absf(sin(_walk_phase)) * 0.05
 	else:
-		_weapon_mesh.rotation.x = lerpf(_weapon_mesh.rotation.x, 0.0, 0.15)
+		if _leg_l:
+			_leg_l.rotation.x = lerpf(_leg_l.rotation.x, 0.0, 0.2)
+			_leg_r.rotation.x = lerpf(_leg_r.rotation.x, 0.0, 0.2)
+			_arm_l.rotation.x = lerpf(_arm_l.rotation.x, 0.0, 0.2)
+			_arm_r.rotation.x = lerpf(_arm_r.rotation.x, 0.0, 0.12)
+	# 受击脉冲（缩放反馈，替代逐人材质闪烁）
+	if _pulse > 0.0:
+		_pulse = maxf(_pulse - delta * 5.0, 0.0)
+		var sc := 1.0 + 0.08 * _pulse
+		scale = Vector3(sc, sc, sc)
+	elif scale != Vector3.ONE:
+		scale = Vector3.ONE
 	_ring.visible = selected
 	var frac := clampf(hp / max_hp, 0.0, 1.0)
 	_bar_fg.scale.x = maxf(frac, 0.001)

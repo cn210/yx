@@ -49,6 +49,20 @@ func ground_height(pos: Vector3) -> float:
 				return h
 	return height_at(pos.x, pos.z)
 
+## 地表颜色（高度+坡度驱动，两条渲染路径共用）：深水沙滩/草地渐变/岩石/雪线
+func color_at(x: float, z: float, h: float, slope: float) -> Color:
+	if h < WATER_Y + 0.7:
+		return Color(0.55, 0.48, 0.32) # 河岸沙
+	var n := _noise.get_noise_2d(x * 0.02, z * 0.02) * 0.5 + 0.5
+	var grass := Color(0.19 + n * 0.1, 0.34 + n * 0.12, 0.13)
+	var dry := Color(0.45, 0.4, 0.22)
+	var rock := Color(0.36, 0.34, 0.32)
+	var c := grass.lerp(dry, clampf((h - 18.0) / 30.0, 0.0, 1.0))
+	c = c.lerp(rock, clampf((slope - 0.45) / 0.6, 0.0, 1.0))
+	if h > 46.0:
+		c = c.lerp(Color(0.9, 0.92, 0.95), clampf((h - 46.0) / 12.0, 0.0, 1.0))
+	return c
+
 ## 构建地形。返回 true 表示 Terrain3D 路径成功，false 走后备网格。
 func build(parent: Node3D, force_fallback: bool) -> bool:
 	if not force_fallback and ClassDB.class_exists("Terrain3D"):
@@ -69,14 +83,28 @@ func _build_terrain3d(parent: Node3D) -> bool:
 	t.set("region_size", 256)
 	t.set("vertex_spacing", 2.0)
 	parent.add_child(t)
-	# 生成高度图（769x769 @2m）并导入 Terrain3D 数据
+	# 生成高度图+颜色图（769x769 @2m）并导入 Terrain3D 数据
 	var res := 769
 	var img := Image.create(res, res, false, Image.FORMAT_RH)
+	var cimg := Image.create(res, res, false, Image.FORMAT_RGBA8)
+	var heights := PackedFloat32Array()
+	heights.resize(res * res)
 	for j in res:
 		for i in res:
 			var x := -HALF + float(i) / float(res - 1) * MAP_SIZE
 			var z := -HALF + float(j) / float(res - 1) * MAP_SIZE
-			img.set_pixel(i, j, Color(height_at(x, z), 0, 0))
+			var h := height_at(x, z)
+			heights[j * res + i] = h
+			img.set_pixel(i, j, Color(h, 0, 0))
+	for j in res:
+		for i in res:
+			var x := -HALF + float(i) / float(res - 1) * MAP_SIZE
+			var z := -HALF + float(j) / float(res - 1) * MAP_SIZE
+			var h := heights[j * res + i]
+			var hx := heights[j * res + mini(i + 1, res - 1)] - heights[j * res + maxi(i - 1, 0)]
+			var hz := heights[mini(j + 1, res - 1) * res + i] - heights[maxi(j - 1, 0) * res + i]
+			var slope := sqrt(hx * hx + hz * hz) / (2.0 * (MAP_SIZE / float(res - 1)))
+			cimg.set_pixel(i, j, color_at(x, z, h, slope))
 	var data = t.get("data")
 	if data == null or not data.has_method("import_images"):
 		parent.remove_child(t)
@@ -84,7 +112,7 @@ func _build_terrain3d(parent: Node3D) -> bool:
 		return false
 	# import_images(images, global_position, offset, scale)：global_position 为导入区中心，
 	# 水平覆盖 = 图像尺寸 x vertex_spacing(769x2=1538m)，scale 为高度倍率（RH 已是米，用 1.0）
-	data.import_images([img, null, null], Vector3.ZERO, 0.0, 1.0) # 数组须满 TYPE_MAX(3)，其余可 null
+	data.import_images([img, null, cimg], Vector3.ZERO, 0.0, 1.0) # [高度, 控制(可空), 颜色]
 	if data.has_method("get_height"):
 		var probe: float = data.get_height(Vector3(0, 0, 0))
 		if is_nan(probe):
@@ -116,28 +144,51 @@ func _build_fallback_mesh(parent: Node3D) -> void:
 				verts.append(Vector3(v.x, height_at(v.x, v.z), v.z))
 	for v in verts:
 		st.set_normal(Vector3.UP)
+		var hv := height_at(v.x, v.z)
+		var sl := absf(height_at(v.x + 4.0, v.z) - hv) + absf(height_at(v.x, v.z + 4.0) - hv)
+		st.set_color(color_at(v.x, v.z, hv, sl * 0.35))
 		st.add_vertex(v)
 	# 用简单法线重算（逐面）交给 generate_normals 近似
 	var mesh := st.commit()
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	var smat := StandardMaterial3D.new()
-	smat.albedo_color = Color(0.32, 0.42, 0.24)
+	smat.vertex_color_use_as_albedo = true
 	smat.roughness = 1.0
 	mi.material_override = smat
 	parent.add_child(mi)
 
 ## 河流水面（半透明蓝面，无贴图）
+const WATER_SHADER := """
+shader_type spatial;
+render_mode blend_mix, depth_prepass_alpha, specular_schlick_ggx;
+uniform vec4 shallow_color : source_color = vec4(0.16, 0.38, 0.55, 0.78);
+uniform vec4 deep_color : source_color = vec4(0.05, 0.18, 0.34, 0.86);
+varying vec3 wp;
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	float w1 = sin(wp.x * 0.11 + TIME * 1.3) * sin(wp.z * 0.13 - TIME * 1.1);
+	float w2 = sin(wp.x * 0.021 - TIME * 0.6) * sin(wp.z * 0.017 + TIME * 0.5);
+	float m = clamp(0.5 + w1 * 0.25 + w2 * 0.35, 0.0, 1.0);
+	vec4 c = mix(deep_color, shallow_color, m);
+	ALBEDO = c.rgb;
+	ALPHA = c.a;
+	ROUGHNESS = 0.12;
+	SPECULAR = 0.65;
+}
+"""
+
 func build_water(parent: Node3D) -> void:
 	var plane := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(MAP_SIZE, MAP_SIZE)
+	pm.subdivide_width = 64
+	pm.subdivide_depth = 64
 	plane.mesh = pm
 	plane.position.y = WATER_Y
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.15, 0.35, 0.55, 0.78)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.roughness = 0.15
-	m.metallic = 0.1
+	var sh := Shader.new()
+	sh.code = WATER_SHADER
+	var m := ShaderMaterial.new()
+	m.shader = sh
 	plane.material_override = m
 	parent.add_child(plane)

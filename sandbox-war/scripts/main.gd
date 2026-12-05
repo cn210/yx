@@ -84,11 +84,24 @@ func _build_environment() -> void:
 	add_child(sun)
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.45, 0.62, 0.82)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.55, 0.62, 0.72)
-	env.ambient_light_energy = 0.7
+	# 渐变天空（程序天空材质，零贴图）+ ACES 色调 + 轻雾
+	var sky := Sky.new()
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.25, 0.46, 0.78)
+	sky_mat.sky_horizon_color = Color(0.72, 0.82, 0.92)
+	sky_mat.ground_bottom_color = Color(0.3, 0.32, 0.3)
+	sky_mat.ground_horizon_color = Color(0.68, 0.74, 0.8)
+	sky_mat.sun_angle_max = 25.0
+	sky.sky_material = sky_mat
+	env.sky = sky
+	env.background_mode = Environment.BG_SKY
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.65
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.adjustment_enabled = true
+	env.adjustment_brightness = 1.02
+	env.adjustment_contrast = 1.05
+	env.adjustment_saturation = 1.12
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.62, 0.72, 0.86)
 	env.fog_density = 0.0016
@@ -149,8 +162,27 @@ func _scatter_vegetation() -> void:
 		rock_xf.append(Transform3D(b2, p2 + Vector3(0, 0.2, 0)))
 	_add_multimesh(CylinderMesh.new(), Color(0.4, 0.28, 0.16), trunk_xf, Vector2(0.16, 1.8))
 	_add_multimesh(CylinderMesh.new(), Color(0.16, 0.38, 0.14), leaf_xf, Vector2(1.5, 3.4)) # 锥形树冠（圆柱顶半径小）
+	# 第二层小树冠（更高更窄，深绿）增加轮廓层次
+	var leaf2_xf: Array[Transform3D] = []
+	for xf in leaf_xf:
+		leaf2_xf.append(Transform3D(xf.basis.scaled(Vector3(0.62, 0.62, 0.62)), xf.origin + Vector3(0, 1.7 * xf.basis.get_scale().y, 0)))
+	_add_multimesh(CylinderMesh.new(), Color(0.11, 0.3, 0.11), leaf2_xf, Vector2(1.5, 3.4))
 	_add_multimesh(BoxMesh.new(), Color(0.5, 0.5, 0.52), rock_xf, Vector2(1.2, 1.0))
-	print("[Scatter] trees=", trunk_xf.size(), " rocks=", rock_xf.size())
+	# 草丛：1200 小锥 MultiMesh 一次绘制，近地表细节
+	var grass_xf: Array[Transform3D] = []
+	var gtries := 0
+	while grass_xf.size() < 1200 and gtries < 4000:
+		gtries += 1
+		var gx := rng.randf_range(-700.0, 700.0)
+		var gz := rng.randf_range(-700.0, 700.0)
+		var gp := Vector3(gx, 0, gz)
+		gp.y = world.ground_height(gp)
+		if gp.y < TerrainWorld.WATER_Y + 0.4:
+			continue
+		var gs := rng.randf_range(0.6, 1.3)
+		grass_xf.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * gs), gp + Vector3(0, 0.3 * gs, 0)))
+	_add_multimesh(CylinderMesh.new(), Color(0.24, 0.44, 0.16), grass_xf, Vector2(0.5, 0.7))
+	print("[Scatter] trees=", trunk_xf.size(), " rocks=", rock_xf.size(), " grass=", grass_xf.size())
 
 func _add_multimesh(mesh: Mesh, color: Color, xforms: Array, top_scale: Vector2) -> void:
 	if xforms.is_empty():
