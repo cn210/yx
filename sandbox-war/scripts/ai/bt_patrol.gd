@@ -9,6 +9,7 @@ func _tick(_delta: float) -> Status:
 	if soldier == null:
 		return FAILURE
 	soldier.ai_intent = "patrol"
+	soldier.ai_ticks += 1
 	var t: float = Time.get_ticks_msec() / 1000.0 + soldier.patrol_seed
 	var anchor: Vector3 = soldier.home + Vector3(sin(t * 0.11) * 16.0, 0, cos(t * 0.09) * 16.0)
 	if soldier.global_position.distance_to(soldier.home) > 60.0:

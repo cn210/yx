@@ -75,6 +75,10 @@ func _try_attach_limbo(s: Soldier) -> void:
 		limbo_used = false
 		return
 	bt_player.set("behavior_tree", _limbo_tree)
+	# 运行时生成节点无 owner，BTPlayer 无法推断 scene root，必须显式给 hint 才会初始化
+	var sr := get_tree().current_scene
+	if sr != null and bt_player.has_method("set_scene_root_hint"):
+		bt_player.call("set_scene_root_hint", sr)
 	s.add_child(bt_player as Node)
 	s.use_limbo = true
 

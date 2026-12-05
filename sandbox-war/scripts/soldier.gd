@@ -27,6 +27,7 @@ var patrol_seed := 0.0
 # LimboAI 行为树写入的意图（use_limbo 时敌军分支读取；否则走内置 FSM）
 var use_limbo := false
 var ai_intent := "patrol"
+var ai_ticks := 0 # BT 任务执行计数（验证行为树真在跑）
 var ai_target_pos := Vector3.ZERO
 var selected := false
 var unit_index := -1

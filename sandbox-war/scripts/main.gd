@@ -522,7 +522,7 @@ func _write_benchmark() -> void:
 		text += "unit_step_avg_ms=%.3f\n" % manager.perf_step_ms
 		text += "sample_player pos=%s state=%s order=%s hp=%.0f\n" % [str(s0.global_position), s0.state, s0.order, s0.hp]
 		if e0:
-			text += "sample_enemy pos=%s state=%s hp=%.0f dist_to_fort=%.1f\n" % [str(e0.global_position), e0.state, e0.hp, e0.global_position.distance_to(strongholds[1].global_position)]
+			text += "sample_enemy pos=%s state=%s hp=%.0f dist_to_fort=%.1f ai=%s home_dist=%.1f\n" % [str(e0.global_position), e0.state, e0.hp, e0.global_position.distance_to(strongholds[1].global_position), e0.ai_intent + "/ticks=" + str(e0.ai_ticks), e0.global_position.distance_to(e0.home)]
 	print(text)
 	var f := FileAccess.open("user://benchmark.txt", FileAccess.WRITE)
 	if f:
