@@ -115,6 +115,16 @@ func _build(kind: String) -> void:
 					_pennants.append(pen)
 			# 石板广场
 			_cyl(10.5, 10.5, 0.08, Vector3(0, 0.04, 0), Color(0.48, 0.46, 0.43))
+			# 木瞭望台（四腿+平台+小顶）
+			for lx in [-0.9, 0.9]:
+				for lz in [-0.9, 0.9]:
+					_box(Vector3(0.22, 6.0, 0.22), Vector3(4.5 + lx, 3.0, -4.5 + lz), wood)
+			_box(Vector3(2.6, 0.25, 2.6), Vector3(4.5, 6.1, -4.5), wood)
+			_cyl(0.05, 1.9, 1.4, Vector3(4.5, 6.9, -4.5), roof)
+			# 粮仓（圆筒+锥顶+横梁纹）
+			_cyl(1.6, 1.7, 2.6, Vector3(-4.2, 1.3, -4.0), Color(0.6, 0.48, 0.3))
+			_cyl(0.05, 2.1, 1.3, Vector3(-4.2, 3.25, -4.0), roof)
+			_box(Vector3(3.3, 0.25, 0.3), Vector3(-4.2, 1.9, -2.55), wood)
 		"tower":
 			_cyl(3.4, 3.8, 0.5, Vector3(0, 0.25, 0), Color(0.48, 0.46, 0.43))
 			_box(Vector3(3.2, 13, 3.2), Vector3(0, 6.5, 0), stone)
@@ -188,6 +198,20 @@ func _build(kind: String) -> void:
 			_box(Vector3(0.18, 1.6, 0.18), Vector3(0.8, 1.4, 0), wood)
 			_box(Vector3(2.0, 0.4, 1.4), Vector3(0, 2.3, 0), roof)
 			_cyl(0.1, 1.1, 1.3, Vector3(6.5, 0.65, -5.0), Color(0.8, 0.68, 0.35))
+			# 市集摊位（双色篷布）
+			for si in 2:
+				var stall := Node3D.new()
+				stall.position = Vector3(5.5 - float(si) * 4.5, 0, 6.0)
+				stall.rotation.y = 0.4 + float(si) * 0.5
+				add_child(stall)
+				for px in [-1.1, 1.1]:
+					for pz in [-0.7, 0.7]:
+						_box(Vector3(0.12, 2.0, 0.12), Vector3(px, 1.0, pz), wood, stall)
+				_box(Vector3(2.6, 0.15, 1.8), Vector3(0, 1.55, 0), Color(0.55, 0.4, 0.25), stall) # 货台
+				var canopy := _box(Vector3(2.9, 0.12, 2.1), Vector3(0, 2.15, 0), Color(0.75, 0.3, 0.25) if si == 0 else Color(0.9, 0.85, 0.75), stall)
+				canopy.rotation.z = 0.09
+				_box(Vector3(0.5, 0.4, 0.5), Vector3(-0.6, 1.85, 0.2), Color(0.7, 0.55, 0.3), stall) # 货箱
+				_box(Vector3(0.45, 0.35, 0.45), Vector3(0.5, 1.82, -0.3), Color(0.5, 0.6, 0.35), stall)
 			for k in 8:
 				var fa := TAU * float(k) / 8.0
 				_box(Vector3(0.16, 1.0, 0.16), Vector3(cos(fa) * 13.0, 0.5, sin(fa) * 13.0), wood)
