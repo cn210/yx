@@ -332,7 +332,8 @@ func _spawn_armies() -> void:
 	# 玩家小队 30：剑10/弓10/枪10（混编）
 	var p0 := player.global_position
 	var weapons: Array[WeaponData] = []
-	for i in 10: weapons.append(WeaponData.make_sword())
+	for i in 6: weapons.append(WeaponData.make_sword())
+	for i in 4: weapons.append(WeaponData.make_spear())
 	for i in 10: weapons.append(WeaponData.make_bow())
 	for i in 10: weapons.append(WeaponData.make_rifle())
 	for i in weapons.size():
@@ -345,10 +346,11 @@ func _spawn_armies() -> void:
 		var h := strongholds[hi]
 		for i in per[hi]:
 			var w: WeaponData
-			match i % 3:
+			match i % 4:
 				0: w = WeaponData.make_sword()
 				1: w = WeaponData.make_bow()
-				_: w = WeaponData.make_rifle()
+				2: w = WeaponData.make_rifle()
+				_: w = WeaponData.make_spear()
 			var a := TAU * float(i) / float(per[hi])
 			var pos := h.global_position + Vector3(cos(a) * (6.0 + float(i % 4) * 2.5), 0, sin(a) * (6.0 + float(i % 4) * 2.5))
 			var elite: bool = (hi == 1 and i % 5 == 0) or (hi == 2 and i < 4) # 堡垒/哨塔精锐守军

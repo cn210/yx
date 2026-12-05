@@ -25,6 +25,13 @@ static func make_sword() -> WeaponData:
 	w.color = Color(0.85, 0.87, 0.9)
 	return w
 
+static func make_spear() -> WeaponData:
+	var w := WeaponData.new()
+	w.id = "spear"; w.kind = Kind.MELEE; w.damage = 18.0; w.range_m = 3.4
+	w.attacks_per_sec = 0.7; w.ballistic = Ballistic.NONE
+	w.color = Color(0.5, 0.36, 0.2)
+	return w
+
 static func make_bow() -> WeaponData:
 	var w := WeaponData.new()
 	w.id = "bow"; w.kind = Kind.BOW; w.damage = 11.0; w.range_m = 46.0

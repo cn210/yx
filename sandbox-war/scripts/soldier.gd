@@ -270,9 +270,28 @@ func _build_visuals() -> void:
 			seg.rotation_degrees.x = sgn * 18.0
 			seg.material_override = _mat(Color(0.4, 0.28, 0.15))
 			_arm_r.add_child(seg)
-	if weapon.kind == WeaponData.Kind.MELEE:
+	if weapon.id == "spear":
+		# 长矛：加长杆身 + 金属矛尖（替换剑形网格）
+		var sm := BoxMesh.new()
+		sm.size = Vector3(0.045, 1.9, 0.045)
+		_weapon_mesh.mesh = sm
+		_weapon_mesh.position = Vector3(0, -0.95, 0.12)
+		_weapon_mesh.material_override = _mat(Color(0.5, 0.36, 0.2))
+		var st := MeshInstance3D.new()
+		var stm := CylinderMesh.new()
+		stm.top_radius = 0.0
+		stm.bottom_radius = 0.04
+		stm.height = 0.3
+		stm.radial_segments = 6
+		st.mesh = stm
+		st.position = Vector3(0, -1.95, 0.12)
+		st.material_override = _mat_metal(Color(0.8, 0.82, 0.86))
+		_arm_r.add_child(st)
+	elif weapon.kind == WeaponData.Kind.MELEE:
 		_weapon_mesh.material_override = _mat_metal(Color(0.78, 0.8, 0.84))
-		var shield := MeshInstance3D.new()
+		var shield: MeshInstance3D = null
+		if weapon.id != "spear":
+			shield = MeshInstance3D.new()
 		shield.mesh = _mesh_shield
 		shield.position = Vector3(-0.1, -0.3, 0.05)
 		shield.material_override = _mat(team_dark)

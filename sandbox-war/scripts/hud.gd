@@ -359,12 +359,17 @@ func _draw() -> void:
 		var ns := 0
 		var nb := 0
 		var nr := 0
+		var nsp := 0
 		for su in selected:
-			match su.weapon.kind:
-				WeaponData.Kind.MELEE: ns += 1
-				WeaponData.Kind.BOW: nb += 1
-				_: nr += 1
-		draw_string(font, Vector2(18, 54), "已选 %d/30（剑%d 弓%d 枪%d） FPS %d" % [selected.size(), ns, nb, nr, Engine.get_frames_per_second()], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.75, 0.85, 1))
+			if su.weapon.id == "spear":
+				nsp += 1
+			elif su.weapon.kind == WeaponData.Kind.MELEE:
+				ns += 1
+			elif su.weapon.kind == WeaponData.Kind.BOW:
+				nb += 1
+			else:
+				nr += 1
+		draw_string(font, Vector2(18, 54), "已选 %d/30（剑%d 矛%d 弓%d 枪%d） FPS %d" % [selected.size(), ns, nsp, nb, nr, Engine.get_frames_per_second()], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.75, 0.85, 1))
 	# 玩家血条
 	draw_rect(Rect2(8, 68, 220, 12), Color(0.3, 0.05, 0.05, 0.9))
 	draw_rect(Rect2(8, 68, 220 * clampf(player.hp / 100.0, 0, 1), 12), Color(0.3, 0.95, 0.4, 0.95))
