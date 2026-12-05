@@ -4,17 +4,17 @@ Godot Engine v4.7.3.rc.custom_build.c230cbeb6 (2026-11-18 12:22:28 UTC) - https:
 [LimboAI] behavior tree built: true
 [BENCH] start units=100 native_unitcore=true terrain3d=true
 [SOAK] start
-[SOAK] t=0s alive P=30 E=70 deaths=0 dmg=245 | 河畔村庄=1 中央堡垒=1 北山哨塔=1 东原村庄=1 
-[SOAK] t=10s alive P=25 E=48 deaths=27 dmg=4010 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=20s alive P=25 E=48 deaths=27 dmg=4010 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=30s alive P=25 E=48 deaths=27 dmg=4010 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=40s alive P=25 E=48 deaths=27 dmg=4010 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=50s alive P=28 E=60 deaths=27 dmg=4010 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=60s alive P=28 E=60 deaths=27 dmg=4010 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=70s alive P=25 E=46 deaths=44 dmg=6137 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=80s alive P=11 E=35 deaths=69 dmg=8741 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=90s alive P=3 E=35 deaths=95 dmg=11460 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=100s alive P=12 E=34 deaths=99 dmg=11801 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 
-[SOAK] t=110s alive P=12 E=34 deaths=99 dmg=11801 | 河畔村庄=1 中央堡垒=1 北山哨塔=1 东原村庄=1 
-[SOAK] t=120s alive P=12 E=34 deaths=99 dmg=11801 | 河畔村庄=1 中央堡垒=1 北山哨塔=1 东原村庄=1 
-[SOAK] done deaths=99
+[SOAK] t=0s alive P=30 E=70 deaths=0 dmg=180 | 河畔村庄=1 中央堡垒=1 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=10s alive P=25 E=51 deaths=24 dmg=3624 | 河畔村庄=1 中央堡垒=1 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=20s alive P=25 E=51 deaths=24 dmg=3624 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=30s alive P=25 E=50 deaths=25 dmg=3846 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=40s alive P=25 E=45 deaths=30 dmg=4509 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=50s alive P=28 E=61 deaths=30 dmg=4509 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=60s alive P=28 E=61 deaths=30 dmg=4509 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=70s alive P=28 E=52 deaths=39 dmg=5654 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=80s alive P=20 E=45 deaths=54 dmg=7667 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=90s alive P=3 E=33 deaths=83 dmg=10688 | 河畔村庄=1 中央堡垒=0 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=100s alive P=0 E=49 deaths=93 dmg=11659 | 河畔村庄=1 中央堡垒=1 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=110s alive P=12 E=49 deaths=93 dmg=11659 | 河畔村庄=1 中央堡垒=1 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] t=120s alive P=12 E=49 deaths=93 dmg=11659 | 河畔村庄=1 中央堡垒=1 北山哨塔=1 东原村庄=1 湖畔哨所=1 
+[SOAK] done deaths=93

@@ -28,6 +28,7 @@ var _end_shown := false
 var _end_check_t := 0.0
 var _wave_t := 45.0
 var _wave_count := 0
+var _kill_milestone := 10
 var sound: SoundBank
 var _sync_t := 0.0
 
@@ -422,6 +423,9 @@ func _process(delta: float) -> void:
 		_wave_count += 1
 		_reinforce()
 		_enemy_assault()
+	if manager.kills[0] >= _kill_milestone:
+		hud.show_message("战况：我方击杀达 %d！" % _kill_milestone)
+		_kill_milestone += 15
 	_end_check_t += delta
 	if not _end_shown and _end_check_t >= 1.0:
 		_end_check_t = 0.0
