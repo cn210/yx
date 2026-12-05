@@ -26,13 +26,40 @@ func _box(size: Vector3, pos: Vector3, color: Color, parent: Node3D = null) -> M
 	bm.size = size
 	mi.mesh = bm
 	mi.position = pos
+	mi.material_override = _mat(color)
+	parent.add_child(mi)
+	return mi
+
+static var _mat_cache := {}
+
+static func _mat(color: Color) -> StandardMaterial3D:
+	if _mat_cache.has(color):
+		return _mat_cache[color]
 	var m := StandardMaterial3D.new()
 	m.albedo_color = color
-	mi.material_override = m
+	m.roughness = 0.95
+	_mat_cache[color] = m
+	return m
+
+func _cyl(top_r: float, bot_r: float, h: float, pos: Vector3, color: Color, parent: Node3D = null) -> MeshInstance3D:
+	if parent == null:
+		parent = self
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = top_r
+	cm.bottom_radius = bot_r
+	cm.height = h
+	cm.radial_segments = 12
+	mi.mesh = cm
+	mi.position = pos
+	mi.material_override = _mat(color)
 	parent.add_child(mi)
 	return mi
 
 func _build(kind: String) -> void:
+	_flag_mat = StandardMaterial3D.new()
+	_flag_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_flag_mat.albedo_color = Color(0.95, 0.35, 0.3)
 	var stone := Color(0.55, 0.53, 0.5)
 	var wood := Color(0.45, 0.32, 0.18)
 	var roof := Color(0.6, 0.25, 0.15)
@@ -62,9 +89,40 @@ func _build(kind: String) -> void:
 					add_child(cone)
 			_box(Vector3(6, 4, 6), Vector3(0, 2, 0), wood)
 			_box(Vector3(7.5, 0.6, 7.5), Vector3(0, 4.3, 0), roof)
+			# 城墙垛口（四面等距小石块）
+			for k in 7:
+				var off := -6.0 + float(k) * 2.0
+				_box(Vector3(0.9, 0.7, 0.5), Vector3(off, 5.35, -7.3), stone)
+				_box(Vector3(0.9, 0.7, 0.5), Vector3(off, 5.35, 7.3), stone)
+				_box(Vector3(0.5, 0.7, 0.9), Vector3(-7.3, 5.35, off), stone)
+				_box(Vector3(0.5, 0.7, 0.9), Vector3(7.3, 5.35, off), stone)
+			# 城门双扇木门（半开）
+			var dl := _box(Vector3(1.6, 3.4, 0.18), Vector3(-1.5, 1.7, 7.6), wood)
+			dl.rotation.y = 0.5
+			var dr := _box(Vector3(1.6, 3.4, 0.18), Vector3(1.5, 1.7, 7.6), wood)
+			dr.rotation.y = -0.5
+			# 角楼三角旗（与主旗共材质，随归属变色）
+			for cx in [-7.0, 7.0]:
+				for cz in [-7.0, 7.0]:
+					var pen := MeshInstance3D.new()
+					var pm := BoxMesh.new()
+					pm.size = Vector3(0.9, 0.5, 0.04)
+					pen.mesh = pm
+					pen.position = Vector3(cx + 0.45, 12.2, cz)
+					pen.material_override = _flag_mat
+					add_child(pen)
+			# 石板广场
+			_cyl(10.5, 10.5, 0.08, Vector3(0, 0.04, 0), Color(0.48, 0.46, 0.43))
 		"tower":
+			_cyl(3.4, 3.8, 0.5, Vector3(0, 0.25, 0), Color(0.48, 0.46, 0.43))
 			_box(Vector3(3.2, 13, 3.2), Vector3(0, 6.5, 0), stone)
+			_box(Vector3(0.5, 1.6, 0.15), Vector3(0, 9.5, 1.62), Color(0.12, 0.1, 0.1)) # 射箭窗
+			_box(Vector3(0.5, 1.6, 0.15), Vector3(0, 6.0, 1.62), Color(0.12, 0.1, 0.1))
 			_box(Vector3(4.6, 0.7, 4.6), Vector3(0, 13.3, 0), wood)
+			for k in 5:
+				var off2 := -2.0 + float(k) * 1.0
+				_box(Vector3(0.55, 0.6, 0.4), Vector3(off2, 13.95, -2.1), stone)
+				_box(Vector3(0.55, 0.6, 0.4), Vector3(off2, 13.95, 2.1), stone)
 			_box(Vector3(5.2, 1.8, 5.2), Vector3(0, 14.5, 0), roof)
 		_: # village
 			for i in 5:
@@ -76,9 +134,15 @@ func _build(kind: String) -> void:
 				h.rotation.y = a
 				add_child(h)
 				_box(Vector3(4, 2.6, 3.4), Vector3(0, 1.3, 0), Color(0.75, 0.68, 0.55), h)
-				_box(Vector3(4.8, 0.5, 4.2), Vector3(0, 2.9, 0), roof, h)
+				# 双坡屋顶（两片斜板 + 屋脊）
+				var rl := _box(Vector3(2.9, 0.22, 4.4), Vector3(-1.05, 3.35, 0), roof, h)
+				rl.rotation.z = 0.62
+				var rr := _box(Vector3(2.9, 0.22, 4.4), Vector3(1.05, 3.35, 0), roof, h)
+				rr.rotation.z = -0.62
+				_box(Vector3(0.3, 0.25, 4.4), Vector3(0, 3.95, 0), wood, h)
 				_box(Vector3(0.5, 1.1, 0.5), Vector3(1.2, 3.4, 0.8), stone, h) # 烟囱
 				_box(Vector3(0.9, 1.4, 0.1), Vector3(0, 0.9, 1.75), wood, h) # 门
+				_box(Vector3(0.7, 0.7, 0.08), Vector3(-1.1, 1.5, 1.72), Color(0.95, 0.8, 0.5), h) # 亮窗
 			# 中央水井
 			var well := MeshInstance3D.new()
 			var wm := CylinderMesh.new()
@@ -91,6 +155,14 @@ func _build(kind: String) -> void:
 			wmat.albedo_color = stone
 			well.material_override = wmat
 			add_child(well)
+			# 井架 + 干草堆 + 外围栅栏段
+			_box(Vector3(0.18, 1.6, 0.18), Vector3(-0.8, 1.4, 0), wood)
+			_box(Vector3(0.18, 1.6, 0.18), Vector3(0.8, 1.4, 0), wood)
+			_box(Vector3(2.0, 0.4, 1.4), Vector3(0, 2.3, 0), roof)
+			_cyl(0.1, 1.1, 1.3, Vector3(6.5, 0.65, -5.0), Color(0.8, 0.68, 0.35))
+			for k in 8:
+				var fa := TAU * float(k) / 8.0
+				_box(Vector3(0.16, 1.0, 0.16), Vector3(cos(fa) * 13.0, 0.5, sin(fa) * 13.0), wood)
 	# 占领圈：贴地薄 disc，颜色随归属，争夺时加亮（纯几何，无贴图）
 	var ring := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
@@ -119,9 +191,6 @@ func _build(kind: String) -> void:
 	fb.size = Vector3(1.9, 1.1, 0.05)
 	_flag.mesh = fb
 	_flag.position = Vector3(1.0, 7.3, 0)
-	_flag_mat = StandardMaterial3D.new()
-	_flag_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_flag_mat.albedo_color = Color(0.95, 0.35, 0.3)
 	_flag.material_override = _flag_mat
 	add_child(_flag)
 
