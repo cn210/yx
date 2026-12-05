@@ -1,17 +1,17 @@
 sandbox-war benchmark
-units=73
-avg_fps=143.65
+units=72
+avg_fps=143.58
 p99_frame_ms=6.94
-frames=2873
+frames=2872
 unitcore_native=true
 terrain3d=true
 limbo_available=true
 renderer=mobile
-player_alive=25
+player_alive=24
 enemy_alive=48
-deaths=27
+deaths=28
 limbo_driven=true
 
-total_damage=3638unit_step_avg_ms=0.032
-sample_player pos=(30.837, 15.40146, -1.852222) state=MOVE order=charge hp=35
-sample_enemy pos=(-174.9922, 3.665185, 77.64977) state=PATROL hp=100 dist_to_fort=220.2 ai=patrol/ticks=1200 home_dist=220.2
+total_damage=3941unit_step_avg_ms=0.033
+sample_player pos=(29.22768, 15.27926, -1.905677) state=MOVE order=charge hp=100
+sample_enemy pos=(-174.9796, 3.663393, 77.6442) state=PATROL hp=100 dist_to_fort=220.2 ai=patrol/ticks=1200 home_dist=220.2

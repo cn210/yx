@@ -427,6 +427,11 @@ func _process(delta: float) -> void:
 		if strongholds[i].tick(delta, manager):
 			hud.strongholds[i]["owner"] = strongholds[i].owner_faction
 			hud.show_message("据点易主：%s" % strongholds[i].display_name)
+			# 夺点犒赏：新占领方圈内士兵补满状态
+			for s in manager.soldiers:
+				if not s.is_dead() and s.faction == strongholds[i].owner_faction \
+						and s.global_position.distance_to(strongholds[i].global_position) <= strongholds[i].radius:
+					s.hp = s.max_hp
 	if _bench:
 		_bench_tick(delta)
 	if _soak:
