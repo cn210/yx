@@ -12,6 +12,7 @@ var contest_frac := 0.0 # 0..1 夺点进度
 var _flag_mat: StandardMaterial3D
 var _ring_mat: StandardMaterial3D
 var _flag: MeshInstance3D
+var _pennants: Array[MeshInstance3D] = []
 
 func setup(p_name: String, pos: Vector3, world: TerrainWorld, kind: String) -> void:
 	display_name = p_name
@@ -111,6 +112,7 @@ func _build(kind: String) -> void:
 					pen.position = Vector3(cx + 0.45, 12.2, cz)
 					pen.material_override = _flag_mat
 					add_child(pen)
+					_pennants.append(pen)
 			# 石板广场
 			_cyl(10.5, 10.5, 0.08, Vector3(0, 0.04, 0), Color(0.48, 0.46, 0.43))
 		"tower":
@@ -226,6 +228,8 @@ func tick(delta: float, manager: UnitManager) -> bool:
 		var t := Time.get_ticks_msec() / 1000.0
 		_flag.rotation.y = sin(t * 2.2 + global_position.x) * 0.28
 		_flag.position.y = 7.3 + sin(t * 3.1 + global_position.z) * 0.06
+		for pi in _pennants.size():
+			_pennants[pi].rotation.y = sin(t * 2.6 + float(pi) * 1.7 + global_position.x) * 0.35
 	var mine := 0
 	var theirs := 0
 	for s in manager.soldiers:
