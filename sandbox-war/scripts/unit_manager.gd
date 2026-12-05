@@ -38,11 +38,11 @@ func setup(p_world: TerrainWorld, p_pool: ProjectilePool, p_player: Node3D) -> v
 		pool.world = p_world
 		pool.soldiers_root = self
 
-func spawn_soldier(faction: int, weapon: WeaponData, pos: Vector3) -> Soldier:
+func spawn_soldier(faction: int, weapon: WeaponData, pos: Vector3, elite: bool = false) -> Soldier:
 	var s := Soldier.new()
 	add_child(s)
 	pos.y = world.ground_height(pos)
-	s.setup(world, self, faction, weapon, pos, soldiers.size())
+	s.setup(world, self, faction, weapon, pos, soldiers.size(), elite)
 	soldiers.append(s)
 	_squad_dirty = true
 	_try_attach_limbo(s)

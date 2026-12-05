@@ -351,7 +351,8 @@ func _spawn_armies() -> void:
 				_: w = WeaponData.make_rifle()
 			var a := TAU * float(i) / float(per[hi])
 			var pos := h.global_position + Vector3(cos(a) * (6.0 + float(i % 4) * 2.5), 0, sin(a) * (6.0 + float(i % 4) * 2.5))
-			manager.spawn_soldier(Soldier.FACTION_ENEMY, w, pos)
+			var elite := (hi == 1 and i % 5 == 0) or (hi == 2 and i < 4) # 堡垒/哨塔精锐守军
+			manager.spawn_soldier(Soldier.FACTION_ENEMY, w, pos, elite)
 	# 压力模式：额外 200 敌军（总 300 人）测 UnitCore 扩展性
 	if _stress:
 		for k in 200:

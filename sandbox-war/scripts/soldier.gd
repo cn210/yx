@@ -45,6 +45,8 @@ var _arm_l: Node3D
 var _arm_r: Node3D
 var _pulse := 0.0
 var _fall := -1.0 # 死亡倒地进度（-1 未死）
+var elite := false
+var _base_scale := 1.0
 var last_attacker_faction := -1
 var _weapon_mesh: MeshInstance3D
 var _bar_bg: MeshInstance3D
@@ -144,7 +146,14 @@ static func _mat_metal(color: Color) -> StandardMaterial3D:
 	_metal_cache[color] = m
 	return m
 
-func setup(p_world: TerrainWorld, p_manager: Node, p_faction: int, p_weapon: WeaponData, pos: Vector3, p_index: int) -> void:
+func setup(p_world: TerrainWorld, p_manager: Node, p_faction: int, p_weapon: WeaponData, pos: Vector3, p_index: int, p_elite: bool = false) -> void:
+	elite = p_elite
+	if elite:
+		max_hp = 170.0
+		hp = 170.0
+		_base_scale = 1.1
+		scale = Vector3.ONE * _base_scale
+		p_weapon.damage *= 1.25
 	_world = p_world
 	_manager = p_manager
 	faction = p_faction
@@ -234,7 +243,7 @@ func _build_visuals() -> void:
 	cm.size = Vector3(0.05, 0.12, 0.34)
 	crest.mesh = cm
 	crest.position.y = 1.88
-	crest.material_override = _mat(team)
+	crest.material_override = _mat_metal(Color(0.9, 0.72, 0.25)) if elite else _mat(team)
 	add_child(crest)
 	# 武器挂右臂末端
 	_weapon_mesh = MeshInstance3D.new()
@@ -479,10 +488,10 @@ func post_step(delta: float, moved: float) -> void:
 	# 受击脉冲（缩放反馈，替代逐人材质闪烁）
 	if _pulse > 0.0:
 		_pulse = maxf(_pulse - delta * 5.0, 0.0)
-		var sc := 1.0 + 0.08 * _pulse
+		var sc := _base_scale * (1.0 + 0.08 * _pulse)
 		scale = Vector3(sc, sc, sc)
-	elif scale != Vector3.ONE:
-		scale = Vector3.ONE
+	elif scale != Vector3.ONE * _base_scale:
+		scale = Vector3.ONE * _base_scale
 	_ring.visible = selected
 	var frac := clampf(hp / max_hp, 0.0, 1.0)
 	_bar_fg.scale.x = maxf(frac, 0.001)
