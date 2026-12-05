@@ -35,9 +35,15 @@ func _tone(freq: float, dur: float, vol: float) -> AudioStreamWAV:
 	w.data = data
 	return w
 
+var _last_play := {}
+
 func play(kind: String, vol_db: float = -12.0) -> void:
 	if not _streams.has(kind):
 		return
+	var now := Time.get_ticks_msec()
+	if int(_last_play.get(kind, -1000)) > now - 60: # 同类音效 60ms 节流防爆音
+		return
+	_last_play[kind] = now
 	var p := _players[_idx]
 	_idx = (_idx + 1) % _players.size()
 	p.stream = _streams[kind]

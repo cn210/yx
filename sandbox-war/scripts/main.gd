@@ -63,6 +63,7 @@ func _ready() -> void:
 	sound = SoundBank.new()
 	add_child(sound)
 	manager.soldier_died.connect(func(_s): sound.play("die", -18.0))
+	manager.soldier_damaged.connect(func(_s, _d): sound.play("hit", -22.0))
 	player.player_shot.connect(func(): sound.play("shoot", -14.0))
 	_spawn_armies()
 	hud = HUD.new()

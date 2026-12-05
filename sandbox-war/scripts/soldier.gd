@@ -175,7 +175,8 @@ func _limb(parent: Node3D, x: float, y: float, color: Color) -> Node3D:
 
 func _build_visuals() -> void:
 	_shared_meshes()
-	var team := Color(0.25, 0.5, 1.0) if faction == FACTION_PLAYER else Color(0.9, 0.3, 0.25)
+	var team_base := Color(0.25, 0.5, 1.0) if faction == FACTION_PLAYER else Color(0.9, 0.3, 0.25)
+	var team := team_base.lightened([0.0, 0.07, -0.07][unit_index % 3]) # 个体色差，打破克隆感
 	var team_dark := team.darkened(0.35)
 	var pants := Color(0.23, 0.2, 0.18)
 	# 脚下接触阴影（贴地黑 disc，解决悬浮感）
@@ -317,6 +318,16 @@ func _build_visuals() -> void:
 	_ring.material_override = _mat(Color(0.4, 1.0, 0.5, 0.85))
 	_ring.visible = false
 	add_child(_ring)
+
+static var _cam_cache: Camera3D = null
+static var _cam_frame := -1
+
+func _cached_camera() -> Camera3D:
+	var f := Engine.get_process_frames()
+	if _cam_frame != f:
+		_cam_frame = f
+		_cam_cache = get_viewport().get_camera_3d() if is_inside_tree() else null
+	return _cam_cache
 
 func is_dead() -> bool:
 	return hp <= 0.0
@@ -476,7 +487,7 @@ func post_step(delta: float, moved: float) -> void:
 	_bar_fg.scale.x = maxf(frac, 0.001)
 	_bar_fg.position.x = -(1.0 - frac) * 0.45
 	# 血条恒朝相机；远距 LOD：>130m 不摆肢体、满血隐藏血条（post_step 开头已算摆动则跳过）
-	var cam := get_viewport().get_camera_3d()
+	var cam := _cached_camera()
 	if cam:
 		var cam_dist := cam.global_position.distance_to(global_position)
 		if cam_dist > 130.0:
