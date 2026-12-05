@@ -180,7 +180,7 @@ func spawn_arrow(from_s: Soldier, t: Soldier) -> void:
 	var tof := clampf(dist / maxf(speed, 1.0), 0.2, 2.5)
 	var vel := flat / tof
 	vel.y = (to.y - from.y + 0.5 * 9.8 * tof * tof) / tof
-	pool.fire_arrow(from, vel, from_s.weapon.damage, from_s.faction)
+	pool.fire_arrow(from, vel, from_s.weapon.damage, from_s.faction, from_s.weapon.pierce)
 
 func spawn_tracer(from: Vector3, to: Vector3, _color: Color) -> void:
 	if pool:

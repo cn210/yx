@@ -13,6 +13,7 @@ class Arrow:
 	var vel := Vector3.ZERO
 	var damage := 0.0
 	var faction := 0
+	var pierce := false
 	var life := 0.0
 
 var arrows: Array[Arrow] = []
@@ -65,7 +66,7 @@ func _ready() -> void:
 	_tracer_mat.albedo_color = Color(1.0, 0.85, 0.5, 0.7)
 	_tracer_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 
-func fire_arrow(from: Vector3, vel: Vector3, damage: float, faction: int) -> void:
+func fire_arrow(from: Vector3, vel: Vector3, damage: float, faction: int, pierce: bool = false) -> void:
 	for a in arrows:
 		if not a.active:
 			a.active = true
@@ -73,6 +74,7 @@ func fire_arrow(from: Vector3, vel: Vector3, damage: float, faction: int) -> voi
 			a.vel = vel
 			a.damage = damage
 			a.faction = faction
+			a.pierce = pierce
 			a.life = 4.0
 			a.mesh.visible = true
 			a.mesh.global_position = from
@@ -110,7 +112,7 @@ func _physics_process(delta: float) -> void:
 		if not hit and soldiers_root != null and soldiers_root.has_method("soldier_at"):
 			var s = soldiers_root.soldier_at(a.pos, a.faction, 0.85)
 			if s != null:
-				s.take_damage(a.damage, a.faction)
+				s.take_damage(a.damage, a.faction, a.pierce)
 				hit = true
 		if hit:
 			a.active = false

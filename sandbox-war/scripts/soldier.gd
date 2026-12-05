@@ -46,6 +46,10 @@ var _arm_r: Node3D
 var _pulse := 0.0
 var _fall := -1.0 # 死亡倒地进度（-1 未死）
 var elite := false
+var armor := 0.0 # 平甲减伤（精锐 3），被 pierce 武器无视
+var mounted := false # 骑兵（weapon.id == "lance" 时坐骑建模/高速）
+var _horse_legs: Array[Node3D] = []
+var _horse_body: MeshInstance3D = null
 var _base_scale := 1.0
 var last_attacker_faction := -1
 var _weapon_mesh: MeshInstance3D
@@ -148,7 +152,13 @@ static func _mat_metal(color: Color) -> StandardMaterial3D:
 
 func setup(p_world: TerrainWorld, p_manager: Node, p_faction: int, p_weapon: WeaponData, pos: Vector3, p_index: int, p_elite: bool = false) -> void:
 	elite = p_elite
+	mounted = (p_weapon.id == "lance")
+	if mounted:
+		max_hp = 140.0
+		hp = 140.0
+		speed = 7.8
 	if elite:
+		armor = 3.0
 		max_hp = 170.0
 		hp = 170.0
 		_base_scale = 1.1
@@ -182,6 +192,98 @@ func _limb(parent: Node3D, x: float, y: float, color: Color) -> Node3D:
 	parent.add_child(pivot)
 	return pivot
 
+## 骑兵建模：马（体/颈/头/四腿枢轴/尾）+ 鞍 + 骑手上身（复用 _body/_arm_r/_head 供动画与武器挂载）
+func _build_horse(team: Color, team_dark: Color) -> void:
+	var coat := _mat(Color(0.42, 0.3, 0.2))
+	var dark := _mat(Color(0.25, 0.18, 0.12))
+	_horse_body = MeshInstance3D.new()
+	var hbm := BoxMesh.new()
+	hbm.size = Vector3(0.66, 0.66, 1.75)
+	_horse_body.mesh = hbm
+	_horse_body.position = Vector3(0, 1.08, 0)
+	_horse_body.material_override = coat
+	add_child(_horse_body)
+	var neck := MeshInstance3D.new()
+	var nm := BoxMesh.new()
+	nm.size = Vector3(0.3, 0.85, 0.42)
+	neck.mesh = nm
+	neck.position = Vector3(0, 1.55, 0.95)
+	neck.rotation.x = -0.7
+	neck.material_override = coat
+	add_child(neck)
+	var mhead := MeshInstance3D.new()
+	var mm2 := BoxMesh.new()
+	mm2.size = Vector3(0.26, 0.32, 0.62)
+	mhead.mesh = mm2
+	mhead.position = Vector3(0, 1.95, 1.25)
+	mhead.rotation.x = 0.5
+	mhead.material_override = coat
+	add_child(mhead)
+	for ex in [-0.09, 0.09]: # 双耳
+		var ear := MeshInstance3D.new()
+		var em := BoxMesh.new()
+		em.size = Vector3(0.07, 0.18, 0.07)
+		ear.mesh = em
+		ear.position = Vector3(ex, 2.18, 1.05)
+		ear.material_override = dark
+		add_child(ear)
+	var tail := MeshInstance3D.new()
+	var tm := BoxMesh.new()
+	tm.size = Vector3(0.12, 0.8, 0.12)
+	tail.mesh = tm
+	tail.position = Vector3(0, 1.15, -0.95)
+	tail.rotation.x = 0.5
+	tail.material_override = dark
+	add_child(tail)
+	_horse_legs.clear()
+	for lx in [-0.22, 0.22]:
+		for lz in [0.62, -0.62]:
+			var pivot := Node3D.new()
+			pivot.position = Vector3(lx, 0.92, lz)
+			var leg := MeshInstance3D.new()
+			var lm := BoxMesh.new()
+			lm.size = Vector3(0.13, 0.92, 0.13)
+			leg.mesh = lm
+			leg.position = Vector3(0, -0.44, 0)
+			leg.material_override = coat if lz > 0.0 else dark
+			pivot.add_child(leg)
+			add_child(pivot)
+			_horse_legs.append(pivot)
+	# 鞍（队色）+ 骑手：腿静态跨鞍、躯干/臂/头复用人形件并整体抬高
+	var saddle := MeshInstance3D.new()
+	var sm := BoxMesh.new()
+	sm.size = Vector3(0.6, 0.14, 0.7)
+	saddle.mesh = sm
+	saddle.position = Vector3(0, 1.47, -0.05)
+	saddle.material_override = _mat(team)
+	add_child(saddle)
+	for lx in [-0.3, 0.3]:
+		var rleg := MeshInstance3D.new()
+		var rm := BoxMesh.new()
+		rm.size = Vector3(0.14, 0.62, 0.14)
+		rleg.mesh = rm
+		rleg.position = Vector3(lx, 1.25, 0.12)
+		rleg.rotation.x = -0.5
+		rleg.material_override = _mat(Color(0.23, 0.2, 0.18))
+		add_child(rleg)
+	_body = MeshInstance3D.new()
+	_body.mesh = _mesh_torso
+	_body.position.y = 1.98
+	_body.material_override = _mat(team)
+	add_child(_body)
+	_arm_l = _limb(self, -0.34, 2.22, team_dark)
+	_arm_r = _limb(self, 0.34, 2.22, team_dark)
+	_head = MeshInstance3D.new()
+	_head.mesh = _mesh_head
+	_head.position.y = 2.5
+	_head.material_override = _mat(Color(0.92, 0.78, 0.65))
+	add_child(_head)
+	var helm := MeshInstance3D.new()
+	helm.mesh = _mesh_helm_top
+	helm.position.y = 2.64
+	helm.material_override = _mat_metal(Color(0.62, 0.64, 0.68))
+	add_child(helm)
+
 func _build_visuals() -> void:
 	_shared_meshes()
 	var team_base := Color(0.25, 0.5, 1.0) if faction == FACTION_PLAYER else Color(0.9, 0.3, 0.25)
@@ -193,58 +295,64 @@ func _build_visuals() -> void:
 	blob.mesh = _mesh_blob
 	blob.position.y = 0.03
 	blob.material_override = _mat(Color(0, 0, 0, 0.32))
+	if mounted:
+		blob.scale = Vector3(1.7, 1.0, 1.7)
 	add_child(blob)
+	if mounted:
+		_build_horse(team, team_dark)
 	# 双腿（枢轴摆动）
-	_leg_l = _limb(self, -0.13, 0.74, pants)
-	_leg_r = _limb(self, 0.13, 0.74, pants)
-	# 躯干
-	_body = MeshInstance3D.new()
-	_body.mesh = _mesh_torso
-	_body.position.y = 1.06
-	_body.material_override = _mat(team)
-	add_child(_body)
-	# 胸甲（剑士金属/远程皮革）+ 腰带
-	var chest := MeshInstance3D.new()
-	chest.mesh = _mesh_chest
-	chest.position = Vector3(0, 1.12, 0.16)
-	if weapon.kind == WeaponData.Kind.MELEE:
-		chest.material_override = _mat_metal(Color(0.58, 0.6, 0.64))
-	else:
-		chest.material_override = _mat(Color(0.35, 0.25, 0.16))
-	add_child(chest)
-	var belt := MeshInstance3D.new()
-	var bm2 := BoxMesh.new()
-	bm2.size = Vector3(0.54, 0.09, 0.32)
-	belt.mesh = bm2
-	belt.position.y = 0.78
-	belt.material_override = _mat(Color(0.25, 0.18, 0.12))
-	add_child(belt)
-	# 双臂（右臂持武器）
-	_arm_l = _limb(self, -0.34, 1.3, team_dark)
-	_arm_r = _limb(self, 0.34, 1.3, team_dark)
-	# 头 + 头盔
-	_head = MeshInstance3D.new()
-	_head.mesh = _mesh_head
-	_head.position.y = 1.58
-	_head.material_override = _mat(Color(0.92, 0.78, 0.65))
-	add_child(_head)
-	var helm := MeshInstance3D.new()
-	helm.mesh = _mesh_helm_top
-	helm.position.y = 1.72
-	helm.material_override = _mat_metal(Color(0.62, 0.64, 0.68))
-	add_child(helm)
-	var brim := MeshInstance3D.new()
-	brim.mesh = _mesh_brim
-	brim.position.y = 1.615
-	brim.material_override = _mat_metal(Color(0.5, 0.52, 0.56))
-	add_child(brim)
-	var crest := MeshInstance3D.new()
-	var cm := BoxMesh.new()
-	cm.size = Vector3(0.05, 0.12, 0.34)
-	crest.mesh = cm
-	crest.position.y = 1.88
-	crest.material_override = _mat_metal(Color(0.9, 0.72, 0.25)) if elite else _mat(team)
-	add_child(crest)
+	if not mounted:
+		_leg_l = _limb(self, -0.13, 0.74, pants)
+		_leg_r = _limb(self, 0.13, 0.74, pants)
+	if not mounted:
+		# 躯干
+		_body = MeshInstance3D.new()
+		_body.mesh = _mesh_torso
+		_body.position.y = 1.06
+		_body.material_override = _mat(team)
+		add_child(_body)
+		# 胸甲（剑士金属/远程皮革）+ 腰带
+		var chest := MeshInstance3D.new()
+		chest.mesh = _mesh_chest
+		chest.position = Vector3(0, 1.12, 0.16)
+		if weapon.kind == WeaponData.Kind.MELEE:
+			chest.material_override = _mat_metal(Color(0.58, 0.6, 0.64))
+		else:
+			chest.material_override = _mat(Color(0.35, 0.25, 0.16))
+		add_child(chest)
+		var belt := MeshInstance3D.new()
+		var bm2 := BoxMesh.new()
+		bm2.size = Vector3(0.54, 0.09, 0.32)
+		belt.mesh = bm2
+		belt.position.y = 0.78
+		belt.material_override = _mat(Color(0.25, 0.18, 0.12))
+		add_child(belt)
+		# 双臂（右臂持武器）
+		_arm_l = _limb(self, -0.34, 1.3, team_dark)
+		_arm_r = _limb(self, 0.34, 1.3, team_dark)
+		# 头 + 头盔
+		_head = MeshInstance3D.new()
+		_head.mesh = _mesh_head
+		_head.position.y = 1.58
+		_head.material_override = _mat(Color(0.92, 0.78, 0.65))
+		add_child(_head)
+		var helm := MeshInstance3D.new()
+		helm.mesh = _mesh_helm_top
+		helm.position.y = 1.72
+		helm.material_override = _mat_metal(Color(0.62, 0.64, 0.68))
+		add_child(helm)
+		var brim := MeshInstance3D.new()
+		brim.mesh = _mesh_brim
+		brim.position.y = 1.615
+		brim.material_override = _mat_metal(Color(0.5, 0.52, 0.56))
+		add_child(brim)
+		var crest := MeshInstance3D.new()
+		var cm := BoxMesh.new()
+		cm.size = Vector3(0.05, 0.12, 0.34)
+		crest.mesh = cm
+		crest.position.y = 1.88
+		crest.material_override = _mat_metal(Color(0.9, 0.72, 0.25)) if elite else _mat(team)
+		add_child(crest)
 	# 武器挂右臂末端
 	_weapon_mesh = MeshInstance3D.new()
 	_weapon_mesh.mesh = _mesh_weapons[weapon.kind]
@@ -259,6 +367,17 @@ func _build_visuals() -> void:
 		barrel.position = Vector3(0, -0.48, 0.45)
 		barrel.material_override = _mat_metal(Color(0.25, 0.25, 0.28))
 		_arm_r.add_child(barrel)
+	elif weapon.id == "crossbow":
+		# 弩：横置弩臂 + 短弩身
+		_weapon_mesh.rotation_degrees.z = 90.0
+		_weapon_mesh.material_override = _mat(Color(0.35, 0.25, 0.15))
+		var stock := MeshInstance3D.new()
+		var stm := BoxMesh.new()
+		stm.size = Vector3(0.07, 0.09, 0.62)
+		stock.mesh = stm
+		stock.position = Vector3(0, -0.48, 0.3)
+		stock.material_override = _mat(Color(0.4, 0.28, 0.15))
+		_arm_r.add_child(stock)
 	elif weapon.kind == WeaponData.Kind.BOW:
 		_weapon_mesh.material_override = _mat(Color(0.4, 0.28, 0.15))
 		for sgn in [-1.0, 1.0]:
@@ -270,12 +389,12 @@ func _build_visuals() -> void:
 			seg.rotation_degrees.x = sgn * 18.0
 			seg.material_override = _mat(Color(0.4, 0.28, 0.15))
 			_arm_r.add_child(seg)
-	if weapon.id == "spear":
-		# 长矛：加长杆身 + 金属矛尖（替换剑形网格）
+	if weapon.id == "spear" or weapon.id == "lance":
+		# 长矛/骑枪：加长杆身 + 金属矛尖（替换剑形网格）
 		var sm := BoxMesh.new()
-		sm.size = Vector3(0.045, 1.9, 0.045)
+		sm.size = Vector3(0.045, 2.6 if weapon.id == "lance" else 1.9, 0.045)
 		_weapon_mesh.mesh = sm
-		_weapon_mesh.position = Vector3(0, -0.95, 0.12)
+		_weapon_mesh.position = Vector3(0, -1.3 if weapon.id == "lance" else -0.95, 0.12)
 		_weapon_mesh.material_override = _mat(Color(0.5, 0.36, 0.2))
 		var st := MeshInstance3D.new()
 		var stm := CylinderMesh.new()
@@ -284,7 +403,7 @@ func _build_visuals() -> void:
 		stm.height = 0.3
 		stm.radial_segments = 6
 		st.mesh = stm
-		st.position = Vector3(0, -1.95, 0.12)
+		st.position = Vector3(0, -2.65 if weapon.id == "lance" else -1.95, 0.12)
 		st.material_override = _mat_metal(Color(0.8, 0.82, 0.86))
 		_arm_r.add_child(st)
 	elif weapon.kind == WeaponData.Kind.MELEE:
@@ -360,11 +479,11 @@ func _cached_camera() -> Camera3D:
 func is_dead() -> bool:
 	return hp <= 0.0
 
-func take_damage(dmg: float, from_faction: int) -> void:
+func take_damage(dmg: float, from_faction: int, pierce: bool = false) -> void:
 	if is_dead():
 		return
 	last_attacker_faction = from_faction
-	hp -= dmg
+	hp -= maxf(dmg - (0.0 if pierce else armor), 1.0)
 	_pulse = 1.0
 	if _manager != null and _manager.has_method("on_soldier_damaged"):
 		_manager.on_soldier_damaged(self, dmg)
@@ -463,13 +582,16 @@ func _do_attack(t: Soldier) -> void:
 			# 保守实现：瞬时射线 + 固定命中（注明：未做逐弹道物理/遮挡，见 README）
 			if _arm_r: _arm_r.rotation.x = -1.1
 			if global_position.distance_to(t.global_position) <= weapon.range_m:
-				t.take_damage(weapon.damage * _rng.randf_range(0.85, 1.15), faction)
+				t.take_damage(weapon.damage * _rng.randf_range(0.85, 1.15), faction, weapon.pierce)
 				if _manager: _manager.spawn_tracer(global_position + Vector3(0, 1.4, 0), t.global_position + Vector3(0, 1.2, 0), weapon.color)
 		WeaponData.Ballistic.PROJECTILE_GRAVITY:
 			if _arm_r: _arm_r.rotation.x = -0.85
 			if _manager: _manager.spawn_arrow(self, t)
 		_:
-			t.take_damage(weapon.damage * _rng.randf_range(0.85, 1.15), faction)
+			var mdmg := weapon.damage * _rng.randf_range(0.85, 1.15)
+			if mounted:
+				mdmg *= 1.3 # 骑兵冲锋加成
+			t.take_damage(mdmg, faction, weapon.pierce)
 			if _arm_r: _arm_r.rotation.x = -1.5
 			if _manager: _manager.spawn_tracer(global_position + Vector3(0, 1.35, 0), t.global_position + Vector3(0, 1.1, 0), Color(0.9, 0.95, 1.0)) # 挥剑弧光
 
@@ -481,6 +603,23 @@ func _face(pos: Vector3, delta: float) -> void:
 	var target_yaw := atan2(to.x, to.z)
 	rotation.y = lerp_angle(rotation.y, target_yaw, minf(delta * 8.0, 1.0))
 
+func _anim_horse(delta: float, moved: float) -> void:
+	if moved > 0.01:
+		_walk_phase += delta * 11.0
+		var s1 := sin(_walk_phase) * 0.55
+		if _horse_legs.size() == 4:
+			_horse_legs[0].rotation.x = s1
+			_horse_legs[3].rotation.x = s1
+			_horse_legs[1].rotation.x = -s1
+			_horse_legs[2].rotation.x = -s1
+		if _horse_body:
+			_horse_body.position.y = 1.08 + absf(sin(_walk_phase)) * 0.045
+		if _body:
+			_body.position.y = 1.98 + absf(sin(_walk_phase)) * 0.05
+	if _arm_r:
+		var target := -1.15 if state == "COMBAT" else -0.35 # 战斗时骑枪放平前指
+		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, target, 0.12)
+
 ## UnitManager 写回位置后更新朝向/走路摆动/血条
 func post_step(delta: float, moved: float) -> void:
 	if is_dead():
@@ -489,7 +628,9 @@ func post_step(delta: float, moved: float) -> void:
 			var e := 1.0 - (1.0 - _fall) * (1.0 - _fall)
 			rotation.z = deg_to_rad(84.0) * e
 		return
-	if moved > 0.01:
+	if mounted:
+		_anim_horse(delta, moved)
+	elif moved > 0.01:
 		_walk_phase += delta * 9.0
 		var sw := sin(_walk_phase) * 0.55
 		if _leg_l:

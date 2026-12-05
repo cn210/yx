@@ -338,13 +338,15 @@ func _spawn_armies() -> void:
 	# 玩家小队 30：剑10/弓10/枪10（混编）
 	var p0 := player.global_position
 	var weapons: Array[WeaponData] = []
-	for i in 6: weapons.append(WeaponData.make_sword())
+	for i in 4: weapons.append(WeaponData.make_sword())
 	for i in 4: weapons.append(WeaponData.make_spear())
+	for i in 4: weapons.append(WeaponData.make_lance())
 	for i in 10: weapons.append(WeaponData.make_bow())
-	for i in 10: weapons.append(WeaponData.make_rifle())
+	for i in 6: weapons.append(WeaponData.make_rifle())
+	for i in 2: weapons.append(WeaponData.make_crossbow())
 	for i in weapons.size():
 		var off := Vector3((i % 6 - 2.5) * 2.0, 0, -4.0 - float(i / 6) * 2.0)
-		var s := manager.spawn_soldier(Soldier.FACTION_PLAYER, weapons[i], p0 + off)
+		var s := manager.spawn_soldier(Soldier.FACTION_PLAYER, weapons[i], p0 + off, i == 0) # 首兵为队长（精锐规格）
 		s.home = p0
 	# 敌军 70：分驻 4 据点（18/22/12/18），同混编
 	var per := [18, 22, 12, 18]
@@ -357,6 +359,10 @@ func _spawn_armies() -> void:
 				1: w = WeaponData.make_bow()
 				2: w = WeaponData.make_rifle()
 				_: w = WeaponData.make_spear()
+			if (hi == 0 or hi == 3) and i % 5 == 4:
+				w = WeaponData.make_lance() # 村庄骑兵巡逻队
+			elif hi == 2 and i % 3 == 0:
+				w = WeaponData.make_crossbow() # 哨塔弩手
 			var a := TAU * float(i) / float(per[hi])
 			var pos := h.global_position + Vector3(cos(a) * (6.0 + float(i % 4) * 2.5), 0, sin(a) * (6.0 + float(i % 4) * 2.5))
 			var elite: bool = (hi == 1 and i % 5 == 0) or (hi == 2 and i < 4) # 堡垒/哨塔精锐守军

@@ -17,6 +17,7 @@ enum Ballistic { NONE, PROJECTILE_GRAVITY, HITSCAN }
 @export var projectile_speed: float = 0.0 # BOW 用，m/s
 @export var spread_deg: float = 1.5
 @export var color: Color = Color(0.8, 0.8, 0.85)
+@export var pierce: bool = false # 破甲：无视护甲减伤（矛/骑枪/弩）
 
 static func make_sword() -> WeaponData:
 	var w := WeaponData.new()
@@ -28,8 +29,23 @@ static func make_sword() -> WeaponData:
 static func make_spear() -> WeaponData:
 	var w := WeaponData.new()
 	w.id = "spear"; w.kind = Kind.MELEE; w.damage = 18.0; w.range_m = 3.4
-	w.attacks_per_sec = 0.7; w.ballistic = Ballistic.NONE
+	w.attacks_per_sec = 0.7; w.ballistic = Ballistic.NONE; w.pierce = true
 	w.color = Color(0.5, 0.36, 0.2)
+	return w
+
+static func make_crossbow() -> WeaponData:
+	var w := WeaponData.new()
+	w.id = "crossbow"; w.kind = Kind.BOW; w.damage = 21.0; w.range_m = 58.0
+	w.attacks_per_sec = 0.45; w.ballistic = Ballistic.PROJECTILE_GRAVITY
+	w.projectile_speed = 72.0; w.spread_deg = 0.8; w.pierce = true
+	w.color = Color(0.35, 0.25, 0.15)
+	return w
+
+static func make_lance() -> WeaponData:
+	var w := WeaponData.new()
+	w.id = "lance"; w.kind = Kind.MELEE; w.damage = 17.0; w.range_m = 3.1
+	w.attacks_per_sec = 0.9; w.ballistic = Ballistic.NONE; w.pierce = true
+	w.color = Color(0.55, 0.4, 0.22)
 	return w
 
 static func make_bow() -> WeaponData:
