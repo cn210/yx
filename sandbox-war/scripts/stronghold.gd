@@ -11,6 +11,7 @@ var contest_faction := -1 # 正在夺点的阵营
 var contest_frac := 0.0 # 0..1 夺点进度
 var _flag_mat: StandardMaterial3D
 var _ring_mat: StandardMaterial3D
+var _flag: MeshInstance3D
 
 func setup(p_name: String, pos: Vector3, world: TerrainWorld, kind: String) -> void:
 	display_name = p_name
@@ -113,19 +114,23 @@ func _build(kind: String) -> void:
 	pole.mesh = cyl
 	pole.position = Vector3(0, 4, 0)
 	add_child(pole)
-	var flag := MeshInstance3D.new()
+	_flag = MeshInstance3D.new()
 	var fb := BoxMesh.new()
 	fb.size = Vector3(1.9, 1.1, 0.05)
-	flag.mesh = fb
-	flag.position = Vector3(1.0, 7.3, 0)
+	_flag.mesh = fb
+	_flag.position = Vector3(1.0, 7.3, 0)
 	_flag_mat = StandardMaterial3D.new()
 	_flag_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_flag_mat.albedo_color = Color(0.95, 0.35, 0.3)
-	flag.material_override = _flag_mat
-	add_child(flag)
+	_flag.material_override = _flag_mat
+	add_child(_flag)
 
 ## 返回是否刚易主
 func tick(delta: float, manager: UnitManager) -> bool:
+	if _flag:
+		var t := Time.get_ticks_msec() / 1000.0
+		_flag.rotation.y = sin(t * 2.2 + global_position.x) * 0.28
+		_flag.position.y = 7.3 + sin(t * 3.1 + global_position.z) * 0.06
 	var mine := 0
 	var theirs := 0
 	for s in manager.soldiers:

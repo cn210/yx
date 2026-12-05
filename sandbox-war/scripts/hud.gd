@@ -336,6 +336,20 @@ func _draw() -> void:
 			draw_rect(Rect2(32, y + 13, 90 * prog, 5), Color(0.35, 0.65, 1) if cf == 0 else Color(0.95, 0.4, 0.3))
 			y += 8.0
 		y += 20.0
+	# 罗盘条（顶部中央）：按玩家朝向滚动刻度
+	var yaw := 0.0
+	if player:
+		var fd := player.facing_dir()
+		yaw = atan2(fd.x, fd.z)
+	var comp := Rect2(vp.x * 0.5 - 130, 8, 260, 22)
+	draw_rect(comp, Color(0.04, 0.07, 0.11, 0.7))
+	var dirs := [[0.0, "北"], [PI * 0.5, "东"], [PI, "南"], [-PI * 0.5, "西"]]
+	for d in dirs:
+		var rel := wrapf(float(d[0]) - yaw, -PI, PI)
+		if absf(rel) < 1.15:
+			var tx := comp.get_center().x + rel / 1.15 * 120.0
+			draw_string(font, Vector2(tx - 7, 24), String(d[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.9, 0.5) if absf(rel) < 0.12 else Color(0.85, 0.9, 1))
+	draw_line(comp.get_center() + Vector2(0, -8), comp.get_center() + Vector2(0, 2), Color(1, 0.4, 0.3), 2.0)
 	# 小地图（右上）
 	var mm := Rect2(vp.x - 208, 8, 200, 200)
 	draw_rect(mm, Color(0.04, 0.09, 0.05, 0.85))

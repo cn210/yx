@@ -43,6 +43,7 @@ func _ready() -> void:
 	world.build(self, use_fallback)
 	world.build_water(self)
 	_scatter_vegetation()
+	_build_bridges()
 	_build_strongholds()
 	pool = ProjectilePool.new()
 	add_child(pool)
@@ -79,8 +80,12 @@ func _ready() -> void:
 func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-52, -38, 0)
+	sun.light_color = Color(1.0, 0.94, 0.85)
 	sun.shadow_enabled = true
 	sun.light_energy = 1.15
+	sun.shadow_opacity = 0.38
+	sun.shadow_blur = 1.2
+	sun.directional_shadow_max_distance = 260.0
 	add_child(sun)
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
@@ -115,6 +120,43 @@ func _stronghold_spots() -> Array:
 		{"name": "北山哨塔", "pos": Vector3(300, 0, -330), "kind": "tower"},
 		{"name": "东原村庄", "pos": Vector3(430, 0, 190), "kind": "village"},
 	]
+
+## 木桥：两处跨河点（纯原语；涉水减速仍按河床判定，桥为视觉地标与行军参考线）
+func _build_bridges() -> void:
+	for bx in [-260.0, 30.0]:
+		var cz := TerrainWorld.river_center_z(bx)
+		var bridge := Node3D.new()
+		bridge.position = Vector3(bx, TerrainWorld.WATER_Y + 0.55, cz)
+		bridge.rotation.y = 0.35
+		add_child(bridge)
+		var wood := StandardMaterial3D.new()
+		wood.albedo_color = Color(0.45, 0.32, 0.18)
+		var dark := StandardMaterial3D.new()
+		dark.albedo_color = Color(0.35, 0.24, 0.13)
+		for i in 9:
+			var plank := MeshInstance3D.new()
+			var pm := BoxMesh.new()
+			pm.size = Vector3(1.1, 0.12, 7.2)
+			plank.mesh = pm
+			plank.position = Vector3((float(i) - 4.0) * 1.15, sin(float(i) / 8.0 * PI) * 0.35, 0)
+			plank.material_override = wood if i % 2 == 0 else dark
+			bridge.add_child(plank)
+		for side in [-3.4, 3.4]:
+			var rail := MeshInstance3D.new()
+			var rm := BoxMesh.new()
+			rm.size = Vector3(10.4, 0.14, 0.14)
+			rail.mesh = rm
+			rail.position = Vector3(0, 0.85, side)
+			rail.material_override = dark
+			bridge.add_child(rail)
+			for px in [-4.6, 0.0, 4.6]:
+				var post := MeshInstance3D.new()
+				var pom := BoxMesh.new()
+				pom.size = Vector3(0.16, 0.9, 0.16)
+				post.mesh = pom
+				post.position = Vector3(px, 0.4, side)
+				post.material_override = dark
+				bridge.add_child(post)
 
 ## 植被/岩石散布：MultiMesh 批量实例（2 个 draw call 量级），纯原语零贴图。
 ## 确定性随机（种子固定），避开河流、据点与出生点；仅装饰无碰撞。
@@ -184,6 +226,28 @@ func _scatter_vegetation() -> void:
 	_add_multimesh(CylinderMesh.new(), Color(0.24, 0.44, 0.16), grass_xf, Vector2(0.5, 0.7))
 	print("[Scatter] trees=", trunk_xf.size(), " rocks=", rock_xf.size(), " grass=", grass_xf.size())
 
+const FOLIAGE_SHADER := """
+shader_type spatial;
+render_mode diffuse_lambert, specular_disabled;
+uniform vec4 albedo : source_color = vec4(0.16, 0.38, 0.14, 1.0);
+uniform float sway : hint_range(0.0, 0.3) = 0.06;
+void vertex() {
+	float h = clamp(VERTEX.y / 3.0 + 0.5, 0.0, 1.0);
+	VERTEX.x += sin(TIME * 1.6 + float(INSTANCE_ID) * 1.7) * sway * h;
+	VERTEX.z += cos(TIME * 1.3 + float(INSTANCE_ID) * 2.3) * sway * 0.6 * h;
+}
+void fragment() { ALBEDO = albedo.rgb; ROUGHNESS = 1.0; }
+"""
+
+func _foliage_mat(color: Color, sway: float) -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = FOLIAGE_SHADER
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("albedo", color)
+	m.set_shader_parameter("sway", sway)
+	return m
+
 func _add_multimesh(mesh: Mesh, color: Color, xforms: Array, top_scale: Vector2) -> void:
 	if xforms.is_empty():
 		return
@@ -207,9 +271,12 @@ func _add_multimesh(mesh: Mesh, color: Color, xforms: Array, top_scale: Vector2)
 		mm.set_instance_transform(i, xforms[i])
 	var mmi := MultiMeshInstance3D.new()
 	mmi.multimesh = mm
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	mmi.material_override = mat
+	if color.g > color.r + 0.05 and mesh is CylinderMesh: # 绿色植被走风吹 shader
+		mmi.material_override = _foliage_mat(color, 0.05 if top_scale.y > 1.0 else 0.12)
+	else:
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = color
+		mmi.material_override = mat
 	add_child(mmi)
 
 func _build_strongholds() -> void:

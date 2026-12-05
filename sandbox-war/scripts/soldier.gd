@@ -315,13 +315,13 @@ func _do_attack(t: Soldier) -> void:
 			# 保守实现：瞬时射线 + 固定命中（注明：未做逐弹道物理/遮挡，见 README）
 			if _arm_r: _arm_r.rotation.x = -1.1
 			if global_position.distance_to(t.global_position) <= weapon.range_m:
-				t.take_damage(weapon.damage, faction)
+				t.take_damage(weapon.damage * _rng.randf_range(0.85, 1.15), faction)
 				if _manager: _manager.spawn_tracer(global_position + Vector3(0, 1.4, 0), t.global_position + Vector3(0, 1.2, 0), weapon.color)
 		WeaponData.Ballistic.PROJECTILE_GRAVITY:
 			if _arm_r: _arm_r.rotation.x = -0.85
 			if _manager: _manager.spawn_arrow(self, t)
 		_:
-			t.take_damage(weapon.damage, faction)
+			t.take_damage(weapon.damage * _rng.randf_range(0.85, 1.15), faction)
 			if _arm_r: _arm_r.rotation.x = -1.5
 
 func _face(pos: Vector3, delta: float) -> void:
@@ -362,9 +362,18 @@ func post_step(delta: float, moved: float) -> void:
 	var frac := clampf(hp / max_hp, 0.0, 1.0)
 	_bar_fg.scale.x = maxf(frac, 0.001)
 	_bar_fg.position.x = -(1.0 - frac) * 0.45
-	# 血条恒朝相机
+	# 血条恒朝相机；远距 LOD：>130m 不摆肢体、满血隐藏血条（post_step 开头已算摆动则跳过）
 	var cam := get_viewport().get_camera_3d()
 	if cam:
+		var cam_dist := cam.global_position.distance_to(global_position)
+		if cam_dist > 130.0:
+			_bar_bg.visible = false
+			_bar_fg.visible = false
+			if _ring: _ring.visible = selected
+			return
+		var show_bar := hp < max_hp or cam_dist < 60.0
+		_bar_bg.visible = show_bar
+		_bar_fg.visible = show_bar
 		var gp := global_position + Vector3(0, 2.15, 0)
 		_bar_bg.global_position = gp
 		_bar_fg.global_position = gp + (cam.global_transform.basis.x * -(1.0 - frac) * 0.45)
